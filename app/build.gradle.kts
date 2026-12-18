@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -48,7 +50,7 @@ val downloadWebLibs by tasks.registering {
             val f = File(webLibDir, name)
             if (!f.exists() || f.length() == 0L) {
                 try {
-                    java.net.URI(url).toURL().openStream().use { input ->
+                    URI(url).toURL().openStream().use { input ->
                         f.outputStream().use { input.copyTo(it) }
                     }
                     println("Indirildi: $name")
