@@ -1,0 +1,23 @@
+{
+  "_aciklama": "Uygulamayla gelen başlangıç listesi. Bunlar İBB'nin hls.ibb.gov.tr üzerinden yayınladığı turistik kameralardır; konumlar yaklaşıktır (yer adına göre). Yayın kapanmışsa uygulama 'yayın yok' gösterir. Kendi listeni Ayarlar > Ek kaynaklar ile ekleyebilirsin.",
+  "cameras": [
+    { "name": "Anadolu Hisarı", "lat": 41.0826, "lon": 29.0670, "approx": true, "region": "İstanbul / Beykoz", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_anadolu_hisari.stream/playlist.m3u8" },
+    { "name": "Bağdat Caddesi", "lat": 40.9668, "lon": 29.0645, "approx": true, "region": "İstanbul / Kadıköy", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_bagdat_cad_1.stream/playlist.m3u8" },
+    { "name": "Beyazıt Kulesi 1", "lat": 41.0118, "lon": 28.9638, "approx": true, "region": "İstanbul / Fatih", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_beyazit_kule_1.stream/playlist.m3u8" },
+    { "name": "Beyazıt Kulesi 2", "lat": 41.0120, "lon": 28.9642, "approx": true, "region": "İstanbul / Fatih", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_beyazit_kule_2.stream/playlist.m3u8" },
+    { "name": "Beyazıt Meydanı", "lat": 41.0105, "lon": 28.9645, "approx": true, "region": "İstanbul / Fatih", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_beyazit_meydan.stream/playlist.m3u8" },
+    { "name": "Büyük Çamlıca", "lat": 41.0273, "lon": 29.0687, "approx": true, "region": "İstanbul / Üsküdar", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_buyuk_camlica.stream/playlist.m3u8" },
+    { "name": "Dragos", "lat": 40.9035, "lon": 29.1480, "approx": true, "region": "İstanbul / Kartal", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_dragos.stream/playlist.m3u8" },
+    { "name": "Eminönü", "lat": 41.0172, "lon": 28.9706, "approx": true, "region": "İstanbul / Fatih", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_eminonu.stream/playlist.m3u8" },
+    { "name": "Emirgan", "lat": 41.1062, "lon": 29.0559, "approx": true, "region": "İstanbul / Sarıyer", "type": "hls",
+      "url": "https://hls.ibb.gov.tr/ls/cam_turistik/cam_trsk_emirgan.stream/playlist.m3u8" }
+  ]
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- rota çizgisi -->
+    <path
+        android:pathData="M30,76 C42,70 50,74 58,68 S72,60 78,62"
+        android:strokeWidth="3"
+        android:strokeColor="#38BDF8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- kamera gövdesi -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M38,36h24a4,4 0 0 1 4,4v16a4,4 0 0 1 -4,4h-24a4,4 0 0 1 -4,-4v-16a4,4 0 0 1 4,-4z" />
+    <!-- lens -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M68,44l10,-6v20l-10,-6z" />
+    <!-- kayıt ışığı -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M42,42m-3,0a3,3 0 1,0 6,0a3,3 0 1,0 -6,0" />
+</vector>
