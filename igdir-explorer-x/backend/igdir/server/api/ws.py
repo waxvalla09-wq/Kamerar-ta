@@ -5,7 +5,9 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+from typing import Awaitable, Callable
 
+import anyio
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from ..deps import ws_session
@@ -49,14 +51,18 @@ async def telemetry(ws: WebSocket) -> None:
             elif m.get("type") == "ping":
                 client.push(json.dumps({"type": "pong", "t": m.get("t")}))
 
-    tasks = [asyncio.create_task(c) for c in (client.writer(), guard(), reader())]
+    async def until_done(work: Callable[[], Awaitable[None]]) -> None:
+        """Üç görevden biri bitince (kopma, oturum sonu) diğerlerini de kapatır."""
+        try:
+            await work()
+        except (WebSocketDisconnect, RuntimeError):
+            pass
+        finally:
+            group.cancel_scope.cancel()
+
     try:
-        done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        for t in done:
-            if (e := t.exception()) and not isinstance(e, (WebSocketDisconnect, RuntimeError)):
-                raise e
+        async with anyio.create_task_group() as group:
+            for work in (client.writer, guard, reader):
+                group.start_soon(until_done, work)
     finally:
         rt.clients.discard(client)
-        for t in tasks:
-            t.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)

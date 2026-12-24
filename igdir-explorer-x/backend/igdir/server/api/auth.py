@@ -19,7 +19,9 @@ class PasswordBody(BaseModel):
 
 
 def _raise(e: AuthError) -> None:
-    raise fail(e.status, e.code, e.message, {"Retry-After": str(e.retry_after)} if e.retry_after else None)
+    err = fail(e.status, e.code, e.message, {"Retry-After": str(e.retry_after)} if e.retry_after else None)
+    err.detail |= {k: v for k, v in (("retry_after", e.retry_after), ("attempts_left", e.attempts_left)) if v is not None}  # type: ignore[operator]
+    raise err
 
 
 @router.get("/session")

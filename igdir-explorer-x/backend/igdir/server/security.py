@@ -26,9 +26,9 @@ WINDOW_S = 15 * 60
 
 
 class AuthError(Exception):
-    def __init__(self, status: int, code: str, message: str, retry_after: int | None = None):
+    def __init__(self, status: int, code: str, message: str, retry_after: int | None = None, attempts_left: int | None = None):
         super().__init__(message)
-        self.status, self.code, self.message, self.retry_after = status, code, message, retry_after
+        self.status, self.code, self.message, self.retry_after, self.attempts_left = status, code, message, retry_after, attempts_left
 
 
 @dataclass
@@ -124,7 +124,7 @@ class AuthService:
             if wait:
                 raise AuthError(429, "locked", f"Parola hatalı. Giriş {wait} saniye kilitlendi.", wait)
             left = FREE_ATTEMPTS - self.db.one("SELECT COUNT(*) AS n FROM login_failures WHERE ip = ?", (ip,))["n"]  # type: ignore[index]
-            raise AuthError(401, "bad_password", f"Parola hatalı. Kilitlenmeden önce {left} deneme hakkı kaldı.")
+            raise AuthError(401, "bad_password", f"Parola hatalı. Kilitlenmeden önce {left} deneme hakkı kaldı.", attempts_left=left)
         self.db.run("DELETE FROM login_failures WHERE ip = ?", (ip,))
         self.db.audit("login_ok", "", ip)
         stored = self._hash()
