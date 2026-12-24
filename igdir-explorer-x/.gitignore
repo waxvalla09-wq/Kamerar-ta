@@ -1,0 +1,28 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Çalışma verisi (veritabanı, parola hash'i)
+backend/var/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vite/
+
+# ROS 2
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Test çıktıları
+e2e/out/

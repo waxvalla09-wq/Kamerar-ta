@@ -1,0 +1,87 @@
+{
+  "name": "İĞDIR-EXPLORER X",
+  "revision": "A",
+  "frame": "REP-103: x ileri, y sol, z yukarı. Uzunluklar metre, kütleler kg.",
+  "wheel": { "radius": 0.1, "width": 0.105, "count": 6 },
+  "geometry": {
+    "track": 0.62,
+    "wheel_x": { "front": 0.36, "middle": 0.0, "rear": -0.36 },
+    "rocker_pivot": { "x": 0.0, "z": 0.345 },
+    "bogie_pivot": { "x": -0.18, "z": 0.235 },
+    "body": { "length": 0.56, "width": 0.36, "height": 0.17, "bottom": 0.27 },
+    "mast": { "x": 0.19, "y": -0.105, "head_z": 0.95 },
+    "lidar": { "x": -0.12, "y": 0.0, "z": 0.6 },
+    "front_camera": { "x": 0.29, "y": 0.0, "z": 0.4, "tilt_deg": -8 },
+    "gnss": { "x": -0.2, "y": -0.12, "z": 0.47 },
+    "arm_base": { "x": 0.215, "y": 0.11, "z": 0.44 },
+    "carousel": { "x": 0.1, "y": 0.02, "z": 0.44 },
+    "hga": { "x": -0.21, "y": 0.115, "z": 0.44 }
+  },
+  "arm": {
+    "links": { "shoulder_height": 0.085, "upper": 0.3, "fore": 0.28, "wrist": 0.13 },
+    "joints": [
+      { "id": "j1", "name": "Taban dönüşü", "min": -150, "max": 150, "home": 0 },
+      { "id": "j2", "name": "Omuz", "min": -30, "max": 160, "home": 140 },
+      { "id": "j3", "name": "Dirsek", "min": -160, "max": 0, "home": -140 },
+      { "id": "j4", "name": "Bilek eğimi", "min": -120, "max": 120, "home": -45 },
+      { "id": "j5", "name": "Bilek dönüşü", "min": -90, "max": 90, "home": 0 }
+    ],
+    "gripper": { "min_mm": 0, "max_mm": 70 }
+  },
+  "mast": { "pan": { "min": -170, "max": 170 }, "tilt": { "min": -45, "max": 40 } },
+  "mass_budget": [
+    { "item": "Şasi ve gövde", "kg": 3.4 },
+    { "item": "Rocker-bogie kolları, miller, rulmanlar", "kg": 2.9 },
+    { "item": "Tekerlekler (6)", "kg": 1.8 },
+    { "item": "Redüktörlü motorlar (6)", "kg": 1.3 },
+    { "item": "Batarya", "kg": 1.5 },
+    { "item": "Elektronik ve kablolama", "kg": 1.6 },
+    { "item": "Kamera direği ve sensörler", "kg": 0.9 },
+    { "item": "Robotik kol ve numune sistemi", "kg": 1.9 },
+    { "item": "Tasarım payı (%10)", "kg": 1.5 }
+  ],
+  "limits": {
+    "max_speed": 0.5,
+    "max_yaw_rate": 0.8,
+    "max_accel": 0.4,
+    "max_slope_deg": 20,
+    "max_step": 0.12,
+    "obstacle_stop": 0.6,
+    "obstacle_slow": 1.6,
+    "footprint_radius": 0.52
+  },
+  "drive": {
+    "efficiency": 0.45,
+    "motor_voltage": 12,
+    "motor_resistance": 2.18,
+    "motor_kt_out": 0.8,
+    "motor_no_load_current": 0.2,
+    "motor_stall_current": 5.5,
+    "thermal_resistance": 7.5,
+    "thermal_capacity": 110
+  },
+  "loads_w": {
+    "computer_idle": 5.0,
+    "computer_busy": 11.0,
+    "lidar": 2.3,
+    "cameras": 2.6,
+    "controllers": 1.8,
+    "comms": 3.0,
+    "lights": 6.0,
+    "arm_active": 18.0
+  },
+  "battery": {
+    "chemistry": "Li-Po 3S",
+    "nominal_v": 11.1,
+    "capacity_ah": 10.0,
+    "cells": 3,
+    "internal_resistance": 0.018,
+    "cutoff_v": 9.9
+  },
+  "sensors": {
+    "lidar": { "rays": 240, "range": 12.0, "rate_hz": 10, "noise": 0.015 },
+    "camera": { "range": 9.0, "fov_deg": 75 },
+    "ultrasonic": { "range": 3.0, "count": 4 }
+  },
+  "site": { "name": "Iğdır, Türkiye (simüle referans noktası)", "lat": 39.9237, "lon": 44.045, "alt": 850 }
+}

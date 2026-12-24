@@ -1,0 +1,87 @@
+"""FastAPI uygulaması. Çalıştırma: uvicorn igdir.server.main:app"""
+
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import AsyncIterator
+
+from fastapi import FastAPI, Request, Response
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
+
+from .api import auth, missions, ops, ws
+from .bridge.cameras import CameraHub
+from .config import Settings, get_settings
+from .db import Database
+from .runtime import Runtime
+from .security import AuthService
+
+CSP = "; ".join([
+    "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https:", "font-src 'self' data:",
+    "connect-src 'self' blob: data: ws: wss:", "worker-src 'self' blob:", "media-src 'self' blob:", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
+])
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        db = Database(settings.data_dir / "igdir.db")
+        app.state.settings, app.state.db = settings, db
+        app.state.auth = AuthService(db, settings)
+        rt = Runtime(settings, db)
+        rt.cameras = CameraHub(rt.ros, settings.usb_camera_enabled)
+        app.state.runtime = rt
+        rt.start()
+        yield
+        await rt.close()
+        db.close()
+
+    app = FastAPI(title="İĞDIR-EXPLORER X", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    app.add_middleware(GZipMiddleware, minimum_size=2000)
+
+    @app.middleware("http")
+    async def headers(request: Request, call_next):  # type: ignore[no-untyped-def]
+        response: Response = await call_next(request)
+        h = response.headers
+        h["Content-Security-Policy"] = CSP
+        h["X-Content-Type-Options"] = "nosniff"
+        h["X-Frame-Options"] = "DENY"
+        h["Referrer-Policy"] = "same-origin"
+        h["Permissions-Policy"] = "camera=(self), microphone=(), geolocation=()"
+        if request.url.path.startswith("/api/"):
+            h.setdefault("Cache-Control", "no-store")
+        return response
+
+    for r in (auth.router, ops.router, missions.router, ws.router):
+        app.include_router(r)
+
+    @app.get("/api/{path:path}", include_in_schema=False)
+    def unknown_api(path: str) -> JSONResponse:
+        return JSONResponse({"detail": {"code": "not_found", "message": "Böyle bir uç nokta yok."}}, 404)
+
+    static: Path = settings.static_dir
+    if (static / "index.html").exists():
+        app.mount("/assets", StaticFiles(directory=static / "assets"), name="assets")
+
+        @app.get("/{path:path}", include_in_schema=False)
+        def spa(path: str) -> FileResponse:
+            file = (static / path).resolve()
+            if path and file.is_file() and file.is_relative_to(static.resolve()):
+                return FileResponse(file)
+            return FileResponse(static / "index.html", headers={"Cache-Control": "no-cache"})
+    else:
+
+        @app.get("/", include_in_schema=False)
+        def no_ui() -> JSONResponse:
+            return JSONResponse({"detail": {"code": "no_ui", "message": "Arayüz derlenmemiş. frontend klasöründe 'npm run build' çalıştırın."}}, 503)
+
+    return app
+
+
+app = create_app()
