@@ -202,9 +202,9 @@ export class RoverRig {
     const ac = put(j5, "kol_kamera", "armCamera", [0.02, 0, 0.05], 0.7);
 
     this.eyes = {
-      mast: eye(tilt, [0.034, 0.03, 0.001]),
+      mast: eye(tilt, [G.stereo.forward, G.stereo.baseline / 2, 0.001]),
       front: eye(cam, [G.front_camera.x + 0.016, 0, G.front_camera.z], -G.front_camera.tilt_deg * D),
-      arm: eye(ac, [0.068, 0, 0.034]),
+      arm: eye(ac, [G.arm_camera.x, 0, G.arm_camera.z]),
       lidar: eye(lh, [0, 0, 0]),
     };
     this.update(REST, 0);

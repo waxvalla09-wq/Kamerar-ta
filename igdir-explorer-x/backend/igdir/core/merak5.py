@@ -30,7 +30,7 @@ import numpy as np
 from .planner import STYLE_BY_ID, STYLES, CostMap, Route, RouteTree
 from .sensors import Knowledge
 from .text import tr
-from .world import CELL, SAMPLE_KINDS
+from .world import SAMPLE_KINDS
 
 CRITERIA = ("science", "info", "risk", "energy", "time", "memory")
 STRENGTHS = {
@@ -86,7 +86,7 @@ class Visit:
     x: float
     y: float
     value: float
-    outcome: str
+    outcome: str  # sampled: değeri ölçüldü, collected: gerçek rover aldı ama değeri ölçülmedi
     t: float = 0.0
 
 
@@ -103,7 +103,7 @@ class Memory:
         return (sum(res) / SITE_SIGMA**2) / prec, 1 / prec
 
     def sampled_count(self, kind: str) -> int:
-        return sum(1 for v in self.visits if v.kind == kind and v.outcome == "sampled")
+        return sum(1 for v in self.visits if v.kind == kind and v.outcome in ("sampled", "collected"))
 
     def penalty(self, t: Target) -> float:
         """0: yeni alan, 1: iyi bilinen ya da başarısız olunmuş alan."""
@@ -182,14 +182,14 @@ class Merak5:
         seen = know.explored.copy()
         before = int(seen.sum())
         step = max(int(3.0 / 0.25), 1)
-        r = int(INFO_RADIUS / CELL)
+        r = int(INFO_RADIUS / w.cell)
         yy, xx = np.mgrid[-r : r + 1, -r : r + 1]
         disk = xx * xx + yy * yy <= r * r
         for x, y in np.vstack([pts[::step], pts[-1:]]):
             j, i = w.to_cell(x, y)
             j0, j1, i0, i1 = max(j - r, 0), min(j + r + 1, w.m), max(i - r, 0), min(i + r + 1, w.m)
             seen[j0:j1, i0:i1] |= disk[j0 - j + r : j1 - j + r, i0 - i + r : i1 - i + r]
-        return (int(seen.sum()) - before) * CELL * CELL
+        return (int(seen.sum()) - before) * w.cell * w.cell
 
     @staticmethod
     def _verdict(norm: dict[str, float], mean: float) -> str:

@@ -436,7 +436,7 @@ function mast(m: Mesher) {
     for (const z of [0.09, 0.18, 0.27, 0.35]) m.add("graphite", box(0.012, 0.012, 0.006, 0.0015), at(-0.0175, 0, z)).add("graphite", ring(0.0156, 0.0143, 0.006, { axis: "z" }), at(0, 0, z));
   });
 }
-export const PAN_Z = TOP + 0.435;
+export const PAN_Z = G.mast.pan_z;
 const TILT = G.mast.head_z - PAN_Z;
 
 /** Dönüş ekseni üstünde: çatal. Eğim servosu sol kulağın dışındadır. */
@@ -675,7 +675,7 @@ function finger(m: Mesher) {
   for (let i = 0; i < 6; i++) m.add("rubber", box(0.0022, 0.0014, 0.0155, 0.0003, 1), at(0.0995 + i * 0.0053, 0.0004, 0));
 }
 /** Matkap ekseni: pençenin yanında, ucu tutucuyla aynı hizada */
-export const DRILL = [0, 0.032, -0.022] as const;
+export const DRILL = [0, G.drill.y, G.drill.z] as const;
 function drillBody(m: Mesher) {
   m.within(at(...DRILL), () => {
     m.add("graphite", box(0.026, 0.017, 0.017, 0.0025), at(0.064, 0, 0)).add("graphite", box(0.012, 0.008, 0.02, 0.0015), at(0.056, -0.002, 0.012));

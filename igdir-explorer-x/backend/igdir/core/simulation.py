@@ -6,10 +6,8 @@ Aynı sınıf canlı sunucu döngüsünde (20 Hz), başsız testlerde, kıyaslam
 from __future__ import annotations
 
 import math
-import uuid
 from collections import deque
 from concurrent.futures import Executor, Future
-from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -17,118 +15,19 @@ import numpy as np
 from . import kinematics as kin
 from .arm import POSES, Arm, Unreachable, inverse
 from .energy import Battery, MotorBank, drive_power, hotel_load, rolling_force
-from .merak5 import HORIZON_WEIGHT, PROFILES, Context, Memory, Merak5, Target, Visit, belief, normalize_weights, targets_from_world
+from .merak5 import Context, Memory, Merak5, Target, Visit, belief, targets_from_world
+from .mission import APPROACH, STRATEGIES, Mission, MissionConfig, decide
 from .planner import STYLE_BY_ID, CostMap, Follower, Route
 from .text import tr
 from .sensors import LIDAR_RANGE, Knowledge, Odometry, corridor_clearance, lidar_scan, to_geodetic
 from .spec import LIMITS, SPEC, TRACK
 from .world import HAZARD_KINDS, ROLLING, SAMPLE_KINDS, SAND, SLIP_GAIN, WorldParams, get_world, smoothstep
 
-STRATEGIES = {
-    "merak5": "MERAK-5",
-    "nearest": "En yakın hedef",
-    "science": "En yüksek değer",
-    "random": "Rastgele",
-}
-APPROACH = 0.56  # rover merkezinin numuneye duruş uzaklığı (m)
 CAM = SPEC["sensors"]["camera"]
 
 
 def wrap(a: float) -> float:
     return math.atan2(math.sin(a), math.cos(a))
-
-
-@dataclass
-class MissionConfig:
-    name: str = "Keşif görevi"
-    strategy: str = "merak5"
-    profile: str = "dengeli"
-    weights: dict[str, float] | None = None
-    energy_budget_wh: float = 8.0
-    time_limit_s: float = 1200.0
-    reserve: float = 0.15
-    risk_max: float = 0.25
-    horizon_weight: float = HORIZON_WEIGHT
-    targets: list[str] | None = None  # None: bütün hedefler
-
-    def validated(self) -> "MissionConfig":
-        if self.strategy not in STRATEGIES:
-            raise ValueError("Bilinmeyen strateji.")
-        if self.profile not in PROFILES:
-            raise ValueError("Bilinmeyen ağırlık profili.")
-        if self.weights:
-            self.weights = normalize_weights(self.weights)
-        self.name = (self.name or "Keşif görevi").strip()[:80]
-        self.energy_budget_wh = float(np.clip(self.energy_budget_wh, 0.5, 100))
-        self.time_limit_s = float(np.clip(self.time_limit_s, 60, 4 * 3600))
-        self.reserve = float(np.clip(self.reserve, 0, 1))
-        self.risk_max = float(np.clip(self.risk_max, 0.01, 1))
-        self.horizon_weight = float(np.clip(self.horizon_weight, 0, 0.8))
-        return self
-
-
-@dataclass
-class Mission:
-    config: MissionConfig
-    t0: float
-    energy0: float
-    distance0: float
-    id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
-    status: str = "active"  # active | paused | completed | aborted | failed
-    phase: str = "evaluate"  # evaluate | navigate | align | sample | return
-    target: str | None = None
-    decisions: list[dict[str, Any]] = field(default_factory=list)
-    samples: list[dict[str, Any]] = field(default_factory=list)
-    incidents: list[dict[str, Any]] = field(default_factory=list)
-    log: list[dict[str, Any]] = field(default_factory=list)
-    track: list[tuple[float, float]] = field(default_factory=list)
-    expected_value: float | None = None
-    returned: bool = False
-    elapsed: float = 0.0
-    energy_used: float = 0.0
-    distance: float = 0.0
-    end_reason: str | None = None
-
-    def success(self) -> dict[str, float]:
-        """Görev başarı yüzdesi: 60 bilimsel kazanım + 20 üsse dönüş + 20 güvenlik."""
-        got = sum(s["value"] for s in self.samples)
-        ref = self.expected_value or 0.0
-        science = 60.0 * min(got / ref, 1.0) if ref > 0 else 0.0
-        home = 20.0 if self.returned else 0.0
-        safety = 20.0 * max(0.0, 1 - 0.25 * len(self.incidents)) if self.samples or self.returned else 0.0
-        return {"science": round(science, 1), "home": home, "safety": round(safety, 1), "total": round(science + home + safety, 1)}
-
-    def summary(self) -> dict[str, Any]:
-        return {
-            "id": self.id,
-            "name": self.config.name,
-            "strategy": self.config.strategy,
-            "strategy_name": STRATEGIES[self.config.strategy],
-            "profile": self.config.profile,
-            "status": self.status,
-            "phase": self.phase,
-            "target": self.target,
-            "elapsed": round(self.elapsed, 1),
-            "time_limit": self.config.time_limit_s,
-            "energy_used": round(self.energy_used, 3),
-            "energy_budget": self.config.energy_budget_wh,
-            "distance": round(self.distance, 2),
-            "samples": self.samples,
-            "incidents": self.incidents,
-            "success": self.success(),
-            "returned": self.returned,
-            "decision_count": len(self.decisions),
-            "end_reason": self.end_reason,
-        }
-
-
-PHASE_NAMES = {
-    "evaluate": "Karar veriliyor",
-    "navigate": "Hedefe ilerliyor",
-    "align": "Hedefe hizalanıyor",
-    "sample": "Numune alınıyor",
-    "return": "Üsse dönüyor",
-}
 
 
 class Simulation:
@@ -371,32 +270,9 @@ class Simulation:
             self._pending = self.executor.submit(self._decide, ctx)
 
     def _decide(self, ctx: Context) -> dict[str, Any]:
-        """MERAK-5 kararı. Kıyas stratejileri de aynı kısıtlar ve aynı rota planlayıcıyla çalışır."""
         m = self.mission
         assert m
-        s = m.config.strategy
-        if s != "merak5" and m.decisions:
-            ctx.horizon_weight = 0.0  # ufuk planı kıyas stratejilerinde yalnızca başarı referansı için gerekir
-        d = self.engine.evaluate(ctx)
-        d["reference_plan"] = d["plan"]
-        if s == "merak5" or not d["selected"]:
-            return d
-        ok = [c for c in d["candidates"] if not c["rejected"]]
-        if ctx.current and any(c["id"] == ctx.current for c in ok):
-            pick = next(c for c in ok if c["id"] == ctx.current)
-        elif s == "nearest":
-            pick = min(ok, key=lambda c: c["route"]["length"])
-        elif s == "science":
-            pick = max(ok, key=lambda c: c["belief"]["mean"])
-        else:
-            pick = ok[int(self.rng.integers(len(ok)))]
-        for c in ok:
-            c["status"] = "selected" if c is pick else "eligible"
-        d["selected"], d["route"] = pick["id"], pick["route"]["points"]
-        d["route_summary"] = {k: v for k, v in pick["route"].items() if k != "points"}
-        d["alternatives"], d["plan"] = [], [pick["id"]]
-        d["explanation"] = [f"{STRATEGIES[s]} stratejisi hedef {pick['id']} noktasını seçti. MERAK-5 puanı kullanılmadı."]
-        return d
+        return decide(self.engine, ctx, m.config.strategy, first=not m.decisions, rng=self.rng)
 
     def _apply_decision(self, d: dict[str, Any]) -> None:
         m = self.mission
@@ -959,7 +835,7 @@ class Simulation:
             "terrain": {"type": self.world.terrain_type(self.x, self.y), "slope": round(self.world.slope_at(self.x, self.y), 1), "hazard": self.hazard_id},
             "nav": {"goal": [round(self.goal[0], 2), round(self.goal[1], 2)] if self.goal else None, "remaining": round(f.remaining(self.x, self.y), 1) if f else None},
             "explored": round(self.know.explored_ratio, 4),
-            "mission": self.mission.summary() | {"phase_name": PHASE_NAMES.get(self.mission.phase, "")} if self.mission else None,
+            "mission": self.mission.summary() if self.mission else None,
             "alerts": self.alerts(),
         }
 

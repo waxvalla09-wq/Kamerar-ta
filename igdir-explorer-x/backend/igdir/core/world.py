@@ -108,6 +108,7 @@ def smoothstep(a: float, b: float, x: np.ndarray | float) -> np.ndarray:
 
 @dataclass
 class World:
+    cell = CELL
     params: WorldParams
     craters: list[Crater] = field(default_factory=list)
     hazards: list[Hazard] = field(default_factory=list)

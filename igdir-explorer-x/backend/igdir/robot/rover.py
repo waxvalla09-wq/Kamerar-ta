@@ -26,6 +26,18 @@ COUNTS = SPEC["drive"]["encoder_counts"]
 MAX_WHEEL = LIMITS["max_speed"] / SPEC["wheel"]["radius"] + LIMITS["max_yaw_rate"] * TRACK / 2 / SPEC["wheel"]["radius"]
 RANGES = {p.Side.SOL: ("on_sol", "on_sag"), p.Side.SAG: ("arka_sol", "arka_sag")}
 BEAT = 0.05
+FLAGS = {
+    p.Flag.ESTOP: "durdurma kilitli",
+    p.Flag.BUTTON: "acil durdurma düğmesi basılı",
+    p.Flag.LIMITED: "akım sınırı devrede",
+    p.Flag.STALL_FRONT: "ön teker sıkıştı",
+    p.Flag.STALL_MIDDLE: "orta teker sıkıştı",
+    p.Flag.STALL_REAR: "arka teker sıkıştı",
+    p.Flag.LOW_BATTERY: "batarya boş",
+    p.Flag.RADIO_STOP: "telsizden durduruldu",
+    p.Flag.NO_CURRENT: "motor akımı yok: motor hattı enerjisiz ya da motor, enkoder veya akım ölçüm kablosu kopuk",
+    p.Flag.ENCODER: "enkoder motorun tersine sayıyor: motorun iki ucu ya da enkoderin A ile B teli yer değiştirmiş",
+}
 
 
 @dataclass
@@ -50,7 +62,7 @@ class Rover:
         for link in links:
             if link.side is None or link.side in self.boards:
                 raise LinkError(f"{link.port}: iki kart da kendini {link.side.label if link.side else 'tanımsız'} olarak bildiriyor. Birine öteki tarafın yazılımını yükleyin.")
-            self.boards[link.side] = link
+            self.boards |= {link.side: link}
         self.wheels_state = [Wheel() for _ in WHEEL_NAMES]
         self.fix = nmea.Fix()
         self.fix_at = 0.0
@@ -67,6 +79,19 @@ class Rover:
         self._thread = threading.Thread(target=self._beat, name="rover", daemon=True)
         if beat:
             self._thread.start()
+
+    def attach(self, link: Link) -> None:
+        """Kopan ya da sonradan takılan kartı bağlar. Sözlük yenisiyle değişir, süren döngüler eskisini bitirir."""
+        assert link.side is not None
+        old = self.boards.get(link.side)
+        link.on_frame = self._frame
+        self.boards = self.boards | {link.side: link}
+        if old and old is not link:
+            old.close()
+
+    def missing(self) -> list[p.Side]:
+        """Takılı olmayan ya da bağlantısı kopan kartlar."""
+        return [s for s in p.Side if s not in self.boards or self.boards[s].lost]
 
     # ---- arka plan
 
@@ -254,3 +279,13 @@ def attitude(quat: Sequence[float]) -> tuple[float, float, float]:
     pitch = math.asin(min(max(2 * (w * y - z * x), -1.0), 1.0))
     yaw = math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
     return math.degrees(roll), -math.degrees(pitch), math.degrees(yaw)
+
+
+def flag_text(f: p.Flag) -> list[str]:
+    return [t for k, t in FLAGS.items() if f & k]
+
+
+def tube_angle(tube: int) -> float:
+    """k numaralı tüpü öne getiren karusel açısı."""
+    angle = (tube - 1) * 60.0
+    return angle - 360 if angle > 180 else angle

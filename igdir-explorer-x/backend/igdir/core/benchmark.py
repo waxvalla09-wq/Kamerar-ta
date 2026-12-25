@@ -12,7 +12,8 @@ import os
 from typing import Any
 
 from .merak5 import HORIZON_WEIGHT
-from .simulation import STRATEGIES, MissionConfig, run_headless
+from .mission import STRATEGIES, MissionConfig
+from .simulation import run_headless
 from .spec import DATA_DIR
 from .world import WorldParams
 

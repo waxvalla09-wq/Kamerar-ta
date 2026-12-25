@@ -16,7 +16,7 @@ from scipy.sparse.csgraph import dijkstra
 from .energy import hotel_load
 from .sensors import Knowledge
 from .spec import LIMITS, MASS, SPEC
-from .world import CELL, ROLLING, SAND, smoothstep
+from .world import ROLLING, SAND, smoothstep
 
 LETHAL = 1e6
 CRUISE = 0.4  # planlamada kullanılan seyir hızı (m/s)
@@ -72,15 +72,15 @@ class Route:
 class _Grid:
     """8 komşulu ızgara grafının sabit yapısı. Boyut başına bir kez kurulur."""
 
-    _cache: dict[int, "_Grid"] = {}
+    _cache: dict[tuple[int, float], "_Grid"] = {}
 
-    def __init__(self, m: int):
+    def __init__(self, m: int, cell: float):
         idx = np.arange(m * m).reshape(m, m)
         src, dst, dist = [], [], []
         for dj, di in ((0, 1), (1, 0), (1, 1), (1, -1)):
             a = idx[: m - dj, max(0, -di) : m - max(0, di)]
             b = idx[dj:, max(0, di) : m - max(0, -di)]
-            length = CELL * math.hypot(dj, di)
+            length = cell * math.hypot(dj, di)
             for s, d in ((a, b), (b, a)):
                 src.append(s.ravel())
                 dst.append(d.ravel())
@@ -93,10 +93,10 @@ class _Grid:
         self.indptr, self.indices = order.indptr, order.indices
 
     @classmethod
-    def get(cls, m: int) -> "_Grid":
-        if m not in cls._cache:
-            cls._cache[m] = cls(m)
-        return cls._cache[m]
+    def get(cls, m: int, cell: float) -> "_Grid":
+        if (m, cell) not in cls._cache:
+            cls._cache[m, cell] = cls(m, cell)
+        return cls._cache[m, cell]
 
 
 class CostMap:
@@ -145,7 +145,7 @@ class CostMap:
         self.speed = CRUISE * (1 - 0.45 * smoothstep(5, 20, self.slope)) * np.where(self.type == SAND, 0.8, 1.0)
         self.crr = ROLLING[self.type]
         self.hotel = hotel_load(moving=True, computing=True, lights=night)
-        self._grid = _Grid.get(m)
+        self._grid = _Grid.get(m, w.cell)
         self._weights: dict[str, np.ndarray] = {}
 
     def _edge_weights(self, style: Style) -> np.ndarray:
@@ -191,8 +191,8 @@ class CostMap:
 
     def lookup(self, pts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         w = self.world
-        i = np.clip(((pts[:, 0] + w.half) / CELL).astype(np.int64), 0, w.m - 1)
-        j = np.clip(((pts[:, 1] + w.half) / CELL).astype(np.int64), 0, w.m - 1)
+        i = np.clip(((pts[:, 0] + w.half) / w.cell).astype(np.int64), 0, w.m - 1)
+        j = np.clip(((pts[:, 1] + w.half) / w.cell).astype(np.int64), 0, w.m - 1)
         return j, i
 
     def evaluate(self, pts: np.ndarray, style: str = "dengeli") -> Route:

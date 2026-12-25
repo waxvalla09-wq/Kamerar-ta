@@ -17,7 +17,8 @@ import numpy as np
 from fastapi import WebSocket, WebSocketDisconnect
 
 from ..core.merak5 import Memory, Visit
-from ..core.simulation import Mission, Simulation
+from ..core.mission import Mission
+from ..core.simulation import Simulation
 from ..core.world import WorldParams
 from .bridge.rosbridge import RosBridge
 from .config import Settings

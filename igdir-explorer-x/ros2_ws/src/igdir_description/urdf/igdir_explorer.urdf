@@ -1,0 +1,598 @@
+<?xml version="1.0"?>
+<!-- backend/igdir/robot/urdf.py üretir, elle değiştirmeyin -->
+<robot name="igdir_explorer">
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <origin xyz="0 0 0.345" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="9.32"/>
+      <inertia ixx="0.11565" ixy="0" ixz="0" iyy="0.22523" iyz="0" izz="0.27875"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/govde.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.56 0.36 0.17"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.19 -0.105 0.3125" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.03" length="0.435"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rocker_sol" type="revolute">
+    <origin xyz="0 0.2065 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rocker_sol_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.6" upper="0.6" effort="1000" velocity="10"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="rocker_sol_link">
+    <inertial>
+      <origin xyz="0.14 0.05 -0.08" rpy="0 0 0"/>
+      <mass value="0.97"/>
+      <inertia ixx="0.0035243" ixy="0" ixz="0" iyy="0.019602" iyz="0" izz="0.01666"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.2065 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/rocker_sol.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="bogie_sol" type="revolute">
+    <origin xyz="-0.18 0.035 -0.11" rpy="0 0 0"/>
+    <parent link="rocker_sol_link"/>
+    <child link="bogie_sol_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.6" upper="0.6" effort="1000" velocity="10"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="bogie_sol_link">
+    <inertial>
+      <origin xyz="0 0.03 -0.08" rpy="0 0 0"/>
+      <mass value="0.93"/>
+      <inertia ixx="0.001395" ixy="0" ixz="0" iyy="0.012307" iyz="0" izz="0.01147"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.2415 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/bogie_sol.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="teker_sol_on" type="continuous">
+    <origin xyz="0.36 0.1035 -0.245" rpy="0 0 0"/>
+    <parent link="rocker_sol_link"/>
+    <child link="teker_sol_on_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="3.3" velocity="12"/>
+    <dynamics damping="0.02" friction="0"/>
+  </joint>
+  <link name="teker_sol_on_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/teker_sol.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="teker_sol_orta" type="continuous">
+    <origin xyz="0.18 0.0685 -0.135" rpy="0 0 0"/>
+    <parent link="bogie_sol_link"/>
+    <child link="teker_sol_orta_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="3.3" velocity="12"/>
+    <dynamics damping="0.02" friction="0"/>
+  </joint>
+  <link name="teker_sol_orta_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/teker_sol.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="teker_sol_arka" type="continuous">
+    <origin xyz="-0.18 0.0685 -0.135" rpy="0 0 0"/>
+    <parent link="bogie_sol_link"/>
+    <child link="teker_sol_arka_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="3.3" velocity="12"/>
+    <dynamics damping="0.02" friction="0"/>
+  </joint>
+  <link name="teker_sol_arka_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/teker_sol.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rocker_sag" type="revolute">
+    <origin xyz="0 -0.2065 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rocker_sag_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.6" upper="0.6" effort="1000" velocity="10"/>
+    <dynamics damping="0.5" friction="0.1"/>
+    <mimic joint="rocker_sol" multiplier="-1" offset="0"/>
+  </joint>
+  <link name="rocker_sag_link">
+    <inertial>
+      <origin xyz="0.14 -0.05 -0.08" rpy="0 0 0"/>
+      <mass value="0.97"/>
+      <inertia ixx="0.0035243" ixy="0" ixz="0" iyy="0.019602" iyz="0" izz="0.01666"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.2065 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/rocker_sag.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="bogie_sag" type="revolute">
+    <origin xyz="-0.18 -0.035 -0.11" rpy="0 0 0"/>
+    <parent link="rocker_sag_link"/>
+    <child link="bogie_sag_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.6" upper="0.6" effort="1000" velocity="10"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="bogie_sag_link">
+    <inertial>
+      <origin xyz="0 -0.03 -0.08" rpy="0 0 0"/>
+      <mass value="0.93"/>
+      <inertia ixx="0.001395" ixy="0" ixz="0" iyy="0.012307" iyz="0" izz="0.01147"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0.2415 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/bogie_sag.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="teker_sag_on" type="continuous">
+    <origin xyz="0.36 -0.1035 -0.245" rpy="0 0 0"/>
+    <parent link="rocker_sag_link"/>
+    <child link="teker_sag_on_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="3.3" velocity="12"/>
+    <dynamics damping="0.02" friction="0"/>
+  </joint>
+  <link name="teker_sag_on_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/teker_sag.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="teker_sag_orta" type="continuous">
+    <origin xyz="0.18 -0.0685 -0.135" rpy="0 0 0"/>
+    <parent link="bogie_sag_link"/>
+    <child link="teker_sag_orta_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="3.3" velocity="12"/>
+    <dynamics damping="0.02" friction="0"/>
+  </joint>
+  <link name="teker_sag_orta_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/teker_sag.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="teker_sag_arka" type="continuous">
+    <origin xyz="-0.18 -0.0685 -0.135" rpy="0 0 0"/>
+    <parent link="bogie_sag_link"/>
+    <child link="teker_sag_arka_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="3.3" velocity="12"/>
+    <dynamics damping="0.02" friction="0"/>
+  </joint>
+  <link name="teker_sag_arka_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/teker_sag.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.105"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="kol_j1" type="revolute">
+    <origin xyz="0.215 0.11 0.095" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="kol_1_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.3562" upper="2.3562" effort="5.6" velocity="0.95993"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="kol_1_link">
+    <inertial>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <mass value="0.35"/>
+      <inertia ixx="0.00042292" ixy="0" ixz="0" iyy="0.00042292" iyz="0" izz="0.00037333"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/kol_1.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="kol_j2" type="revolute">
+    <origin xyz="0 0 0.085" rpy="0 0 0"/>
+    <parent link="kol_1_link"/>
+    <child link="kol_2_link"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-0.5236" upper="2.618" effort="11.3" velocity="0.7854"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="kol_2_link">
+    <inertial>
+      <origin xyz="0.2 0 0" rpy="0 0 0"/>
+      <mass value="0.42"/>
+      <inertia ixx="0.000175" ixy="0" ixz="0" iyy="0.0032375" iyz="0" izz="0.0032375"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/kol_2.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="kol_j3" type="revolute">
+    <origin xyz="0.3 0 0" rpy="0 0 0"/>
+    <parent link="kol_2_link"/>
+    <child link="kol_3_link"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-2.7053" upper="0" effort="5.6" velocity="1.0472"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="kol_3_link">
+    <inertial>
+      <origin xyz="0.18 0 0" rpy="0 0 0"/>
+      <mass value="0.24"/>
+      <inertia ixx="6.4e-05" ixy="0" ixz="0" iyy="0.0016" iyz="0" izz="0.0016"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/kol_3.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="kol_j4" type="revolute">
+    <origin xyz="0.28 0 0" rpy="0 0 0"/>
+    <parent link="kol_3_link"/>
+    <child link="kol_4_link"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="2.4" velocity="1.5708"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="kol_4_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="4.1667e-05" ixy="0" ixz="0" iyy="4.1667e-05" iyz="0" izz="4.1667e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/kol_4.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="kol_j5" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="kol_4_link"/>
+    <child link="kol_5_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.2" velocity="2.0944"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="kol_5_link">
+    <inertial>
+      <origin xyz="0.06 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.00016667" ixy="0" ixz="0" iyy="0.00022667" iyz="0" izz="0.00027333"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/kol_5.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="kol_tutucu" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="kol_5_link"/>
+    <child link="tutucu_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.07" effort="5" velocity="0.06"/>
+  </joint>
+  <link name="tutucu_link"/>
+  <joint name="parmak_sol" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="kol_5_link"/>
+    <child link="parmak_sol_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.035" effort="5" velocity="0.03"/>
+    <dynamics damping="1" friction="0.1"/>
+    <mimic joint="kol_tutucu" multiplier="0.5" offset="0"/>
+  </joint>
+  <link name="parmak_sol_link">
+    <inertial>
+      <origin xyz="0.1 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="4.1667e-07" ixy="0" ixz="0" iyy="1.4133e-06" iyz="0" izz="1.1633e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/parmak_sol.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="parmak_sag" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="kol_5_link"/>
+    <child link="parmak_sag_link"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="0.035" effort="5" velocity="0.03"/>
+    <dynamics damping="1" friction="0.1"/>
+    <mimic joint="kol_tutucu" multiplier="0.5" offset="0"/>
+  </joint>
+  <link name="parmak_sag_link">
+    <inertial>
+      <origin xyz="0.1 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="4.1667e-07" ixy="0" ixz="0" iyy="1.4133e-06" iyz="0" izz="1.1633e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/parmak_sag.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="karusel" type="revolute">
+    <origin xyz="0.085 0 0.095" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="karusel_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="1" velocity="1.5708"/>
+    <dynamics damping="0.02" friction="0.01"/>
+  </joint>
+  <link name="karusel_link">
+    <inertial>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.00048"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/karusel.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="uc_link"/>
+  <joint name="uc_link_baglantisi" type="fixed">
+    <origin xyz="0.13 0 0" rpy="0 0 0"/>
+    <parent link="kol_4_link"/>
+    <child link="uc_link"/>
+  </joint>
+  <joint name="mast_pan" type="revolute">
+    <origin xyz="0.19 -0.105 0.53" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="direk_donus_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.9671" upper="2.9671" effort="1" velocity="1.2217"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="direk_donus_link">
+    <inertial>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.00019417" ixy="0" ixz="0" iyy="7.4167e-05" iyz="0" izz="0.00016167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/direk_donus.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="mast_tilt" type="revolute">
+    <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    <parent link="direk_donus_link"/>
+    <child link="direk_egim_link"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-0.7854" upper="0.69813" effort="1" velocity="0.7854"/>
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+  <link name="direk_egim_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.25"/>
+      <inertia ixx="0.00028333" ixy="0" ixz="0" iyy="0.00015" iyz="0" izz="0.00028333"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://igdir_description/meshes/direk_egim.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="lidar_link"/>
+  <joint name="lidar_link_baglantisi" type="fixed">
+    <origin xyz="-0.12 0 0.255" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+  </joint>
+  <link name="imu_link"/>
+  <joint name="imu_link_baglantisi" type="fixed">
+    <origin xyz="0 0.018 -0.0465" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
+  <link name="gnss_link"/>
+  <joint name="gnss_link_baglantisi" type="fixed">
+    <origin xyz="-0.2 -0.12 0.125" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="gnss_link"/>
+  </joint>
+  <link name="kamera_on_link"/>
+  <joint name="kamera_on_link_baglantisi" type="fixed">
+    <origin xyz="0.306 0 0.055" rpy="0 0.13963 0"/>
+    <parent link="base_link"/>
+    <child link="kamera_on_link"/>
+  </joint>
+  <link name="kamera_on_optik"/>
+  <joint name="kamera_on_optik_baglantisi" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    <parent link="kamera_on_link"/>
+    <child link="kamera_on_optik"/>
+  </joint>
+  <link name="kamera_kol_link"/>
+  <joint name="kamera_kol_link_baglantisi" type="fixed">
+    <origin xyz="0.068 0 0.034" rpy="0 0 0"/>
+    <parent link="kol_5_link"/>
+    <child link="kamera_kol_link"/>
+  </joint>
+  <link name="kamera_kol_optik"/>
+  <joint name="kamera_kol_optik_baglantisi" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    <parent link="kamera_kol_link"/>
+    <child link="kamera_kol_optik"/>
+  </joint>
+  <link name="stereo_sol_link"/>
+  <joint name="stereo_sol_link_baglantisi" type="fixed">
+    <origin xyz="0.034 0.03 0" rpy="0 0 0"/>
+    <parent link="direk_egim_link"/>
+    <child link="stereo_sol_link"/>
+  </joint>
+  <link name="stereo_sol_optik"/>
+  <joint name="stereo_sol_optik_baglantisi" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    <parent link="stereo_sol_link"/>
+    <child link="stereo_sol_optik"/>
+  </joint>
+  <link name="stereo_sag_link"/>
+  <joint name="stereo_sag_link_baglantisi" type="fixed">
+    <origin xyz="0.034 -0.03 0" rpy="0 0 0"/>
+    <parent link="direk_egim_link"/>
+    <child link="stereo_sag_link"/>
+  </joint>
+  <link name="stereo_sag_optik"/>
+  <joint name="stereo_sag_optik_baglantisi" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    <parent link="stereo_sag_link"/>
+    <child link="stereo_sag_optik"/>
+  </joint>
+  <link name="ultrasonik_on_sol_link"/>
+  <joint name="ultrasonik_on_sol_link_baglantisi" type="fixed">
+    <origin xyz="0.295 0.08 -0.019" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="ultrasonik_on_sol_link"/>
+  </joint>
+  <link name="ultrasonik_on_sag_link"/>
+  <joint name="ultrasonik_on_sag_link_baglantisi" type="fixed">
+    <origin xyz="0.295 -0.08 -0.019" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="ultrasonik_on_sag_link"/>
+  </joint>
+  <link name="ultrasonik_arka_sol_link"/>
+  <joint name="ultrasonik_arka_sol_link_baglantisi" type="fixed">
+    <origin xyz="-0.295 0.028 -0.033" rpy="0 0 3.1416"/>
+    <parent link="base_link"/>
+    <child link="ultrasonik_arka_sol_link"/>
+  </joint>
+  <link name="ultrasonik_arka_sag_link"/>
+  <joint name="ultrasonik_arka_sag_link_baglantisi" type="fixed">
+    <origin xyz="-0.295 -0.028 -0.033" rpy="0 0 3.1416"/>
+    <parent link="base_link"/>
+    <child link="ultrasonik_arka_sag_link"/>
+  </joint>
+</robot>

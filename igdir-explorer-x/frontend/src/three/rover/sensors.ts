@@ -100,10 +100,10 @@ export function attachSensorViews(rig: RoverRig) {
   const arm = frustum(62, 48, 0.34, color("kol_kamera"));
   rig.eyes.arm.add(arm);
   const us = new THREE.Group();
-  for (const [x, y, z, r] of [[0.295, 0.08, 0.326, 0], [0.295, -0.08, 0.326, 0], [-0.295, 0.028, 0.312, Math.PI], [-0.295, -0.028, 0.312, Math.PI]]) {
+  for (const [x, y, z] of Object.values(G.ultrasonic)) {
     const c = cone((15 * Math.PI) / 180, 0.7, color("ultrasonik"));
     c.position.set(x, y, z);
-    c.rotation.z = r;
+    c.rotation.z = x > 0 ? 0 : Math.PI;
     us.add(c);
   }
   rig.body.add(us);

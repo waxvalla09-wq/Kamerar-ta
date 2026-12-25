@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 from ...core import benchmark
 from ...core.merak5 import CRITERIA, CRITERION_NAMES, HORIZON_WEIGHT, PROFILES, Context, Memory, Merak5, Target
-from ...core.simulation import STRATEGIES, MissionConfig
+from ...core.mission import STRATEGIES, MissionConfig
 from ...core.world import WorldParams
 from ..deps import Db, Rt, fail, require_session
 from .ops import demo_only

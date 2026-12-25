@@ -20,22 +20,10 @@ from ..core.spec import SPEC, WHEEL_NAMES, WHEEL_RADIUS
 from . import config as cfg
 from . import link as ln
 from . import protocol as p
-from .rover import COUNTS, JOINT_INDEX, JOINTS, RANGES, Rover, attitude
+from .rover import COUNTS, FLAGS, JOINT_INDEX, JOINTS, RANGES, Rover, attitude, flag_text, tube_angle
 
 RESET = {1: "enerji verildi", 3: "yazılım yeniden başlattı", 4: "yazılım hatası (panic)", 5: "kesme bekçisi", 6: "döngü takıldı (bekçi)", 7: "bekçi", 9: "gerilim düştü (brownout)"}
 I2C = {p.Side.SOL: {0x40: "servo sürücü"}, p.Side.SAG: {0x28: "IMU", 0x29: "IMU (ADR ucu 3,3 V'ta)", 0x40: "akım ölçer"}}
-FLAGS = {
-    p.Flag.ESTOP: "durdurma kilitli",
-    p.Flag.BUTTON: "acil durdurma düğmesi basılı",
-    p.Flag.LIMITED: "akım sınırı devrede",
-    p.Flag.STALL_FRONT: "ön teker sıkıştı",
-    p.Flag.STALL_MIDDLE: "orta teker sıkıştı",
-    p.Flag.STALL_REAR: "arka teker sıkıştı",
-    p.Flag.LOW_BATTERY: "batarya boş",
-    p.Flag.RADIO_STOP: "telsizden durduruldu",
-    p.Flag.NO_CURRENT: "motor akımı yok: motor hattı enerjisiz ya da motor, enkoder veya akım ölçüm kablosu kopuk",
-    p.Flag.ENCODER: "enkoder motorun tersine sayıyor: motorun iki ucu ya da enkoderin A ile B teli yer değiştirmiş",
-}
 WHEEL_TEXT = dict(zip(WHEEL_NAMES, ("sol ön", "sol orta", "sol arka", "sağ ön", "sağ orta", "sağ arka")))
 RANGE_TEXT = {"on_sol": "ön sol", "on_sag": "ön sağ", "arka_sol": "arka sol", "arka_sag": "arka sağ"}
 
@@ -55,10 +43,6 @@ def number(text: str) -> float:
 
 def signed(v: float) -> str:
     return tr(round(v, 1) + 0.0, 1) if v < 0.05 else "+" + tr(v, 1)
-
-
-def flag_text(f: p.Flag) -> list[str]:
-    return [t for k, t in FLAGS.items() if f & k]
 
 
 def check(r: p.Result, what: str) -> None:
@@ -314,12 +298,6 @@ def karusel(rover: Rover, a: argparse.Namespace) -> int:
     rover.release(["karusel"])
     print(f"{a.tup} numaralı tüp bırakma noktasında.")
     return 0
-
-
-def tube_angle(tube: int) -> float:
-    """k numaralı tüpü öne getiren karusel açısı."""
-    angle = (tube - 1) * 60.0
-    return angle - 360 if angle > 180 else angle
 
 
 def isik(rover: Rover, a: argparse.Namespace) -> int:
