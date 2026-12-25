@@ -119,7 +119,11 @@ function onMessage(raw: string) {
       useTelemetry.setState({ decision: m.decision });
       break;
     case "events":
-      useTelemetry.setState((s) => ({ events: m.reset ? m.events : [...s.events, ...m.events].slice(-200) }));
+      useTelemetry.setState((s) => {
+        if (m.reset) return { events: m.events };
+        const last = s.events.at(-1)?.seq ?? 0;
+        return { events: [...s.events, ...m.events.filter((e: LogEvent) => (e.seq ?? 0) > last)].slice(-200) };
+      });
       break;
     case "hello": {
       const changed = m.mode !== useTelemetry.getState().mode;

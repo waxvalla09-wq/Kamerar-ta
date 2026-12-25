@@ -29,6 +29,7 @@ import numpy as np
 
 from .planner import STYLE_BY_ID, STYLES, CostMap, Route, RouteTree
 from .sensors import Knowledge
+from .text import tr
 from .world import CELL, SAMPLE_KINDS
 
 CRITERIA = ("science", "info", "risk", "energy", "time", "memory")
@@ -233,7 +234,7 @@ class Merak5:
                 kept, selected = selected, cur
 
         alternatives = self._alternatives(ctx, cmap, trees, selected) if selected else []
-        explanation = self._explain(ctx, rows, selected, kept, back_now)
+        explanation = [tr(line) for line in self._explain(ctx, rows, selected, kept, back_now)]
         counterfactual = self._counterfactual(eligible, selected, weights, ctx.horizon_weight)
         for r in rows:
             r["status"] = "selected" if selected and r["id"] == selected["id"] else ("rejected" if r["rejected"] else "eligible")
@@ -338,10 +339,10 @@ class Merak5:
         return base | {
             "score": round(best["single"], 2),
             "single": best["single"],
-            "rejected": reject,
+            "rejected": tr(reject) if reject else None,
             "verdict": verdict or self._verdict(norm, mean),
             "criteria": {
-                k: {"norm": round(norm[k], 3), "points": round(100 * weights[k] * best["good"][k], 2), "max": round(100 * weights[k], 1), "text": text[k]}
+                k: {"norm": round(norm[k], 3), "points": round(100 * weights[k] * best["good"][k], 2), "max": round(100 * weights[k], 1), "text": tr(text[k])}
                 for k in CRITERIA
             },
             "need": {"energy_wh": round(need_wh, 3), "time_s": round(need_s, 1)},

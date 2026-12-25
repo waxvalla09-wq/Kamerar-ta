@@ -91,7 +91,8 @@ class Runtime:
         self.world_rev = 0
         params = WorldParams(**db.get_setting("world", {})) if db.get_setting("world") else WorldParams()
         self.sim = self._make_sim(params)
-        self.world_rev = 1
+        # Sunucu yeniden başlayınca tarayıcıdaki eski arazi önbelleği kullanılmasın
+        self.world_rev = int(time.time())
 
     # ------------------------------------------------------------------ simülasyon
 

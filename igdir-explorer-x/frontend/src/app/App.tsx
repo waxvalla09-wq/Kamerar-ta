@@ -16,6 +16,7 @@ const client = new QueryClient({
 const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   "/": lazy(() => import("@/pages/Command")),
   "/laboratuvar": lazy(() => import("@/pages/lab/Lab")),
+  "/simulasyon": lazy(() => import("@/pages/Simulation")),
 };
 
 class Guard extends Component<{ children: ReactNode }, { error: Error | null }> {

@@ -19,6 +19,7 @@ from .arm import POSES, Arm, Unreachable, inverse
 from .energy import Battery, MotorBank, drive_power, hotel_load, rolling_force
 from .merak5 import PROFILES, Context, Memory, Merak5, Target, Visit, belief, normalize_weights, targets_from_world
 from .planner import STYLE_BY_ID, CostMap, Follower, Route
+from .text import tr
 from .sensors import LIDAR_RANGE, Knowledge, Odometry, corridor_clearance, lidar_scan, to_geodetic
 from .spec import LIMITS, SPEC, TRACK
 from .world import HAZARD_KINDS, ROLLING, SAMPLE_KINDS, SAND, SLIP_GAIN, WorldParams, get_world, smoothstep
@@ -202,6 +203,7 @@ class Simulation:
         self._scan_now()
 
     def log(self, level: str, text: str, source: str = "SİSTEM") -> None:
+        text = tr(text)
         self._event_seq += 1
         e = {"seq": self._event_seq, "t": round(self.t, 1), "level": level, "source": source, "text": text}
         self.events.append(e)
@@ -855,7 +857,7 @@ class Simulation:
         out: list[dict[str, str]] = []
 
         def add(level: str, code: str, text: str) -> None:
-            out.append({"level": level, "code": code, "text": text})
+            out.append({"level": level, "code": code, "text": tr(text)})
 
         if self.estop:
             add("critical", "ESTOP", "Acil durdurma etkin. Motorlar kilitli.")

@@ -16,7 +16,7 @@ export function Stat({ label, value, unit, note, size = "md", tone }: { label: R
 
 export function Row({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className={cx("flex items-baseline justify-between gap-4 border-t border-line/70 py-1.5 text-[13px] leading-5 first:border-t-0", className)}>
+    <div className={cx("flex items-baseline justify-between gap-4 border-t border-line/70 py-[5px] text-[13px] leading-5 first:border-t-0", className)}>
       <span className="shrink-0 text-soft">{label}</span>
       <span className="num min-w-0 truncate text-right font-medium text-ink">{children}</span>
     </div>

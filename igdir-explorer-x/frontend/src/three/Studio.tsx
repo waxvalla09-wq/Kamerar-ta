@@ -3,6 +3,7 @@ import { Canvas, type CanvasProps, useThree } from "@react-three/fiber";
 import { forwardRef, type ReactNode, Suspense, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { usePrefs } from "@/stores/prefs";
+import { Pace, softwareGL } from "./pace";
 
 /** Stüdyo ışığı: üstte geniş yumuşak kutu, solda soğuk, sağda sıcak şerit. Dış HDR dosyası kullanılmaz. */
 export function StudioLight({ intensity = 1 }: { intensity?: number }) {
@@ -49,9 +50,11 @@ export const Studio = forwardRef<CameraControls, { children: ReactNode; camera?:
   ref,
 ) {
   const quality = usePrefs((s) => s.quality);
+  const soft = softwareGL();
   return (
     <Canvas
-      dpr={quality === "low" ? 1 : quality === "medium" ? [1, 1.5] : [1, 2]}
+      dpr={soft ? 0.75 : quality === "low" ? 1 : quality === "medium" ? [1, 1.5] : [1, 2]}
+      frameloop={soft ? "demand" : "always"}
       shadows={quality !== "low" ? "percentage" : false}
       camera={{ position: camera, fov: 32, near: 0.02, far: 60 }}
       gl={{ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: true }}
@@ -61,6 +64,7 @@ export const Studio = forwardRef<CameraControls, { children: ReactNode; camera?:
       }}
       {...canvas}
     >
+      <Pace fps={3} />
       <Suspense fallback={null}>
         <StudioLight />
         <directionalLight position={[2.4, 4.2, 2.2]} intensity={1.9} color="#fff4e6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} shadow-normalBias={0.004}>
