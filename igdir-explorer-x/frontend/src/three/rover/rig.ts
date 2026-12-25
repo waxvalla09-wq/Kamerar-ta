@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { acceleratedRaycast, MeshBVH } from "three-mesh-bvh";
 import { G, LINKS, PIVOT_Z, WHEEL_R, WHEELS } from "@/lib/spec";
-import { CLAW, DRILL, geometry, type GeoName, HGA_ELEV, HGA_Z, PAN_Z, TUBE_R, WHEEL_Y } from "./geometry";
+import { CLAW, DRILL, EYE_Z, geometry, type GeoName, HGA_ELEV, HGA_Z, PAN_Z, TUBE_R, WHEEL_Y } from "./geometry";
 import { highlight, materials, xray } from "./materials";
 
 export interface Joints {
@@ -142,8 +142,9 @@ export class RoverRig {
     const top = put(b, "guverte", "deck", [0, 0, 0.36], 0.05);
     put(top, "kablo_demeti", "harness", [0, 0, 0.035], 0.4);
     const db = put(top, "diferansiyel", "differentialBase", [0, 0, 0.09], 0.4);
-    const dj = joint(db, "diff", [0, 0, G.body.bottom + G.body.height]);
+    const dj = joint(db, "diff", [G.suspension.differential_x, 0, G.body.bottom + G.body.height]);
     put(dj, "diferansiyel", "differential");
+    for (const k of ["L", "R"]) put(joint(db, `tie${k}`, [0, 0, 0]), "diferansiyel", "diffLink");
 
     const mast = put(top, "direk", "mast", [0, 0, 0.1], 0.3);
     const pan = joint(mast, "pan", [G.mast.x, G.mast.y, PAN_Z]);
@@ -244,8 +245,18 @@ export class RoverRig {
     j.rockerR.rotation.y = -s.rocker[1];
     j.bogieL.rotation.y = -s.bogie[0];
     j.bogieR.rotation.y = -s.bogie[1];
-    // Diferansiyel çubuğu iki rocker'ı zıt yönde birbirine bağlar
-    j.diff.rotation.z = Math.asin(THREE.MathUtils.clamp((Math.sin((s.rocker[0] - s.rocker[1]) / 2) * 0.075) / 0.2, -0.9, 0.9));
+    // Diferansiyel çubuğu iki rocker'ı zıt yönde birbirine bağlar. Kuvveti dikmelere yatay mafsallı çubuklar taşır.
+    const { horn, differential_arm: arm, differential_x: dx } = G.suspension;
+    const psi = Math.asin(THREE.MathUtils.clamp((Math.sin((s.rocker[0] - s.rocker[1]) / 2) * horn) / arm, -0.9, 0.9));
+    j.diff.rotation.z = psi;
+    for (const [k, i, side] of [["tieL", 0, 1], ["tieR", 1, -1]] as const) {
+      const r = s.rocker[i];
+      const from: V = [dx - side * arm * Math.sin(psi), side * arm * Math.cos(psi), EYE_Z];
+      const to: V = [-horn * Math.sin(r), side * 0.196, PIVOT_Z + horn * Math.cos(r)];
+      const [ex, ey, ez] = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
+      j[k].position.set(...from);
+      j[k].rotation.set(0, -Math.atan2(ez, Math.hypot(ex, ey)), Math.atan2(ey, ex), "ZYX");
+    }
     this.wheels.forEach((w, i) => (w.rotation.y = s.wheels[i] ?? 0));
     j.pan.rotation.z = s.pan * D;
     j.tilt.rotation.y = -s.tilt * D;

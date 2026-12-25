@@ -12,30 +12,41 @@ export const WHEEL_Y = G.track / 2;
 
 // ------------------------------------------------------------------ gövde
 
+const { x: CX, y: CY, low: LOW, high: HIGH, plate: PLATE, profile: PROFILE } = G.chassis;
+/** SHF12 mil tutucu. y: oturduğu yüz, s: gövdesinin baktığı yön */
+function shaftClamp(m: Mesher, x: number, y: number, z: number, s: 1 | -1, turn = 0) {
+  m.within(at(x, y, z, 0, turn), () => {
+    m.add("alu", plate(limb([{ p: [-0.018, 0], w: 0.0062 }, { p: [0, 0], w: 0.014 }, { p: [0.018, 0], w: 0.0062 }], [], 24), 0.007), at(0, s * 0.0035, 0)).add("alu", ring(0.0138, 0.006, 0.013), at(0, s * 0.0065, 0));
+    m.add("black", box(0.0016, 0.0132, 0.009, 0.0002, 1), at(0, s * 0.0066, 0.0102));
+    m.both((k) => m.bolt(k * 0.018, s * 0.007, 0, s > 0 ? "y" : "-y", 0.0028));
+  });
+}
+
 function chassis(m: Mesher) {
-  const X = 0.25;
-  const Y = 0.158;
-  for (const z of [0.285, 0.42]) {
-    m.both((s) => m.add("alu", extrusion(0.48, "x"), at(0, s * Y, z)).add("alu", extrusion(0.296, "y"), at(s * X, 0, z)));
+  for (const z of [LOW, HIGH]) {
+    m.both((s) => m.add("alu", extrusion(G.chassis.rail, "x"), at(0, s * CY, z)).add("alu", extrusion(G.chassis.cross, "y"), at(s * CX, 0, z)));
   }
-  m.add("alu", extrusion(0.296, "y"), at(-0.055, 0, 0.285)).add("alu", extrusion(0.296, "y"), at(0.075, 0, 0.285));
   m.both((sx) =>
     m.both((sy) => {
-      m.add("alu", extrusion(0.115, "z"), at(sx * X, sy * Y, 0.3525));
-      for (const z of [0.301, 0.404]) {
-        m.add("graphite", box(0.018, 0.017, 0.003), at(sx * (X - 0.019), sy * (Y - 0.002), z)).add("graphite", box(0.003, 0.017, 0.018), at(sx * (X - 0.0115), sy * (Y - 0.002), z + (z < 0.35 ? 0.009 : -0.009)));
-        m.bolt(sx * (X - 0.021), sy * (Y - 0.002), z + 0.0015, "z", 0.0026);
+      m.add("alu", extrusion(G.chassis.post, "z"), at(sx * CX, sy * CY, (LOW + HIGH) / 2));
+      for (const z of [LOW + 0.016, HIGH - 0.016]) {
+        m.add("graphite", box(0.018, 0.017, 0.003), at(sx * (CX - 0.019), sy * (CY - 0.002), z)).add("graphite", box(0.003, 0.017, 0.018), at(sx * (CX - 0.0115), sy * (CY - 0.002), z + (z < 0.35 ? 0.009 : -0.009)));
+        m.bolt(sx * (CX - 0.021), sy * (CY - 0.002), z + 0.0015, "z", 0.0026);
       }
     }),
   );
-  const base = rrect(0.53, 0.33, 0.018);
+  const base = rrect(G.chassis.rail, 2 * CY + PROFILE, 0.004);
   for (let x = -0.2; x <= 0.21; x += 0.1) for (const y of [-0.115, 0.115]) base.holes.push(rrect(0.055, 0.03, 0.01, x, y, new THREE.Path()));
-  m.add("aluDark", plate(base, 0.003, { plane: "xy" }), at(0, 0, 0.2725));
-  // Rocker ana mili şasiye sabittir, rulmanlar kolun üstündedir
-  m.add("steel", cyl(0.006, 0.48), at(0, 0, PIVOT_Z));
+  m.add("aluDark", plate(base, PLATE, { plane: "xy", bevel: 0.0008 }), at(0, 0, LOW - PROFILE / 2 - PLATE / 2));
+  // Rocker ana mili dönmez: alt ve üst profile bağlı iki plakanın mil tutucularına sıkılır, rulmanlar kolun üstündedir
+  m.add("steel", cyl(0.006, G.chassis.shaft), at(0, 0, PIVOT_Z));
   m.both((s) => {
-    m.add("graphite", box(0.062, 0.02, 0.05, 0.004), at(0, s * 0.158, PIVOT_Z)).add("aluDark", ring(0.0125, 0.006, 0.006), at(0, s * 0.171, PIVOT_Z));
-    m.bolt(-0.021, s * 0.168, PIVOT_Z, s > 0 ? "y" : "-y", 0.0028).bolt(0.021, s * 0.168, PIVOT_Z, s > 0 ? "y" : "-y", 0.0028);
+    const face = CY - PROFILE / 2; // profilin iç yüzü
+    const shape = rrect(0.062, HIGH - LOW + PROFILE, 0.004, 0, (LOW + HIGH) / 2);
+    shape.holes.push(hole(0.0066, 0, PIVOT_Z));
+    m.add("aluDark", plate(shape, PLATE, { bevel: 0.0006 }), at(0, s * (face - PLATE / 2), 0));
+    shaftClamp(m, 0, s * (face - PLATE), PIVOT_Z, s > 0 ? -1 : 1);
+    for (const x of [-0.02, 0.02]) for (const z of [LOW, HIGH]) m.bolt(x, s * (face - PLATE), z, s > 0 ? "-y" : "y", 0.0028);
   });
 }
 
@@ -99,19 +110,19 @@ function rearPanel(m: Mesher) {
 }
 
 function deck(m: Mesher) {
-  m.add("deck", plate(rrect(0.5, 0.356, 0.012), 0.006, { plane: "xy", bevel: 0.0014 }), at(0, 0, TOP - 0.003));
+  m.add("deck", plate(rrect(G.chassis.rail, 0.356, 0.012), PLATE, { plane: "xy", bevel: 0.0008 }), at(0, 0, TOP - PLATE / 2));
   m.both((s) => {
-    m.add("graphite", tube([[-0.165, s * 0.169, TOP - 0.002], [-0.165, s * 0.17, TOP + 0.02], [-0.15, s * 0.17, TOP + 0.026], [-0.075, s * 0.17, TOP + 0.026], [-0.06, s * 0.17, TOP + 0.02], [-0.06, s * 0.169, TOP - 0.002]], 0.0042, { seg: 48, tension: 0.3 }));
-    for (const x of [-0.165, -0.06]) m.add("alu", cyl(0.0075, 0.003, { axis: "z", seg: 20 }), at(x, s * 0.169, TOP + 0.0015));
-    for (const x of [-0.235, -0.02, 0.05, 0.14, 0.235]) m.bolt(x, s * 0.1705, TOP, "z", 0.0028);
+    m.add("graphite", tube([[-0.217, s * 0.169, TOP - 0.002], [-0.217, s * 0.17, TOP + 0.02], [-0.202, s * 0.17, TOP + 0.026], [-0.127, s * 0.17, TOP + 0.026], [-0.112, s * 0.17, TOP + 0.02], [-0.112, s * 0.169, TOP - 0.002]], 0.0042, { seg: 48, tension: 0.3 }));
+    for (const x of [-0.217, -0.112]) m.add("alu", cyl(0.0075, 0.003, { axis: "z", seg: 20 }), at(x, s * 0.169, TOP + 0.0015));
+    for (const x of [-0.238, -0.09, 0.05, 0.14, 0.238]) m.bolt(x, s * CY, TOP, "z", 0.0028);
   });
-  m.both((s) => m.bolt(s * 0.243, 0.09, TOP, "z", 0.0028).bolt(s * 0.243, -0.09, TOP, "z", 0.0028));
+  m.both((s) => m.bolt(s * CX, 0.09, TOP, "z", 0.0028).bolt(s * CX, -0.09, TOP, "z", 0.0028));
 }
 
 // ------------------------------------------------------------------ süspansiyon
 
 type P2 = [number, number];
-const { tube: TUBE, trim: TRIM } = G.suspension;
+const { tube: TUBE, trim: TRIM, horn: HORN, differential_arm: ARM } = G.suspension;
 const KNEE: P2 = [G.suspension.knee.x, G.suspension.knee.z - PIVOT_Z];
 const unit = (a: P2, b: P2): [P2, number] => {
   const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -148,7 +159,7 @@ function pod(m: Mesher, hub: P2, from: P2, y: number, s: 1 | -1) {
   const face = s * (WHEEL_Y - 0.0262);
   const y0 = y + s * TUBE * 0.5;
   const len = Math.abs(face - y0);
-  m.add("graphite", ring(0.0228, 0.0189, len), at(hub[0], (y0 + face) / 2, hub[1])).add("graphite", ring(0.0228, 0.0066, 0.0028), at(hub[0], face - s * 0.0014, hub[1]));
+  m.add("graphite", ring(0.0228, 0.0189, len), at(hub[0], (y0 + face) / 2, hub[1])).add("graphite", ring(0.0228, 0.0066, 0.0032), at(hub[0], face - s * 0.0016, hub[1]));
   for (let i = 0; i < 6; i++) m.add("graphite", box(0.004, len * 0.94, 0.0036, 0.0008), at(hub[0] + 0.0238 * Math.cos((i * PI) / 3), (y0 + face) / 2, hub[1] + 0.0238 * Math.sin((i * PI) / 3), 0, (-i * PI) / 3));
   m.boltCircle(hub[0], face, hub[1], 0.0155, 6, s > 0 ? "y" : "-y", 0.0016).add("accent", ring(0.0205, 0.0192, 0.0012), at(hub[0], y - s * TUBE * 0.5, hub[1]));
 }
@@ -168,22 +179,24 @@ function rocker(m: Mesher, s: 1 | -1) {
   const [u1, d1] = unit(O, KNEE);
   const [u2] = unit(KNEE, hub);
   const [u3] = unit(O, back);
-  node(m, [{ p: along(O, u1, 0.045), w: 0.0102 }, { p: along(O, u1, 0.024), w: 0.0225 }, { p: O, w: 0.0275 }, { p: along(O, u3, 0.024), w: 0.0225 }, { p: along(O, u3, 0.045), w: 0.0102 }], y);
+  node(m, [{ p: along(O, u1, 0.045), w: 0.0102 }, { p: along(O, u1, 0.026), w: 0.021 }, { p: O, w: 0.0345 }, { p: along(O, u3, 0.026), w: 0.021 }, { p: along(O, u3, 0.045), w: 0.0102 }], y);
   node(m, [{ p: along(KNEE, u1, -0.026), w: 0.0102 }, { p: KNEE, w: 0.0135 }, { p: along(KNEE, u2, 0.026), w: 0.0102 }], y);
-  node(m, [{ p: along(back, u3, -0.03), w: 0.0102 }, { p: along(back, u3, -0.012), w: 0.0205 }, { p: back, w: 0.0225 }], y);
+  node(m, [{ p: along(back, u3, -0.034), w: 0.0102 }, { p: along(back, u3, -0.02), w: 0.0225 }, { p: back, w: 0.0345 }], y);
   strut(m, O, KNEE, TRIM.pivot, TRIM.knee, y, s);
   strut(m, KNEE, hub, TRIM.knee, TRIM.hub, y, s);
   strut(m, O, back, TRIM.pivot, TRIM.rear, y, s);
   pod(m, hub, KNEE, y, s);
-  // Diferansiyel bağlantısının tutunduğu dikme
-  m.add("graphite", plate(limb([{ p: [0, 0.012], w: 0.017 }, { p: [0, 0.046], w: 0.0115 }, { p: [0, 0.074], w: 0.009 }], [[0.42, 0.8, 0.42]]), 0.012), at(0, y, 0)).add("steel", cyl(0.0042, 0.022), at(0, y, 0.074));
+  // Diferansiyel bağlantı çubuğunun tutunduğu dikme. M6 cıvata içten girer, somun dıştadır.
+  m.add("graphite", plate(limb([{ p: [0, 0.012], w: 0.018 }, { p: [0, 0.06], w: 0.012 }, { p: [0, HORN], w: 0.0098 }], [[0.42, 0.84, 0.42]]), 0.012), at(0, y, 0));
+  m.add("steel", cyl(0.003, 0.04), at(0, s * 0.2115, HORN)).add("steel", cyl(0.0052, 0.006), at(0, s * 0.1885, HORN)).add("steel", cyl(0.0056, 0.0052, { seg: 6 }), at(0, y + s * 0.0088, HORN));
   // Ana pivot: iki yüzde birer rulman ve mil ucu
   bearing(m, 0, y - s * 0.01, 0, s > 0 ? -1 : 1, -Math.atan2(u1[1], u1[0]));
   bearing(m, 0, y + s * 0.01, 0, s, -Math.atan2(u1[1], u1[0]));
   m.add("accent", ring(0.0142, 0.0118, 0.0012), at(0, y + s * 0.0222, 0)).add("steel", cyl(0.0062, 0.004), at(0, s * 0.2385, 0));
   // Bogie milinin yatakları
-  bearing(m, back[0], y - s * 0.01, back[1], s > 0 ? -1 : 1, PI / 4);
-  bearing(m, back[0], y + s * 0.01, back[1], s, PI / 4);
+  const turn = -Math.atan2(u3[1], u3[0]);
+  bearing(m, back[0], y - s * 0.01, back[1], s > 0 ? -1 : 1, turn);
+  bearing(m, back[0], y + s * 0.01, back[1], s, turn);
   const yi = y - s * 0.0128;
   motorCable(m, [[0.03, 0.012], along(O, u1, d1 * 0.5), [KNEE[0] - 0.01, KNEE[1] - 0.004], along(KNEE, u2, 0.11), along(hub, u2, -0.034)], yi, s * (WHEEL_Y - 0.121));
   for (const p of [along(O, u1, d1 * 0.35), along(O, u1, d1 * 0.75), along(KNEE, u2, 0.09)]) m.add("graphite", box(0.007, 0.0065, 0.009, 0.0015), at(p[0], yi, p[1]));
@@ -197,9 +210,10 @@ function bogie(m: Mesher, s: 1 | -1) {
   const [f, r]: [P2, P2] = [[0.18, dz], [-0.18, dz]];
   const [uf] = unit(O, f);
   const [ur] = unit(O, r);
-  node(m, [{ p: along(O, uf, 0.032), w: 0.0102 }, { p: along(O, uf, 0.012), w: 0.018 }, { p: O, w: 0.0235 }, { p: along(O, ur, 0.012), w: 0.018 }, { p: along(O, ur, 0.032), w: 0.0102 }], y);
-  // Mil bogie düğümüne sıkılır, rocker üstündeki rulmanlarda döner
-  m.add("steel", cyl(0.006, 0.09), at(0, s * 0.222, 0)).add("alu", cyl(0.0165, 0.005), at(0, y + s * 0.012, 0)).add("accent", ring(0.0142, 0.0118, 0.0012), at(0, y + s * 0.0148, 0)).boltCircle(0, y + s * 0.01, 0, 0.0198, 4, s > 0 ? "y" : "-y", 0.0022, PI / 4);
+  node(m, [{ p: along(O, uf, 0.032), w: 0.0102 }, { p: along(O, uf, 0.012), w: 0.02 }, { p: O, w: 0.0275 }, { p: along(O, ur, 0.012), w: 0.02 }, { p: along(O, ur, 0.032), w: 0.0102 }], y);
+  // Mil bogie düğümündeki tutucuya sıkılır, rocker üstündeki rulmanlarda döner
+  m.add("steel", cyl(0.006, 0.09), at(0, s * 0.222, 0)).add("accent", ring(0.0132, 0.0112, 0.0012), at(0, y + s * 0.0231, 0));
+  shaftClamp(m, 0, y + s * 0.01, 0, s);
   for (const [hub, u] of [[f, uf], [r, ur]] as const) {
     strut(m, O, hub, TRIM.bogie, TRIM.hub, y, s);
     pod(m, hub, O, y, s);
@@ -268,18 +282,31 @@ function wheel(m: Mesher) {
   m.boltCircle(0, 0.0305, 0, 0.0215, 6, "y", 0.0026);
 }
 
+/** Çubuk ekseninin güverteden yüksekliği ve mafsal gözlerinin merkezi */
+const BAR_Z = 0.0185;
+export const EYE_Z = TOP + BAR_Z - 0.011;
 function differential(m: Mesher) {
-  // Merkez: güverte üstündeki düşey pivot. Çubuk süspansiyonla aynı kutu profildendir.
-  const z = 0.0185;
-  m.add("alu", box(TUBE, G.suspension.differential, TUBE, 0.0014), at(0, 0, z));
-  m.add("graphite", cyl(0.0185, 0.0215, { axis: "z" }), at(0, 0, z)).add("steel", ring(0.011, 0.004, 0.003, { axis: "z" }), at(0, 0, z + 0.0112)).add("steel", cyl(0.0065, 0.005, { axis: "z", seg: 6 }), at(0, 0, z + 0.0148));
+  // Merkez: güverte üstündeki düşey M8 pivot. Çubuk süspansiyonla aynı kutu profildendir.
+  m.add("alu", box(TUBE, G.suspension.differential, TUBE, 0.0014), at(0, 0, BAR_Z));
+  m.add("graphite", cyl(0.0185, 0.0215, { axis: "z" }), at(0, 0, BAR_Z)).add("steel", ring(0.0085, 0.004, 0.0016, { axis: "z" }), at(0, 0, BAR_Z + 0.0115)).add("steel", cyl(0.0068, 0.0072, { axis: "z", seg: 6 }), at(0, 0, BAR_Z + 0.0158)).add("steel", cyl(0.004, 0.008, { axis: "z" }), at(0, 0, BAR_Z + 0.0215));
   m.both((s) => {
-    m.add("graphite", plate(limb([{ p: [0, s * 0.182], w: 0.0102 }, { p: [0, s * 0.2], w: 0.0085 }]), 0.012, { plane: "xy" }), at(0, 0, z));
-    m.add("steel", cyl(0.0042, 0.016, { axis: "z", seg: 16 }), at(0, s * 0.2, z - 0.006)).add("steel", sphere(0.0072, 18), at(0, s * 0.2, z - 0.0125)).add("steel", cyl(0.003, 0.03, { axis: "z", seg: 12 }), at(0, s * 0.2035, z - 0.027, s * 0.22)).add("steel", sphere(0.0072, 18), at(0, s * 0.2065, -0.0205));
+    m.add("graphite", plate(limb([{ p: [0, s * 0.182], w: 0.0102 }, { p: [0, s * ARM], w: 0.0098 }]), 0.012, { plane: "xy" }), at(0, 0, BAR_Z));
+    m.bolt(0, s * 0.17, BAR_Z + TUBE / 2, "z", 0.0026);
+    m.add("steel", cyl(0.0052, 0.006, { axis: "z" }), at(0, s * ARM, BAR_Z + 0.009)).add("steel", cyl(0.003, 0.034, { axis: "z", seg: 14 }), at(0, s * ARM, BAR_Z - 0.011)).add("steel", cyl(0.0056, 0.0052, { axis: "z", seg: 6 }), at(0, s * ARM, BAR_Z - 0.0186));
   });
 }
 
-const differentialBase = (m: Mesher) => m.add("aluDark", cyl(0.025, 0.007, { axis: "z" }), at(0, 0, TOP + 0.0035)).boltCircle(0, 0, TOP + 0.007, 0.021, 4, "z", 0.0022, PI / 4);
+/** Birbirine vidalanan erkek ve dişi M6 küresel mafsal. +x yönünde uzanır: baştaki göz çubuğun, sondaki göz dikmenin cıvatasındadır. */
+function diffLink(m: Mesher) {
+  const L = G.suspension.link;
+  m.add("steel", ring(0.009, 0.0064, 0.0068, { axis: "z" })).add("aluDark", ring(0.0068, 0.003, 0.009, { axis: "z", c: 0.002 }));
+  m.add("steel", cyl(0.0046, 0.009, { axis: "x", r2: 0.003 }), at(0.0125, 0, 0)).add("steel", cyl(0.003, 0.02, { axis: "x", seg: 14 }), at(0.022, 0, 0)).add("steel", cyl(0.0056, 0.0048, { axis: "x", seg: 6 }), at(0.0212, 0, 0));
+  m.add("steel", cyl(0.0062, 0.0075, { axis: "x", seg: 6 }), at(0.0278, 0, 0)).add("steel", cyl(0.0052, 0.021, { axis: "x" }), at(0.0375, 0, 0));
+  m.add("steel", ring(0.009, 0.0064, 0.0068), at(L, 0, 0)).add("aluDark", ring(0.0068, 0.003, 0.009, { c: 0.002 }), at(L, 0, 0));
+}
+
+const DIFF_X = G.suspension.differential_x;
+const differentialBase = (m: Mesher) => m.add("aluDark", cyl(0.025, 0.007, { axis: "z" }), at(DIFF_X, 0, TOP + 0.0035)).boltCircle(DIFF_X, 0, TOP + 0.007, 0.021, 4, "z", 0.0022, PI / 4);
 
 // ------------------------------------------------------------------ elektronik (gövde içi)
 
@@ -706,7 +733,7 @@ const make = (fn: (m: Mesher) => unknown): PartMesh => {
 };
 
 const BUILD = {
-  chassis, frontPanel, rearPanel, deck, differential, differentialBase, motor, wheel, battery, computer, controllers, drivers, power, imu, mast, mastYoke, head, lidarBase, lidarHead, gnss, hgaBase, hgaYoke, hgaDish,
+  chassis, frontPanel, rearPanel, deck, differential, differentialBase, diffLink, motor, wheel, battery, computer, controllers, drivers, power, imu, mast, mastYoke, head, lidarBase, lidarHead, gnss, hgaBase, hgaYoke, hgaDish,
   whip, estop, frontCamera, lights, ultrasonic, armBase, armShoulder, armUpper, armFore, armWrist, gripper, clawGear, clawLink, finger, drillBody, drillBit, armCamera, carouselBase, carousel, tubeEmpty, tubeFill, harness,
   panelL: (m: Mesher) => sidePanel(m, 1), panelR: (m: Mesher) => sidePanel(m, -1),
   rockerL: (m: Mesher) => rocker(m, 1), rockerR: (m: Mesher) => rocker(m, -1), bogieL: (m: Mesher) => bogie(m, 1), bogieR: (m: Mesher) => bogie(m, -1),

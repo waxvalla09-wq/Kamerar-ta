@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from ... import __version__
 from ...core.arm import POSES, Unreachable, forward, inverse
 from ...core.energy import sizing_report
-from ...core.spec import SPEC, suspension_cuts
+from ...core.spec import SPEC, cutting_plan
 from ...core.world import WorldParams
 from ..bridge.cameras import BOUNDARY
 from ..bridge.rosbridge import ARM_JOINTS
@@ -103,7 +103,7 @@ def system(rt: Rt, conf: Conf) -> dict:
 
 @router.get("/engineering")
 def engineering() -> dict:
-    return {"sizing": sizing_report(), "spec": SPEC, "suspension_cuts": suspension_cuts()}
+    return {"sizing": sizing_report(), "spec": SPEC, "cutting": cutting_plan()}
 
 
 # ---------------------------------------------------------------------- kip

@@ -101,7 +101,7 @@ test("arama, süzgeçler ve parça bağlantısı", async ({ page }) => {
   await page.getByLabel("Katalogda ara").fill("böyle bir ürün yok");
   await expect(page.getByText("Eşleşen kalem yok")).toBeVisible();
   await page.getByRole("button", { name: "Bütün kataloğu göster" }).click();
-  await expect(rows).toHaveCount(85);
+  await expect(rows).toHaveCount(93);
   await page.getByRole("button", { name: /Robotik kol/ }).click();
   await expect(page).toHaveURL(/kategori=E/);
   await expect(rows).toHaveCount(8);

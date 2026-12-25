@@ -10,7 +10,7 @@ import pytest
 from PIL import Image
 
 from igdir.core import sizing
-from igdir.core.spec import DATA_DIR, SPEC, suspension_cuts
+from igdir.core.spec import DATA_DIR, SPEC, cutting_plan
 from igdir.server import prices
 from igdir.server.prices import parse_page, parse_price
 
@@ -63,16 +63,27 @@ def swap(tier: str, **options: tuple[str, int] | None):
     return sel
 
 
-def test_cut_list_matches_model_and_fits_bars():
-    cuts = suspension_cuts()
-    item = next(i for i in sizing.catalog()["items"] if i["id"] == "profil_kol")
-    listed = dict(next(o for o in item["options"] if o["id"] == "kutu-20-15")["specs"])["Kesim"]
-    assert listed == ", ".join(f"{c['count']} x {c['length_mm']}" for c in cuts) + " mm"
-    # Üç adet bir metrelik çubuk, 3 mm testere payı, uzundan kısaya yerleştirme
-    bars = [1000.0] * sizing.catalog()["tiers"]["orta"]["picks"]["profil_kol"]["qty"]
-    for length in sorted((c["length_mm"] for c in cuts for _ in range(c["count"])), reverse=True):
-        i = next(i for i, free in enumerate(bars) if free >= length)
-        bars[i] -= length + 3
+def test_cutting_plan_matches_the_listed_profiles():
+    plan = cutting_plan()
+    for group in plan["sets"]:
+        cuts = group["cuts"]
+        # Her boy, testere payıyla birlikte sığar ve hiçbir parça kaybolmaz
+        for bar in group["bars"]:
+            assert sum(p["length_mm"] for p in bar) + plan["kerf_mm"] * (len(bar) - 1) <= plan["bar_mm"]
+        placed = sorted(p["length_mm"] for bar in group["bars"] for p in bar)
+        assert placed == sorted(c["length_mm"] for c in cuts for _ in range(c["count"]))
+        for tier in sizing.catalog()["tiers"].values():
+            assert tier["picks"][group["item"]]["qty"] == len(group["bars"])
+    arm = next(g for g in plan["sets"] if g["item"] == "profil_kol")
+    listed = dict(next(o for o in ITEMS["profil_kol"]["options"] if o["id"] == "kutu-20-15")["specs"])["Kesim"]
+    assert listed == ", ".join(f"{c['count']} x {c['length_mm']}" for c in arm["cuts"]) + " mm"
+    frame = next(g for g in plan["sets"] if g["item"] == "profil_2020")
+    note = next(o for o in ITEMS["profil_2020"]["options"] if o["id"] == "sigma-k6")["note"]
+    assert " + ".join(str(c["length_mm"]) for c in frame["cuts"]) + " mm" in note
+    plates = dict(next(o for o in ITEMS["levha"]["options"] if o["id"] == "levha-yerel")["specs"])
+    for name, key in (("Üst güverte", "Güverte"), ("Taban plakası", "Taban"), ("Mil plakası", "Mil plakası")):
+        p = next(p for p in plan["plates"] if p["name"] == name)
+        assert plates[key] == f"{p['size_mm'][0]} x {p['size_mm'][1]} mm, {p['count']} adet"
 
 
 def test_joint_ranges_fit_the_chosen_servos():

@@ -222,7 +222,11 @@ def checks(sel: dict[str, dict[str, Any] | None]) -> list[dict[str, Any]]:
     if not sel.get("mikrodenetleyici") or qty("mikrodenetleyici") < 2:
         add("pin", "Kontrol kartı", "fail", "Sol ve sağ taraf için birer kontrol kartı gerekir.", ["mikrodenetleyici"], "2 adet", f"{qty('mikrodenetleyici')} adet")
     elif pins:
-        add("pin", "Kontrol kartı pinleri", "ok" if pins >= 23 else "warn" if pins >= 18 else "fail", "Üç motorun sürücü, enkoder ve akım hatları ile sensörler." + ("" if pins >= 23 else " Akım ölçümü ve ultrasonik sensörler bu karta sığmaz." if pins >= 18 else " Üç motor bu karta bağlanamaz."), ["mikrodenetleyici"], "23 pin", f"{pins} pin")
+        from .wiring import esp_pins  # bağlantı modülü bu modülü içe aktarır
+
+        need = max(len(esp_pins("sol")), len(esp_pins("sag")))
+        text = "" if pins >= need else " Bu projenin pin haritası karta sığmaz, bağlantı ve yazılım baştan düzenlenmelidir."
+        add("pin", "Kontrol kartı pinleri", "ok" if pins >= need else "warn" if pins >= 18 else "fail", "Üç motorun sürücü, enkoder ve akım hatları, ultrasonik sensörler ve çevre birimleri." + text, ["mikrodenetleyici"], f"{need} pin", f"{pins} pin")
     # Her ultrasonik ECHO için bir, ön ve arka çiftin ortak TRIG hattı için birer kanal
     lines = (12 if _v(sel, "motor", "encoder") else 0) + (qty("ultrasonik") + 2 if sel.get("ultrasonik") else 0)
     if sel.get("motor_surucu") and _v(sel, "motor_surucu", "logic33") is None:

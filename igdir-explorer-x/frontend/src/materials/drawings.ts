@@ -148,6 +148,21 @@ export const DRAWINGS: Record<string, (d: Draft) => unknown> = {
     screw(d, 0, 0, 3, 20), screw(d, 19, -11, 3, 20);
     d.tube("z", 6, 21, 0, 5.8, 5, "white", 3, 6).tube("z", 24, 11, 0, 5.8, 5, "white", 3, 6).tube("z", 40, 0, 0, 6.2, 1.2, "white", 3.2);
   },
+  mil_tutucu: (d) => d.box(-23.5, 0, 4, 47, 7, 14, "white").tube("y", 0, 0, 11, 14, 13, "white", 6).box(-0.8, 0, 24.6, 1.6, 13.2, 3, "black").each(2, (i) => d.tube("y", -18 + i * 36, 7, 11, 2.8, 0.2, "black")),
+  mafsal_erkek: (d) => d.tube("x", 0, 0, 0, 3, 26, "steel").each(8, (i) => d.tube("x", 3 + i * 2.6, 0, 0, 3.2, 1, "white")).tube("x", 26, 0, 0, 5, 4, "white").tube("y", 38, -3.4, 0, 9, 6.8, "white").tube("y", 38, -4.5, 0, 6.6, 9, "gold", 3),
+  mafsal_disi: (d) => d.tube("x", 0, 0, 0, 6.4, 7, "white", 3, 6).tube("x", 7, 0, 0, 5.2, 15, "white").tube("y", 30, -3.4, 0, 9, 6.8, "white").tube("y", 30, -4.5, 0, 6.6, 9, "gold", 3).poly([[0, -2.6, 0], [0, 0, 2.6], [0, 2.6, 0], [0, 0, -2.6]], "#060b11"),
+  vida_m8: (d) => {
+    screw(d, 0, 0, 4, 60);
+    d.tube("z", 26, -14, 0, 7.6, 7, "white", 4, 6).tube("z", 26, 14, 0, 8, 1.6, "white", 4.3);
+  },
+  batarya_kayisi: (d) => {
+    for (const y of [0, 34]) {
+      d.box(0, y, 0, 3, 20, 58, "black").box(3, y, 0, 70, 20, 3, "black").box(70, y, 3, 3, 20, 55, "black").box(0, y, 58, 73, 20, 3, "black").box(16, y, 61, 40, 20, 2, "dark").box(48, y - 2, 60, 5, 24, 5, "white");
+    }
+  },
+  kablo_rakoru: (d) => d.tube("z", 0, 0, 0, 14, 11, "black").each(4, (i) => d.tube("z", 0, 0, 2 + i * 2.4, 14.4, 0.8, "dark")).tube("z", 0, 0, 11, 18.5, 7, "black", 0, 6).tube("z", 0, 0, 18, 15, 5, "dark").tube("z", 0, 0, 23, 16.8, 13, "black", 9, 6).tube("z", 44, -10, 0, 18.5, 6, "black", 14, 6),
+  kablo_kilifi: (d) => coil(d, 0, 0, 34, "#1c2834", 5, 8.4, 7.4),
+  aralayici_pi: (d) => d.each(2, (i) => d.tube("z", i * 13, -i * 6, 0, 1.25, 6, "dark").tube("z", i * 13, -i * 6, 6, 2.9, 11, "dark", 1.25, 6)).each(2, (i) => d.tube("z", 6 + i * 12, 9 - i * 5, 0, 2.9, 2, "dark", 1.3, 6)),
   aralayici: (d) => d.each(4, (i) => d.tube("z", i * 11, -i * 5, 0, 1.4, 6, "gold").tube("z", i * 11, -i * 5, 6, 3, 8 + i * 5, "gold", 1.4, 6)),
   sabitleyici: (d) => d.tube("z", 0, 0, 0, 11, 44, "red").tube("z", 0, 0, 44, 8, 4, "red").tube("z", 0, 0, 48, 6.5, 6, "dark").tube("z", 0, 0, 54, 3.4, 16, "white").tube("z", 0, 0, 70, 1.4, 6, "white").poly([[11.1, -4, 12], [11.1, 4, 12], [11.1, 4, 34], [11.1, -4, 34]], "#d5e2ec"),
   kablo_motor: (d) => coil(coil(d, 0, 0, 32, "#c0463d", 7, 2.7, 2.4), 50, -50, 32, "#141c25", 7, 2.7, 2.4),

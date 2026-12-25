@@ -199,9 +199,21 @@
      "option": "608zz",
      "qty": 4
     },
+    "mafsal_erkek": {
+     "option": "pos06a",
+     "qty": 2
+    },
+    "mafsal_disi": {
+     "option": "phs06a",
+     "qty": 2
+    },
     "mil": {
      "option": "mil-12-1000",
      "qty": 1
+    },
+    "mil_tutucu": {
+     "option": "shf12",
+     "qty": 4
     },
     "profil_kol": {
      "option": "kutu-20-15",
@@ -240,6 +252,10 @@
      "option": "lipo-3s-5000",
      "qty": 1
     },
+    "batarya_kayisi": {
+     "option": "kayis-20x400",
+     "qty": 2
+    },
     "bms": null,
     "sarj_aleti": {
      "option": "b6ac-80",
@@ -277,6 +293,10 @@
      "option": "1n5822",
      "qty": 2
     },
+    "direnc": {
+     "option": "direnc-600",
+     "qty": 1
+    },
     "acil_stop": {
      "option": "22m-q1",
      "qty": 1
@@ -289,6 +309,7 @@
      "option": "xl4016",
      "qty": 2
     },
+    "dc_jak": null,
     "yuk_anahtari": {
      "option": "mosfet-15a",
      "qty": 1
@@ -307,8 +328,8 @@
      "qty": 16
     },
     "t_somun": {
-     "option": "tsomun-robotistan",
-     "qty": 40
+     "option": "tsomun-50",
+     "qty": 2
     },
     "levha": {
      "option": "levha-yerel",
@@ -324,7 +345,7 @@
     },
     "karbon_boru": {
      "option": "karbon-30",
-     "qty": 1
+     "qty": 2
     },
     "vida_seti": {
      "option": "m4-515",
@@ -339,12 +360,20 @@
      "qty": 1
     },
     "vida_m6": {
-     "option": "m6x20-25",
+     "option": "oz-m6x40-10",
+     "qty": 2
+    },
+    "vida_m8": {
+     "option": "m8x60-ak",
      "qty": 1
     },
     "aralayici": {
      "option": "m3-120",
      "qty": 1
+    },
+    "aralayici_pi": {
+     "option": "odseven-m25",
+     "qty": 2
     },
     "sabitleyici": {
      "option": "tl-43",
@@ -370,9 +399,23 @@
      "option": "ugreen-60119",
      "qty": 2
     },
+    "usb_mikro": null,
+    "usb_uzatma": {
+     "option": "dark-150",
+     "qty": 1
+    },
+    "usb3_kablo": null,
     "plaket": {
      "option": "plaket-7x9",
      "qty": 4
+    },
+    "header_disi": {
+     "option": "disi-1x40",
+     "qty": 4
+    },
+    "header_pi": {
+     "option": "disi-2x20",
+     "qty": 1
     },
     "konnektor_guc": {
      "option": "xt60-kablolu",
@@ -394,29 +437,18 @@
      "option": "bag-25x100",
      "qty": 2
     },
+    "kablo_rakoru": {
+     "option": "pg21-mb",
+     "qty": 1
+    },
+    "kablo_kilifi": {
+     "option": "unelsis-12",
+     "qty": 1
+    },
     "wifi_anten": null,
     "telemetri": null,
-    "anten_433": null,
-    "direnc": {
-     "option": "direnc-600",
-     "qty": 1
-    },
-    "header_disi": {
-     "option": "disi-1x40",
-     "qty": 4
-    },
-    "header_pi": {
-     "option": "disi-2x20",
-     "qty": 1
-    },
-    "usb_mikro": null,
-    "usb_uzatma": {
-     "option": "dark-150",
-     "qty": 1
-    },
-    "usb3_kablo": null,
     "usb_ttl": null,
-    "dc_jak": null
+    "anten_433": null
    }
   },
   "orta": {
@@ -512,9 +544,21 @@
      "option": "608zz",
      "qty": 4
     },
+    "mafsal_erkek": {
+     "option": "pos06a",
+     "qty": 2
+    },
+    "mafsal_disi": {
+     "option": "phs06a",
+     "qty": 2
+    },
     "mil": {
      "option": "mil-12-1000",
      "qty": 1
+    },
+    "mil_tutucu": {
+     "option": "shf12",
+     "qty": 4
     },
     "profil_kol": {
      "option": "kutu-20-15",
@@ -556,6 +600,10 @@
      "option": "lipo-3s-10000",
      "qty": 1
     },
+    "batarya_kayisi": {
+     "option": "kayis-20x400",
+     "qty": 2
+    },
     "bms": null,
     "sarj_aleti": {
      "option": "b6ac-80",
@@ -593,6 +641,10 @@
      "option": "1n5822",
      "qty": 2
     },
+    "direnc": {
+     "option": "direnc-600",
+     "qty": 1
+    },
     "acil_stop": {
      "option": "22m-q1",
      "qty": 1
@@ -605,6 +657,7 @@
      "option": "xl4016",
      "qty": 2
     },
+    "dc_jak": null,
     "yuk_anahtari": {
      "option": "mosfet-15a",
      "qty": 2
@@ -627,7 +680,7 @@
     },
     "t_somun": {
      "option": "tsomun-robotistan",
-     "qty": 40
+     "qty": 75
     },
     "levha": {
      "option": "levha-yerel",
@@ -658,12 +711,20 @@
      "qty": 1
     },
     "vida_m6": {
-     "option": "m6x20-25",
+     "option": "oz-m6x40-10",
+     "qty": 2
+    },
+    "vida_m8": {
+     "option": "m8x60-ak",
      "qty": 1
     },
     "aralayici": {
      "option": "m3-120",
      "qty": 1
+    },
+    "aralayici_pi": {
+     "option": "odseven-m25",
+     "qty": 2
     },
     "sabitleyici": {
      "option": "loctite-243",
@@ -689,9 +750,26 @@
      "option": "ugreen-60119",
      "qty": 2
     },
+    "usb_mikro": {
+     "option": "mikro-30",
+     "qty": 1
+    },
+    "usb_uzatma": {
+     "option": "dark-150",
+     "qty": 2
+    },
+    "usb3_kablo": null,
     "plaket": {
      "option": "plaket-7x9",
      "qty": 4
+    },
+    "header_disi": {
+     "option": "disi-1x40",
+     "qty": 4
+    },
+    "header_pi": {
+     "option": "disi-2x20",
+     "qty": 1
     },
     "konnektor_guc": {
      "option": "xt60-kablolu",
@@ -713,6 +791,14 @@
      "option": "bag-25x100",
      "qty": 2
     },
+    "kablo_rakoru": {
+     "option": "pg21-mb",
+     "qty": 1
+    },
+    "kablo_kilifi": {
+     "option": "unelsis-12",
+     "qty": 1
+    },
     "wifi_anten": {
      "option": "archer-t3u-plus",
      "qty": 1
@@ -721,36 +807,14 @@
      "option": "e32-433",
      "qty": 2
     },
-    "anten_433": {
-     "option": "sma-50-90",
-     "qty": 2
-    },
-    "direnc": {
-     "option": "direnc-600",
-     "qty": 1
-    },
-    "header_disi": {
-     "option": "disi-1x40",
-     "qty": 4
-    },
-    "header_pi": {
-     "option": "disi-2x20",
-     "qty": 1
-    },
-    "usb_mikro": {
-     "option": "mikro-30",
-     "qty": 1
-    },
-    "usb_uzatma": {
-     "option": "dark-150",
-     "qty": 2
-    },
-    "usb3_kablo": null,
     "usb_ttl": {
      "option": "cp2102-6pin",
      "qty": 1
     },
-    "dc_jak": null
+    "anten_433": {
+     "option": "sma-50-90",
+     "qty": 2
+    }
    }
   },
   "gelismis": {
@@ -843,9 +907,21 @@
      "option": "608zz-nsk",
      "qty": 4
     },
+    "mafsal_erkek": {
+     "option": "pos06a",
+     "qty": 2
+    },
+    "mafsal_disi": {
+     "option": "phs06a",
+     "qty": 2
+    },
     "mil": {
      "option": "mil-12-1000",
      "qty": 1
+    },
+    "mil_tutucu": {
+     "option": "shf12",
+     "qty": 4
     },
     "profil_kol": {
      "option": "kutu-20-15",
@@ -887,6 +963,10 @@
      "option": "lipo-3s-10000",
      "qty": 2
     },
+    "batarya_kayisi": {
+     "option": "kayis-20x400",
+     "qty": 4
+    },
     "bms": null,
     "sarj_aleti": {
      "option": "imax-b6ac-80",
@@ -924,6 +1004,10 @@
      "option": "1n5822",
      "qty": 2
     },
+    "direnc": {
+     "option": "direnc-600",
+     "qty": 1
+    },
     "acil_stop": {
      "option": "xb4bs8442",
      "qty": 1
@@ -935,6 +1019,10 @@
     "dcdc_6v": {
      "option": "xl4016",
      "qty": 2
+    },
+    "dc_jak": {
+     "option": "dc-klemens-25",
+     "qty": 1
     },
     "yuk_anahtari": {
      "option": "mosfet-15a",
@@ -958,7 +1046,7 @@
     },
     "t_somun": {
      "option": "tsomun-robotistan",
-     "qty": 40
+     "qty": 75
     },
     "levha": {
      "option": "levha-yerel",
@@ -989,13 +1077,18 @@
      "qty": 1
     },
     "vida_m6": {
-     "option": "m6x20-25",
+     "option": "oz-m6x40-10",
+     "qty": 2
+    },
+    "vida_m8": {
+     "option": "m8x60-ak",
      "qty": 1
     },
     "aralayici": {
      "option": "m3-120",
      "qty": 1
     },
+    "aralayici_pi": null,
     "sabitleyici": {
      "option": "loctite-243",
      "qty": 1
@@ -1020,10 +1113,27 @@
      "option": "ugreen-60119",
      "qty": 2
     },
+    "usb_mikro": {
+     "option": "mikro-30",
+     "qty": 1
+    },
+    "usb_uzatma": {
+     "option": "dark-150",
+     "qty": 1
+    },
+    "usb3_kablo": {
+     "option": "ugreen-20882",
+     "qty": 1
+    },
     "plaket": {
      "option": "plaket-7x9",
      "qty": 4
     },
+    "header_disi": {
+     "option": "disi-1x40",
+     "qty": 4
+    },
+    "header_pi": null,
     "konnektor_guc": {
      "option": "xt60-kablolu",
      "qty": 2
@@ -1044,6 +1154,14 @@
      "option": "bag-25x100",
      "qty": 2
     },
+    "kablo_rakoru": {
+     "option": "pg21-mb",
+     "qty": 1
+    },
+    "kablo_kilifi": {
+     "option": "unelsis-12",
+     "qty": 1
+    },
     "wifi_anten": {
      "option": "archer-t3u-plus",
      "qty": 1
@@ -1052,38 +1170,13 @@
      "option": "e32-433",
      "qty": 2
     },
-    "anten_433": {
-     "option": "sma-50-90",
-     "qty": 2
-    },
-    "direnc": {
-     "option": "direnc-600",
-     "qty": 1
-    },
-    "header_disi": {
-     "option": "disi-1x40",
-     "qty": 4
-    },
-    "header_pi": null,
-    "usb_mikro": {
-     "option": "mikro-30",
-     "qty": 1
-    },
-    "usb_uzatma": {
-     "option": "dark-150",
-     "qty": 1
-    },
-    "usb3_kablo": {
-     "option": "ugreen-20882",
-     "qty": 1
-    },
     "usb_ttl": {
      "option": "cp2102-6pin",
      "qty": 1
     },
-    "dc_jak": {
-     "option": "dc-klemens-25",
-     "qty": 1
+    "anten_433": {
+     "option": "sma-50-90",
+     "qty": 2
     }
    }
   }
@@ -1600,7 +1693,7 @@
       ]
      ],
      "props": {
-      "pins": 23
+      "pins": 25
      },
      "source": {
       "label": "Espressif kart kılavuzu",
@@ -1643,7 +1736,7 @@
       "label": "Espressif belgesi",
       "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
      },
-     "caution": "Pin sayısı sınırda. Motor akım ölçümü ile ultrasonik sensör aynı karta sığmaz, pin haritasının ESP32 seçeneği kullanılmalı.",
+     "caution": "Pin sayısı yetmez ve bu projenin pin haritası bu kartı kapsamaz. Kullanılırsa bağlantı ve yazılım baştan düzenlenmelidir.",
      "offers": [
       {
        "seller": "motorobit",
@@ -1708,7 +1801,7 @@
    "id": "seviye_cevirici",
    "category": "A",
    "name": "Lojik seviye dönüştürücü",
-   "where": "Enkoder ve ultrasonik sensör hatları ile ESP32 arasında.",
+   "where": "ESP32 taşıyıcı kartları: enkoder, ECHO ve servo sürücüsü hatları.",
    "why": "ESP32 girişleri 3,3 V ile çalışır. 5 V ile beslenen enkoder ve ECHO hatları doğrudan bağlanırsa kart zarar görebilir.",
    "unit": "adet",
    "step": "elektronik",
@@ -3211,7 +3304,7 @@
        "id": "neo-6m@motorobit"
       }
      ],
-     "note": "Uçları kart üzerinde yazılıdır. 3,3 V ile beslendiğinde hem yongaya hem Raspberry Pi'ye uygundur.",
+     "note": "Uçları kart üzerinde yazılıdır. 3,3 V ile beslendiğinde hem yongaya hem ESP32'ye uygundur.",
      "source": {
       "label": "Kart uçları ve besleme",
       "url": "https://raw.org/electronics/gps/neo-6m-gps-module-with-arduino/"
@@ -4286,8 +4379,12 @@
        "12 mm"
       ],
       [
+       "Flanş",
+       "63 x 38 mm, 5,5 mm kalın"
+      ],
+      [
        "Bağlantı",
-       "2 cıvatalı flanş"
+       "2 x M6, 48 mm aralık"
       ],
       [
        "Sabitleme",
@@ -4302,7 +4399,11 @@
        "stock": "bilinmiyor",
        "id": "kfl001@robolink"
       }
-     ]
+     ],
+     "source": {
+      "label": "VXB KFL001 ölçüleri",
+      "url": "https://vxb.com/products/12mm-flange-bearing-kfl001-miniature-pillow-block"
+     }
     },
     {
      "id": "kp001",
@@ -4436,10 +4537,218 @@
    ]
   },
   {
+   "id": "mafsal_erkek",
+   "category": "D",
+   "name": "Küresel mafsal, M6 erkek (POS6)",
+   "where": "Diferansiyel bağlantı çubuğunun bir ucu.",
+   "why": "Dişi mafsala vidalanınca boyu ayarlanan 56 mm'lik bağlantı çubuğu olur. İki uçtaki küre, kol eğilirken bağlantının sıkışmasını önler.",
+   "unit": "adet",
+   "step": "rocker",
+   "parts": [
+    "diferansiyel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "pos06a",
+     "name": "POS06A M6 erkek mafsal",
+     "brand": "Marka belirtilmemiş",
+     "model": "POS06A",
+     "specs": [
+      [
+       "Diş",
+       "M6 x 1 erkek, sağ"
+      ],
+      [
+       "Delik",
+       "6 mm"
+      ],
+      [
+       "Göz merkezi - uç",
+       "36 mm"
+      ]
+     ],
+     "source": {
+      "label": "Dunlop POS6 ölçüleri",
+      "url": "https://bearing-king.co.uk/bearing/mp-m06-dunlop-right-hand-metric-steel--nylon-male-rod-end-m6x100-thread-6mm-bore/40528"
+     },
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/pos06a-m6-erkek-mafsal-rulman-balik-gozu",
+       "price": 91.5,
+       "stock": "bilinmiyor",
+       "id": "pos06a@robolink"
+      },
+      {
+       "seller": "n11",
+       "url": "https://n11.com/urun/pos06a-m6-erkek-mafsal-rulman-balik-gozu-359406812-30323922",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "pos06a@n11"
+      }
+     ]
+    },
+    {
+     "id": "pos06-inan",
+     "name": "İnan Rulman POS 06 A",
+     "brand": "İnan Rulman",
+     "model": "POS 06 A",
+     "specs": [
+      [
+       "Diş",
+       "M6 x 1 erkek"
+      ],
+      [
+       "Delik",
+       "6 mm"
+      ]
+     ],
+     "source": {
+      "label": "Dunlop POS6 ölçüleri",
+      "url": "https://bearing-king.co.uk/bearing/mp-m06-dunlop-right-hand-metric-steel--nylon-male-rod-end-m6x100-thread-6mm-bore/40528"
+     },
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/inan-rulman/pos-06-a-mafsal-rulman-m6x1-00-p-791710863",
+       "price": 129.9,
+       "stock": "bilinmiyor",
+       "id": "pos06-inan@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "pos06-taka",
+     "name": "Taka POS06A, 4 adet",
+     "brand": "Taka",
+     "model": "POS06A",
+     "specs": [
+      [
+       "Diş",
+       "M6 erkek"
+      ],
+      [
+       "Paket",
+       "4 adet"
+      ]
+     ],
+     "units": 4,
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/taka-amortisor-pos06a-mafsal-rulman-danagoz-m6-erkek-4-adet-pm-HBC00007CEFIW",
+       "price": 809.99,
+       "stock": "bilinmiyor",
+       "id": "pos06-taka@hepsiburada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mafsal_disi",
+   "category": "D",
+   "name": "Küresel mafsal, M6 dişi (PHS6)",
+   "where": "Diferansiyel bağlantı çubuğunun öteki ucu.",
+   "why": "Erkek mafsalın dişine takılır, aradaki M6 somunla kilitlenir. Çubuğun boyu gövde yataylanırken buradan ayarlanır.",
+   "unit": "adet",
+   "step": "rocker",
+   "parts": [
+    "diferansiyel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "phs06a",
+     "name": "PHS06A M6 dişi mafsal",
+     "brand": "Marka belirtilmemiş",
+     "model": "PHS06A",
+     "specs": [
+      [
+       "Diş",
+       "M6 x 1 dişi, sağ"
+      ],
+      [
+       "Delik",
+       "6 mm"
+      ],
+      [
+       "Toplam boy",
+       "39 mm"
+      ]
+     ],
+     "source": {
+      "label": "RS PHS6 ölçüleri",
+      "url": "https://ie.rs-online.com/web/p/rod-ends/1852467"
+     },
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/phs06a-m6-disi-mafsal-rulman-balik-gozu",
+       "price": 79.5,
+       "stock": "bilinmiyor",
+       "id": "phs06a@robolink"
+      }
+     ]
+    },
+    {
+     "id": "phs06-heissen",
+     "name": "Heissen Plus PHS 06 A",
+     "brand": "Heissen Plus",
+     "model": "PHS 06 A",
+     "specs": [
+      [
+       "Diş",
+       "M6 x 1 dişi"
+      ],
+      [
+       "Delik",
+       "6 mm"
+      ]
+     ],
+     "source": {
+      "label": "RS PHS6 ölçüleri",
+      "url": "https://ie.rs-online.com/web/p/rod-ends/1852467"
+     },
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/heissen-plus-phs-06-a-mafsal-rulman-m6-1-pm-HBC00002J7D7X",
+       "price": 465,
+       "stock": "bilinmiyor",
+       "id": "phs06-heissen@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "phs6-motion",
+     "name": "Motion PHS-6 dişi mafsal",
+     "brand": "Motion",
+     "model": "PHS-6",
+     "specs": [
+      [
+       "Diş",
+       "M6 dişi"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/disi-mafsal-baglanti-mandadana-gozu-phs-6-12723953",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "phs6-motion@n11"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "mil",
    "category": "D",
    "name": "Çelik mil, 12 mm",
-   "where": "Rocker ana mili ve bogie milleri.",
+   "where": "Rocker ana mili (sabit) ve iki bogie mili (döner).",
    "why": "Rocker yükünü gövdenin içinden karşı tarafa geçirir. Yan paneller yük taşımaz.",
    "unit": "adet",
    "step": "rocker",
@@ -4532,6 +4841,129 @@
       }
      ],
      "units": 0.4
+    }
+   ]
+  },
+  {
+   "id": "mil_tutucu",
+   "category": "D",
+   "name": "Mil tutucu, 12 mm (SHF12)",
+   "where": "İkisi şasi içindeki mil plakalarında, birer tanesi bogie düğümlerinde.",
+   "why": "Rocker ana mili dönmez, iki plakaya sıkılır. Bogie mili de bogie düğümüne aynı parçayla sıkılır.",
+   "unit": "adet",
+   "step": "rocker",
+   "parts": [
+    "sasi",
+    "bogie"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "shf12",
+     "name": "SHF12 alüminyum mil tutucu, 12 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "SHF12",
+     "specs": [
+      [
+       "Mil",
+       "12 mm, sıkmalı"
+      ],
+      [
+       "Ölçü",
+       "47 x 28 x 13 mm"
+      ],
+      [
+       "Bağlantı",
+       "2 x M5, 36 mm aralık"
+      ]
+     ],
+     "source": {
+      "label": "SHF ölçü tablosu",
+      "url": "https://cdn.shopify.com/s/files/1/0509/9690/4105/files/SHF_supports_technical_specification.pdf"
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/shf12-12mm-aluminum-shaft-holder",
+       "price": 90,
+       "stock": "bilinmiyor",
+       "id": "shf12@motorobit"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/shf12-aluminyum-mil-tutucu-12mm",
+       "price": 160.5,
+       "stock": "bilinmiyor",
+       "id": "shf12@robolink"
+      }
+     ]
+    },
+    {
+     "id": "shf12-fzr",
+     "name": "FZR SHF12 mil tutucu",
+     "brand": "FZR",
+     "model": "SHF12",
+     "specs": [
+      [
+       "Mil",
+       "12 mm, sıkmalı"
+      ],
+      [
+       "Ölçü",
+       "47 x 28 x 13 mm"
+      ],
+      [
+       "Bağlantı",
+       "2 x M5, 36 mm aralık"
+      ]
+     ],
+     "source": {
+      "label": "SHF ölçü tablosu",
+      "url": "https://cdn.shopify.com/s/files/1/0509/9690/4105/files/SHF_supports_technical_specification.pdf"
+     },
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/fzr-shf12-mil-tutucu-ic-cap-12mm-pm-HB00000HYR0M",
+       "price": 99.9,
+       "stock": "bilinmiyor",
+       "id": "shf12-fzr@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "shf12-prc",
+     "name": "PRC SHF12 mil tutucu",
+     "brand": "PRC",
+     "model": "SHF12",
+     "specs": [
+      [
+       "Mil",
+       "12 mm, sıkmalı"
+      ],
+      [
+       "Ölçü",
+       "47 x 28 x 13 mm"
+      ],
+      [
+       "Bağlantı",
+       "2 x M5, 36 mm aralık"
+      ]
+     ],
+     "source": {
+      "label": "SHF ölçü tablosu",
+      "url": "https://cdn.shopify.com/s/files/1/0509/9690/4105/files/SHF_supports_technical_specification.pdf"
+     },
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/prc/shf-12-mil-tutucu-12mm-p-851458072",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Arama kaydında birden çok fiyat var",
+       "id": "shf12-prc@trendyol"
+      }
+     ]
     }
    ]
   },
@@ -5117,7 +5549,7 @@
       "label": "Adafruit bağlantı kılavuzu",
       "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts"
      },
-     "note": "Büyük servoların akımı kartın yollarından geçirilmez. Güçleri doğrudan 6 V dağıtımından alınır.",
+     "note": "Büyük servoların akımı kartın yollarından geçirilmez, güçleri klemensten alınır.",
      "offers": [
       {
        "seller": "samm",
@@ -5721,6 +6153,70 @@
        "stock": "bilinmiyor",
        "note": "Şarj aletiyle birlikte satılan başka marka",
        "id": "lifepo4-12@trendyol2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "batarya_kayisi",
+   "category": "F",
+   "name": "Batarya kayışı, cırtlı",
+   "where": "Taban plakasındaki dört yarıktan geçer, bataryayı iki yerinden sarar.",
+   "why": "Batarya devrilmede bile yerinden çıkmaz, alet kullanmadan sökülür.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "batarya"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "kayis-20x400",
+     "name": "LiPo pil tutucu cırt bant, 20 x 400 mm",
+     "brand": "Motorobit",
+     "model": "20 x 400 mm",
+     "specs": [
+      [
+       "Ölçü",
+       "20 x 400 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/lipo-battery-holder-velcro-tape-20x400mm-black",
+       "price": 51.51,
+       "stock": "bilinmiyor",
+       "id": "kayis-20x400@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "kayis-mf-400",
+     "name": "RC Masterflight LiPo pil tutucu, 20 x 400 mm",
+     "brand": "RC Masterflight",
+     "model": "20 x 400 mm",
+     "specs": [
+      [
+       "Ölçü",
+       "20 x 400 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/rc-masterflight-lipo-pil-tutucu-strap-20x400mm-4456",
+       "price": 65,
+       "stock": "bilinmiyor",
+       "id": "kayis-mf-400@robocombo"
+      },
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/rc-masterflight-lipo-pil-tutucu-strap-20x400mm-pm-HBC0000CAE4VX",
+       "price": 245,
+       "stock": "bilinmiyor",
+       "id": "kayis-mf-400@hepsiburada"
       }
      ]
     }
@@ -6537,7 +7033,7 @@
    "id": "role",
    "category": "F",
    "name": "Acil durdurma rölesi",
-   "where": "Sigorta kutusu ile motor sürücüler arasında.",
+   "where": "Şönt ile sigorta kutusu arasında.",
    "why": "Acil durdurma düğmesi rölenin bobinini keser, röle de motor hattını ayırır. Düğmeden motor akımı geçmez.",
    "unit": "adet",
    "step": "guc",
@@ -7200,7 +7696,7 @@
       "label": "XLSEMI veri sayfası",
       "url": "https://datasheetspdf.com/pdf/839856/Xlsemi/XL4016/1"
      },
-     "caution": "Çıkışı servo bağlamadan 6,0 V'a ayarlayın. PCA9685 kartının servo hattı 6 V'u geçmemeli.",
+     "caution": "Servo bağlamadan önce birini 7,0 V'a, ötekini 6,0 V'a ayarlayın. PCA9685'e yalnız 6 V'luk çıkış bağlanır.",
      "offers": [
       {
        "seller": "direnc",
@@ -7465,7 +7961,7 @@
    "id": "klemens",
    "category": "F",
    "name": "Sıra klemens, 12'li",
-   "where": "Gövde içi: 6 V servo ve 5 V sensör dağıtımı.",
+   "where": "Gövde içi: 7 V ve 6 V servo ile 5 V sensör dağıtımı.",
    "why": "Dönüştürücü çıkışlarını servolara ve sensörlere dağıtır. Büyük servoların akımı servo kartının ince yollarından geçmez.",
    "unit": "adet",
    "step": "guc",
@@ -7763,7 +8259,7 @@
        "1 m"
       ]
      ],
-     "note": "Kesim planı: her 1 m profilden 520 + 296 + 115 mm.",
+     "note": "Kesim planı: her 1 m profilden 500 + 296 + 122 mm.",
      "offers": [
       {
        "seller": "robolink",
@@ -7839,7 +8335,7 @@
        "1700 mm"
       ]
      ],
-     "note": "Toplam 3,72 m profil gerekir. Bu boydan üç adet alınır, artan parça fazladır.",
+     "note": "Toplam 3,67 m profil gerekir. Bu boydan üç adet alınır, artan parça fazladır.",
      "offers": [
       {
        "seller": "trendyol",
@@ -7944,7 +8440,7 @@
    "category": "G",
    "name": "T-somun M5",
    "where": "Profil kanalları.",
-   "why": "Panel, braket ve elektronik tepsisini profile bağlar.",
+   "why": "Köşeleri, taban plakasını, güverteyi, panelleri ve mil plakalarını profile bağlar. Toplam 74 adet gerekir.",
    "unit": "adet",
    "step": "sasi",
    "parts": [
@@ -8042,8 +8538,8 @@
    "id": "levha",
    "category": "G",
    "name": "Alüminyum levha, 3 mm",
-   "where": "Taban plakası (500 x 336 mm) ve üst güverte.",
-   "why": "Taban plakası bataryayı ve elektroniği taşır, güverte direğin ve kolun yükünü yayar.",
+   "where": "Taban plakası, üst güverte ve rocker milini taşıyan iki iç plaka.",
+   "why": "Taban plakası bataryayı ve elektroniği taşır, güverte direğin ve kolun yükünü yayar. İç plakalar rocker milini alt ve üst profile bağlar.",
    "unit": "adet",
    "step": "sasi",
    "parts": [
@@ -8059,12 +8555,20 @@
      "model": "5754 / 6061, 3 mm",
      "specs": [
       [
-       "Ölçü",
-       "2 parça, 500 x 356 mm"
+       "Taban",
+       "500 x 336 mm, 1 adet"
+      ],
+      [
+       "Güverte",
+       "500 x 356 mm, 1 adet"
+      ],
+      [
+       "Mil plakası",
+       "62 x 162 mm, 2 adet"
       ],
       [
        "Delik",
-       "M4, 25 mm ızgara (lazer ya da CNC)"
+       "Güvertede M4, 25 mm ızgara (lazer ya da CNC)"
       ]
      ],
      "note": "Bu ölçüde satın alınabilir çevrim içi ürün bulunamadı. Yerel satıcıdan ölçü vererek fiyat alın ve fiyatı elle girin.",
@@ -8085,7 +8589,7 @@
        "Sayfadan seçilir"
       ]
      ],
-     "caution": "Rover'ın taban plakası 500 x 336 mm. Yeterli büyüklükte parça satıldığını sayfadan doğrulayın.",
+     "caution": "Rover'ın güvertesi 500 x 356 mm. Yeterli büyüklükte parça satıldığını sayfadan doğrulayın.",
      "offers": [
       {
        "seller": "hepsiburada",
@@ -8112,7 +8616,7 @@
        "4 karo, profil üstünde birleşir"
       ]
      ],
-     "caution": "Direk tabanı altına mutlaka 3 mm metal takviye konmalı.",
+     "caution": "Direk ve kol tabanının altına mutlaka 3 mm metal takviye konmalı. Mil plakaları metalden kesilmelidir.",
      "make": "PETG filament kaleminden karşılanır.",
      "offers": []
     }
@@ -8510,7 +9014,7 @@
    "category": "G",
    "name": "M3 cıvata takımı",
    "where": "Motor ön yüzleri (motor başına 6 adet), devre kartları ve servolar.",
-   "why": "Redüktörlerin ön yüzündeki ve kartlardaki delikler M3 dişlidir.",
+   "why": "Redüktörlerin ön yüzündeki ve kartlardaki delikler M3 dişlidir. Motorda M3 x 6 kullanılır, daha uzun vida dişliye değer.",
    "unit": "takım",
    "step": "sasi",
    "parts": [
@@ -8600,7 +9104,7 @@
    "id": "vida_m5",
    "category": "G",
    "name": "M5 cıvata takımı",
-   "where": "Profil köşe bağlantıları ve taban plakası.",
+   "where": "Profil köşeleri, taban plakası, güverte, paneller ve mil tutucular.",
    "why": "20 serisi profilin T-somunları M5 dişlidir. Köşe başına iki M5 x 8 cıvata gerekir.",
    "unit": "takım",
    "step": "sasi",
@@ -8695,23 +9199,24 @@
   },
   {
    "id": "vida_m6",
-   "category": "G",
-   "name": "M6 cıvata, somun ve pul",
-   "where": "Yataklı rulmanların flanşları.",
-   "why": "KFL001 rulman 48 mm aralıklı iki M6 cıvatayla bağlanır. Sekiz rulman için 16 takım gerekir.",
+   "category": "D",
+   "name": "M6 x 40 cıvata, somun ve pul",
+   "where": "Yataklı rulmanların flanşları ve diferansiyel mafsalları.",
+   "why": "Pivotun iki yüzündeki KFL001 rulmanları aynı iki cıvata sıkar. Dört pivot için sekiz, mafsallar için dört takım gerekir.",
    "unit": "takım",
    "step": "rocker",
    "parts": [
     "rocker",
-    "bogie"
+    "bogie",
+    "diferansiyel"
    ],
    "critical": false,
    "options": [
     {
-     "id": "m6x20-25",
-     "name": "M6 x 20 çelik cıvata, somun ve pul, 25'er adet",
-     "brand": "Std",
-     "model": "M6 x 20",
+     "id": "oz-m6x40-10",
+     "name": "ÖZ M6 x 40 altı köşe cıvata, somun ve pul, 10 takım",
+     "brand": "ÖZ",
+     "model": "M6 x 40",
      "specs": [
       [
        "Diş",
@@ -8719,81 +9224,180 @@
       ],
       [
        "Boy",
-       "20 mm"
+       "40 mm"
       ],
       [
        "Paket",
-       "25 cıvata, 25 somun, 25 pul"
+       "10 cıvata, 10 somun, 10 pul"
+      ]
+     ],
+     "units": 10,
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/oz/m6-metrik-6-6-alti-kose-somun-civata-rondela-pul-takim-alti-kose-6x40mm-civata-10-adet-p-233832019",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "oz-m6x40-10@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "ilta-m6x40-50",
+     "name": "İlta Life M6 x 40 çelik cıvata, somun ve pul, 50 takım",
+     "brand": "İlta Life",
+     "model": "M6 x 40",
+     "specs": [
+      [
+       "Diş",
+       "M6"
+      ],
+      [
+       "Boy",
+       "40 mm"
+      ],
+      [
+       "Paket",
+       "50 takım"
+      ]
+     ],
+     "units": 50,
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/ilta-life-m6-x-40-celik-civata-alti-kose-somun-pul-takim-set-50-adet-pm-HBC00007CENRE",
+       "price": 1120,
+       "stock": "bilinmiyor",
+       "id": "ilta-m6x40-50@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "site-m6-535",
+     "name": "Site Hırdavat M6 imbus cıvata, somun ve pul takımı, 535 parça",
+     "brand": "Site Hırdavat",
+     "model": "M6",
+     "specs": [
+      [
+       "Diş",
+       "M6"
+      ],
+      [
+       "Boylar",
+       "M6 x 40 dahil"
+      ],
+      [
+       "Ek",
+       "Fiberli somun içerir"
+      ]
+     ],
+     "units": 20,
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/site-hirdavat-m6-imbus-alyan-basli-civata-somun-pul-rondela-seti-535-li-pm-HB00000JKVBQ",
+       "price": 1839.83,
+       "stock": "bilinmiyor",
+       "id": "site-m6-535@hepsiburada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida_m8",
+   "category": "D",
+   "name": "M8 x 60 cıvata, somun ve pul",
+   "where": "Diferansiyel çubuğunun güvertedeki düşey pivotu.",
+   "why": "İki 608ZZ rulmanın iç çapı 8 mm'dir. Cıvata güverteyi ve kaideyi alttan geçer, çubuk rulmanların üstünde döner.",
+   "unit": "takım",
+   "step": "rocker",
+   "parts": [
+    "diferansiyel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m8x60-katar",
+     "name": "KATAR M8 x 60 imbus cıvata, 5'li",
+     "brand": "KATAR",
+     "model": "DIN 912 8.8",
+     "specs": [
+      [
+       "Diş",
+       "M8"
+      ],
+      [
+       "Boy",
+       "60 mm"
+      ],
+      [
+       "Paket",
+       "5 cıvata, somunsuz"
+      ]
+     ],
+     "caution": "Somun ve pul ayrıca alınır.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/M8X60-DIN912-%C4%B0mbus-C%C4%B1vata-Beyaz/dp/B0BSR5SJFT",
+       "price": 125.09,
+       "stock": "bilinmiyor",
+       "id": "m8x60-katar@amazon"
+      }
+     ]
+    },
+    {
+     "id": "m8x60-ak",
+     "name": "Adem Koç M8 x 60 altı köşe cıvata, somun ve pul",
+     "brand": "Adem Koç",
+     "model": "M8 x 60",
+     "specs": [
+      [
+       "Diş",
+       "M8"
+      ],
+      [
+       "Boy",
+       "60 mm"
+      ],
+      [
+       "Paket",
+       "1 takım"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/adem-koc/m8x60-akb-anahtar-basli-civata-somun-pul-1-takim-p-332523048",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m8x60-ak@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "m8-373",
+     "name": "Site Hırdavat M8 imbus cıvata, somun ve pul takımı, 373 parça",
+     "brand": "Site Hırdavat",
+     "model": "M8",
+     "specs": [
+      [
+       "Diş",
+       "M8"
+      ],
+      [
+       "Boylar",
+       "8 adet M8 x 60 dahil"
       ]
      ],
      "offers": [
       {
        "seller": "hepsiburada",
-       "url": "https://www.hepsiburada.com/std-m6x20-celik-civata-somun-pul-beyaz-25-er-adet-pm-HBC00006BLF8C",
-       "price": 69.9,
-       "stock": "bilinmiyor",
-       "id": "m6x20-25@hepsiburada"
-      }
-     ]
-    },
-    {
-     "id": "m6x20-mrt",
-     "name": "MRT M6 x 20 imbus cıvata, 25'li",
-     "brand": "MRT Bağlantı",
-     "model": "DIN 912",
-     "specs": [
-      [
-       "Diş",
-       "M6"
-      ],
-      [
-       "Boy",
-       "20 mm"
-      ],
-      [
-       "Paket",
-       "25 cıvata, somunsuz"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "trendyol",
-       "url": "https://www.trendyol.com/pd/mrt-baglanti/m6x20-imbus-civata-din-912-25-li-paket-p-675642729",
-       "price": 155.65,
-       "stock": "bilinmiyor",
-       "id": "m6x20-mrt@trendyol"
-      }
-     ]
-    },
-    {
-     "id": "m6-200",
-     "name": "200 parça M6 havşa baş cıvata takımı",
-     "brand": "Site Hırdavat",
-     "model": "M6 havşa baş",
-     "specs": [
-      [
-       "Diş",
-       "M6"
-      ],
-      [
-       "Parça",
-       "200"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "n11",
-       "url": "https://www.n11.com/urun/200-parca-m6-havsa-bas-imbus-civata-somun-ve-pul-seti-7213480",
-       "price": 338.99,
-       "stock": "bilinmiyor",
-       "id": "m6-200@n11"
-      },
-      {
-       "seller": "trendyol",
-       "url": "https://www.trendyol.com/site-hirdavat/200-parca-m6-havsa-bas-imbus-civata-somun-ve-pul-seti-p-141326510",
-       "price": 1248.49,
-       "stock": "bilinmiyor",
-       "id": "m6-200@trendyol"
+       "url": "https://www.hepsiburada.com/site-hirdavat-m8-alyan-basli-imbus-civata-somun-pul-seti-373-lu-pm-HB00000RLZ8Q",
+       "price": 574.99,
+       "stock": "yok",
+       "id": "m8-373@hepsiburada"
       }
      ]
     }
@@ -8803,7 +9407,7 @@
    "id": "aralayici",
    "category": "G",
    "name": "Kart aralayıcı takımı",
-   "where": "Elektronik tepsisi: bilgisayar, sürücüler ve dağıtım kartları.",
+   "where": "Taban plakası: motor sürücüler, ESP32 taşıyıcıları ve dağıtım kartları.",
    "why": "Kartların lehim yüzünü metal tepsiden ayırır, altlarından hava geçirir.",
    "unit": "takım",
    "step": "elektronik",
@@ -8828,7 +9432,6 @@
        "120, on tip"
       ]
      ],
-     "note": "Raspberry Pi'nin delikleri M2,5'tir. Kart için ayrıca dört adet M2,5 aralayıcı gerekir.",
      "offers": [
       {
        "seller": "motorobit",
@@ -8836,32 +9439,6 @@
        "price": 405,
        "stock": "bilinmiyor",
        "id": "m3-120@motorobit"
-      }
-     ]
-    },
-    {
-     "id": "m25-240",
-     "name": "M2,5 erkek-dişi aralayıcı takımı, 240 parça",
-     "brand": "Sourcingasia",
-     "model": "M2,5",
-     "specs": [
-      [
-       "Diş",
-       "M2,5"
-      ],
-      [
-       "Parça",
-       "240"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "hepsiburada",
-       "url": "https://www.hepsiburada.com/sourcingasia-240-adet-su-gecirmez-m2-5-x-erkek-disi-standoff-vida-somun-ortt-kiti-paslanmaya-dayanikli-raspberry-pi-spacer-icin-yurt-disindan-pm-HBC00005C5QZ7",
-       "price": null,
-       "stock": "bilinmiyor",
-       "note": "Yurt dışından gönderilir",
-       "id": "m25-240@hepsiburada"
       }
      ]
     },
@@ -8893,6 +9470,137 @@
        "id": "m3-15@robotistan"
       }
      ]
+    },
+    {
+     "id": "m3-100-plastik",
+     "name": "100 parça M3 siyah plastik aralayıcı takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "M3",
+     "specs": [
+      [
+       "Diş",
+       "M3"
+      ],
+      [
+       "Malzeme",
+       "Plastik, yalıtkan"
+      ],
+      [
+       "Parça",
+       "100"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/100-piece-m3-black-plastic-spacer-set-standoff",
+       "price": 349.2,
+       "stock": "bilinmiyor",
+       "id": "m3-100-plastik@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aralayici_pi",
+   "category": "G",
+   "name": "Raspberry Pi aralayıcı, M2,5",
+   "where": "Ana bilgisayarın dört köşesi.",
+   "why": "Raspberry Pi'nin delikleri M2,5'tir, M3 vida karta zarar verir. Kart taban plakasından ayrılır.",
+   "unit": "paket",
+   "step": "elektronik",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "odseven-m25",
+     "name": "Raspberry Pi M2,5 aralayıcı, 11 mm, 2 adet",
+     "brand": "Odseven",
+     "model": "M2,5 x 11 mm",
+     "specs": [
+      [
+       "Diş",
+       "M2,5"
+      ],
+      [
+       "Boy",
+       "11 mm + 6 mm vida"
+      ],
+      [
+       "Paket",
+       "2 aralayıcı, 2 somun"
+      ]
+     ],
+     "units": 2,
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-m25-aralayici-siyah-2-adet-standoff",
+       "price": 60.01,
+       "stock": "bilinmiyor",
+       "id": "odseven-m25@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "geekworm-m25",
+     "name": "Geekworm M2,5 pirinç aralayıcı takımı, 100 parça",
+     "brand": "Geekworm",
+     "model": "M2,5",
+     "specs": [
+      [
+       "Diş",
+       "M2,5"
+      ],
+      [
+       "Boylar",
+       "5-20 mm"
+      ],
+      [
+       "Paket",
+       "100 parça, vida ve somunla"
+      ]
+     ],
+     "units": 20,
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Geekworm-Raspberry-Standoff-Somunlar-Aksesuar/dp/B07MN2GY6Y",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "geekworm-m25@amazon"
+      }
+     ]
+    },
+    {
+     "id": "m25-240",
+     "name": "M2,5 erkek-dişi aralayıcı takımı, 240 parça",
+     "brand": "Sourcingasia",
+     "model": "M2,5",
+     "specs": [
+      [
+       "Diş",
+       "M2,5"
+      ],
+      [
+       "Parça",
+       "240"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/sourcingasia-240-adet-su-gecirmez-m2-5-x-erkek-disi-standoff-vida-somun-ortt-kiti-paslanmaya-dayanikli-raspberry-pi-spacer-icin-yurt-disindan-pm-HBC00005C5QZ7",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Yurt dışından gönderilir",
+       "id": "m25-240@hepsiburada"
+      }
+     ],
+     "units": 40
     }
    ]
   },
@@ -8982,7 +9690,7 @@
    "id": "kablo_ana",
    "category": "G",
    "name": "Ana hat kablosu, 12 AWG",
-   "where": "Batarya, ana sigorta, röle ve motor barası.",
+   "where": "Batarya, ana sigorta, şönt, röle ve sigorta kutusu arasında.",
    "why": "Altı motorun toplam akımı bu hattan geçer. İnce kablo ısınır ve gerilim düşürür.",
    "unit": "adet",
    "step": "kablo",
@@ -9068,7 +9776,7 @@
    "id": "kablo_silikon",
    "category": "G",
    "name": "Hat kablosu, 14 AWG",
-   "where": "Motor sürücüler, motorlar ve dönüştürücüler.",
+   "where": "Sigorta kutusundan motor sürücülere ve servo dönüştürücülerine.",
    "why": "Her motor hattı kendi sigortasıyla uyumlu kesitte çekilir.",
    "unit": "takım",
    "step": "kablo",
@@ -9151,8 +9859,8 @@
    "id": "kablo_motor",
    "category": "G",
    "name": "Motor kablosu, 18 AWG",
-   "where": "Sürücü çıkışlarından altı motora, rocker kollarının içinden.",
-   "why": "Motorun 5,5 A durma akımını taşır, 14 AWG'ye göre ince ve esnek olduğu için eklemlerde kırılmaz.",
+   "where": "Sürücülerden rocker kolları boyunca altı motora. Ayrıca büyük servolar, farlar ve 5 V dönüştürücüler.",
+   "why": "Motorun 5,5 A durma akımını taşır. 14 AWG'ye göre ince ve esnek olduğu için eklemlerde kırılmaz.",
    "unit": "takım",
    "step": "kablo",
    "parts": [
@@ -10526,6 +11234,192 @@
        "price": null,
        "stock": "bilinmiyor",
        "id": "bag-36x150@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kablo_rakoru",
+   "category": "G",
+   "name": "Kablo rakoru, PG21",
+   "where": "Güverte, LiDAR ayağının arkası.",
+   "why": "Güvertedeki kabloların gövdeye indiği tek deliği kapatır, kabloyu metal kenardan korur.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "pg21-mb",
+     "name": "PG21 poliamid rakor, 13-18 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "PG21",
+     "specs": [
+      [
+       "Kablo çapı",
+       "13-18 mm"
+      ],
+      [
+       "Malzeme",
+       "Poliamid"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/pg-21-13-18-mm-polyamide-gland",
+       "price": 18.36,
+       "stock": "bilinmiyor",
+       "id": "pg21-mb@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "pg21-mutlusan",
+     "name": "Mutlusan PG21 plastik rakor",
+     "brand": "Mutlusan",
+     "model": "PG21",
+     "specs": [
+      [
+       "Ölçü",
+       "PG21"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/mutlusan-plastik-rakor-pg-21-pm-HBC000020T87G",
+       "price": 100,
+       "stock": "bilinmiyor",
+       "id": "pg21-mutlusan@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "pg21-ampele",
+     "name": "AMPELE PG21 kablo rakoru, 20'li",
+     "brand": "AMPELE",
+     "model": "PG21",
+     "specs": [
+      [
+       "Kablo çapı",
+       "13-18 mm"
+      ],
+      [
+       "Koruma",
+       "IP68 (satıcı beyanı)"
+      ],
+      [
+       "Paket",
+       "20 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/AMPELE-Ge%C3%A7irmez-Ayarlanabilir-Rakorlar%C4%B1-Eklemler/dp/B08VGDGCX2",
+       "price": 470,
+       "stock": "bilinmiyor",
+       "id": "pg21-ampele@amazon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kablo_kilifi",
+   "category": "G",
+   "name": "Örgülü kablo kılıfı, 10-12 mm",
+   "where": "Kol boyunca ve gövdeden rocker kollarına geçişte.",
+   "why": "Hareket eden kabloları bir arada tutar, keskin kenara sürtünmeyi önler. Eklemlerde bükülmeye engel olmaz.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti",
+    "kol_ust",
+    "kol_on"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "unelsis-12",
+     "name": "Unelsis 12 mm kablo toplama çorabı, 10 m",
+     "brand": "Unelsis",
+     "model": "12 mm",
+     "specs": [
+      [
+       "Çap",
+       "12 mm"
+      ],
+      [
+       "Boy",
+       "10 m"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/unity/unelsis-12mm-10-metre-kablo-toplama-corabi-p-383599798",
+       "price": 317,
+       "stock": "bilinmiyor",
+       "id": "unelsis-12@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "wincal-10",
+     "name": "Wincal örgülü PET kılıf, 10 mm, 10 m",
+     "brand": "Wincal",
+     "model": "10 mm",
+     "specs": [
+      [
+       "Çap",
+       "10 mm, genişler"
+      ],
+      [
+       "Boy",
+       "10 m"
+      ],
+      [
+       "Malzeme",
+       "PET"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/%C3%96rg%C3%BCl%C3%BC-Kablo-K%C4%B1l%C4%B1f%C4%B1-Geni%C5%9Fletilebilir-Yo%C4%9Funluk/dp/B09QST8SCV",
+       "price": 349,
+       "stock": "bilinmiyor",
+       "id": "wincal-10@amazon"
+      }
+     ]
+    },
+    {
+     "id": "diyotlab-12",
+     "name": "Diyotlab 12 mm kablo toplama çorabı, 5 m",
+     "brand": "Diyotlab",
+     "model": "12 mm",
+     "specs": [
+      [
+       "Çap",
+       "12 mm"
+      ],
+      [
+       "Boy",
+       "5 m"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Diyotlab-12-Kablo-Toplama-%C3%87orab%C4%B1/dp/B0C2DB6PM8",
+       "price": 462,
+       "stock": "bilinmiyor",
+       "id": "diyotlab-12@amazon"
       }
      ]
     }

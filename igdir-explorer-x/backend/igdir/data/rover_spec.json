@@ -10,8 +10,10 @@
     "bogie_pivot": { "x": -0.18, "z": 0.235 },
     "suspension": {
       "tube": 0.02, "wall": 0.0015, "knee": { "x": 0.262, "z": 0.325 }, "differential": 0.376,
+      "differential_x": -0.056, "differential_arm": 0.2, "horn": 0.1025, "link": 0.056,
       "trim": { "pivot": 0.047, "knee": 0.028, "hub": 0.038, "rear": 0.032, "bogie": 0.034 }
     },
+    "chassis": { "profile": 0.02, "rail": 0.5, "cross": 0.296, "post": 0.122, "x": 0.24, "y": 0.158, "low": 0.285, "high": 0.427, "plate": 0.003, "shaft": 0.48 },
     "body": { "length": 0.56, "width": 0.36, "height": 0.17, "bottom": 0.27 },
     "mast": { "x": 0.19, "y": -0.105, "head_z": 0.95 },
     "lidar": { "x": -0.12, "y": 0.0, "z": 0.6 },

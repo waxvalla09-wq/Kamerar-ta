@@ -1142,7 +1142,7 @@
     {
       "id": "sensor",
       "name": "IMU ve akım ölçer",
-      "step": "elektronik",
+      "step": "lidar",
       "lead": "İki sensör sağ kontrol kartının I²C hattını paylaşır. Adresleri farklıdır: IMU 0x28, akım ölçer 0x40.",
       "boxes": {
         "esp_sag": {"at": [0, 6], "l": [], "r": ["{sag_sda}", "{sag_scl}"]},

@@ -11,8 +11,8 @@
   "parts": [
     {
       "id": "sasi", "name": "Alüminyum şasi", "system": "govde", "step": "sasi",
-      "function": "Bütün alt sistemleri taşıyan iskelet. Rocker ana mili gövdenin içinden geçer, böylece süspansiyon yükü yan panellere değil doğrudan profillere aktarılır.",
-      "specs": [["Yapı", "20 x 20 mm T-yuvalı profil, köşe bağlantılı"], ["Dış ölçü", "520 x 336 x 155 mm"], ["Taban plakası", "3 mm alüminyum, hafifletme boşluklu"], ["Rocker mili", "Ø12 x 480 mm çelik, şasiye sabit"], ["Pivot yüksekliği", "345 mm"]],
+      "function": "Bütün alt sistemleri taşıyan iskelet. Rocker ana mili gövdenin içinden geçer ve iki iç plakayla alt ve üst profile bağlanır. Süspansiyon yükü yan panellere değil doğrudan iskelete aktarılır.",
+      "specs": [["Yapı", "20 x 20 mm T-yuvalı profil, köşe bağlantılı"], ["Dış ölçü", "500 x 336 x 162 mm"], ["Taban plakası", "500 x 336 x 3 mm alüminyum, hafifletme boşluklu"], ["Rocker mili", "Ø12 x 480 mm çelik, iki SHF12 tutucuyla sabit"], ["Pivot yüksekliği", "345 mm"]],
       "mount": "Gövdenin tamamı. Üst güverte dört köşeden ve kenar cıvatalarından bağlanır."
     },
     {
@@ -24,31 +24,31 @@
     {
       "id": "guverte", "name": "Üst güverte", "system": "govde", "step": "sasi",
       "function": "Direk, LiDAR, kol ve antenlerin montaj yüzeyi. 25 mm aralıklı M4 delik ızgarası sayesinde donanım yeni delik açılmadan taşınabilir.",
-      "specs": [["Ölçü", "500 x 356 x 6 mm"], ["Delik ızgarası", "M4, 25 mm aralık"], ["Güverte yüksekliği", "440 mm"], ["Taşıma kolu", "2 adet"]],
+      "specs": [["Ölçü", "500 x 356 x 3 mm alüminyum"], ["Delik ızgarası", "M4, 25 mm aralık"], ["Güverte yüksekliği", "440 mm"], ["Taşıma kolu", "2 adet"]],
       "mount": "Şasinin üst profillerine 14 cıvata ile bağlanır."
     },
     {
       "id": "kablo_demeti", "name": "Güverte kablo demeti", "system": "govde", "step": "kablo",
       "function": "Güverte donanımının veri ve güç kablolarını tek rakordan gövdeye indirir. Kol ve direk hatları ayrı kanallardan gider.",
-      "specs": [["Geçiş", "Tek IP68 kablo rakoru"], ["Kol hattı", "Örgülü kılıf, hareket payı bırakılmış"], ["Sabitleme", "Dört kelepçe"]],
+      "specs": [["Geçiş", "Tek PG21 kablo rakoru"], ["Kol hattı", "Örgülü kılıf, hareket payı bırakılmış"], ["Sabitleme", "Dört kelepçe"]],
       "mount": "Güverte üst yüzü, rakor LiDAR ayağının arkasında."
     },
     {
       "id": "diferansiyel", "name": "Diferansiyel çubuğu", "system": "hareket", "step": "rocker",
-      "function": "Sol ve sağ rocker kolunu zıt yönde bağlar. Bir taraf kayaya çıkarken gövde yalnızca iki kolun ortalama açısı kadar eğilir.",
-      "specs": [["Açıklık", "400 mm"], ["Çubuk", "20 x 20 x 1,5 mm kutu profil, 376 mm"], ["Pivot", "Güverte merkezinde düşey mil, 608ZZ rulman"], ["Bağlantı", "Uçlarda küresel mafsal"], ["Gövde eğimi", "(sol açı + sağ açı) / 2"]],
-      "mount": "Güverte merkezi, rocker boynuzlarının tam üstü."
+      "function": "Sol ve sağ rocker kolunu zıt yönde bağlar. Bir taraf kayaya çıkarken gövde yalnızca iki kolun ortalama açısı kadar eğilir. Kuvveti, çubuğun uçlarıyla dikmeler arasındaki yatay mafsallı bağlantılar taşır.",
+      "specs": [["Açıklık", "400 mm"], ["Çubuk", "20 x 20 x 1,5 mm kutu profil, 376 mm"], ["Pivot", "Güvertede düşey M8 cıvata, iki 608ZZ rulman"], ["Bağlantı", "Her uçta erkek ve dişi M6 küresel mafsal, 56 mm"], ["Gövde eğimi", "(sol açı + sağ açı) / 2"]],
+      "mount": "Güverte üstü, rocker ekseninin 56 mm gerisi."
     },
     {
       "id": "rocker", "name": "Rocker kolu", "system": "hareket", "step": "rocker", "sides": ["sol", "sag"],
       "function": "Ön tekeri ve bogie'yi taşıyan ana süspansiyon kolu. Yay kullanmadan altı tekerin yerde kalmasını sağlar.",
-      "specs": [["Ön kol", "360 mm yatay, 245 mm düşey"], ["Arka kol", "180 mm yatay, 110 mm düşey"], ["Kesit", "20 x 20 x 1,5 mm alüminyum kutu profil"], ["Düğümler", "3B baskı PETG, profile 40 mm geçer, uç başına 2 x M4"], ["Pivot", "İki KFL001 rulman, Ø12 mm mil"]],
+      "specs": [["Ön kol", "360 mm yatay, 245 mm düşey"], ["Arka kol", "180 mm yatay, 110 mm düşey"], ["Kesit", "20 x 20 x 1,5 mm alüminyum kutu profil"], ["Düğümler", "3B baskı PETG, profile 40 mm geçer, uç başına 2 x M4"], ["Pivot", "İki KFL001 rulman, sabit Ø12 mm mil"]],
       "mount": "Gövde yanındaki ana pivot, yerden 345 mm."
     },
     {
       "id": "bogie", "name": "Bogie kolu", "system": "hareket", "step": "rocker", "sides": ["sol", "sag"],
       "function": "Orta ve arka tekeri birbirine bağlar. Tekerlerden biri engele çıktığında diğeri zemine bastırılır.",
-      "specs": [["Teker aralığı", "360 mm"], ["Pivot yüksekliği", "235 mm"], ["Kesit", "20 x 20 x 1,5 mm alüminyum kutu profil"], ["Pivot", "Ø12 x 90 mm mil, rocker ucunda iki KFL001 rulman"], ["Aşılabilir basamak", "120 mm (tasarım sınırı)"]],
+      "specs": [["Teker aralığı", "360 mm"], ["Pivot yüksekliği", "235 mm"], ["Kesit", "20 x 20 x 1,5 mm alüminyum kutu profil"], ["Pivot", "Ø12 x 90 mm mil, bogie düğümünde SHF12 tutucu, rocker ucunda iki KFL001 rulman"], ["Aşılabilir basamak", "120 mm (tasarım sınırı)"]],
       "mount": "Rocker kolunun arka ucu."
     },
     {
@@ -66,13 +66,13 @@
     {
       "id": "batarya", "name": "Batarya", "system": "guc", "step": "guc",
       "function": "Rover'ın bütün enerjisini sağlar. Ağırlık merkezini alçakta tutmak için taban plakasına oturur ve sökülebilir kayışla bağlanır.",
-      "specs": [["Kimya", "Li-Po 3S"], ["Gerilim", "11,1 V nominal, 12,6 V dolu"], ["Kapasite", "10 Ah, 111 Wh"], ["Kesim gerilimi", "9,9 V (hücre başına 3,3 V)"], ["Çalışma süresi", "yaklaşık 2,5 saat (hesap)"]],
+      "specs": [["Kimya", "Li-Po 3S"], ["Gerilim", "11,1 V nominal, 12,6 V dolu"], ["Kapasite", "10 Ah, 111 Wh"], ["Bağlantı", "İki cırtlı kayış, XT60 konektör"], ["Kesim gerilimi", "9,9 V (hücre başına 3,3 V)"], ["Çalışma süresi", "yaklaşık 2,5 saat (hesap)"]],
       "mount": "Gövde içi, arka taban. Bağlantı XT60."
     },
     {
       "id": "guc_dagitim", "name": "Güç dağıtım bölmesi", "system": "guc", "step": "guc",
       "function": "Ana sigorta, acil durdurma rölesi, hat sigortaları ve DC-DC dönüştürücüler. Acil durdurma motor ve servo hattını keser, bilgisayar çalışmaya devam eder.",
-      "specs": [["Ana sigorta", "30 A"], ["Motor hattı", "Röle üzerinden 12 V"], ["Bilgisayar beslemesi", "5 V, 5 A, ayrı dönüştürücü"], ["Sensör beslemesi", "5 V, 5 A, ayrı dönüştürücü"], ["Servo beslemesi", "2 x 6 V, 8 A sınıfı"], ["Hat sigortası", "6 bıçak sigorta"], ["Ölçüm", "INA226, gerilim ve akım"]],
+      "specs": [["Ana sigorta", "30 A"], ["Motor hattı", "Röle üzerinden 12 V"], ["Bilgisayar beslemesi", "5 V, 5 A, ayrı dönüştürücü"], ["Sensör beslemesi", "5 V, 5 A, ayrı dönüştürücü"], ["Servo beslemesi", "7 V ve 6 V, ayrı dönüştürücüler (8 A sınıfı)"], ["Hat sigortası", "6 bıçak sigorta"], ["Ölçüm", "INA226, gerilim ve akım"]],
       "mount": "Gövde içi, bataryanın iki yanı."
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "id": "motor_kontrol", "name": "Motor kontrol kartları", "system": "elektronik", "step": "elektronik",
-      "function": "İki ESP32 kartı sol ve sağ taraftaki üçer motorun hız döngüsünü yürütür. Bilgisayardan 0,5 saniye komut gelmezse motorları durdurur.",
+      "function": "İki ESP32 kartı sol ve sağ taraftaki üçer motorun hız döngüsünü yürütür. Sol karta servo sürücüsü ve GNSS, sağ karta IMU, akım ölçer ve telsiz de bağlıdır. Bilgisayardan 0,5 saniye komut gelmezse motorları durdurur.",
       "specs": [["Kart", "2 x ESP32-S3 (N16R8)"], ["Kontrol frekansı", "100 Hz hız döngüsü"], ["Enkoder", "Donanım sayacı (PCNT), 5 V'tan 3,3 V'a seviye çevirici"], ["Haberleşme", "USB seri"], ["Güvenlik", "0,5 s zaman aşımı"]],
       "mount": "Gövde içi, sol orta."
     },
@@ -100,7 +100,7 @@
       "mount": "Gövde içi, sağ taraf."
     },
     {
-      "id": "imu", "name": "Ataletsel ölçüm birimi", "system": "elektronik", "step": "elektronik",
+      "id": "imu", "name": "Ataletsel ölçüm birimi", "system": "elektronik", "step": "lidar",
       "function": "Gövde eğimini ve dönüş hızını ölçer. Teker odometrisiyle birleştirilerek konum tahminini düzeltir ve devrilme uyarısı üretir.",
       "specs": [["Kart", "BNO055"], ["Eksen", "9 eksen, füzyonlu yön çıkışı"], ["Arayüz", "I²C, sağ ESP32 üzerinden"], ["Konum", "Dönme merkezine yakın"], ["Kullanım", "Eğim, dönüş hızı, kayma tespiti"]],
       "mount": "Taban plakası, rocker mil ekseninin yanı."
@@ -144,7 +144,7 @@
     {
       "id": "gnss", "name": "GNSS anteni", "system": "haberlesme", "step": "lidar",
       "function": "Açık alanda mutlak konum verir. Teker kayması ve IMU sürüklenmesi bu ölçümle düzeltilir.",
-      "specs": [["Model", "u-blox NEO-6M"], ["Doğruluk", "2,5 m (RTK olmadan)"], ["Arayüz", "UART"], ["Zemin plakası", "Ø72 mm"]],
+      "specs": [["Model", "u-blox NEO-6M"], ["Doğruluk", "2,5 m (RTK olmadan)"], ["Arayüz", "UART, sol ESP32"], ["Zemin plakası", "Ø72 mm"]],
       "mount": "Güverte sağ arka, metal parçalardan uzakta."
     },
     {
@@ -156,7 +156,7 @@
     {
       "id": "telsiz", "name": "Telemetri anteni", "system": "haberlesme", "step": "elektronik",
       "function": "Wi-Fi koptuğunda temel telemetri ve durdurma komutu için yedek düşük hızlı bağlantı.",
-      "specs": [["Modül", "EBYTE E32-433T20D LoRa"], ["Boy", "270 mm"], ["Güç ayarı", "10 dBm (433 MHz'te sınır 10 mW)"], ["Kullanım", "Yedek komut ve durum"]],
+      "specs": [["Modül", "EBYTE E32-433T20D LoRa"], ["Bağlantı", "UART, sağ ESP32"], ["Boy", "270 mm"], ["Güç ayarı", "10 dBm (433 MHz'te sınır 10 mW)"], ["Kullanım", "Yedek komut ve durum"]],
       "mount": "Güverte sağ arka köşe."
     },
     {
