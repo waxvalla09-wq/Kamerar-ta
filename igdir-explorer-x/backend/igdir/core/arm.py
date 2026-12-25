@@ -19,7 +19,7 @@ HOME = np.array([j["home"] for j in _A["joints"]], dtype=float)
 #: Karuselde dolduruma açık tüpün ağzı
 _D = math.radians(_C["drop_deg"])
 DROP = (_C["x"] + _C["tube_radius"] * math.cos(_D), _C["y"] + _C["tube_radius"] * math.sin(_D), _C["z"] + 0.075)
-MAX_SPEED = np.array([55.0, 45.0, 60.0, 90.0, 120.0])  # derece/s
+MAX_SPEED = np.array([next(s["speed"] for s in SPEC["servos"]["joints"] if s["joint"] == f"kol_{j['id']}") for j in _A["joints"]], dtype=float)  # derece/s
 
 
 class Unreachable(ValueError):

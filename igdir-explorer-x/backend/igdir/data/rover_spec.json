@@ -37,6 +37,23 @@
     "work_tilt_deg": 15
   },
   "mast": { "pan": { "min": -170, "max": 170 }, "tilt": { "min": -45, "max": 40 } },
+  "servos": {
+    "note": "Servo sürücünün kanalları ve eklem aktarması. center: servo ortadayken (1500 µs) eklemin açısı, ratio: dişli oranı (eklem/servo), claw: paralel kollu pençe (mm).",
+    "rate_hz": 50,
+    "pulse_us": [500, 2500],
+    "joints": [
+      { "id": "taban", "joint": "kol_j1", "name": "Taban dönüşü", "channels": [0], "span_deg": 270, "center": 0, "speed": 55 },
+      { "id": "omuz", "joint": "kol_j2", "name": "Omuz", "channels": [1, 2], "span_deg": 180, "center": 60, "speed": 45 },
+      { "id": "dirsek", "joint": "kol_j3", "name": "Dirsek", "channels": [3], "span_deg": 180, "center": -77.5, "speed": 60 },
+      { "id": "bilek", "joint": "kol_j4", "name": "Bilek eğimi", "channels": [4], "span_deg": 180, "center": 0, "speed": 90 },
+      { "id": "donus", "joint": "kol_j5", "name": "Bilek dönüşü", "channels": [8], "span_deg": 180, "center": 0, "speed": 120 },
+      { "id": "tutucu", "joint": "kol_tutucu", "name": "Tutucu", "channels": [5], "span_deg": 180, "center": 0, "speed": 60, "claw": { "len": 36, "y0": 10.8 } },
+      { "id": "direk", "joint": "mast_pan", "name": "Direk dönüşü", "channels": [6], "span_deg": 180, "center": 0, "ratio": 2, "speed": 70 },
+      { "id": "egim", "joint": "mast_tilt", "name": "Direk eğimi", "channels": [7], "span_deg": 180, "center": 0, "speed": 45 },
+      { "id": "karusel", "joint": "karusel", "name": "Karusel", "channels": [9], "span_deg": 180, "center": 0, "ratio": 2, "speed": 90 }
+    ],
+    "outputs": { "isik": 10, "matkap": 11 }
+  },
   "mass_budget": [
     { "item": "Şasi ve gövde", "kg": 3.4 },
     { "item": "Rocker-bogie kolları, miller, rulmanlar", "kg": 2.9 },
@@ -65,10 +82,16 @@
     "encoder_counts": 6533,
     "motor_kt_out": 0.63,
     "motor_no_load_current": 0.2,
+    "motor_no_load_rpm": 100,
     "motor_stall_current": 5.5,
     "current_limit_a": 3.0,
     "current_peak_a": 5.0,
     "current_peak_s": 2.0,
+    "current_sense_v_per_a": 0.14,
+    "pwm_hz": 20000,
+    "command_timeout_s": 0.5,
+    "stop_decel": 1.0,
+    "stall_cut_s": 5.0,
     "thermal_resistance": 7.5,
     "thermal_capacity": 110
   },
@@ -88,7 +111,8 @@
     "capacity_ah": 10.0,
     "cells": 3,
     "internal_resistance": 0.018,
-    "cutoff_v": 9.9
+    "cutoff_v": 9.9,
+    "shunt_ohm": 0.0015
   },
   "sensors": {
     "lidar": { "rays": 240, "range": 12.0, "rate_hz": 10, "noise": 0.015 },

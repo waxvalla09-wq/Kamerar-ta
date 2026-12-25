@@ -1296,6 +1296,11 @@
      "title": "Telsizi ayarlayın",
      "text": "Modülü CP2102 çeviriciye 3,3 V ile bağlayın, M0 ve M1'i 3,3 V'a alın. Ayardan sonra ikisini de GND'ye geri alın.",
      "code": "python3 scripts/robot/e32_config.py --port /dev/ttyUSB0 --guc 10 --kanal 24"
+    },
+    {
+     "title": "Yer telsizini açın",
+     "text": "Rover'dan gelen satırları gösterir. Enter tuşu rover'ı durdurur, durdurmayı sağ kart kendisi uygular.",
+     "code": "python3 scripts/robot/telsiz.py --port /dev/ttyUSB0"
     }
    ],
    "softwareNote": "",
@@ -1330,8 +1335,8 @@
     },
     {
      "id": "telsiz",
-     "do": "İki telsizi 2 m arayla çalıştırıp birinden metin gönderin.",
-     "expect": "Öteki aynı metni alır."
+     "do": "Sağ kart ve yer telsizi 2 m arayla çalışırken `telsiz.py --dur` komutunu verin.",
+     "expect": "Ekranda \"Rover durduğunu bildirdi\" yazar."
     }
    ],
    "mistakes": [
@@ -2437,7 +2442,7 @@
     {
      "id": "acil",
      "do": "Kolun altını boşaltın, kol havadayken acil durdurmaya basın.",
-     "expect": "Servolar bırakır, kol yavaşça iner."
+     "expect": "Servolar bırakır, kol yavaşça iner. Düğmeyi kaldırdıktan sonra kilidi `bench.py serbest` açar."
     }
    ],
    "mistakes": [
@@ -3187,7 +3192,7 @@
     {
      "id": "lidar",
      "title": "LiDAR açısını bulun",
-     "text": "Rover'ı düz bir duvara dik koyun. En kısa ölçümün açısı 0° olmalı, fark varsa `rover.yaml` dosyasındaki `lidar_yaw` değerine yazın."
+     "text": "Rover'ı düz bir duvara dik koyun. En kısa ölçümün açısı 0° olmalı, fark varsa rover'daki `~/.config/igdir/rover.yaml` dosyasında `lidar_yaw` değerine yazın."
     },
     {
      "id": "stereo",
@@ -3210,6 +3215,11 @@
      "title": "Odometri",
      "text": "Birinci komut rover'ı 2 m sürer ve durur. Ölçtüğünüz yolu ikinci komuta yazın.",
      "code": "python3 scripts/robot/bench.py kalibre odometri\npython3 scripts/robot/bench.py kalibre odometri --olculen 1.97\npython3 scripts/robot/bench.py kalibre donus"
+    },
+    {
+     "title": "IMU",
+     "text": "Dört sensörün düzeyini gösterir. Hepsi 3/3 olunca değerler karta kaydedilir, sonraki açılışta yüklenir.",
+     "code": "python3 scripts/robot/bench.py kalibre imu"
     },
     {
      "title": "Stereo kamera",
@@ -3274,7 +3284,7 @@
    "title": "İlk hareket testi",
    "short": "İlk hareket",
    "goal": "Güvenle süren ve her durumda duran rover",
-   "summary": "İlk dönüş tekerler havadayken yapılır. Durdurma yolları (düğme, tuş, bağlantı kopması) çalışmadan rover yere inmez.",
+   "summary": "İlk dönüş tekerler havadayken yapılır. Durdurma yolları (düğme, tuş, bağlantı kopması, telsiz) çalışmadan rover yere inmez.",
    "view": {
     "camera": [
      1.55,
@@ -3326,8 +3336,8 @@
     },
     {
      "id": "durdur",
-     "title": "Üç durdurma yolunu havada deneyin",
-     "text": "Tekerler dönerken sırayla düğmeye basın, tuşu bırakın, ağ kablosunu ya da Wi-Fi'ı kesin. Üçünde de tekerler durmalı."
+     "title": "Dört durdurma yolunu havada deneyin",
+     "text": "Tekerler dönerken sırayla düğmeye basın, tuşu bırakın, ağ kablosunu ya da Wi-Fi'ı kesin, yer telsizinden durdurun. Dördünde de tekerler durmalı."
     },
     {
      "id": "yer",
@@ -3360,8 +3370,8 @@
    "software": [
     {
      "title": "Tek motor",
-     "text": "`--bosta` olmadan komut çalışmaz: tekerin havada olduğunu onaylarsınız.",
-     "code": "python3 scripts/robot/bench.py motor sol_on 0.1 --sure 3 --bosta"
+     "text": "`--bosta` olmadan komut çalışmaz: tekerin havada olduğunu onaylarsınız. Yön ters çıkarsa ikinci komut motorun yönünü çevirir, sonuna `--enkoder` eklenince enkoderinkini.",
+     "code": "python3 scripts/robot/bench.py motor sol_on 0.1 --sure 3 --bosta\npython3 scripts/robot/bench.py yon sol_on ters"
     },
     {
      "title": "Donanım komutu izni",
@@ -3380,12 +3390,12 @@
     {
      "id": "birak",
      "do": "Sürüş tuşunu bırakın.",
-     "expect": "0,5 saniye içinde yavaşlayıp durur."
+     "expect": "Yarım saniye dolayında yavaşlayıp durur."
     },
     {
      "id": "kopma",
      "do": "Giderken Wi-Fi bağlantısını kesin.",
-     "expect": "Rover 0,5 saniye içinde durur. Komut kesilince kart motorları kendisi durdurur."
+     "expect": "Rover yaklaşık 1 saniyede durur: 0,5 saniye komut beklenir, sonra 1 m/s² ile yavaşlanır."
     },
     {
      "id": "akim",

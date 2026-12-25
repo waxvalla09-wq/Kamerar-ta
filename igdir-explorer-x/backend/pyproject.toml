@@ -8,14 +8,16 @@ version = "1.0.0"
 description = "İĞDIR-EXPLORER X otonom gezegen keşif platformu"
 requires-python = ">=3.11"
 # Çekirdek (MERAK-5, planlayıcı, kinematik) rover bilgisayarında da çalışır, bu yüzden bağımlılığı azdır.
-dependencies = ["numpy>=2.0", "scipy>=1.14"]
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
 server = [
   "fastapi>=0.115", "uvicorn[standard]>=0.32", "argon2-cffi>=23.1", "pydantic-settings>=2.6", "websockets>=13.1",
   "opencv-python-headless>=4.10", "httpx>=0.27", "beautifulsoup4>=4.12", "reportlab>=4.2", "psutil>=6.0",
 ]
-dev = ["pytest>=8.3"]
+# Kontrol kartlarıyla konuşan komutlar. Rover'da apt paketleri kullanılır (python3-serial, python3-yaml).
+robot = ["pyserial>=3.5", "pyyaml>=6.0"]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6", "httpx2", "igdir-explorer[robot]"]
 
 [tool.setuptools.packages.find]
 include = ["igdir*"]
