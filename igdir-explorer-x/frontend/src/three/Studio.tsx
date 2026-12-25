@@ -62,9 +62,10 @@ export const Studio = forwardRef<CameraControls, { children: ReactNode; camera?:
         shadows={quality !== "low" ? "percentage" : false}
         camera={{ position: camera, fov: 32, near: 0.02, far: 60 }}
         gl={{ antialias: !soft, powerPreference: "high-performance", preserveDrawingBuffer: true }}
-        onCreated={({ gl }) => {
+        onCreated={({ gl, scene, camera }) => {
           gl.toneMapping = THREE.NeutralToneMapping;
           gl.toneMappingExposure = 1.15;
+          if (import.meta.env.DEV) Object.assign(window, { __dunya: { gl, scene, camera } });
         }}
         {...canvas}
       >

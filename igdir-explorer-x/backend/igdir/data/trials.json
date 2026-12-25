@@ -1,0 +1,48 @@
+{
+ "note": "Geliştirme bilgisayarında yapılan denemelerin kayıtları. Gerçek kart, gerçek rover ve saha ölçümü yoktur.",
+ "groups": [
+  {
+   "id": "kart", "name": "Kart yazılımı", "where": "Bilgisayarda derlenen C++ çekirdeği, ESP-IDF 5.5 ve QEMU", "date": "2026-12-25",
+   "rows": [
+    ["Birim testleri", "16 testin 16'sı", "27.609 tekil denetim. Aralarında komut kesilince durma, acil durdurma, kilitlenen motor ve bozuk çerçeve var."],
+    ["Derleme, sol ve sağ kart", "uyarısız", "ESP-IDF 5.5. PlatformIO ile derleme denenmedi."],
+    ["Öykünücüde açılış", "başarılı", "QEMU. Analog girişler öykünülemediği için akım ölçümü denenmedi."]
+   ]
+  },
+  {
+   "id": "sanal", "name": "Sanal kart ile ROS 2 düğümleri", "where": "ROS 2 Jazzy, kart yazılımının bilgisayarda çalışan hâli", "date": "2026-12-25",
+   "rows": [
+    ["Acil durdurmada durma", "0,18 s", "Komuttan tekerlerin durmasına kadar."],
+    ["Teker odometrisi", "50 Hz", "Ölçülen 49,997 Hz."],
+    ["Operatör bağlantısı kesilince durma", "5,0 s", "Tasarımdaki süre aşımı da 5 saniyedir."]
+   ]
+  },
+  {
+   "id": "gazebo", "name": "Gazebo'da rover", "where": "Gazebo, ROS 2 Jazzy, SLAM ve Nav2 açık", "date": "2026-12-25",
+   "rows": [
+    ["Haritadaki kutuların yer hatası", "3 - 4 cm", "Harita 9,90 x 9,90 m, alanla aynı."],
+    ["Düz gidişte birleşik odometrinin hatası", "yaklaşık 1 cm", "Teker ve IMU birlikte."],
+    ["Hedefin kabul edilmesi", "0,17 s", "Platformdan verilen hedef, Nav2'nin kabulüne kadar."],
+    ["Hedefe varış hatası", "14 - 19 cm", "Kabul sınırı 25 cm."],
+    ["Yola sonradan konan kutuda durma", "0,1 - 0,2 s", "Çarpışma denetçisi, ham sensör verisiyle."],
+    ["Operatör devralınca durma", "0,26 s", "Otonom hedef 0,1 saniyede iptal oldu."],
+    ["Bağlantı kopunca hedefin iptali", "4,7 s", "Süre aşımı 5 saniyedir."],
+    ["Acil durdurmanın ekrana gelmesi", "0,1 s", "Kol kıpırdamadı: 0,0°."],
+    ["Aşılan basamak", "6 cm", "Pürüzsüz tekerle 8 ve 10 cm aşılamadı. 12 cm kanıtlanmamış bir tasarım hedefidir."]
+   ]
+  }
+ ],
+ "missions": [
+  {"name": "Otonom görev", "samples": "4 / 4", "time_s": 199.9, "distance_m": 22.95, "energy_wh": 1.82, "home_cm": null, "note": "Tutucuyla alındı."},
+  {"name": "Matkaplı görev", "samples": "4 / 4", "time_s": 230.2, "distance_m": 25.77, "energy_wh": 2.17, "home_cm": 28, "note": "Matkapla alınan numune kamerayla doğrulanamaz, kayıtta doğrulanmamış görünür."},
+  {"name": "Arada durdurulan görev", "samples": "2 / 2", "time_s": 124.2, "distance_m": 10.84, "energy_wh": 1.17, "home_cm": 24, "note": "Durduruldu, kaldığı yerden sürdü. İki numune de kamerayla doğrulandı."}
+ ],
+ "untested": [
+  "Gerçek ESP32-S3 kartı, motor, servo ve sensör. Kart yazılımı yalnız bilgisayarda ve öykünücüde çalıştı.",
+  "Rover'ın kendisi: parçalar satın alınmadı ve üretilmedi. Kütle, akım ve süre değerleri hesaptır.",
+  "Kurulum betiğinin gerçek Raspberry Pi üzerinde çalışması.",
+  "Gerçek zemin görüntüsünde kaya ve numune algılama. Ağ yalnız simülasyon kareleriyle eğitildi.",
+  "Parmakların taşı gerçekten kavraması. Gazebo'da tutma, fizik motoruyla değil geometriyle hesaplandı.",
+  "Mars benzeri Gazebo dünyasında Nav2 ve tam görev. Orada yalnız sürüş ve haritalama denendi."
+ ]
+}

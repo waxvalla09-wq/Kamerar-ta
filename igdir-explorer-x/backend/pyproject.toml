@@ -23,7 +23,7 @@ dev = ["pytest>=8.3", "pytest-xdist>=3.6", "httpx2", "igdir-explorer[robot]"]
 include = ["igdir*"]
 
 [tool.setuptools.package-data]
-igdir = ["data/**/*", "software/examples/*.py"]
+igdir = ["data/**/*", "docs/fonts/*", "software/examples/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -6,10 +6,12 @@ Her blok düz bir sözlüktür. Ekranda `frontend/src/doc/Blocks.tsx`, PDF dosya
 from __future__ import annotations
 
 import base64
+from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 Block = dict[str, Any]
 Points = Iterable[Sequence[float]]
+FIGURES = Path(__file__).resolve().parents[1] / "data" / "figures"
 
 
 def h(text: str, level: int = 2) -> Block:
@@ -47,6 +49,23 @@ def code(text: str, lang: str = "") -> Block:
 
 def image(data: bytes, alt: str, caption: str = "", kind: str = "jpeg", width: int = 0, height: int = 0) -> Block:
     return {"type": "image", "src": f"data:image/{kind};base64,{base64.b64encode(data).decode()}", "alt": alt, "caption": caption, "width": width, "height": height}
+
+
+def figure(name: str, alt: str, caption: str = "", title: str = "") -> Block | None:
+    """`data/figures` klasöründeki resim. Dosya yoksa None döner."""
+    from PIL import Image as Picture
+
+    path = FIGURES / name
+    if not path.exists():
+        return None
+    with Picture.open(path) as im:
+        w, hh = im.size
+    return {"type": "image", "src": f"/api/documents/figures/{name}", "alt": alt, "caption": caption, "title": title, "width": w, "height": hh}
+
+
+def page(wide: bool = False) -> Block:
+    """PDF'te yeni sayfa. `wide`: yatay sayfa. Ekranda çizilmez."""
+    return {"type": "page", "wide": wide}
 
 
 def _points(points: Points, digits: int) -> list[list[float]]:

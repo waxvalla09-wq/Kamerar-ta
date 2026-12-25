@@ -13,3 +13,8 @@ def tr(text: str) -> str:
 def num(value: float, digits: int = 0) -> str:
     """Sayıyı Türkçe ondalık virgülüyle, verilen basamakla yazar."""
     return f"{value:.{digits}f}".replace(".", ",")
+
+
+def number(value: float, digits: int = 0) -> str:
+    """Binlik ayırmalı sayı: 101.603,41"""
+    return f"{value:,.{digits}f}".replace(",", "\0").replace(".", ",").replace("\0", ".")
