@@ -194,7 +194,7 @@ function ComputerPlate() {
   const c = useTelemetry((s) => s.rover?.computer ?? null);
   return (
     <Plate title="Araç bilgisayarı">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-[1.45fr_1fr_1fr] gap-3">
         <Meter label="Sıcaklık" value={c?.temp} max={90} warn={75} crit={82} display={c?.temp != null ? `${fmt(c.temp)} °C` : undefined} />
         <Meter label="CPU" value={c?.cpu} warn={85} crit={95} display={c?.cpu != null ? `%${fmt(c.cpu)}` : undefined} />
         <Meter label="RAM" value={c?.ram} warn={85} crit={95} display={c?.ram != null ? `%${fmt(c.ram)}` : undefined} />

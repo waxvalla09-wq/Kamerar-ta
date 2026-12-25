@@ -63,7 +63,7 @@ export function RoverCallouts({ stage }: { stage: Stage }) {
       <Callout stage={stage} pick={(q) => q.body} at={[-0.12, G.body.width / 2, G.body.bottom + 0.06]} rise={-44} reach={64} title="Batarya">
         {b?.voltage != null ? `${fmt(b.voltage, 2)} V, ${fmt(b.current, 1)} A` : HOLD}
       </Callout>
-      <Callout stage={stage} pick={(q) => q.body} at={[G.arm_base.x + 0.04, G.arm_base.y, G.arm_base.z + 0.36]} rise={-10} reach={60} title="Robot kol">
+      <Callout stage={stage} pick={(q) => q.eyes.arm} rise={14} reach={70} title="Robot kol">
         {r.arm ? (r.arm.step ?? (r.arm.busy ? "Hareket ediyor" : "Hazır")) : HOLD}
       </Callout>
     </>
