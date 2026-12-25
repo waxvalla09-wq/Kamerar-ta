@@ -62,6 +62,10 @@ def arm_torques() -> dict[str, float]:
     return {k: v * G / KGCM for k, v in {"shoulder": shoulder, "elbow": elbow, "wrist": end * tip, "yaw": yaw}.items()}
 
 
+# Tek telin gövde içi (şasi) akım sınırı, A. Kaynak: Handbook of Electronic Tables and Formulas, powerstream.com/Wire_Size.htm
+AMPACITY = {10: 55, 12: 41, 14: 32, 16: 22, 18: 16, 20: 11, 22: 7, 24: 3.5, 26: 2.2}
+
+
 def _v(sel: dict[str, Any], item: str, key: str) -> Any:
     s = sel.get(item)
     return s["option"].get("props", {}).get(key) if s else None
@@ -116,6 +120,11 @@ def checks(sel: dict[str, dict[str, Any] | None]) -> list[dict[str, Any]]:
                 add("surucu_akim", "Sürücü akımı", "ok" if dc >= amps * 1.2 else "warn" if dc >= amps else "fail", "Sürücü, motor kilitlendiğinde de bu akımı sürekli taşımalıdır.", ["motor", "motor_surucu"], f"{tr(amps, 1)} A", f"{tr(dc, 0)} A sürekli")
             if logic is None:
                 add("surucu_lojik", "Sinyal seviyesi", "warn", "Sürücünün 3,3 V sinyalle tetiklendiği belgelenmemiş. ESP32 ile arasına seviye dönüştürücü konmalıdır.", ["motor_surucu", "seviye_cevirici"])
+            awg = _v(sel, "kablo_motor", "awg")
+            if awg is None:
+                add("motor_kablo", "Motor kablosu", "fail", "Listede sürücülerden motorlara giden kablo yok.", ["kablo_motor"])
+            elif awg in AMPACITY:
+                add("motor_kablo", "Motor kablosu", "ok" if AMPACITY[awg] >= (amps or 0) * 1.5 else "warn", "Kablo, kilitlenen motorun akımını ısınmadan taşımalıdır.", ["kablo_motor", "motor"], f"{tr(amps * 1.5, 1)} A" if amps else "belge yok", f"{tr(AMPACITY[awg], 0)} A ({awg} AWG)")
             lo, hi = _v(sel, "batarya", "vmin"), _v(sel, "batarya", "vmax")
             if lo and hi and vmin and vmax:
                 good = vmin <= lo and vmax >= hi
@@ -156,6 +165,10 @@ def checks(sel: dict[str, dict[str, Any] | None]) -> list[dict[str, Any]]:
         else:
             good = 1.25 * climb <= fuse <= 30
             add("sigorta", "Ana sigorta", "ok" if good else "warn", f"{steep}° eğimde hesaplanan akım {tr(climb, 0)} A. Sigorta bunun en az 1,25 katı olmalı, XT60 konektörün 30 A sınırını aşmamalıdır.", ["sigorta", "kablo_ana", "konnektor_guc"], f"{tr(1.25 * climb, 0)}-30 A", f"{tr(fuse, 0)} A")
+        shunt = _v(sel, "sont", "a")
+        if sel.get("akim_sensoru"):
+            good = bool(shunt) and shunt >= (fuse or 30)
+            add("sont", "Akım ölçüm aralığı", "ok" if good else "warn", "Şönt, ana sigortanın akımını taşımalıdır. Modülün üstündeki direnç yalnızca 0,8 A ölçer.", ["sont", "akim_sensoru"], f"{tr(fuse or 30, 0)} A", f"{tr(shunt, 0)} A" if shunt else "0,8 A")
         relay = _v(sel, "role", "a")
         if relay is None or not sel.get("acil_stop"):
             add("acil", "Acil durdurma", "fail", "Motor hattını donanım düzeyinde kesen düğme ve röle zorunludur.", ["role", "acil_stop"])
@@ -206,12 +219,19 @@ def checks(sel: dict[str, dict[str, Any] | None]) -> list[dict[str, Any]]:
         add("pin", "Kontrol kartı", "fail", "Sol ve sağ taraf için birer kontrol kartı gerekir.", ["mikrodenetleyici"], "2 adet", f"{qty('mikrodenetleyici')} adet")
     elif pins:
         add("pin", "Kontrol kartı pinleri", "ok" if pins >= 23 else "warn" if pins >= 18 else "fail", "Üç motorun sürücü, enkoder ve akım hatları ile sensörler." + ("" if pins >= 23 else " Akım ölçümü ve ultrasonik sensörler bu karta sığmaz." if pins >= 18 else " Üç motor bu karta bağlanamaz."), ["mikrodenetleyici"], "23 pin", f"{pins} pin")
-    lines = (12 if _v(sel, "motor", "encoder") else 0) + (qty("ultrasonik") if sel.get("ultrasonik") else 0)
+    # Her ultrasonik ECHO için bir, ön ve arka çiftin ortak TRIG hattı için birer kanal
+    lines = (12 if _v(sel, "motor", "encoder") else 0) + (qty("ultrasonik") + 2 if sel.get("ultrasonik") else 0)
     if sel.get("motor_surucu") and _v(sel, "motor_surucu", "logic33") is None:
         lines += 3 * 6
     have = qty("seviye_cevirici") * 4
     if lines:
         add("seviye", "Seviye dönüştürme", "ok" if have >= lines else "warn", "5 V'luk enkoder, ultrasonik ve sürücü hatları 3,3 V'luk ESP32'ye dönüştürücüyle bağlanır.", ["seviye_cevirici", "motor", "ultrasonik"], f"{lines} kanal", f"{have} kanal")
+
+    # ---- 12 V'luk anahtarlanan yükler
+    loads = [n for i, n in (("led_far", "farlar"), ("matkap_motoru", "delme motoru")) if sel.get(i)]
+    if loads:
+        have = qty("yuk_anahtari")
+        add("yuk", "Yük anahtarları", "ok" if have >= len(loads) else "warn", f"Kontrol kartının pini 12 V'luk yükü süremez. Anahtarlanan yükler: {', '.join(loads)}.", ["yuk_anahtari", "led_far", "matkap_motoru"], f"{len(loads)} adet", f"{have} adet")
 
     # ---- kol
     big, mid = _v(sel, "servo_buyuk", "stall_kgcm"), _v(sel, "servo_orta", "stall_kgcm")

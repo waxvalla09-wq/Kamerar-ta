@@ -15,6 +15,7 @@ export interface Profiles {
   criteria: { id: string; name: string }[];
   profiles: { id: string; name: string; weights: Record<string, number> }[];
   strategies: { id: string; name: string }[];
+  horizon_weight: number;
 }
 export const useProfiles = () => useQuery({ queryKey: ["merak5", "profiles"], queryFn: () => api.get<Profiles>("/api/merak5/profiles"), staleTime: Infinity });
 

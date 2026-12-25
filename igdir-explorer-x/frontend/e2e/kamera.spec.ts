@@ -75,6 +75,7 @@ test("tarayıcı kamerası simülasyondan ayrı etiketlenir, OpenCV aynı görü
 });
 
 test("video kaydı indirilir", async ({ page }) => {
+  await expect.poll(() => page.locator("canvas[role=img]").evaluate((c: HTMLCanvasElement) => c.width), { timeout: 30_000 }).toBeGreaterThan(400);
   await page.getByRole("button", { name: "Video kaydet" }).click();
   await expect(page.getByRole("status", { name: "Kayıt sürüyor" })).toBeVisible();
   await page.waitForTimeout(2500);

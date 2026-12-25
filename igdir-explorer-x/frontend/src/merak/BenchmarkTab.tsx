@@ -98,6 +98,7 @@ function Results({ last }: { last: NonNullable<Benchmark["last"]> }) {
   const best = strategies.find((s) => s.strategy === "merak5");
   const ahead = rivals.filter((r) => r.significant && r.gain! > 0);
   const behind = rivals.filter((r) => r.significant && r.gain! < 0);
+  const even = rivals.filter((r) => !r.significant);
   const p = last.params;
   return (
     <>
@@ -116,6 +117,7 @@ function Results({ last }: { last: NonNullable<Benchmark["last"]> }) {
             </>
           )}
           {best && !ahead.length && "Bu koşularda MERAK-5'in üstünlüğü istatistiksel olarak ayırt edilemedi. Daha çok araziyle yeniden deneyin."}
+          {ahead.length > 0 && even.length > 0 && ` ${even.map((r) => r.name).join(" ve ")} stratejisiyle arasındaki fark istatistiksel olarak ayırt edilemedi.`}
           {behind.length > 0 && ` ${behind.map((r) => r.name).join(", ")} bu koşularda daha iyi sonuç verdi.`}
         </p>
         <Dots strategies={strategies} runs={runs} />

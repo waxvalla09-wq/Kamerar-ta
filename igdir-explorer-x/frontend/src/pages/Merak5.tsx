@@ -80,7 +80,8 @@ function DecisionTab() {
 
   // Hiç karar yoksa sayfa boş kalmasın: rover'ın bulunduğu yerden deneme değerlendirmesi yapılır
   const first = profiles.data?.profiles[0];
-  const start = useMemo<Trial | null>(() => (first ? { profile: first.id, weights: { ...(first.weights as Record<CriterionId, number>) }, horizon_weight: 0.22, energy_wh: 8, time_s: 1200, risk_max: 0.25, reserve: 0.15 } : null), [first]);
+  const hw = profiles.data?.horizon_weight ?? 0.5;
+  const start = useMemo<Trial | null>(() => (first ? { profile: first.id, weights: { ...(first.weights as Record<CriterionId, number>) }, horizon_weight: hw, energy_wh: 8, time_s: 1200, risk_max: 0.25, reserve: 0.15 } : null), [first, hw]);
   const asked = trial ?? (none && !live ? start : null);
   const deferred = useDeferredValue(asked);
   const test = useQuery({

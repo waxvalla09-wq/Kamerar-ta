@@ -13,7 +13,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from ...core import benchmark
-from ...core.merak5 import CRITERIA, CRITERION_NAMES, PROFILES, Context, Memory, Merak5, Target
+from ...core.merak5 import CRITERIA, CRITERION_NAMES, HORIZON_WEIGHT, PROFILES, Context, Memory, Merak5, Target
 from ...core.simulation import STRATEGIES, MissionConfig
 from ...core.world import WorldParams
 from ..deps import Db, Rt, fail, require_session
@@ -31,7 +31,7 @@ class MissionBody(BaseModel):
     time_limit_s: float = Field(1200, ge=60, le=14400)
     reserve: float = Field(0.15, ge=0, le=1)
     risk_max: float = Field(0.25, ge=0.01, le=1)
-    horizon_weight: float = Field(0.22, ge=0, le=0.8)
+    horizon_weight: float = Field(HORIZON_WEIGHT, ge=0, le=0.8)
     targets: list[str] | None = Field(None, max_length=12)
 
 
@@ -42,7 +42,7 @@ class EvaluateBody(BaseModel):
     time_s: float = Field(1200, ge=10, le=14400)
     reserve: float = Field(0.15, ge=0, le=1)
     risk_max: float = Field(0.25, ge=0.01, le=1)
-    horizon_weight: float = Field(0.22, ge=0, le=0.8)
+    horizon_weight: float = Field(HORIZON_WEIGHT, ge=0, le=0.8)
 
 
 class BenchmarkBody(BaseModel):
@@ -59,6 +59,7 @@ def profiles() -> dict:
         "criteria": [{"id": c, "name": CRITERION_NAMES[c]} for c in CRITERIA],
         "profiles": [{"id": k, **v} for k, v in PROFILES.items()],
         "strategies": [{"id": k, "name": v} for k, v in STRATEGIES.items()],
+        "horizon_weight": HORIZON_WEIGHT,
     }
 
 

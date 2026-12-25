@@ -136,4 +136,30 @@ export const DRAWINGS: Record<string, (d: Draft) => unknown> = {
   makaron: (d) => (["red", "blue", "yellow", "black", "pcb"] as Tone[]).forEach((t, i) => d.tube("x", i * 5, i * 15, 0, 6 - i * 0.6, 54, t, 4.6 - i * 0.5)),
   wifi_anten: (d) => d.box(0, 0, 0, 58, 26, 11, "black").box(58, 6.5, 2.5, 17, 13, 5, "white").tube("y", 10, 26, 6, 5, 7, "dark").box(6, 28, 8, 8, 4, 92, "black").tube("z", 40, 13, 11, 2, 0.4, "cyan"),
   telemetri: (d) => d.board(36, 21, "blue", 0).box(4, 3, 1.6, 22, 15, 3, "white").pins(2, 0.2, 7).tube("x", 36, 10.5, 4, 3, 8, "gold").tube("x", 44, 10.5, 4, 4, 6, "black").tube("z", 52, 10.5, 0, 4, 60, "black"),
+  vida_m3: (d) => {
+    screw(d, 0, 0, 1.5, 12), screw(d, 10, -6, 1.5, 16), screw(d, 20, -11, 1.5, 8);
+    d.tube("z", 4, 11, 0, 3.1, 2.4, "white", 1.5, 6).tube("z", 14, 6, 0, 3.6, 0.6, "white", 1.7).tube("z", 24, 1, 0, 3.1, 2.4, "white", 1.5, 6);
+  },
+  vida_m5: (d) => {
+    screw(d, 0, 0, 2.5, 8), screw(d, 15, -9, 2.5, 12), screw(d, 30, -18, 2.5, 8);
+    d.box(4, 12, 0, 16, 10, 3, "steel").tube("z", 12, 17, 3, 2.6, 0.2, "black").tube("z", 34, 4, 0, 5, 1, "white", 2.7);
+  },
+  vida_m6: (d) => {
+    screw(d, 0, 0, 3, 20), screw(d, 19, -11, 3, 20);
+    d.tube("z", 6, 21, 0, 5.8, 5, "white", 3, 6).tube("z", 24, 11, 0, 5.8, 5, "white", 3, 6).tube("z", 40, 0, 0, 6.2, 1.2, "white", 3.2);
+  },
+  aralayici: (d) => d.each(4, (i) => d.tube("z", i * 11, -i * 5, 0, 1.4, 6, "gold").tube("z", i * 11, -i * 5, 6, 3, 8 + i * 5, "gold", 1.4, 6)),
+  sabitleyici: (d) => d.tube("z", 0, 0, 0, 11, 44, "red").tube("z", 0, 0, 44, 8, 4, "red").tube("z", 0, 0, 48, 6.5, 6, "dark").tube("z", 0, 0, 54, 3.4, 16, "white").tube("z", 0, 0, 70, 1.4, 6, "white").poly([[11.1, -4, 12], [11.1, 4, 12], [11.1, 4, 34], [11.1, -4, 34]], "#d5e2ec"),
+  kablo_motor: (d) => coil(coil(d, 0, 0, 32, "#c0463d", 7, 2.7, 2.4), 50, -50, 32, "#141c25", 7, 2.7, 2.4),
+  kablo_sinyal: (d) => (["#e0b056", "#3a63ab", "#dfe9f0"] as const).forEach((color, i) => coil(d, i * 34, -i * 34, 22, color, 9, 1.9, 1.7)),
+  usb_kablo: (d) => d.box(0, 0, 0, 20, 12, 4.5, "white").box(-14, -1, -1.2, 14, 14, 7, "black").wire([[-14, 6, 2], [-34, 10, 0], [-40, 34, -4], [-14, 50, -4], [10, 44, 0]], "#1a2531", 3.6).box(10, 39, -1, 14, 11, 6, "black").box(24, 41, 0.6, 7, 8.3, 2.6, "steel"),
+  plaket: (d) => d.board(90, 70, "pcb", 2.6).each(18 * 13, (i) => d.poly(Array.from({ length: 8 }, (_, k): [number, number, number] => [7 + (i % 18) * 4.5 + Math.cos((k / 8) * Math.PI * 2) * 0.9, 7 + Math.floor(i / 18) * 4.7 + Math.sin((k / 8) * Math.PI * 2) * 0.9, 1.6]), "#060b11", "rgb(224 176 86 / 0.75)", 0.6)),
+  pabuc: (d) => d.each(3, (i) => d.box(4, i * 15 - 2.4, 0.6, 9, 4.8, 1, "white").tube("z", 0, i * 15, 0.6, 5, 1, "white", 2.7).tube("x", 12, i * 15, 1.2, 2.6, 11, i === 1 ? "red" : "blue", 1.6)),
+  kablo_bagi: (d) => d.each(6, (i) => d.box(0, i * 7, 0, 100, 2.5, 1.1, "black").box(-5, i * 7 - 0.9, 0, 5, 4.3, 4, "black").box(-3.8, i * 7 + 0.2, 4, 2.6, 2, 0.1, "dark")),
+  sont: (d) => d.box(0, 0, 0, 120, 22, 12, "black").box(6, 3, 12, 28, 16, 7, "gold").box(86, 3, 12, 28, 16, 7, "gold").each(5, (i) => d.box(34, 4 + i * 3.1, 14, 52, 1.4, 3, "copper")).each(2, (i) => d.tube("z", 14 + i * 92, 11, 19, 5, 4, "steel", 0, 6).tube("z", 28 + i * 64, 11, 19, 2.2, 3, "white")),
+  diyot: (d) => d.each(3, (i) => d.wire([[-26, i * 13, 3], [0, i * 13, 3]], "#b9c8d4", 1.6).tube("x", 0, i * 13, 3, 2.7, 9, "black").tube("x", 7, i * 13, 3, 2.78, 1.2, "white").wire([[9, i * 13, 3], [35, i * 13, 3]], "#b9c8d4", 1.6)),
+  yuk_anahtari: (d) => d.board(34, 17, "blue", 0).box(0, 1, 1.6, 9, 15, 10, "blue").box(25, 1, 1.6, 9, 15, 10, "blue").each(2, (i) => d.box(11.5, 1 + i * 8, 1.6, 6.5, 6.5, 2.3, "black").tube("z", 4.5, 4.7 + i * 7.6, 11.6, 1.8, 0.2, "steel").tube("z", 29.5, 4.7 + i * 7.6, 11.6, 1.8, 0.2, "steel")).box(19.5, 3, 1.6, 2.6, 4, 1, "white").pins(19, 11, 2),
+  klemens: (d) => d.box(0, 0, 0, 132, 20, 7, "white").each(12, (i) => d.box(0.8 + i * 11, 1, 7, 9.4, 18, 8, "white").tube("z", 5.5 + i * 11, 5.5, 15, 2.6, 0.2, "steel").tube("z", 5.5 + i * 11, 14.5, 15, 2.6, 0.2, "steel").tube("y", 5.5 + i * 11, 19, 10.6, 2.7, 0.1, "black")),
+  lipo_canta: (d) => d.box(0, 0, 0, 230, 34, 180, "white").box(0, 34, 128, 230, 5, 52, "steel").box(18, 39, 136, 194, 0.4, 6, "dark").box(78, 34.2, 48, 74, 0.6, 34, "red").wire([[70, 18, 180], [76, 18, 214], [154, 18, 214], [160, 18, 180]], "#1a2531", 7),
+  anten_433: (d) => d.tube("x", 0, 0, 0, 3.4, 9, "gold", 1.6).tube("x", 9, 0, 0, 4.2, 5, "gold", 0, 6).box(14, -4.5, -4.5, 9, 9, 9, "black").tube("z", 18.5, 0, 4.5, 4.6, 40, "black"),
 };

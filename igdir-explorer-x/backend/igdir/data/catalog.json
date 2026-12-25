@@ -54,6 +54,10 @@
   "vatan": {
    "name": "Vatan Bilgisayar",
    "home": "https://www.vatanbilgisayar.com"
+  },
+  "koctas": {
+   "name": "Koçtaş",
+   "home": "https://www.koctas.com.tr"
   }
  },
  "categories": [
@@ -241,13 +245,17 @@
      "option": "b6ac-80",
      "qty": 1
     },
+    "lipo_canta": {
+     "option": "canta-23x30",
+     "qty": 1
+    },
     "pil_alarmi": {
      "option": "lipo-alarm",
      "qty": 1
     },
     "sigorta": {
      "option": "sigorta-30",
-     "qty": 1
+     "qty": 3
     },
     "sigorta_seti": {
      "option": "sigorta-set-120",
@@ -257,9 +265,17 @@
      "option": "sigorta-kutusu-aksa",
      "qty": 1
     },
+    "sont": {
+     "option": "fl2-50",
+     "qty": 1
+    },
     "role": {
      "option": "jd2912",
      "qty": 1
+    },
+    "diyot": {
+     "option": "1n5822",
+     "qty": 2
     },
     "acil_stop": {
      "option": "22m-q1",
@@ -271,6 +287,14 @@
     },
     "dcdc_6v": {
      "option": "xl4016",
+     "qty": 2
+    },
+    "yuk_anahtari": {
+     "option": "mosfet-15a",
+     "qty": 1
+    },
+    "klemens": {
+     "option": "tekis-2",
      "qty": 2
     },
     "usb_hub": null,
@@ -303,7 +327,27 @@
      "qty": 1
     },
     "vida_seti": {
+     "option": "m4-515",
+     "qty": 1
+    },
+    "vida_m3": {
      "option": "m3-900",
+     "qty": 1
+    },
+    "vida_m5": {
+     "option": "m5-411",
+     "qty": 1
+    },
+    "vida_m6": {
+     "option": "m6x20-25",
+     "qty": 1
+    },
+    "aralayici": {
+     "option": "m3-120",
+     "qty": 1
+    },
+    "sabitleyici": {
+     "option": "tl-43",
      "qty": 1
     },
     "kablo_ana": {
@@ -314,6 +358,22 @@
      "option": "14awg-set",
      "qty": 3
     },
+    "kablo_motor": {
+     "option": "18awg-set",
+     "qty": 5
+    },
+    "kablo_sinyal": {
+     "option": "mc-022-10",
+     "qty": 5
+    },
+    "usb_kablo": {
+     "option": "ugreen-60119",
+     "qty": 2
+    },
+    "plaket": {
+     "option": "plaket-7x9",
+     "qty": 4
+    },
     "konnektor_guc": {
      "option": "xt60-kablolu",
      "qty": 1
@@ -322,15 +382,24 @@
      "option": "jst-robolink",
      "qty": 1
     },
+    "pabuc": {
+     "option": "gyu502",
+     "qty": 1
+    },
     "makaron": {
      "option": "makaron-530",
      "qty": 1
+    },
+    "kablo_bagi": {
+     "option": "bag-25x100",
+     "qty": 2
     },
     "wifi_anten": {
      "option": "archer-t2u-plus",
      "qty": 1
     },
-    "telemetri": null
+    "telemetri": null,
+    "anten_433": null
    }
   },
   "orta": {
@@ -355,7 +424,7 @@
     },
     "seviye_cevirici": {
      "option": "pololu-4ch",
-     "qty": 4
+     "qty": 5
     },
     "guc_adaptoru": {
      "option": "rpi-27w",
@@ -478,13 +547,17 @@
      "option": "b6ac-80",
      "qty": 1
     },
+    "lipo_canta": {
+     "option": "canta-23x30",
+     "qty": 1
+    },
     "pil_alarmi": {
      "option": "lipo-alarm",
      "qty": 1
     },
     "sigorta": {
      "option": "sigorta-30",
-     "qty": 1
+     "qty": 3
     },
     "sigorta_seti": {
      "option": "sigorta-set-120",
@@ -494,9 +567,17 @@
      "option": "sigorta-kutusu-6",
      "qty": 1
     },
+    "sont": {
+     "option": "fl2-50",
+     "qty": 1
+    },
     "role": {
      "option": "jd2912",
      "qty": 1
+    },
+    "diyot": {
+     "option": "1n5822",
+     "qty": 2
     },
     "acil_stop": {
      "option": "22m-q1",
@@ -510,8 +591,16 @@
      "option": "xl4016",
      "qty": 2
     },
+    "yuk_anahtari": {
+     "option": "mosfet-15a",
+     "qty": 2
+    },
+    "klemens": {
+     "option": "tekis-2",
+     "qty": 2
+    },
     "usb_hub": {
-     "option": "uh700",
+     "option": "ugreen-50985",
      "qty": 1
     },
     "profil_2020": {
@@ -546,12 +635,48 @@
      "option": "m4-335",
      "qty": 1
     },
+    "vida_m3": {
+     "option": "m3-900",
+     "qty": 1
+    },
+    "vida_m5": {
+     "option": "m5-411",
+     "qty": 1
+    },
+    "vida_m6": {
+     "option": "m6x20-25",
+     "qty": 1
+    },
+    "aralayici": {
+     "option": "m3-120",
+     "qty": 1
+    },
+    "sabitleyici": {
+     "option": "loctite-243",
+     "qty": 1
+    },
     "kablo_ana": {
      "option": "12awg-set",
      "qty": 2
     },
     "kablo_silikon": {
      "option": "14awg-set",
+     "qty": 4
+    },
+    "kablo_motor": {
+     "option": "18awg-set",
+     "qty": 5
+    },
+    "kablo_sinyal": {
+     "option": "mc-022-10",
+     "qty": 6
+    },
+    "usb_kablo": {
+     "option": "ugreen-60119",
+     "qty": 2
+    },
+    "plaket": {
+     "option": "plaket-7x9",
      "qty": 4
     },
     "konnektor_guc": {
@@ -562,9 +687,17 @@
      "option": "jst-robolink",
      "qty": 2
     },
+    "pabuc": {
+     "option": "gyu502",
+     "qty": 1
+    },
     "makaron": {
      "option": "makaron-530",
      "qty": 1
+    },
+    "kablo_bagi": {
+     "option": "bag-25x100",
+     "qty": 2
     },
     "wifi_anten": {
      "option": "archer-t3u-plus",
@@ -572,6 +705,10 @@
     },
     "telemetri": {
      "option": "e32-433",
+     "qty": 2
+    },
+    "anten_433": {
+     "option": "sma-50-90",
      "qty": 2
     }
    }
@@ -595,7 +732,7 @@
     },
     "seviye_cevirici": {
      "option": "pololu-4ch",
-     "qty": 4
+     "qty": 5
     },
     "guc_adaptoru": null,
     "kamera_on": {
@@ -715,13 +852,17 @@
      "option": "imax-b6ac-80",
      "qty": 1
     },
+    "lipo_canta": {
+     "option": "canta-23x30",
+     "qty": 1
+    },
     "pil_alarmi": {
      "option": "lipo-alarm",
      "qty": 2
     },
     "sigorta": {
      "option": "sigorta-30",
-     "qty": 1
+     "qty": 3
     },
     "sigorta_seti": {
      "option": "sigorta-set-120",
@@ -731,9 +872,17 @@
      "option": "sigorta-kutusu-6",
      "qty": 1
     },
+    "sont": {
+     "option": "fl2-50",
+     "qty": 1
+    },
     "role": {
      "option": "jd2912",
      "qty": 1
+    },
+    "diyot": {
+     "option": "1n5822",
+     "qty": 2
     },
     "acil_stop": {
      "option": "xb4bs8442",
@@ -747,8 +896,16 @@
      "option": "xl4016",
      "qty": 2
     },
+    "yuk_anahtari": {
+     "option": "mosfet-15a",
+     "qty": 2
+    },
+    "klemens": {
+     "option": "tekis-2",
+     "qty": 2
+    },
     "usb_hub": {
-     "option": "uh700",
+     "option": "ugreen-50985",
      "qty": 1
     },
     "profil_2020": {
@@ -783,12 +940,48 @@
      "option": "m4-335",
      "qty": 1
     },
+    "vida_m3": {
+     "option": "m3-900",
+     "qty": 1
+    },
+    "vida_m5": {
+     "option": "m5-411",
+     "qty": 1
+    },
+    "vida_m6": {
+     "option": "m6x20-25",
+     "qty": 1
+    },
+    "aralayici": {
+     "option": "m3-120",
+     "qty": 1
+    },
+    "sabitleyici": {
+     "option": "loctite-243",
+     "qty": 1
+    },
     "kablo_ana": {
      "option": "12awg-set",
      "qty": 2
     },
     "kablo_silikon": {
      "option": "14awg-set",
+     "qty": 4
+    },
+    "kablo_motor": {
+     "option": "18awg-set",
+     "qty": 5
+    },
+    "kablo_sinyal": {
+     "option": "mc-022-10",
+     "qty": 6
+    },
+    "usb_kablo": {
+     "option": "ugreen-60119",
+     "qty": 2
+    },
+    "plaket": {
+     "option": "plaket-7x9",
      "qty": 4
     },
     "konnektor_guc": {
@@ -799,9 +992,17 @@
      "option": "jst-robolink",
      "qty": 2
     },
+    "pabuc": {
+     "option": "gyu502",
+     "qty": 1
+    },
     "makaron": {
      "option": "makaron-530",
      "qty": 1
+    },
+    "kablo_bagi": {
+     "option": "bag-25x100",
+     "qty": 2
     },
     "wifi_anten": {
      "option": "archer-t3u-plus",
@@ -809,6 +1010,10 @@
     },
     "telemetri": {
      "option": "e32-433",
+     "qty": 2
+    },
+    "anten_433": {
+     "option": "sma-50-90",
      "qty": 2
     }
    }
@@ -3040,15 +3245,15 @@
        "0x40-0x4F"
       ],
       [
-       "Gerekli şönt",
-       "2 mΩ (40 A aralık)"
+       "Şönt",
+       "Harici 50 A / 75 mV (1,5 mΩ) ile 54 A'e kadar"
       ]
      ],
      "source": {
       "label": "TI veri sayfası",
       "url": "https://www.ti.com/lit/gpn/INA226"
      },
-     "caution": "Üstünde R100 (0,1 Ω) şönt bulunan modül en çok 0,8 A ölçer. Ana hatta kullanmak için şönt 2 mΩ ile değiştirilmeli ya da harici şönt bağlanmalı.",
+     "caution": "Modülün üstündeki R100 (0,1 Ω) şönt en çok 0,8 A ölçer. Sökülmeli, IN+ ve IN- uçları harici şöntün ölçüm vidalarına bağlanmalıdır.",
      "offers": [
       {
        "seller": "direnc",
@@ -5481,6 +5686,96 @@
    ]
   },
   {
+   "id": "lipo_canta",
+   "category": "F",
+   "name": "LiPo koruma çantası",
+   "where": "Şarj ve saklama sırasında bataryanın çevresinde.",
+   "why": "Lityum batarya yangınında alevi sınırlar. Şarj her zaman bu çantada ve gözetim altında yapılır.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "batarya"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "canta-23x30",
+     "name": "Yanmaz LiPo çantası, 23 x 30 cm",
+     "brand": "Marka belirtilmemiş",
+     "model": "23 x 30 cm",
+     "specs": [
+      [
+       "Ölçü",
+       "23 x 30 cm"
+      ],
+      [
+       "Astar",
+       "Dokuma cam elyafı"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/lipo-battery-fireproof-protection-bag-23x30cm",
+       "price": 477.36,
+       "stock": "bilinmiyor",
+       "id": "canta-23x30@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "canta-18x23",
+     "name": "LiPo saklama çantası, 18 x 23 cm",
+     "brand": "Marka belirtilmemiş",
+     "model": "18 x 23 cm",
+     "specs": [
+      [
+       "Ölçü",
+       "18 x 23 cm"
+      ],
+      [
+       "Kumaş",
+       "Alev geciktirici"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/lipo-safe-bag-18x23cm",
+       "price": 420.29,
+       "stock": "bilinmiyor",
+       "id": "canta-18x23@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "canta-17x20",
+     "name": "LiPo saklama çantası, 17 x 20 cm",
+     "brand": "Marka belirtilmemiş",
+     "model": "17 x 20 cm",
+     "specs": [
+      [
+       "Ölçü",
+       "17 x 20 cm"
+      ],
+      [
+       "Kumaş",
+       "Alev geciktirici"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/lipo-safe-bag-17x20cm",
+       "price": 380.65,
+       "stock": "bilinmiyor",
+       "id": "canta-17x20@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "pil_alarmi",
    "category": "F",
    "name": "Pil gerilim göstergesi ve alarmı",
@@ -5539,9 +5834,9 @@
   {
    "id": "sigorta",
    "category": "F",
-   "name": "Ana sigorta ve yuvası",
-   "where": "Bataryanın artı ucundan en çok 10 cm sonra.",
-   "why": "Kısa devrede kabloyu ve bataryayı korur. Bataryadan çıkan ilk eleman olmalıdır.",
+   "name": "Kablolu sigorta yuvası",
+   "where": "Biri bataryanın artı ucundan en çok 10 cm sonra (30 A). İkisi bilgisayar ve sensör hatlarında (5 A).",
+   "why": "Kısa devrede kabloyu ve bataryayı korur. Bilgisayar ve sensör hatları rölenin önünden ayrıldığı için kendi sigortalarını taşır.",
    "unit": "adet",
    "step": "guc",
    "parts": [
@@ -5557,7 +5852,7 @@
      "specs": [
       [
        "Sigorta",
-       "30 A bıçak"
+       "Bıçak tip, 30 A'e kadar"
       ],
       [
        "Kablo",
@@ -5892,6 +6187,108 @@
    ]
   },
   {
+   "id": "sont",
+   "category": "F",
+   "name": "Akım ölçüm şöntü, 50 A 75 mV",
+   "where": "Ana sigortadan sonra, dağıtımdan önce.",
+   "why": "Ana hattın akımını küçük bir gerilime çevirir. INA226 bu gerilimi okuyarak batarya akımını ölçer.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "fl2-50",
+     "name": "FL-2 şönt direnç, 50 A 75 mV",
+     "brand": "Marka belirtilmemiş",
+     "model": "FL-2",
+     "specs": [
+      [
+       "Akım",
+       "50 A"
+      ],
+      [
+       "Gerilim",
+       "75 mV (1,5 mΩ)"
+      ]
+     ],
+     "props": {
+      "a": 50,
+      "mohm": 1.5
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/fl-2-50a-75mv-shunt-resistor",
+       "price": 208.42,
+       "stock": "var",
+       "id": "fl2-50@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "jintexing-50",
+     "name": "JINTEXING şönt direnç, 50 A 75 mV",
+     "brand": "JINTEXING",
+     "model": "50 A 75 mV",
+     "specs": [
+      [
+       "Akım",
+       "50 A"
+      ],
+      [
+       "Gerilim",
+       "75 mV (1,5 mΩ)"
+      ]
+     ],
+     "props": {
+      "a": 50,
+      "mohm": 1.5
+     },
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Ammeter-Resistor-Current-Precision-Digital/dp/B0B4NX15KB",
+       "price": 232.24,
+       "stock": "bilinmiyor",
+       "id": "jintexing-50@amazon"
+      }
+     ]
+    },
+    {
+     "id": "ftvogue-50",
+     "name": "FTVOGUE FL-2 şönt direnç, 50 A 75 mV",
+     "brand": "FTVOGUE",
+     "model": "FL-2",
+     "specs": [
+      [
+       "Akım",
+       "50 A"
+      ],
+      [
+       "Gerilim",
+       "75 mV (1,5 mΩ)"
+      ]
+     ],
+     "props": {
+      "a": 50,
+      "mohm": 1.5
+     },
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Direnci-Cihaz%C4%B1-Analog-Dijital-Ampermetre/dp/B07Y4XJK1J",
+       "price": 505.29,
+       "stock": "bilinmiyor",
+       "id": "ftvogue-50@amazon"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "role",
    "category": "F",
    "name": "Acil durdurma rölesi",
@@ -6039,6 +6436,94 @@
        "price": 87.71,
        "stock": "bilinmiyor",
        "id": "slb@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diyot",
+   "category": "F",
+   "name": "Ters akım diyotu",
+   "where": "Röle bobininin ve delme motorunun uçlarına ters yönde.",
+   "why": "Bobin ve motor kesildiğinde oluşan gerilim darbesini söndürür. Acil durdurma kontağını ve MOSFET'i korur.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim",
+    "matkap"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "1n5822",
+     "name": "1N5822 Schottky diyot, 3 A 40 V",
+     "brand": "MIC / Hottech",
+     "model": "1N5822",
+     "specs": [
+      [
+       "Akım",
+       "3 A"
+      ],
+      [
+       "Ters gerilim",
+       "40 V"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/1n5822-ht-30-amp-schottky-barrier-rectifiers-hottech",
+       "price": 4.59,
+       "stock": "bilinmiyor",
+       "id": "1n5822@direnc"
+      },
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/1N5822-Diyot,PR-808.html",
+       "price": 4.82,
+       "stock": "var",
+       "id": "1n5822@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "1n4007",
+     "name": "1N4007 diyot, 1 A 1000 V",
+     "brand": "MIC",
+     "model": "1N4007",
+     "specs": [
+      [
+       "Akım",
+       "1 A"
+      ],
+      [
+       "Ters gerilim",
+       "1000 V"
+      ]
+     ],
+     "note": "Röle bobini için yeterlidir. PWM ile sürülen motorda 1N5822 kullanın.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/1n4007-diyot-mic",
+       "price": 0.64,
+       "stock": "bilinmiyor",
+       "id": "1n4007@direnc"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/1n4007-1000v-1a-aksiyel-tipli-diyot",
+       "price": 3,
+       "stock": "bilinmiyor",
+       "id": "1n4007@robolink"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/diode-1n4007-en",
+       "price": 6.88,
+       "stock": "bilinmiyor",
+       "id": "1n4007@samm"
       }
      ]
     }
@@ -6418,6 +6903,226 @@
    ]
   },
   {
+   "id": "yuk_anahtari",
+   "category": "F",
+   "name": "MOSFET anahtar modülü",
+   "where": "Gövde içi, sigorta kutusunun yanı. Biri farlar, biri delme motoru için.",
+   "why": "3,3 V'luk kontrol sinyaliyle 12 V'luk yükü açıp kapatır. Mikrodenetleyici pini bu akımı doğrudan veremez.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "guc_dagitim",
+    "aydinlatma",
+    "matkap"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "mosfet-15a",
+     "name": "15 A 400 W PWM MOSFET modülü",
+     "brand": "Marka belirtilmemiş",
+     "model": "AOD4184A çift MOSFET",
+     "specs": [
+      [
+       "Yük",
+       "5-36 V DC, 15 A sürekli"
+      ],
+      [
+       "Tetik",
+       "3,3-20 V, 0-20 kHz"
+      ],
+      [
+       "Koruma",
+       "Ters diyot yok"
+      ]
+     ],
+     "props": {
+      "a": 15,
+      "logic33": true
+     },
+     "source": {
+      "label": "Modül teknik sayfası",
+      "url": "https://protosupplies.com/product/high-power-dual-mosfet-switch-module/"
+     },
+     "caution": "Endüktif yükte dışarıdan ters diyot bağlanmalıdır.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/15a-400w-pwm-kontrollu-mosfet-anahtarlama-modulu",
+       "price": 25.5,
+       "stock": "bilinmiyor",
+       "id": "mosfet-15a@robolink"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/15a-400w-pwm-kontrollu-mosfet-anahtarlama-karti",
+       "price": 93.14,
+       "stock": "bilinmiyor",
+       "id": "mosfet-15a@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "aod4184-opto",
+     "name": "AOD4184 optokuplörlü MOSFET modülü",
+     "brand": "Marka belirtilmemiş",
+     "model": "AOD4184",
+     "specs": [
+      [
+       "Yalıtım",
+       "Optokuplör"
+      ],
+      [
+       "Tetik",
+       "Kart sayfasından doğrulanmalı"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/aod4184-mosfet-modulu-en",
+       "price": 42.85,
+       "stock": "bilinmiyor",
+       "id": "aod4184-opto@direnc"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/aod4184-optoisolation-power-mosfet-module",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "aod4184-opto@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "d4184",
+     "name": "D4184 MOSFET kontrol modülü",
+     "brand": "Marka belirtilmemiş",
+     "model": "D4184",
+     "specs": [
+      [
+       "Yük",
+       "6-36 V, 10 A"
+      ],
+      [
+       "Tetik",
+       "2,5-20 V"
+      ]
+     ],
+     "props": {
+      "a": 10,
+      "logic33": true
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/d4184-mosfet-control-module",
+       "price": 48.36,
+       "stock": "bilinmiyor",
+       "id": "d4184@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klemens",
+   "category": "F",
+   "name": "Sıra klemens, 12'li",
+   "where": "Gövde içi: 6 V servo ve 5 V sensör dağıtımı.",
+   "why": "Dönüştürücü çıkışlarını servolara ve sensörlere dağıtır. Büyük servoların akımı servo kartının ince yollarından geçmez.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "tekis-2",
+     "name": "Tek-İş sıra klemens No:2, 12'li",
+     "brand": "Tek-İş",
+     "model": "No:2",
+     "specs": [
+      [
+       "Kutup",
+       "12"
+      ],
+      [
+       "Malzeme",
+       "Isıya dayanıklı"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "koctas",
+       "url": "https://www.koctas.com.tr/tek-is-sira-klemens-isiya-dayanikli-no2/p/1000005684",
+       "price": 39.51,
+       "stock": "bilinmiyor",
+       "id": "tekis-2@koctas"
+      }
+     ]
+    },
+    {
+     "id": "tekis-1",
+     "name": "Tek-İş sıra klemens No:1, 12 x 0,5-4 mm²",
+     "brand": "Tek-İş",
+     "model": "No:1",
+     "specs": [
+      [
+       "Kutup",
+       "12"
+      ],
+      [
+       "Kesit",
+       "0,5-4 mm²"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/tek-is/sira-klemens-no-1-12-x-0-5-4-mm-p-312595173",
+       "price": 88.9,
+       "stock": "bilinmiyor",
+       "id": "tekis-1@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "badem-2",
+     "name": "Badem10 yanmaz sıra klemens No:2, 12'li",
+     "brand": "Badem10",
+     "model": "No:2",
+     "specs": [
+      [
+       "Kutup",
+       "12"
+      ],
+      [
+       "Malzeme",
+       "Yanmaz"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/12-li-no-2-yanmaz-vidali-pano-sira-klemens-elektrik-baglanti-klemensi-aparati-vidali-terminal-blok-pm-HBC000091SGAZ",
+       "price": 169.99,
+       "stock": "bilinmiyor",
+       "id": "badem-2@hepsiburada"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/badem10/12-li-no-2-yanmaz-vidali-pano-sira-klemens-elektrik-baglanti-klemensi-aparati-vidali-terminal-blok-p-945861256",
+       "price": 185.99,
+       "stock": "bilinmiyor",
+       "id": "badem-2@trendyol"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "usb_hub",
    "category": "F",
    "name": "USB çoklayıcı",
@@ -6430,6 +7135,98 @@
    ],
    "critical": false,
    "options": [
+    {
+     "id": "ugreen-50985",
+     "name": "Ugreen 4 portlu USB 3.0 çoklayıcı, mikro USB beslemeli",
+     "brand": "Ugreen",
+     "model": "50985",
+     "specs": [
+      [
+       "Port",
+       "4 x USB 3.0"
+      ],
+      [
+       "Ek besleme",
+       "Mikro USB girişi, 5 V (satıcı sayfası)"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/ugreen/4-portlu-usb-3-0-hub-usb-coklayici-adaptor-50985-p-69153753",
+       "price": 716.38,
+       "stock": "bilinmiyor",
+       "id": "ugreen-50985@trendyol"
+      },
+      {
+       "seller": "vatan",
+       "url": "https://www.vatanbilgisayar.com/ugreen-4-portlu-usb-3-0-hub-usb-coklayici-adaptor.html",
+       "price": 949,
+       "stock": "bilinmiyor",
+       "note": "Model numarasını sayfadan doğrulayın.",
+       "id": "ugreen-50985@vatan"
+      }
+     ],
+     "props": {
+      "powered": true,
+      "v": 5
+     },
+     "note": "5 V ile beslendiği için sensör dönüştürücüsünden doğrudan çalışır."
+    },
+    {
+     "id": "ednet-4",
+     "name": "ednet 4 portlu USB 3.0 çoklayıcı, 5 V 2 A kaynaklı",
+     "brand": "ednet",
+     "model": "4 port",
+     "specs": [
+      [
+       "Port",
+       "4 x USB 3.0"
+      ],
+      [
+       "Ek besleme",
+       "5 V, 2 A adaptör (satıcı başlığı)"
+      ]
+     ],
+     "props": {
+      "powered": true,
+      "v": 5
+     },
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/ednet-4-Port-kadar-transferi-kayna%C4%9F%C4%B1/dp/B015OYPERK",
+       "price": 649,
+       "stock": "bilinmiyor",
+       "id": "ednet-4@amazon"
+      }
+     ]
+    },
+    {
+     "id": "ata-4",
+     "name": "ATA Elektronik 4 portlu USB 3.0 çoklayıcı, 5 V DC",
+     "brand": "ATA Elektronik",
+     "model": "4 port",
+     "specs": [
+      [
+       "Port",
+       "4 x USB 3.0"
+      ],
+      [
+       "Ek besleme",
+       "Başlıkta 5 V DC yazıyor, giriş tipi sayfadan doğrulanmalı"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/ata-elektronik/3-0-usb-hub-4-port-cogaltici-4lu-5v-dc-hub-hap-p-182775388",
+       "price": 345,
+       "stock": "bilinmiyor",
+       "id": "ata-4@trendyol"
+      }
+     ]
+    },
     {
      "id": "uh700",
      "name": "TP-Link UH700, 7 portlu USB 3.0 çoklayıcı",
@@ -6471,39 +7268,6 @@
        "price": null,
        "stock": "yok",
        "id": "uh700@amazon"
-      }
-     ]
-    },
-    {
-     "id": "ugreen-50985",
-     "name": "Ugreen 4 portlu USB 3.0 çoklayıcı",
-     "brand": "Ugreen",
-     "model": "50985",
-     "specs": [
-      [
-       "Port",
-       "4 x USB 3.0"
-      ],
-      [
-       "Ek besleme",
-       "Güç girişi olup olmadığını sayfadan doğrulayın"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "trendyol",
-       "url": "https://www.trendyol.com/ugreen/4-portlu-usb-3-0-hub-usb-coklayici-adaptor-50985-p-69153753",
-       "price": 716.38,
-       "stock": "bilinmiyor",
-       "id": "ugreen-50985@trendyol"
-      },
-      {
-       "seller": "vatan",
-       "url": "https://www.vatanbilgisayar.com/ugreen-4-portlu-usb-3-0-hub-usb-coklayici-adaptor.html",
-       "price": 949,
-       "stock": "bilinmiyor",
-       "note": "Model numarasını sayfadan doğrulayın.",
-       "id": "ugreen-50985@vatan"
       }
      ]
     },
@@ -7205,14 +7969,117 @@
   {
    "id": "vida_seti",
    "category": "G",
-   "name": "Vida, somun ve pul takımı",
-   "where": "Bütün montaj.",
-   "why": "M3 elektronik ve motorlar, M4 güverte ve kol, M5 profil bağlantıları için.",
+   "name": "M4 cıvata takımı",
+   "where": "Güverte, kol tabanı, motor yuvaları ve sensör ayakları.",
+   "why": "Güvertedeki delik ızgarası ve 3B baskı parçaların bağlantısı M4 dişe göre tasarlandı.",
    "unit": "takım",
    "step": "sasi",
    "parts": [
     "sasi",
     "guverte"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m4-335",
+     "name": "M4 imbus paslanmaz cıvata takımı, 335 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "M4",
+     "specs": [
+      [
+       "Diş",
+       "M4"
+      ],
+      [
+       "Malzeme",
+       "Paslanmaz"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m4-imbus-paslanmaz-civata-seti-335-parca",
+       "price": 1185,
+       "stock": "bilinmiyor",
+       "id": "m4-335@robolink"
+      }
+     ]
+    },
+    {
+     "id": "m4-515",
+     "name": "M4 havşa baş cıvata takımı, 515 parça",
+     "brand": "Site Hırdavat",
+     "model": "M4 havşa baş",
+     "specs": [
+      [
+       "Diş",
+       "M4"
+      ],
+      [
+       "Baş",
+       "Havşa"
+      ],
+      [
+       "Parça",
+       "515"
+      ]
+     ],
+     "note": "Havşa baş, levhada havşa açılmasını gerektirir.",
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/515-parca-m4-havsa-bas-imbus-civata-somun-ve-pul-seti-7216036",
+       "price": 741.97,
+       "stock": "bilinmiyor",
+       "id": "m4-515@n11"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/site-hirdavat/515-parca-m4-havsa-bas-imbus-civata-somun-ve-pul-seti-p-141326480",
+       "price": 965.86,
+       "stock": "bilinmiyor",
+       "id": "m4-515@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "m4-500",
+     "name": "500 parça M4 imbus takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "M4",
+     "specs": [
+      [
+       "Diş",
+       "M4"
+      ],
+      [
+       "Parça",
+       "500"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/500-parca-m4-imbus-set",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m4-500@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida_m3",
+   "category": "G",
+   "name": "M3 cıvata takımı",
+   "where": "Motor ön yüzleri (motor başına 6 adet), devre kartları ve servolar.",
+   "why": "Redüktörlerin ön yüzündeki ve kartlardaki delikler M3 dişlidir.",
+   "unit": "takım",
+   "step": "sasi",
+   "parts": [
+    "motor",
+    "motor_suruculer"
    ],
    "critical": false,
    "options": [
@@ -7242,31 +8109,6 @@
      ]
     },
     {
-     "id": "m4-335",
-     "name": "M4 imbus paslanmaz cıvata takımı, 335 parça",
-     "brand": "Marka belirtilmemiş",
-     "model": "M4",
-     "specs": [
-      [
-       "Diş",
-       "M4"
-      ],
-      [
-       "Malzeme",
-       "Paslanmaz"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "robolink",
-       "url": "https://www.robolinkmarket.com/m4-imbus-paslanmaz-civata-seti-335-parca",
-       "price": 1185,
-       "stock": "bilinmiyor",
-       "id": "m4-335@robolink"
-      }
-     ]
-    },
-    {
      "id": "m3-500",
      "name": "M3 imbus paslanmaz cıvata takımı, 500 parça",
      "brand": "Marka belirtilmemiş",
@@ -7292,10 +8134,107 @@
      ]
     },
     {
+     "id": "m3-756",
+     "name": "756 parça M3 imbus cıvata, somun ve pul takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "M3 alyan başlı",
+     "specs": [
+      [
+       "Diş",
+       "M3"
+      ],
+      [
+       "Parça",
+       "756"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Par%C3%A7a-%C4%B0mbus-Alyan-Ba%C5%9Fl%C4%B1-Civata/dp/B08DG2TD5Z",
+       "price": 1549.78,
+       "stock": "bilinmiyor",
+       "id": "m3-756@amazon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida_m5",
+   "category": "G",
+   "name": "M5 cıvata takımı",
+   "where": "Profil köşe bağlantıları ve taban plakası.",
+   "why": "20 serisi profilin T-somunları M5 dişlidir. Köşe başına iki M5 x 8 cıvata gerekir.",
+   "unit": "takım",
+   "step": "sasi",
+   "parts": [
+    "sasi"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m5-411",
+     "name": "AY-CİV M5 imbus cıvata takımı, 411 parça",
+     "brand": "AY-CİV",
+     "model": "DIN 912",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Parça",
+       "411"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/ay-civ/m5-imbus-civata-seti-411-parca-din-912-alyan-p-72103682",
+       "price": 781.32,
+       "stock": "bilinmiyor",
+       "id": "m5-411@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "m5-284",
+     "name": "284 parça M5 imbus takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Parça",
+       "284"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Par%C3%A7a-Alyan-Ba%C5%9Fl%C4%B1-Civata-Rondela/dp/B08DFZPC98",
+       "price": 1020.23,
+       "stock": "bilinmiyor",
+       "id": "m5-284@amazon"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/genel-markalar/284-parca-m5-imbus-set-p-36820398",
+       "price": 1024.81,
+       "stock": "bilinmiyor",
+       "id": "m5-284@trendyol"
+      }
+     ]
+    },
+    {
      "id": "m5-437",
      "name": "M5 cıvata, somun, pul takımı, 437 parça",
      "brand": "Marka belirtilmemiş",
-     "model": "M5 YSB",
+     "model": "M5",
      "specs": [
       [
        "Diş",
@@ -7313,6 +8252,291 @@
        "price": null,
        "stock": "bilinmiyor",
        "id": "m5-437@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida_m6",
+   "category": "G",
+   "name": "M6 cıvata, somun ve pul",
+   "where": "Yataklı rulmanların flanşları.",
+   "why": "KFL001 rulman 48 mm aralıklı iki M6 cıvatayla bağlanır. Sekiz rulman için 16 takım gerekir.",
+   "unit": "takım",
+   "step": "rocker",
+   "parts": [
+    "rocker",
+    "bogie"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m6x20-25",
+     "name": "M6 x 20 çelik cıvata, somun ve pul, 25'er adet",
+     "brand": "Std",
+     "model": "M6 x 20",
+     "specs": [
+      [
+       "Diş",
+       "M6"
+      ],
+      [
+       "Boy",
+       "20 mm"
+      ],
+      [
+       "Paket",
+       "25 cıvata, 25 somun, 25 pul"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/std-m6x20-celik-civata-somun-pul-beyaz-25-er-adet-pm-HBC00006BLF8C",
+       "price": 69.9,
+       "stock": "bilinmiyor",
+       "id": "m6x20-25@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "m6x20-mrt",
+     "name": "MRT M6 x 20 imbus cıvata, 25'li",
+     "brand": "MRT Bağlantı",
+     "model": "DIN 912",
+     "specs": [
+      [
+       "Diş",
+       "M6"
+      ],
+      [
+       "Boy",
+       "20 mm"
+      ],
+      [
+       "Paket",
+       "25 cıvata, somunsuz"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/mrt-baglanti/m6x20-imbus-civata-din-912-25-li-paket-p-675642729",
+       "price": 155.65,
+       "stock": "bilinmiyor",
+       "id": "m6x20-mrt@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "m6-200",
+     "name": "200 parça M6 havşa baş cıvata takımı",
+     "brand": "Site Hırdavat",
+     "model": "M6 havşa baş",
+     "specs": [
+      [
+       "Diş",
+       "M6"
+      ],
+      [
+       "Parça",
+       "200"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/200-parca-m6-havsa-bas-imbus-civata-somun-ve-pul-seti-7213480",
+       "price": 338.99,
+       "stock": "bilinmiyor",
+       "id": "m6-200@n11"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/site-hirdavat/200-parca-m6-havsa-bas-imbus-civata-somun-ve-pul-seti-p-141326510",
+       "price": 1248.49,
+       "stock": "bilinmiyor",
+       "id": "m6-200@trendyol"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aralayici",
+   "category": "G",
+   "name": "Kart aralayıcı takımı",
+   "where": "Elektronik tepsisi: bilgisayar, sürücüler ve dağıtım kartları.",
+   "why": "Kartların lehim yüzünü metal tepsiden ayırır, altlarından hava geçirir.",
+   "unit": "takım",
+   "step": "elektronik",
+   "parts": [
+    "ana_bilgisayar",
+    "motor_suruculer"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m3-120",
+     "name": "120 parça M3 metal aralayıcı takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "M3 pirinç",
+     "specs": [
+      [
+       "Diş",
+       "M3"
+      ],
+      [
+       "Parça",
+       "120, on tip"
+      ]
+     ],
+     "note": "Raspberry Pi'nin delikleri M2,5'tir. Kart için ayrıca dört adet M2,5 aralayıcı gerekir.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/120-piece-m3-metal-spacer-set-standoff",
+       "price": 405,
+       "stock": "bilinmiyor",
+       "id": "m3-120@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "m25-240",
+     "name": "M2,5 erkek-dişi aralayıcı takımı, 240 parça",
+     "brand": "Sourcingasia",
+     "model": "M2,5",
+     "specs": [
+      [
+       "Diş",
+       "M2,5"
+      ],
+      [
+       "Parça",
+       "240"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/sourcingasia-240-adet-su-gecirmez-m2-5-x-erkek-disi-standoff-vida-somun-ortt-kiti-paslanmaya-dayanikli-raspberry-pi-spacer-icin-yurt-disindan-pm-HBC00005C5QZ7",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Yurt dışından gönderilir",
+       "id": "m25-240@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "m3-15",
+     "name": "M3 x 15 mm metal aralayıcı, 4'lü paket",
+     "brand": "Marka belirtilmemiş",
+     "model": "M3 x 15",
+     "specs": [
+      [
+       "Diş",
+       "M3"
+      ],
+      [
+       "Boy",
+       "15 mm"
+      ],
+      [
+       "Paket",
+       "4 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/15mm-m3-metal-disi-erkek-aralayici-standoff-paketi-4-adet",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m3-15@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sabitleyici",
+   "category": "G",
+   "name": "Cıvata sabitleyici, orta kuvvet",
+   "where": "Süspansiyon, teker ve motor cıvataları.",
+   "why": "Titreşimde gevşemeyi önler. Orta kuvvet, el aletiyle sökülebilir.",
+   "unit": "adet",
+   "step": "rocker",
+   "parts": [
+    "rocker",
+    "bogie",
+    "tekerlek"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "loctite-243",
+     "name": "Loctite 243, 10 ml",
+     "brand": "Loctite",
+     "model": "243",
+     "specs": [
+      [
+       "Hacim",
+       "10 ml"
+      ],
+      [
+       "Kuvvet",
+       "Orta, sökülebilir"
+      ],
+      [
+       "Renk",
+       "Mavi"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://urun.n11.com/hizli-yapistirici/loctite-243-10ml-vida-gevsemezlik-orta-mukavemet-P457708462",
+       "price": 503.87,
+       "stock": "bilinmiyor",
+       "id": "loctite-243@n11"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/loctite/loctite-243-10ml-civata-sabitleyici-p-37844781",
+       "price": 879,
+       "stock": "bilinmiyor",
+       "id": "loctite-243@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "tl-43",
+     "name": "EMS Force TL-43, 50 ml",
+     "brand": "EMS Force",
+     "model": "TL-43",
+     "specs": [
+      [
+       "Hacim",
+       "50 ml"
+      ],
+      [
+       "Kuvvet",
+       "Orta, sökülebilir"
+      ],
+      [
+       "Renk",
+       "Mavi"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/ems-force/tl-43-50ml-orta-mukavemet-sokulebilir-civata-somun-sabitleyici-yeni-tarihli-urundur-p-898555787",
+       "price": 235,
+       "stock": "bilinmiyor",
+       "id": "tl-43@trendyol"
       }
      ]
     }
@@ -7482,6 +8706,400 @@
        "price": 103.5,
        "stock": "bilinmiyor",
        "id": "14awg-m@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kablo_motor",
+   "category": "G",
+   "name": "Motor kablosu, 18 AWG",
+   "where": "Sürücü çıkışlarından altı motora, rocker kollarının içinden.",
+   "why": "Motorun 5,5 A durma akımını taşır, 14 AWG'ye göre ince ve esnek olduğu için eklemlerde kırılmaz.",
+   "unit": "takım",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti",
+    "rocker",
+    "bogie"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "18awg-set",
+     "name": "18 AWG silikon kablo, 1 m kırmızı + 1 m siyah",
+     "brand": "Marka belirtilmemiş",
+     "model": "18 AWG",
+     "specs": [
+      [
+       "Kesit",
+       "18 AWG (0,82 mm²)"
+      ],
+      [
+       "Paket",
+       "Kırmızı ve siyah, birer metre"
+      ]
+     ],
+     "props": {
+      "awg": 18
+     },
+     "units": 2,
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/silicone-wire-18-gauge-1-meter-red-1-meter-black",
+       "price": 53.15,
+       "stock": "bilinmiyor",
+       "id": "18awg-set@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "18awg-m",
+     "name": "18 AWG silikon kablo, metre",
+     "brand": "Marka belirtilmemiş",
+     "model": "18 AWG",
+     "specs": [
+      [
+       "Kesit",
+       "18 AWG (0,82 mm²)"
+      ]
+     ],
+     "props": {
+      "awg": 18
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/18-awg-silicone-cable-red-1-meter",
+       "price": 42,
+       "stock": "bilinmiyor",
+       "note": "Kırmızı",
+       "id": "18awg-m@motorobit"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/18-awg-silicone-cable-black-1-meter",
+       "price": 42,
+       "stock": "bilinmiyor",
+       "note": "Siyah",
+       "id": "18awg-m@motorobit2"
+      },
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/18awg-siyah-silikon-kablo-1m",
+       "price": 49.06,
+       "stock": "bilinmiyor",
+       "note": "Siyah",
+       "id": "18awg-m@robocombo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kablo_sinyal",
+   "category": "G",
+   "name": "Sinyal kablosu, 0,22 mm²",
+   "where": "Enkoder, ultrasonik, I²C ve PWM hatları.",
+   "why": "Sinyal ve düşük akımlı 5 V hatları için yeterlidir. Farklı renkler arıza ararken hattı ayırt ettirir.",
+   "unit": "makara",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "mc-022-10",
+     "name": "0,22 mm² çok damarlı montaj kablosu, 10 m",
+     "brand": "Marka belirtilmemiş",
+     "model": "0,22 mm² (24 AWG)",
+     "specs": [
+      [
+       "Kesit",
+       "0,22 mm²"
+      ],
+      [
+       "Boy",
+       "10 m, tek renk"
+      ],
+      [
+       "Damar",
+       "Çok damarlı, kalaylı"
+      ]
+     ],
+     "props": {
+      "awg": 24
+     },
+     "note": "Her makarayı ayrı renkte seçin.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/022-mm2-black-multicore-assembly-cable-10-meters",
+       "price": 117.6,
+       "stock": "bilinmiyor",
+       "note": "Siyah",
+       "id": "mc-022-10@motorobit"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/022-mm2-red-multicore-assembly-cable-10-meters",
+       "price": 132,
+       "stock": "bilinmiyor",
+       "note": "Kırmızı",
+       "id": "mc-022-10@motorobit2"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/022-mm2-blue-multicore-assembly-cable-10-meters",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Mavi",
+       "id": "mc-022-10@motorobit3"
+      }
+     ]
+    },
+    {
+     "id": "mc-15",
+     "name": "Çok damarlı montaj kablosu, 15 m makara",
+     "brand": "Marka belirtilmemiş",
+     "model": "22 AWG",
+     "specs": [
+      [
+       "Boy",
+       "15 m, tek renk"
+      ]
+     ],
+     "props": {
+      "awg": 22
+     },
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/montaj-kablosu-rulosu-15mt-cok-damar-sari",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Sarı",
+       "id": "mc-15@robolink"
+      }
+     ]
+    },
+    {
+     "id": "mc-24-5x20",
+     "name": "24 AWG çok damarlı kablo paketi, 5 renk x 20 m",
+     "brand": "Marka belirtilmemiş",
+     "model": "24 AWG",
+     "specs": [
+      [
+       "Kesit",
+       "24 AWG"
+      ],
+      [
+       "Boy",
+       "5 renk, 20'şer metre"
+      ]
+     ],
+     "props": {
+      "awg": 24
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/multi-strand-hook-up-wire-kit-24-awg-en",
+       "price": 512.16,
+       "stock": "yok",
+       "id": "mc-24-5x20@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usb_kablo",
+   "category": "G",
+   "name": "Kısa USB-A - USB-C veri kablosu",
+   "where": "Çoklayıcı ile iki ESP32 arasında.",
+   "why": "ESP32'ler hem beslemesini hem haberleşmesini bu kablodan alır. Yalnız şarj kabloları veri taşımaz.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "motor_kontrol"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "ugreen-60119",
+     "name": "UGREEN USB-A - USB-C veri kablosu, 25 cm",
+     "brand": "UGREEN",
+     "model": "60119",
+     "specs": [
+      [
+       "Boy",
+       "25 cm"
+      ],
+      [
+       "Veri",
+       "USB 2.0, 480 Mbit/s"
+      ],
+      [
+       "Akım",
+       "3 A"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/ugreen-3-0-a-usb-a-usb-c-sarj-ve-data-kablosu-25-santimetre-60119-pm-HB00000QOO3P",
+       "price": 199,
+       "stock": "bilinmiyor",
+       "id": "ugreen-60119@hepsiburada"
+      },
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Ugreen-Type-C-%C5%9Earj-Data-Kablosu/dp/B088G3D4BD",
+       "price": 201.75,
+       "stock": "bilinmiyor",
+       "id": "ugreen-60119@amazon"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/ugreen/3-0-a-usb-a-usb-c-sarj-ve-data-kablosu-25-santimetre-60119-p-1057526713",
+       "price": 369,
+       "stock": "bilinmiyor",
+       "id": "ugreen-60119@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "xlevel-30",
+     "name": "X-Level X-SharkMini USB-A - USB-C, 30 cm",
+     "brand": "X-Level",
+     "model": "X-SharkMini",
+     "specs": [
+      [
+       "Boy",
+       "30 cm"
+      ],
+      [
+       "Akım",
+       "27 W"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "vatan",
+       "url": "https://www.vatanbilgisayar.com/x-level-xcc8698-x-sharkmini-usb-a-to-type-c-30-cm-hizli-sarj-ve-data-kablosu-27w.html",
+       "price": 112,
+       "stock": "yok",
+       "id": "xlevel-30@vatan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plaket",
+   "category": "G",
+   "name": "Delikli kart, 7 x 9 cm",
+   "where": "Elektronik tepsisi: iki ESP32 taşıyıcısı ve seviye çeviriciler.",
+   "why": "ESP32, seviye çevirici ve JST soketlerini tek kartta toplar. Kablolar karta lehimlenmez, soketle takılır.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "motor_kontrol"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "plaket-7x9",
+     "name": "7 x 9 cm çift yüzlü delikli kart",
+     "brand": "Marka belirtilmemiş",
+     "model": "7 x 9 cm",
+     "specs": [
+      [
+       "Ölçü",
+       "70 x 90 mm"
+      ],
+      [
+       "Yüz",
+       "Çift, metalize delik"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/7x9cm-epoxy-double-sided-perforated-plaque",
+       "price": 45,
+       "stock": "bilinmiyor",
+       "id": "plaket-7x9@motorobit"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/7x9cm-double-sided-perfboard",
+       "price": 32.97,
+       "stock": "celiskili",
+       "note": "Aramada iki ayrı fiyat göründü (32,97 ve 64,22 TL)",
+       "id": "plaket-7x9@robotistan"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/7x9-cift-yuzlu-delikli-pertinaks",
+       "price": 48,
+       "stock": "celiskili",
+       "id": "plaket-7x9@robolink"
+      }
+     ]
+    },
+    {
+     "id": "plaket-9x15",
+     "name": "9 x 15 cm çift yüzlü delikli kart",
+     "brand": "Marka belirtilmemiş",
+     "model": "9 x 15 cm",
+     "specs": [
+      [
+       "Ölçü",
+       "90 x 150 mm"
+      ],
+      [
+       "Yüz",
+       "Çift"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/9x15-cift-yuzlu-delikli-pertinaks",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "plaket-9x15@robolink"
+      }
+     ]
+    },
+    {
+     "id": "plaket-5x7",
+     "name": "5 x 7 cm çift yüzlü delikli kart",
+     "brand": "Marka belirtilmemiş",
+     "model": "5 x 7 cm",
+     "specs": [
+      [
+       "Ölçü",
+       "50 x 70 mm"
+      ],
+      [
+       "Yüz",
+       "Çift"
+      ]
+     ],
+     "caution": "ESP32-S3 kartı ve soketler bu ölçüye sığmaz.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/5x7cm-double-sided-perfboard",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "plaket-5x7@robotistan"
       }
      ]
     }
@@ -7660,6 +9278,108 @@
    ]
   },
   {
+   "id": "pabuc",
+   "category": "G",
+   "name": "Halka uçlu kablo pabucu, M5",
+   "where": "Şönt, sigorta kutusu ve batarya eksi barası.",
+   "why": "Yüksek akımlı vidalı bağlantıda telin dağılmasını ve gevşemesini önler.",
+   "unit": "takım",
+   "step": "kablo",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "gyu502",
+     "name": "GWEST GYU502 izoleli yuvarlak uç, M5, 100 adet",
+     "brand": "GWEST",
+     "model": "GYU502",
+     "specs": [
+      [
+       "Delik",
+       "M5"
+      ],
+      [
+       "Kesit",
+       "1,5-2,5 mm²"
+      ],
+      [
+       "Paket",
+       "100 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/gyu502-yuvarlak-uclu-izoleli-kablo-ucu-100-adet-pm-HBC00000S4015",
+       "price": 126.99,
+       "stock": "bilinmiyor",
+       "id": "gyu502@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "nexo-m5",
+     "name": "Nexo izoleli yuvarlak pabuç, M5, 100 adet",
+     "brand": "Nexo",
+     "model": "M5",
+     "specs": [
+      [
+       "Delik",
+       "M5"
+      ],
+      [
+       "Kesit",
+       "1,5-2,5 mm²"
+      ],
+      [
+       "Paket",
+       "100 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/nexo/m5-1-50x2-5mm2-izoleli-yuvarlak-kablo-pabucu-100-adet-p-1050048845",
+       "price": 340,
+       "stock": "bilinmiyor",
+       "id": "nexo-m5@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "stronger-m6",
+     "name": "Stronger izoleli yuvarlak pabuç, M6, 100 adet",
+     "brand": "Stronger",
+     "model": "M6",
+     "specs": [
+      [
+       "Delik",
+       "M6"
+      ],
+      [
+       "Kesit",
+       "1,5-2,5 mm²"
+      ],
+      [
+       "Paket",
+       "100 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/stronger-100-adet-yuvarlak-1-5-2-5-mm2-m6-mavi-izoleli-kablo-pabuc-pm-HBC000078NPEQ",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "stronger-m6@hepsiburada"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "makaron",
    "category": "G",
    "name": "Isıyla daralan makaron",
@@ -7739,6 +9459,85 @@
        "price": null,
        "stock": "bilinmiyor",
        "id": "makaron-328@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kablo_bagi",
+   "category": "G",
+   "name": "Kablo bağı, 100 adet",
+   "where": "Rocker kolları, direk ve gövde içi demetler.",
+   "why": "Kabloları hareketli parçalardan uzak tutar. Eklemlerde boşluk bırakılarak bağlanır.",
+   "unit": "paket",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "bag-25x100",
+     "name": "2,5 x 100 mm kablo bağı, siyah, 100 adet",
+     "brand": "GWEST / ISISO",
+     "model": "2,5 x 100",
+     "specs": [
+      [
+       "Ölçü",
+       "2,5 x 100 mm"
+      ],
+      [
+       "Paket",
+       "100 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/25mm-x-100mm-kablo-bagi-100-adet-siyah",
+       "price": 27.95,
+       "stock": "bilinmiyor",
+       "id": "bag-25x100@direnc"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/25mmx100mm-cable-tie-black-100-pieces",
+       "price": 25.96,
+       "stock": "bilinmiyor",
+       "id": "bag-25x100@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "bag-36x150",
+     "name": "3,6 x 150 mm kablo bağı, siyah, 100 adet",
+     "brand": "ISISO",
+     "model": "3,6 x 150",
+     "specs": [
+      [
+       "Ölçü",
+       "3,6 x 150 mm"
+      ],
+      [
+       "Paket",
+       "100 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/36mmx150mm-cable-tie-black-100-pieces",
+       "price": 63,
+       "stock": "bilinmiyor",
+       "id": "bag-36x150@motorobit"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/36mm-x-150mm-kablo-bagi-100-adet-siyah",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "bag-36x150@robolink"
       }
      ]
     }
@@ -8003,6 +9802,109 @@
        "price": null,
        "stock": "bilinmiyor",
        "id": "sx1278@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anten_433",
+   "category": "H",
+   "name": "433 MHz SMA anten",
+   "where": "Güverte sağ arka ve üs istasyonu (birer adet).",
+   "why": "Telsiz modülünde anten yoktur. Antensiz verici çıkış katına zarar verebilir.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "telsiz"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "sma-50-90",
+     "name": "433 MHz 90° SMA erkek anten, 50 mm, 3 dBi",
+     "brand": "Marka belirtilmemiş",
+     "model": "50 mm",
+     "specs": [
+      [
+       "Frekans",
+       "433 MHz"
+      ],
+      [
+       "Kazanç",
+       "3 dBi"
+      ],
+      [
+       "Uç",
+       "SMA erkek, 90°"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/433mhz-50mm-90-degree-sma-male-antenna",
+       "price": 77.72,
+       "stock": "bilinmiyor",
+       "id": "sma-50-90@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "dorji-64",
+     "name": "Dorji DAA043SA064S düz SMA anten, 64 mm, 3 dBi",
+     "brand": "Dorji",
+     "model": "DAA043SA064S",
+     "specs": [
+      [
+       "Frekans",
+       "433 MHz"
+      ],
+      [
+       "Kazanç",
+       "3 dBi"
+      ],
+      [
+       "Uç",
+       "SMA erkek"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/433-mhz-64mm-duz-sma-anten-daa043sa064s-dorji-en",
+       "price": 117.39,
+       "stock": "bilinmiyor",
+       "id": "dorji-64@direnc"
+      }
+     ]
+    },
+    {
+     "id": "ah1g406",
+     "name": "Antenna Home AH1G.406 mıknatıslı anten",
+     "brand": "Antenna Home",
+     "model": "AH1G.406",
+     "specs": [
+      [
+       "Frekans",
+       "433 MHz"
+      ],
+      [
+       "Kazanç",
+       "3,5-4 dBi"
+      ],
+      [
+       "Taban",
+       "Mıknatıslı, kablolu"
+      ]
+     ],
+     "note": "Üs istasyonu için uygundur.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/antenna-home-ah1g406-433mhz-magnetic-sma-antenna-en",
+       "price": 107.09,
+       "stock": "bilinmiyor",
+       "id": "ah1g406@robotistan"
       }
      ]
     }

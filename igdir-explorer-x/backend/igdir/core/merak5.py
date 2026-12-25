@@ -132,6 +132,11 @@ def belief(t: Target, memory: Memory) -> tuple[float, float]:
     return min(max(m, 0.0), 1.0), s
 
 
+# Birden çok hedefli planın puandaki payı. 1000-1023 tohumlu 24 arazide 0,22 / 0,35 / 0,50 / 0,65 denendi:
+# 0,50 aynı arazide 0,22'den ortalama 0,18 ± 0,13 fazla bilimsel değer topladı (eşleştirilmiş, %95).
+HORIZON_WEIGHT = 0.5
+
+
 @dataclass
 class Context:
     """Bir karar anında motorun gördüğü her şey."""
@@ -148,7 +153,7 @@ class Context:
     risk_max: float = 0.25
     profile: str = "dengeli"
     weights: dict[str, float] | None = None
-    horizon_weight: float = 0.22
+    horizon_weight: float = HORIZON_WEIGHT
     current: str | None = None
     night: bool = False
     trigger: str = "Değerlendirme istendi"

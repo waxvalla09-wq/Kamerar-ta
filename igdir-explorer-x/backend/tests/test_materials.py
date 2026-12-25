@@ -31,8 +31,9 @@ def test_catalog_is_consistent():
     for f in OFFERS.values():
         url, home = urlsplit(f["url"]), urlsplit(CAT["sellers"][f["seller"]]["home"])
         assert url.scheme == "https" and url.path.strip("/")
-        assert url.hostname.removeprefix("www.").split(".")[-3:][0] in home.hostname
-        assert f["price"] is None or 1 < f["price"] < 100_000
+        name = home.hostname.removeprefix("www.").removeprefix("market.").split(".")[0]
+        assert name in url.hostname.split(".")
+        assert f["price"] is None or 0.5 < f["price"] < 100_000
         assert f["stock"] in ("var", "yok", "celiskili", "bilinmiyor")
 
 

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Camera, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Circle, CircleStop, Crosshair, Download, Maximize, ScanSearch } from "lucide-react";
 import { type PointerEvent as RPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { addSink, type BoxKind, type Detection, type Detector, FEEDS, type FeedId, grabFrame, RESOLUTIONS, type SourceId, useFeedInfo, useFeeds } from "@/cameras/feeds";
+import { addSink, type BoxKind, type Detection, type Detector, feedAlive, FEEDS, type FeedId, grabFrame, RESOLUTIONS, type SourceId, useFeedInfo, useFeeds } from "@/cameras/feeds";
 import { FeedRenderer, shared } from "@/cameras/FeedRenderer";
 import { Osd } from "@/cameras/Osd";
 import { capturePanorama } from "@/cameras/panorama";
@@ -108,16 +108,19 @@ function MainFeed({ boxes, error }: { boxes: Detection[]; error?: string | null 
     }
     const c = canvas.current;
     if (!c || !("MediaRecorder" in window)) return toast("Bu tarayıcı video kaydını desteklemiyor.", "warning");
+    if (!feedAlive(main)) return toast("Görüntü henüz gelmedi.", "warning");
     const type = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
     const r = new MediaRecorder(c.captureStream(25), { mimeType: type, videoBitsPerSecond: 8_000_000 });
     const parts: Blob[] = [];
     r.ondataavailable = (e) => e.data.size && parts.push(e.data);
     r.onstop = () => {
-      if (!parts.length) return;
+      if (!parts.length) return toast("Kayıtta görüntü yok. Kamera görüntüsü gelirken yeniden deneyin.", "warning");
       download(new Blob(parts, { type: r.mimeType }), `${main}-${Date.now()}.${r.mimeType.includes("mp4") ? "mp4" : "webm"}`);
       toast("Video indirildi.");
     };
     r.start(500);
+    // Kayıt, ekrandaki kareyle hemen başlar; yavaş aygıtta sonraki kare beklenmez
+    c.getContext("2d")!.drawImage(c, 0, 0);
     setRecorder(r);
   };
 

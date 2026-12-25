@@ -150,6 +150,9 @@ export function publish(feed: FeedId, src: CanvasImageSource, sx: number, sy: nu
   stamp.set(feed, s);
 }
 
+/** Son saniyelerde kare geldi mi? */
+export const feedAlive = (feed: FeedId) => performance.now() - (stamp.get(feed)?.at(-1) ?? -1e9) < 5000;
+
 export const feedFps = (feed: FeedId) => {
   const s = stamp.get(feed);
   if (!s || s.length < 2 || performance.now() - s[s.length - 1] > 3000) return 0;

@@ -11,6 +11,7 @@ import math
 import os
 from typing import Any
 
+from .merak5 import HORIZON_WEIGHT
 from .simulation import STRATEGIES, MissionConfig, run_headless
 from .spec import DATA_DIR
 from .world import WorldParams
@@ -23,7 +24,7 @@ def workers() -> int:
 
 
 def jobs(seeds: list[int], *, energy: float = 8.0, time_limit: float = 1200.0, profile: str = "dengeli", strategies: tuple[str, ...] = tuple(STRATEGIES),
-         horizon: float = 0.22) -> list[dict[str, Any]]:
+         horizon: float = HORIZON_WEIGHT) -> list[dict[str, Any]]:
     return [
         {"seed": s, "strategy": st, "energy": energy, "time_limit": time_limit, "profile": profile, "horizon": horizon}
         for s in seeds for st in strategies

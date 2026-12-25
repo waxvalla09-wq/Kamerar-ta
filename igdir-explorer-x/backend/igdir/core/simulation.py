@@ -17,7 +17,7 @@ import numpy as np
 from . import kinematics as kin
 from .arm import POSES, Arm, Unreachable, inverse
 from .energy import Battery, MotorBank, drive_power, hotel_load, rolling_force
-from .merak5 import PROFILES, Context, Memory, Merak5, Target, Visit, belief, normalize_weights, targets_from_world
+from .merak5 import HORIZON_WEIGHT, PROFILES, Context, Memory, Merak5, Target, Visit, belief, normalize_weights, targets_from_world
 from .planner import STYLE_BY_ID, CostMap, Follower, Route
 from .text import tr
 from .sensors import LIDAR_RANGE, Knowledge, Odometry, corridor_clearance, lidar_scan, to_geodetic
@@ -48,7 +48,7 @@ class MissionConfig:
     time_limit_s: float = 1200.0
     reserve: float = 0.15
     risk_max: float = 0.25
-    horizon_weight: float = 0.22
+    horizon_weight: float = HORIZON_WEIGHT
     targets: list[str] | None = None  # None: bütün hedefler
 
     def validated(self) -> "MissionConfig":
