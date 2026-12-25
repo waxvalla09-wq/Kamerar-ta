@@ -245,7 +245,7 @@ class Merak5:
             r.pop("_target", None)
         chosen = next((a for a in alternatives if a["chosen"]), None)
         return {
-            "trigger": ctx.trigger,
+            "trigger": tr(ctx.trigger),
             "profile": ctx.profile,
             "weights": {k: round(v, 4) for k, v in weights.items()},
             "horizon_weight": ctx.horizon_weight,
@@ -321,6 +321,8 @@ class Merak5:
         reject = verdict = None
         if route.risk > ctx.risk_max:
             verdict, reject = "Riskli", f"Rota riski %{route.risk * 100:.0f}, sınır %{ctx.risk_max * 100:.0f}"
+        elif back.risk > 1.5 * ctx.risk_max:
+            verdict, reject = "Dönüşü riskli", f"Üsse dönüş riski %{back.risk * 100:.0f}, sınır %{ctx.risk_max * 150:.0f}"
         elif need_wh > ctx.energy_wh:
             verdict, reject = "Enerji yetersiz", f"Gidiş ve dönüş {need_wh:.2f} Wh ister, {ctx.energy_wh:.2f} Wh kaldı"
         elif need_s > ctx.time_s:
@@ -531,7 +533,7 @@ class Merak5:
                 if abs(slope) < 1e-9:
                     continue
                 w = -(rs - rr + h) / slope
-                if 0 <= w <= 0.95 and abs(w - weights[k]) > 0.005 and (best is None or abs(w - weights[k]) < abs(best[0] - weights[k])):
+                if 0 <= w <= 0.95 and 0.005 < abs(w - weights[k]) <= 0.3 and (best is None or abs(w - weights[k]) < abs(best[0] - weights[k])):
                     best = (w, r["id"])
             if best:
                 out.append({"criterion": k, "name": CRITERION_NAMES[k], "from": round(weights[k], 3), "to": round(float(best[0]), 3), "target": best[1]})

@@ -198,6 +198,8 @@ class Simulation:
         self._dwell = 0.0
         self._stuck_until = 0.0
         self._backoff_until = 0.0
+        #: Dönüş yolu kalmadığında açılır: eğim sınırı gevşer, hız düşer
+        self.rescue = False
         self._risk_len = 0.0
         self._believed: dict[str, float] = {}
         self._scan_now()
@@ -293,6 +295,7 @@ class Simulation:
         self.mission.track.append((round(self.x, 2), round(self.y, 2)))
         self.mode = "mission"
         self.follower = None
+        self.rescue = False
         self.log("info", f"Görev başladı: {config.name}. Karar yöntemi {STRATEGIES[config.strategy]}.", "GÖREV")
         self._request_decision("Görev başladı")
         return self.mission
@@ -427,10 +430,15 @@ class Simulation:
             m.returned = True
             self._finish("completed", "Rover üste, tamamlanabilecek hedef kalmadı.")
             return
-        route = CostMap(self.know, self.night).tree(self.x, self.y, STYLE_BY_ID["guvenli"]).route(*self.world.base)
+        route = None if self.rescue else CostMap(self.know, self.night).tree(self.x, self.y, STYLE_BY_ID["guvenli"]).route(*self.world.base)
         if route is None:
-            self._finish("failed", "Üsse dönüş rotası bulunamadı.")
-            return
+            route = CostMap(self.know, self.night, rescue=True).tree(self.x, self.y, STYLE_BY_ID["guvenli"]).route(*self.world.base)
+            if route is None:
+                self._finish("failed", "Üsse dönüş rotası bulunamadı.")
+                return
+            if not self.rescue:
+                self.rescue = True
+                self.log("warning", "Eğim sınırı içinde dönüş yolu kalmadı. Kurtarma kipi: daha dik yola izin verildi, hız düşürüldü.", "GÜVENLİK")
         self._follow(route, 0.45)
         self.goal = self.world.base
         m.phase = "return"
@@ -500,7 +508,7 @@ class Simulation:
             if self._needs_replan():
                 return 0.0, 0.0
         assert self.follower
-        v, w, done = self.follower.command(self.x, self.y, self.yaw, self.speed_limit * self._slope_factor())
+        v, w, done = self.follower.command(self.x, self.y, self.yaw, self.speed_limit * self._slope_factor() * (0.5 if self.rescue else 1.0))
         if done:
             self.follower = None
             if self.mode == "goal":
@@ -520,10 +528,10 @@ class Simulation:
 
     def _tilt_guard(self) -> bool:
         """Eğim tasarım sınırını aşarsa geri çekilir ve öndeki bölgeyi geçilmez olarak öğrenir."""
-        if math.degrees(max(abs(self.susp.pitch), abs(self.susp.roll))) < LIMITS["max_slope_deg"] + 3:
+        if math.degrees(max(abs(self.susp.pitch), abs(self.susp.roll))) < LIMITS["max_slope_deg"] + (8 if self.rescue else 3):
             return False
         ahead = 0.55
-        self.know.mark_impassable(self.x + ahead * math.cos(self.yaw), self.y + ahead * math.sin(self.yaw))
+        self.know.mark_impassable(self.x + ahead * math.cos(self.yaw), self.y + ahead * math.sin(self.yaw), steep=True)
         self._backoff_until = self.t + 5.0
         self._seen_rev = -1
         self.log("warning", "Eğim sınırı aşıldı. Rover geri çekiliyor, bölge geçilmez olarak işaretlendi.", "GÜVENLİK")
@@ -548,7 +556,7 @@ class Simulation:
             return False
         self._seen_rev = self.know.revision
         assert self.follower
-        cm = CostMap(self.know, self.night)
+        cm = CostMap(self.know, self.night, rescue=self.rescue)
         rest = self.follower.path[self.follower.index :]
         blocked = cm.blocked(rest)
         risk = self._route_risk(cm, rest)

@@ -141,10 +141,10 @@ vec3 groundColor(vec2 P, float up, float dist){
   gN = nA + nB + nF*(1.-.55*w.y);
 
   // Rüzgâr dalgaları
-  float ph = dot(P, vec2(.86,.5))*21. + (d1.r-.5)*30. + (d2.r-.5)*3.5;
-  float rf = smoothstep(2.6,.5,fwidth(ph))*w.y*(.55+.45*smoothstep(.35,.6,d1.a));
-  gN += vec2(.86,.5)*cos(ph + .6*sin(ph))*.34*rf;
-  col *= 1. - .10*rf*(.5-.5*sin(ph));
+  float ph = dot(P, vec2(.86,.5))*21. + (d0.r-.5)*24. + (d1.r-.5)*6. + (d2.r-.5)*2.4;
+  float rf = smoothstep(2.2,.4,fwidth(ph))*w.y*(.2+.8*smoothstep(.38,.62,d1.a));
+  gN += vec2(.86,.5)*cos(ph + .6*sin(ph))*.15*rf;
+  col *= 1. - .06*rf*(.5-.5*sin(ph));
 
   // Çatlak kenarları
   float wz = max(w.z, rift);

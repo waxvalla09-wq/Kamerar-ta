@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 
-from .api import auth, missions, ops, ws
+from .api import auth, missions, ops, vision, ws
 from .bridge.cameras import CameraHub
 from .config import Settings, get_settings
 from .db import Database
@@ -58,7 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             h.setdefault("Cache-Control", "no-store")
         return response
 
-    for r in (auth.router, ops.router, missions.router, ws.router):
+    for r in (auth.router, ops.router, missions.router, vision.router, ws.router):
         app.include_router(r)
 
     @app.get("/api/{path:path}", include_in_schema=False)

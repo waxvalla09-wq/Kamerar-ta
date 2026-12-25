@@ -17,7 +17,8 @@ import { Studio } from "@/three/Studio";
 import { Button, IconButton, Segmented, Slider, Switch } from "@/ui/controls";
 import { Row } from "@/ui/readouts";
 import { Plate, Tag, toast, useAction } from "@/ui/surface";
-import { BenchRover, Dimensions, DIMENSIONS, download, focusPart, goView, useRigExport } from "./Bench";
+import { BenchRover, Dimensions, DIMENSIONS, focusPart, goView, useRigExport } from "./Bench";
+import { download } from "@/lib/download";
 
 type Tab = "part" | "motion" | "view";
 

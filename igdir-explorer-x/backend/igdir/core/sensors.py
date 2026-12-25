@@ -70,6 +70,7 @@ class Knowledge:
     rocks: np.ndarray = field(init=False)
     hazards: set[str] = field(init=False)
     learned: np.ndarray = field(init=False)  # deneyimle geçilmez olduğu öğrenilen hücreler
+    slope_margin: float = 0.0  # deneyimle artan eğim payı (derece): planlayıcı bu kadar daha düz yol arar
     revision: int = 0
 
     def __post_init__(self) -> None:
@@ -81,6 +82,7 @@ class Knowledge:
         self.rocks = w.rocks["r"] > 0.7  # yörünge görüntüsünde yalnızca büyük kayalar seçilir
         self.hazards = {z.id for z in w.hazards if z.known_from_orbit}
         self.learned = np.zeros((w.m, w.m), dtype=bool)
+        self.slope_margin = 0.0
         self.revision += 1
 
     def observe(self, x: float, y: float, yaw: float, scan: np.ndarray) -> list[tuple[str, str]]:
@@ -120,9 +122,11 @@ class Knowledge:
             self.revision += 1
         return news
 
-    def mark_impassable(self, x: float, y: float, radius: float = 0.7) -> None:
+    def mark_impassable(self, x: float, y: float, radius: float = 0.7, steep: bool = False) -> None:
         ax = self.world.cell_axis
         self.learned |= np.hypot(ax[None, :] - x, ax[:, None] - y) < radius
+        if steep:
+            self.slope_margin = min(self.slope_margin + 2.0, 6.0)
         self.revision += 1
 
     def snapshot(self) -> "Knowledge":
@@ -133,6 +137,7 @@ class Knowledge:
         copy.rocks = self.rocks.copy()
         copy.hazards = set(self.hazards)
         copy.learned = self.learned.copy()
+        copy.slope_margin = self.slope_margin
         copy.revision = self.revision
         return copy
 

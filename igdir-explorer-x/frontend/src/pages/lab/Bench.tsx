@@ -1,3 +1,4 @@
+import { download } from "@/lib/download";
 import type { CameraControls } from "@react-three/drei";
 import { Html, Line } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
@@ -172,12 +173,4 @@ export function useRigExport(rig: RefObject<RoverRig | null>) {
     const buf = (await new GLTFExporter().parseAsync(out.root, { binary: true })) as ArrayBuffer;
     download(new Blob([buf], { type: "model/gltf-binary" }), "igdir-explorer-x.glb");
   };
-}
-
-export function download(blob: Blob, name: string) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }

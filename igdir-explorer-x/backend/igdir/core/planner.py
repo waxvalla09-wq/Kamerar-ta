@@ -100,7 +100,9 @@ class _Grid:
 
 
 class CostMap:
-    def __init__(self, know: Knowledge, night: bool = False):
+    """Bilinen haritadan risk, hız ve geçilmezlik katmanları. rescue: yol kalmadığında dönüş için eğim sınırını gevşetir."""
+
+    def __init__(self, know: Knowledge, night: bool = False, rescue: bool = False):
         self.know = know
         w = self.world = know.world
         ex = know.explored
@@ -110,14 +112,16 @@ class CostMap:
         m = w.m
         ax = w.cell_axis
 
-        lethal = (self.slope > LIMITS["max_slope_deg"] + 2) | know.learned
+        lethal = self.slope > LIMITS["max_slope_deg"] + (5 if rescue else 2 - know.slope_margin)
+        if not rescue:
+            lethal |= know.learned
         edge = 3
         lethal[:edge] = lethal[-edge:] = True
         lethal[:, :edge] = lethal[:, -edge:] = True
 
         risk = 0.0002 + 0.02 * smoothstep(9, 24, self.slope)
         risk = risk + np.where(self.type == SAND, 0.0006, 0.0)
-        risk = risk + np.where(ex, 0.0, 0.0011)
+        risk = risk + np.where(ex, 0.0, 0.0011) + (0.05 * know.learned if rescue else 0.0)
 
         rocks = w.rocks[know.rocks]
         rocks = rocks[rocks["h"] > LIMITS["max_step"] * 0.85]
