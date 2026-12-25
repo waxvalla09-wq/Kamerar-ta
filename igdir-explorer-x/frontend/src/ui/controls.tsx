@@ -44,7 +44,7 @@ export function Button({ variant = "line", size = "md", busy, icon, className, c
   );
 }
 
-export function IconButton({ label, className, active, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; active?: boolean }) {
+export function IconButton({ label, className, active, small, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; active?: boolean; small?: boolean }) {
   return (
     <button
       type="button"
@@ -52,7 +52,8 @@ export function IconButton({ label, className, active, ...rest }: ButtonHTMLAttr
       title={label}
       aria-pressed={active}
       className={cx(
-        "grid size-8 shrink-0 place-items-center rounded-[4px] transition-colors duration-150 disabled:opacity-40",
+        "grid shrink-0 place-items-center rounded-[4px] transition-colors duration-150 disabled:opacity-40",
+        small ? "size-6" : "size-8",
         active ? "bg-cyan/15 text-cyan" : "text-soft hover:bg-white/[0.07] hover:text-ink",
         className,
       )}

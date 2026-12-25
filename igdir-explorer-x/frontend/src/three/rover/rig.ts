@@ -1,0 +1,314 @@
+import * as THREE from "three";
+import { acceleratedRaycast, MeshBVH } from "three-mesh-bvh";
+import { G, LINKS, PIVOT_Z, WHEEL_R, WHEELS } from "@/lib/spec";
+import { geometry, type GeoName, HGA_ELEV, HGA_Z, PAN_Z, TUBE_R, WHEEL_Y } from "./geometry";
+import { highlight, materials, xray } from "./materials";
+
+export interface Joints {
+  pose: { x: number; y: number; z: number; yaw: number; pitch: number; roll: number };
+  rocker: [number, number];
+  bogie: [number, number];
+  wheels: number[];
+  /** derece */
+  pan: number;
+  tilt: number;
+  arm: number[];
+  /** mm açıklık */
+  gripper: number;
+  drilling: boolean;
+  carousel: number;
+  samples: number;
+  hga: [number, number];
+}
+
+export const REST: Joints = {
+  pose: { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0 },
+  rocker: [0, 0],
+  bogie: [0, 0],
+  wheels: [0, 0, 0, 0, 0, 0],
+  pan: 0,
+  tilt: 0,
+  arm: [0, 140, -140, -45, 0],
+  gripper: 24,
+  drilling: false,
+  carousel: 0,
+  samples: 0,
+  hga: [Math.PI, 0.7],
+};
+
+const D = Math.PI / 180;
+type V = [number, number, number];
+
+interface Slot {
+  group: THREE.Group;
+  offset: THREE.Vector3;
+  /** Patlatılmış görünümde açılma sırası (0-1): dıştaki parça önce açılır */
+  order: number;
+}
+
+/** Rover'ın eklemli üç boyutlu modeli. Aynı sınıf laboratuvarda, dijital ikizde ve kamera görüntülerinde kullanılır. */
+export class RoverRig {
+  readonly root = new THREE.Group();
+  readonly body = new THREE.Group();
+  readonly parts = new Map<string, THREE.Mesh[]>();
+  /** Kamera ve sensörlerin bakış eksenleri: yerel +x ileri */
+  readonly eyes: Record<"mast" | "front" | "arm" | "lidar", THREE.Object3D>;
+  private overlays = new Map<string, THREE.Mesh[]>();
+  private slots: Slot[] = [];
+  private pose = new THREE.Group();
+  private j: Record<string, THREE.Group> = {};
+  private wheels: THREE.Group[] = [];
+  private fills: THREE.Object3D[] = [];
+  private spin = 0;
+  private euler = new THREE.Euler(0, 0, 0, "ZYX");
+  private view = { hidden: new Set<string>(), selected: null as string | null, hovered: null as string | null, ghost: new Set<string>() };
+
+  constructor({ shadows = true, pickable = false } = {}) {
+    this.root.rotation.x = -Math.PI / 2; // ROS (z yukarı) → three.js (y yukarı)
+    this.root.add(this.pose);
+    this.body.position.z = -PIVOT_Z;
+    this.pose.add(this.body);
+
+    const put = (parent: THREE.Object3D, part: string, geo: GeoName | GeoName[], offset: V = [0, 0, 0], order = 0, pos: V = [0, 0, 0]) => {
+      const g = new THREE.Group();
+      g.position.set(...pos);
+      parent.add(g);
+      if (offset.some(Boolean)) {
+        const inner = new THREE.Group();
+        g.add(inner);
+        this.slots.push({ group: inner, offset: new THREE.Vector3(...offset), order });
+        this.fill(inner, part, geo, shadows, pickable);
+        return inner;
+      }
+      this.fill(g, part, geo, shadows, pickable);
+      return g;
+    };
+    const joint = (parent: THREE.Object3D, name: string, pos: V) => {
+      const g = new THREE.Group();
+      g.position.set(...pos);
+      parent.add(g);
+      this.j[name] = g;
+      return g;
+    };
+    const eye = (parent: THREE.Object3D, pos: V, ry = 0) => {
+      const o = new THREE.Object3D();
+      o.position.set(...pos);
+      o.rotation.y = ry;
+      parent.add(o);
+      return o;
+    };
+    const b = this.body;
+
+    put(b, "sasi", "chassis");
+    put(b, "govde", "panelL", [0, 0.3, 0], 0.1);
+    put(b, "govde", "panelR", [0, -0.3, 0], 0.1);
+    const front = put(b, "govde", "frontPanel", [0.2, 0, 0], 0.1);
+    put(b, "govde", "rearPanel", [-0.2, 0, 0], 0.1);
+    const cam = put(front, "on_kamera", "frontCamera", [0.09, 0, 0.02], 0.35);
+    put(front, "aydinlatma", "lights", [0.09, 0, 0], 0.35);
+    put(front, "ultrasonik", "ultrasonic", [0.09, 0, -0.03], 0.35);
+
+    put(b, "batarya", "battery", [-0.03, 0, 0.055], 0.5);
+    put(b, "guc_dagitim", "power", [-0.02, 0, 0.125], 0.5);
+    put(b, "ana_bilgisayar", "computer", [0.03, 0.02, 0.15], 0.5);
+    put(b, "motor_kontrol", "controllers", [0, 0.03, 0.095], 0.5);
+    put(b, "motor_suruculer", "drivers", [0.02, -0.03, 0.085], 0.5);
+    put(b, "imu", "imu", [0, 0, 0.06], 0.5);
+
+    // Süspansiyon
+    for (const [k, s] of [["L", 1], ["R", -1]] as const) {
+      const side = s > 0 ? "sol" : "sag";
+      const rj = joint(b, `rocker${k}`, [0, 0, PIVOT_Z]);
+      const r = put(rj, `rocker_${side}`, `rocker${k}`, [0, s * 0.42, 0], 0);
+      const bj = joint(r, `bogie${k}`, [G.bogie_pivot.x, 0, G.bogie_pivot.z - PIVOT_Z]);
+      const bg = put(bj, `bogie_${side}`, `bogie${k}`, [0, s * 0.13, -0.02], 0.25);
+      WHEELS.filter((w) => w.side === s).forEach((w) => {
+        const isFront = w.x > 0.1;
+        const parent = isFront ? r : bg;
+        const origin: V = isFront ? [w.x, s * WHEEL_Y, WHEEL_R - PIVOT_Z] : [w.x - G.bogie_pivot.x, s * WHEEL_Y, WHEEL_R - G.bogie_pivot.z];
+        const mirror = new THREE.Group();
+        mirror.position.set(...origin);
+        mirror.scale.y = s;
+        parent.add(mirror);
+        const m = put(mirror, `motor_${w.id}`, "motor", [0, isFront ? 0.15 : 0.06, 0], 0.35);
+        const spin = new THREE.Group();
+        m.add(spin);
+        this.wheels[WHEELS.indexOf(w)] = spin;
+        put(spin, `tekerlek_${w.id}`, "wheel", [0, 0.17, 0], 0.45);
+      });
+    }
+
+    // Güverte ve üstündekiler birlikte yükselir
+    const top = put(b, "guverte", "deck", [0, 0, 0.36], 0.05);
+    put(top, "kablo_demeti", "harness", [0, 0, 0.035], 0.4);
+    const db = put(top, "diferansiyel", "differentialBase", [0, 0, 0.09], 0.4);
+    const dj = joint(db, "diff", [0, 0, G.body.bottom + G.body.height]);
+    put(dj, "diferansiyel", "differential");
+
+    const mast = put(top, "direk", "mast", [0, 0, 0.1], 0.3);
+    const pan = joint(mast, "pan", [G.mast.x, G.mast.y, PAN_Z]);
+    const yoke = put(pan, "kamera_kafasi", "mastYoke", [0, 0, 0.1], 0.5);
+    const tilt = joint(yoke, "tilt", [0, 0, G.mast.head_z - PAN_Z]);
+    put(tilt, "kamera_kafasi", "head");
+
+    const lb = put(top, "lidar", "lidarBase", [0, 0, 0.16], 0.3);
+    const lh = joint(lb, "lidar", [G.lidar.x, G.lidar.y, G.lidar.z]);
+    put(lh, "lidar", "lidarHead");
+
+    put(top, "gnss", "gnss", [0, -0.06, 0.1], 0.35);
+    put(top, "telsiz", "whip", [-0.05, -0.06, 0.12], 0.35);
+    put(top, "acil_stop", "estop", [-0.09, 0, 0.1], 0.35);
+    const hb = put(top, "hga", "hgaBase", [-0.02, 0.06, 0.16], 0.35);
+    const hp = joint(hb, "hgaPan", [G.hga.x, G.hga.y, HGA_Z]);
+    put(hp, "hga", "hgaYoke");
+    const ht = joint(hp, "hgaTilt", [0, 0, HGA_ELEV]);
+    put(ht, "hga", "hgaDish");
+
+    const cb = put(top, "karusel", "carouselBase", [0, 0, 0.13], 0.35);
+    const cj = joint(cb, "carousel", [G.carousel.x, G.carousel.y, G.body.bottom + G.body.height]);
+    put(cj, "karusel", "carousel");
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const p: V = [TUBE_R * Math.cos(a), TUBE_R * Math.sin(a), 0];
+      put(cj, "karusel", "tubeEmpty", [0, 0, 0], 0, p);
+      this.fills.push(put(cj, "karusel", "tubeFill", [0, 0, 0], 0, p));
+    }
+
+    // Kol: her halka bir öncekinin ucuna bağlıdır
+    const ab = put(top, "kol_omuz", "armBase", [0.03, 0.05, 0.1], 0.3);
+    const j1 = joint(ab, "j1", [G.arm_base.x, G.arm_base.y, G.arm_base.z]);
+    const s1 = put(j1, "kol_omuz", "armShoulder");
+    const j2 = joint(s1, "j2", [0, 0, LINKS.shoulder_height]);
+    const u = put(j2, "kol_ust", "armUpper", [0.07, 0, 0], 0.5);
+    const j3 = joint(u, "j3", [LINKS.upper, 0, 0]);
+    const f = put(j3, "kol_on", "armFore", [0.07, 0, 0], 0.55);
+    const j4 = joint(f, "j4", [LINKS.fore, 0, 0]);
+    const w = put(j4, "kol_tutucu", "armWrist", [0.06, 0, 0], 0.6);
+    const j5 = joint(w, "j5", [0, 0, 0]);
+    put(j5, "kol_tutucu", "gripper");
+    for (const s of [1, -1]) {
+      const fj = joint(j5, s > 0 ? "f1" : "f2", [0, 0, 0]);
+      fj.scale.y = s;
+      put(fj, "kol_tutucu", "finger");
+    }
+    const drill = put(j5, "matkap", "drillBody", [0.02, 0, -0.05], 0.7);
+    const bit = joint(drill, "bit", [0, 0, -0.034]);
+    put(bit, "matkap", "drillBit");
+    const ac = put(j5, "kol_kamera", "armCamera", [0.02, 0, 0.05], 0.7);
+
+    this.eyes = {
+      mast: eye(tilt, [0.034, 0.012, 0.003]),
+      front: eye(cam, [G.front_camera.x + 0.016, 0, G.front_camera.z], -G.front_camera.tilt_deg * D),
+      arm: eye(ac, [0.068, 0, 0.034]),
+      lidar: eye(lh, [0, 0, 0]),
+    };
+    this.update(REST, 0);
+    this.explode(0);
+  }
+
+  private fill(g: THREE.Group, part: string, geo: GeoName | GeoName[], shadows: boolean, pickable: boolean) {
+    const mats = materials();
+    for (const name of Array.isArray(geo) ? geo : [geo])
+      for (const { mat, geo: geom } of geometry(name)) {
+        const mesh = new THREE.Mesh(geom, mats[mat]);
+        mesh.castShadow = shadows && mat !== "decal";
+        mesh.receiveShadow = shadows;
+        mesh.userData = { part, material: mats[mat] };
+        mesh.name = `${part}:${mat}`;
+        if (pickable) {
+          geom.boundsTree ??= new MeshBVH(geom);
+          mesh.raycast = acceleratedRaycast;
+        } else mesh.raycast = () => undefined;
+        g.add(mesh);
+        (this.parts.get(part) ?? this.parts.set(part, []).get(part)!).push(mesh);
+        if (pickable && mat !== "decal") {
+          const o = new THREE.Mesh(geom, highlight.hover);
+          o.visible = false;
+          o.raycast = () => undefined;
+          o.renderOrder = 5;
+          g.add(o);
+          (this.overlays.get(part) ?? this.overlays.set(part, []).get(part)!).push(o);
+        }
+      }
+  }
+
+  update(s: Joints, dt: number) {
+    const { x, y, z, yaw, pitch, roll } = s.pose;
+    this.pose.position.set(x, y, z + PIVOT_Z);
+    this.pose.quaternion.setFromEuler(this.euler.set(roll, -pitch, yaw, "ZYX"));
+    const j = this.j;
+    j.rockerL.rotation.y = -s.rocker[0];
+    j.rockerR.rotation.y = -s.rocker[1];
+    j.bogieL.rotation.y = -s.bogie[0];
+    j.bogieR.rotation.y = -s.bogie[1];
+    // Diferansiyel çubuğu iki rocker'ı zıt yönde birbirine bağlar
+    j.diff.rotation.z = Math.asin(THREE.MathUtils.clamp((Math.sin((s.rocker[0] - s.rocker[1]) / 2) * 0.075) / 0.21, -0.9, 0.9));
+    this.wheels.forEach((w, i) => (w.rotation.y = s.wheels[i] ?? 0));
+    j.pan.rotation.z = s.pan * D;
+    j.tilt.rotation.y = -s.tilt * D;
+    j.j1.rotation.z = s.arm[0] * D;
+    j.j2.rotation.y = -s.arm[1] * D;
+    j.j3.rotation.y = -s.arm[2] * D;
+    j.j4.rotation.y = -s.arm[3] * D;
+    j.j5.rotation.x = s.arm[4] * D;
+    j.f1.position.y = s.gripper / 2000;
+    j.f2.position.y = -s.gripper / 2000;
+    j.carousel.rotation.z = s.carousel;
+    j.hgaPan.rotation.z = s.hga[0];
+    j.hgaTilt.rotation.y = -s.hga[1];
+    this.spin += dt;
+    j.lidar.rotation.z = this.spin * 22;
+    if (s.drilling) j.bit.rotation.x = this.spin * 60;
+    this.fills.forEach((f, i) => (f.visible = i < s.samples));
+  }
+
+  /** 0 toplu, 1 tamamen açık. Parçalar dıştan içe sırayla ayrılır. */
+  explode(t: number) {
+    for (const { group, offset, order } of this.slots) {
+      const k = THREE.MathUtils.clamp((t * 1.6 - order * 0.6) / 1, 0, 1);
+      group.position.copy(offset).multiplyScalar(k * k * (3 - 2 * k));
+    }
+  }
+
+  show({ hidden, selected, hovered, ghost }: Partial<RoverRig["view"]>) {
+    const v = this.view;
+    if (hidden) v.hidden = hidden;
+    if (selected !== undefined) v.selected = selected;
+    if (hovered !== undefined) v.hovered = hovered;
+    if (ghost) v.ghost = ghost;
+    for (const [id, meshes] of this.parts) {
+      const off = v.hidden.has(id);
+      const ghosted = v.ghost.has(id);
+      for (const m of meshes) {
+        m.visible = !off;
+        m.material = ghosted ? xray : (m.userData.material as THREE.Material);
+        m.castShadow = !ghosted;
+      }
+    }
+    for (const [id, meshes] of this.overlays) {
+      const mode = v.hidden.has(id) ? null : id === v.selected ? "select" : id === v.hovered ? "hover" : null;
+      for (const m of meshes) {
+        m.visible = mode !== null;
+        if (mode) m.material = highlight[mode];
+      }
+    }
+  }
+
+  /** Parçanın dünya eksenindeki sınır kutusu */
+  bounds(part: string, target = new THREE.Box3()) {
+    target.makeEmpty();
+    const b = new THREE.Box3();
+    this.root.updateWorldMatrix(true, true);
+    for (const m of this.parts.get(part) ?? []) {
+      m.geometry.boundingBox ?? m.geometry.computeBoundingBox();
+      target.union(b.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
+    }
+    return target;
+  }
+
+  triangles() {
+    let n = 0;
+    for (const list of this.parts.values()) for (const m of list) n += m.geometry.attributes.position.count / 3;
+    return n;
+  }
+}
