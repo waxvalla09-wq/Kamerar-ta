@@ -69,10 +69,10 @@ class Route:
         return [[round(float(a), 2), round(float(b), 2)] for a, b in pts]
 
 
-class _Grid:
+class Grid8:
     """8 komşulu ızgara grafının sabit yapısı. Boyut başına bir kez kurulur."""
 
-    _cache: dict[tuple[int, float], "_Grid"] = {}
+    _cache: dict[tuple[int, float], "Grid8"] = {}
 
     def __init__(self, m: int, cell: float):
         idx = np.arange(m * m).reshape(m, m)
@@ -93,7 +93,7 @@ class _Grid:
         self.indptr, self.indices = order.indptr, order.indices
 
     @classmethod
-    def get(cls, m: int, cell: float) -> "_Grid":
+    def get(cls, m: int, cell: float) -> "Grid8":
         if (m, cell) not in cls._cache:
             cls._cache[m, cell] = cls(m, cell)
         return cls._cache[m, cell]
@@ -145,7 +145,7 @@ class CostMap:
         self.speed = CRUISE * (1 - 0.45 * smoothstep(5, 20, self.slope)) * np.where(self.type == SAND, 0.8, 1.0)
         self.crr = ROLLING[self.type]
         self.hotel = hotel_load(moving=True, computing=True, lights=night)
-        self._grid = _Grid.get(m, w.cell)
+        self._grid = Grid8.get(m, w.cell)
         self._weights: dict[str, np.ndarray] = {}
 
     def _edge_weights(self, style: Style) -> np.ndarray:

@@ -2,7 +2,8 @@
 
 Rover'da haritayı slam_toolbox çıkarır. Buradaki küçük eşleştirici aynı düşünceyi ROS olmadan gösterir ve Yazılım
 Merkezi'ndeki denemede çalışır: önce odometriyle tahmin, sonra taramayı o ana kadar görülen noktaların üstüne oturtma.
-Döngü kapama yoktur, uzun turda küçük bir hata birikir.
+Döngü kapama yoktur. Duvarı ve kutusu olan düz alan içindir: engebeli arazide LiDAR yamaçlara çarpar, yansımaların yeri
+rover ilerledikçe değişir ve eşleştirme güvenilir olmaz.
 """
 
 from __future__ import annotations
@@ -39,16 +40,24 @@ class Slam:
         self.half = size / 2
         self.hits = np.zeros((self.n, self.n), np.uint16)
         self._odom: Pose | None = None
+        self._since: Pose = (0.0, 0.0, 0.0)  # son taramadan beri odometrinin ölçtüğü hareket
         self._key: Pose | None = None
         self._field: tuple[np.ndarray, int, int] | None = None
         #: Son eşleşmede taramanın haritaya ortalama uzaklığı (m)
         self.residual = 0.0
 
-    def update(self, odom: Pose, points: np.ndarray) -> Pose:
-        """`odom`: odometrinin şu anki konumu. `points`: rover eksenindeki tarama noktaları (n, 2)."""
+    def predict(self, odom: Pose) -> Pose:
+        """Taramalar arasında yalnız odometriyle ilerletir."""
         move = between(self._odom, odom) if self._odom else (0.0, 0.0, 0.0)
         self._odom = odom
-        guess = compose(self.pose, move)
+        self._since = compose(self._since, move)
+        self.pose = compose(self.pose, move)
+        return self.pose
+
+    def update(self, odom: Pose, points: np.ndarray) -> Pose:
+        """`odom`: odometrinin şu anki konumu. `points`: rover eksenindeki tarama noktaları (n, 2)."""
+        guess = self.predict(odom)
+        move, self._since = self._since, (0.0, 0.0, 0.0)
         if self._field is not None and len(points) >= 20:
             guess = self._match(guess, points, move)
         self.pose = guess

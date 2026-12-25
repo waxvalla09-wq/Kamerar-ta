@@ -14,14 +14,10 @@ from pathlib import Path
 
 import numpy as np
 
+from igdir.core.field import BOXES, FIELD, STONES
 from igdir.core.spec import SPEC
 from igdir.core.world import GRAVITY, World, WorldParams
 
-#: Numune taşları: ad, tür, x, y (m), renk. Görev denemesinde hedef olarak bu yerler girilir.
-STONES = [("A", "hematit", 2.4, 2.4, "#b0261c"), ("B", "kil", 6.2, 1.8, "#2f6fd0"), ("C", "sulfat", 3.0, -2.8, "#e8c21a"), ("D", "karbonat", 6.6, -2.6, "#f2f2ee")]
-#: Kutular: x, y, genişlik x, genişlik y, yükseklik (m). İkincisi LiDAR düzleminin altında kalır.
-BOXES = [(3.4, 0.5, 0.6, 0.6, 0.9), (4.9, -0.9, 0.5, 0.7, 0.35), (4.6, 3.2, 1.0, 0.4, 0.8)]
-FIELD = (-1.5, 8.5, -5.0, 5.0)
 STONE = (0.025, 0.022, 0.024)  # numune taşı (m), Ø31 mm'lik tüpe sığar
 GROUND, WALL, CRATE = "#a2674a", "#8d8f93", "#6f5a3c"
 

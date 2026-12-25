@@ -16,7 +16,9 @@ from .world import GRAVITY, REGOLITH
 
 CELL = 0.25  # m
 OCCUPIED = 65
-CLEARANCE = 0.42  # rover'ın yarı genişliği ve pay: planlayıcı rover'ı nokta sayar
+#: Engelin çevresinde kapalı sayılan pay (m). 25 cm'lik hücrelere yuvarlanınca Nav2'nin robot_radius değerine (0,59 m) denk
+#: gelir: MERAK-5, Nav2'nin geçmeyeceği aralığı açık sanıp ulaşılamayan hedefi seçmez
+CLEARANCE = 0.5
 _ROCK = np.dtype([("x", "f4"), ("y", "f4"), ("r", "f4"), ("h", "f4")])
 
 

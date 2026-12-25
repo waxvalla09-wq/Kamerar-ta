@@ -1,0 +1,1212 @@
+{
+ "layers": [
+  {
+   "id": "operator",
+   "name": "Operatör"
+  },
+  {
+   "id": "karar",
+   "name": "Karar"
+  },
+  {
+   "id": "hareket",
+   "name": "Hareket"
+  },
+  {
+   "id": "algi",
+   "name": "Algı"
+  },
+  {
+   "id": "taban",
+   "name": "Taban"
+  }
+ ],
+ "modules": [
+  {
+   "id": "telemetri",
+   "name": "Telemetri",
+   "layer": "operator",
+   "purpose": "Rover'ın durumunu saniyede 20 kez ekrana taşır, operatörün komutlarını geri götürür.",
+   "how": [
+    "Sunucudaki tek döngü ya simülasyonu yürütür ya da rover'dan gelen konuları okur. İkisi de ekrana aynı biçimde gider.",
+    "Yavaş tarayıcıda eski durum kareleri atılır, ekran geriden gelmez.",
+    "Sürüş komutu yenilenmezse rover durur: canlı kipte yarım saniyede, simülasyonda bir saniyede.",
+    "Canlı kipte gelmeyen ölçüm boş kalır, simülasyondan doldurulmaz.",
+    "Wi-Fi olmadan da çalışan ayrı bir telsiz hattı vardır: durum özeti ve durdurma komutu oradan geçer."
+   ],
+   "inputs": [
+    {
+     "topic": "/odometry/filtered",
+     "text": "Hız ve konum"
+    },
+    {
+     "topic": "/battery_state",
+     "text": "Gerilim, akım, doluluk"
+    },
+    {
+     "topic": "/system/stats",
+     "text": "İşlemci, bellek, sıcaklık"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/cmd_vel",
+     "text": "Operatörün sürüş komutu"
+    },
+    {
+     "topic": "/estop_request",
+     "text": "Acil durdurma"
+    },
+    {
+     "topic": "/operator/link",
+     "text": "Operatörün bağlı olduğu sinyali"
+    }
+   ],
+   "topics": [
+    "/odometry/filtered",
+    "/battery_state",
+    "/system/stats"
+   ],
+   "files": [
+    {
+     "path": "backend/igdir/server/runtime.py",
+     "text": "Canlı döngü ve yayın"
+    },
+    {
+     "path": "backend/igdir/server/api/ws.py",
+     "text": "WebSocket ucu"
+    },
+    {
+     "path": "backend/igdir/server/bridge/rosbridge.py",
+     "text": "Rover konularının okunması"
+    },
+    {
+     "path": "backend/igdir/robot/radio.py",
+     "text": "Telsiz hattı"
+    }
+   ],
+   "deps": [
+    {
+     "name": "fastapi",
+     "need": "Sunucu",
+     "where": "platform",
+     "dist": "fastapi"
+    },
+    {
+     "name": "uvicorn",
+     "need": "Sunucu",
+     "where": "platform",
+     "dist": "uvicorn"
+    },
+    {
+     "name": "websockets",
+     "need": "Rover bağlantısı",
+     "where": "platform",
+     "dist": "websockets"
+    },
+    {
+     "name": "pyserial",
+     "need": "Telsiz modülü",
+     "where": "platform",
+     "dist": "pyserial"
+    }
+   ],
+   "install": [
+    {
+     "title": "Rover'ın adresini yazın (.env)",
+     "where": "Platform bilgisayarı",
+     "code": "IGDIR_ROSBRIDGE_URL=ws://192.168.1.50:9090\nIGDIR_ALLOW_HARDWARE_COMMANDS=true"
+    },
+    {
+     "title": "Telsiz hattını dinleyin",
+     "where": "Platform bilgisayarı",
+     "code": "python3 scripts/robot/telsiz.py"
+    }
+   ],
+   "docs": [],
+   "measured": [
+    {
+     "text": "Rover'daki acil durdurmanın ekrana gelmesi",
+     "value": "0,1 s",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Operatör sinyali kesilince rover'ın durması",
+     "value": "5,0 s",
+     "where": "Sanal kart, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Sunucunun canlı döngüsü birkaç saniye çalıştırılır. Mesajların sıklığı, boyu, komutun ekrana dönüş süresi ve komut kesilince durma süresi ölçülür.",
+    "limits": "Tarayıcının çizim süresi ve ağ gecikmesi ölçülmez. Gerçek rover'da ikisi de eklenir.",
+    "seconds": 7
+   }
+  },
+  {
+   "id": "kamera",
+   "name": "Kamera yayını",
+   "layer": "operator",
+   "purpose": "Rover'ın üç kamerasını ya da platform bilgisayarına takılı USB kamerayı tarayıcıya canlı aktarır.",
+   "how": [
+    "USB kameralar kareyi zaten JPEG olarak verir. Kare açılıp yeniden sıkıştırılmadan yayınlanır, rover'ın işlemcisi yorulmaz.",
+    "Platform yalnız izlenen kameranın konusuna abone olur, izleyen kalmayınca bırakır.",
+    "Kare gelmezse ekran donuk görüntü göstermez, görüntü olmadığını yazar.",
+    "Demo kipinde aynı pencereler üç boyutlu sahneden çizilir ve SIMULATION etiketi taşır."
+   ],
+   "inputs": [
+    {
+     "topic": "USB kamera",
+     "text": "MJPEG kareleri"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/camera/image_raw/compressed",
+     "text": "Ön kamera"
+    },
+    {
+     "topic": "/stereo/left/image_raw/compressed",
+     "text": "Direk kamerası, sol göz"
+    },
+    {
+     "topic": "/arm_camera/image_raw/compressed",
+     "text": "Kol kamerası"
+    }
+   ],
+   "topics": [],
+   "files": [
+    {
+     "path": "backend/igdir/server/bridge/cameras.py",
+     "text": "Yayın ve USB kamera"
+    },
+    {
+     "path": "backend/igdir/robot/mjpeg.py",
+     "text": "Kareyi olduğu gibi alma"
+    },
+    {
+     "path": "ros2_ws/src/igdir_vision/igdir_vision/camera.py",
+     "text": "Rover'daki kamera düğümü"
+    }
+   ],
+   "deps": [
+    {
+     "name": "opencv-python-headless",
+     "need": "USB kamera okuma",
+     "where": "platform",
+     "dist": "opencv-python-headless"
+    },
+    {
+     "name": "v4l-utils",
+     "need": "Kamera adlarını listeleme",
+     "where": "rover",
+     "dist": ""
+    }
+   ],
+   "install": [
+    {
+     "title": "Kameraların adını bulun",
+     "where": "Rover",
+     "code": "v4l2-ctl --list-devices\nls -l /dev/v4l/by-path"
+    },
+    {
+     "title": "Adları ayar dosyasına yazın",
+     "where": "Rover",
+     "code": "nano ~/.config/igdir/rover.yaml   # camera_front, camera_mast, camera_arm"
+    }
+   ],
+   "docs": [],
+   "measured": [],
+   "test": {
+    "text": "Sahte rover'ın ön kamerası, tarayıcının kullandığı yoldan izlenir. Her kare açılıp denetlenir, gecikme ve kayıp ölçülür, kameralar arasında geçilir.",
+    "limits": "Kareleri sahte rover çizer. Gerçek kameranın ve Wi-Fi'nin gecikmesi buna eklenir.",
+    "seconds": 5
+   }
+  },
+  {
+   "id": "merak5",
+   "name": "MERAK-5",
+   "layer": "karar",
+   "purpose": "Hangi hedefe gidileceğine rover'ın üzerinde karar verir ve nedenini açıklar.",
+   "how": [
+    "Her hedef için yol, enerji, süre ve risk hesaplanır. Dönüşe yetecek enerji ya da süre bırakmayan ve risk sınırını aşan hedef elenir.",
+    "Kalanlar altı ölçütle puanlanır: bilimsel değer, bilinmeyen alan, engel riski, enerji, süre, keşif hafızası.",
+    "Sonraki adımlar da denenir: bir hedefe uğramak arkasından gelen yolu kısaltıyorsa puanı artar.",
+    "Alınan her numune, aynı türdeki hedeflerden beklenen değeri günceller. Yeni engel ya da gözlem gelince karar baştan verilir."
+   ],
+   "inputs": [
+    {
+     "topic": "/map",
+     "text": "Bilinen alan ve engeller"
+    },
+    {
+     "topic": "/robot/pose",
+     "text": "Haritadaki yer"
+    },
+    {
+     "topic": "/battery/used_wh",
+     "text": "Harcanan enerji"
+    },
+    {
+     "topic": "/stones",
+     "text": "Kameranın gördüğü taşlar"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/merak5/decision",
+     "text": "Karar, puanlar ve gerekçe"
+    },
+    {
+     "topic": "/mission/status",
+     "text": "Görevin durumu"
+    },
+    {
+     "topic": "/navigate_to_pose",
+     "text": "Nav2'ye verilen hedef"
+    },
+    {
+     "topic": "/collect_sample",
+     "text": "Kola verilen iş"
+    }
+   ],
+   "topics": [
+    "/mission/status",
+    "/merak5/decision"
+   ],
+   "files": [
+    {
+     "path": "backend/igdir/core/merak5.py",
+     "text": "Karar motoru"
+    },
+    {
+     "path": "backend/igdir/core/mission.py",
+     "text": "Görev kaydı ve karşılaştırılan yöntemler"
+    },
+    {
+     "path": "backend/igdir/robot/mission.py",
+     "text": "Rover'daki görev akışı"
+    },
+    {
+     "path": "ros2_ws/src/igdir_merak5/igdir_merak5/mission.py",
+     "text": "ROS 2 düğümü"
+    },
+    {
+     "path": "backend/igdir/core/benchmark.py",
+     "text": "Çok arazili karşılaştırma"
+    }
+   ],
+   "deps": [
+    {
+     "name": "numpy",
+     "need": "Hesap",
+     "where": "her yer",
+     "dist": "numpy"
+    },
+    {
+     "name": "scipy",
+     "need": "Yol arama",
+     "where": "her yer",
+     "dist": "scipy"
+    }
+   ],
+   "install": [
+    {
+     "title": "Görev düğümünü başlatın",
+     "where": "Rover",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 launch igdir_bringup mission.launch.py map:=$HOME/harita.yaml"
+    }
+   ],
+   "docs": [],
+   "measured": [
+    {
+     "text": "40 arazide ortalama toplanan değer: MERAK-5",
+     "value": "2,52",
+     "where": "Simülasyon",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Aynı arazilerde en yakın hedefe gitme yöntemi",
+     "value": "2,46",
+     "where": "Simülasyon",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Aynı arazilerde en yüksek değere gitme yöntemi",
+     "value": "2,01",
+     "where": "Simülasyon",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Matkaplı tam görev",
+     "value": "4 hedefin 4'ü, 230 s",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Doğru kararı baştan belli olan altı durum sorulur, hafızanın beklentiyi nasıl değiştirdiği denetlenir, üç yeni arazide otonom görev yürütülür.",
+    "limits": "Birkaç görev yöntemin üstünlüğünü göstermez. 40 arazilik ölçümde en yakın hedefe gitme yöntemine göre farkı istatistiksel olarak anlamlı değildir. Karşılaştırma MERAK-5 sayfasındadır.",
+    "seconds": 15
+   }
+  },
+  {
+   "id": "nav2",
+   "name": "Nav2",
+   "layer": "hareket",
+   "purpose": "Haritada verilen hedefe yol çizer, yolu izler ve önüne çıkan engelin çevresinden dolaşır.",
+   "how": [
+    "NavFn planlayıcısı, engele yaklaştıkça bedeli artan haritada en ucuz yolu bulur.",
+    "Regulated Pure Pursuit denetleyicisi yolu izler, keskin dönüşte ve varışta yavaşlar.",
+    "`velocity_smoother` ivmeyi sınırlar. `collision_monitor` haritaya değil ham sensör verisine bakar ve öndeki bölgeye engel girince rover'ı durdurur.",
+    "Yol kapanırsa yeni yol istenir, olmazsa beklenir ya da geri çekilinir. Bu sıra `navigate.xml` dosyasındadır.",
+    "Operatör kumandaya dokununca hedef iptal olur."
+   ],
+   "inputs": [
+    {
+     "topic": "/map",
+     "text": "Harita"
+    },
+    {
+     "topic": "/scan",
+     "text": "LiDAR"
+    },
+    {
+     "topic": "/stereo/scan",
+     "text": "Alçak engeller"
+    },
+    {
+     "topic": "/odometry/filtered",
+     "text": "Hız ve konum"
+    },
+    {
+     "topic": "/goal_pose",
+     "text": "Platformdan verilen hedef"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/cmd_vel_auto",
+     "text": "Otonom sürüş komutu"
+    },
+    {
+     "topic": "/plan",
+     "text": "Çizilen yol"
+    }
+   ],
+   "topics": [
+    "/robot/pose",
+    "/odometry/filtered",
+    "/scan"
+   ],
+   "files": [
+    {
+     "path": "ros2_ws/src/igdir_bringup/config/nav2.yaml",
+     "text": "Bütün Nav2 ayarları"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/config/navigate.xml",
+     "text": "Davranış ağacı"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/launch/nav.launch.py",
+     "text": "Açılış dosyası"
+    },
+    {
+     "path": "backend/igdir/core/planner.py",
+     "text": "Platformun ve MERAK-5'in planlayıcısı"
+    },
+    {
+     "path": "backend/igdir/core/gridworld.py",
+     "text": "Haritanın MERAK-5'e çevrilmesi"
+    }
+   ],
+   "deps": [
+    {
+     "name": "ros-jazzy-navigation2",
+     "need": "Navigasyon düğümleri",
+     "where": "rover",
+     "dist": ""
+    },
+    {
+     "name": "scipy",
+     "need": "Platformun planlayıcısı",
+     "where": "platform",
+     "dist": "scipy"
+    }
+   ],
+   "install": [
+    {
+     "title": "Navigasyonu başlatın",
+     "where": "Rover",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 launch igdir_bringup nav.launch.py map:=$HOME/harita.yaml"
+    },
+    {
+     "title": "Önce Gazebo'da deneyin",
+     "where": "Geliştirme bilgisayarı",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 launch igdir_bringup sim.launch.py\nros2 launch igdir_bringup nav.launch.py map:=$HOME/harita.yaml sim:=true"
+    }
+   ],
+   "docs": [
+    {
+     "title": "Nav2, Jazzy başlangıç kılavuzu",
+     "url": "https://docs.nav2.org/jazzy/getting_started/quickstart/quickstart/"
+    },
+    {
+     "title": "Regulated Pure Pursuit ayarları",
+     "url": "https://docs.nav2.org/configuration/packages/configuring-regulated-pp.html"
+    }
+   ],
+   "measured": [
+    {
+     "text": "Hedefe varış hatası",
+     "value": "14 - 19 cm",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Yola sonradan konan kutuda durma",
+     "value": "0,1 - 0,2 s",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Operatör devralınca durma",
+     "value": "0,26 s",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Rover'ın gerçek Nav2 ayar dosyası okunur ve deneme alanındaki beş hedefe bu değerlerle sürülür. Ayarlar rover'ın ölçüleriyle karşılaştırılır, platformun kendi planlayıcısı bilinmeyen Mars arazisinde denenir.",
+    "limits": "Nav2'nin kendisi bu denemede çalışmaz, ayarlarını okuyan küçük bir kopyası çalışır. Nav2 Gazebo'da denenir.",
+    "seconds": 4
+   }
+  },
+  {
+   "id": "kol",
+   "name": "Robot kol",
+   "layer": "hareket",
+   "purpose": "Beş eklemli kolu, tutucuyu ve tüp karuselini yönetir: numuneyi zeminden alır, doğru tüpe bırakır.",
+   "how": [
+    "Ters kinematik, hedef noktadan beş eklem açısını doğrudan formülle bulur. Erişilemeyen nokta kol kıpırdamadan reddedilir.",
+    "Numune hareketi adımlara bölünür: açıl, in, tut, kaldır, tüpün üstüne gel, bırak, katlan.",
+    "Servoları ESP32'ye bağlı PCA9685 sürer. Açı ve hız sınırını kart da denetler.",
+    "Acil durdurmada servolar bulundukları açıda kalır."
+   ],
+   "inputs": [
+    {
+     "topic": "/collect_sample",
+     "text": "Numunenin yeri ve tüp numarası"
+    },
+    {
+     "topic": "/joint_states",
+     "text": "Eklem açıları"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/arm/command",
+     "text": "Eklem hedefleri"
+    },
+    {
+     "topic": "/drill",
+     "text": "Matkap gücü"
+    },
+    {
+     "topic": "/arm/folded",
+     "text": "Kol katlı mı"
+    }
+   ],
+   "topics": [
+    "/joint_states"
+   ],
+   "files": [
+    {
+     "path": "backend/igdir/core/arm.py",
+     "text": "Kinematik ve hareket"
+    },
+    {
+     "path": "backend/igdir/robot/collect.py",
+     "text": "Numune hareketinin adımları"
+    },
+    {
+     "path": "ros2_ws/src/igdir_arm/igdir_arm/arm.py",
+     "text": "ROS 2 eylem sunucusu"
+    },
+    {
+     "path": "firmware/igdir_esp32/components/igdir_core/src/servos.cpp",
+     "text": "Karttaki servo denetimi"
+    }
+   ],
+   "deps": [
+    {
+     "name": "numpy",
+     "need": "Hesap",
+     "where": "her yer",
+     "dist": "numpy"
+    },
+    {
+     "name": "igdir_interfaces",
+     "need": "CollectSample eylemi",
+     "where": "rover",
+     "dist": ""
+    }
+   ],
+   "install": [
+    {
+     "title": "Servoları tek tek deneyin",
+     "where": "Rover",
+     "code": "python3 scripts/robot/bench.py servo"
+    },
+    {
+     "title": "Sıfır konumlarını ayarlayın",
+     "where": "Rover",
+     "code": "python3 scripts/robot/bench.py sifir"
+    }
+   ],
+   "docs": [],
+   "measured": [
+    {
+     "text": "Arada durdurulup sürdürülen görevde toplanan taş",
+     "value": "2 taşın 2'si",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Acil durdurmada kolun oynaması",
+     "value": "0,0°",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Kolun uzayı taranır, ters ve ileri kinematik karşılaştırılır. Altı tüp için numune hareketi matkaplı ve matkapsız planlanır, süresi hesaplanır.",
+    "limits": "Servoların yük altında esnemesi ve dişli boşluğu hesaba katılmaz. Gerçek kolda sıfır ayarı ve ölçüm gerekir.",
+    "seconds": 1
+   }
+  },
+  {
+   "id": "slam",
+   "name": "SLAM",
+   "layer": "algi",
+   "purpose": "Rover ilerlerken LiDAR taramalarını birleştirip haritayı çıkarır ve rover'ın o haritadaki yerini bulur.",
+   "how": [
+    "Teker odometrisi ile IMU, `robot_localization` içinde birleşir ve iki tarama arasındaki hareketi verir.",
+    "`slam_toolbox` her taramayı o ana kadarki haritaya oturtur, odometrinin kaymasını düzeltir.",
+    "Daha önce geçilen yere gelince döngü kapanır, biriken hata bütün haritaya dağıtılır.",
+    "Kaydedilen haritayla göreve çıkıldığında yeni harita çıkarılmaz, rover'ın yerini `amcl` bulur."
+   ],
+   "inputs": [
+    {
+     "topic": "/scan",
+     "text": "LiDAR"
+    },
+    {
+     "topic": "/odom",
+     "text": "Teker odometrisi"
+    },
+    {
+     "topic": "/imu/data",
+     "text": "Dönüş hızı"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/map",
+     "text": "Doluluk haritası"
+    },
+    {
+     "topic": "/odometry/filtered",
+     "text": "Birleşik odometri"
+    },
+    {
+     "topic": "/robot/pose",
+     "text": "Haritadaki yer"
+    }
+   ],
+   "topics": [
+    "/scan",
+    "/odometry/filtered",
+    "/map"
+   ],
+   "files": [
+    {
+     "path": "backend/igdir/core/slam.py",
+     "text": "Denemede çalışan küçük eşleştirici"
+    },
+    {
+     "path": "backend/igdir/core/field.py",
+     "text": "Deneme alanı"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/config/slam.yaml",
+     "text": "slam_toolbox ayarları"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/config/ekf.yaml",
+     "text": "Odometri ve IMU birleşimi"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/config/scan_filter.yaml",
+     "text": "Rover'ın kendi parçalarının silinmesi"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/launch/slam.launch.py",
+     "text": "Açılış dosyası"
+    }
+   ],
+   "deps": [
+    {
+     "name": "ros-jazzy-slam-toolbox",
+     "need": "Haritalama",
+     "where": "rover",
+     "dist": ""
+    },
+    {
+     "name": "ros-jazzy-robot-localization",
+     "need": "Odometri ve IMU birleşimi",
+     "where": "rover",
+     "dist": ""
+    },
+    {
+     "name": "ros-jazzy-laser-filters",
+     "need": "Tarama süzgeci",
+     "where": "rover",
+     "dist": ""
+    },
+    {
+     "name": "ros-jazzy-rplidar-ros",
+     "need": "LiDAR sürücüsü",
+     "where": "rover",
+     "dist": ""
+    }
+   ],
+   "install": [
+    {
+     "title": "Haritalamayı başlatın",
+     "where": "Rover",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 launch igdir_bringup slam.launch.py"
+    },
+    {
+     "title": "Haritayı kaydedin (ikinci uçbirim)",
+     "where": "Rover",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 run nav2_map_server map_saver_cli -f ~/harita"
+    }
+   ],
+   "docs": [
+    {
+     "title": "slam_toolbox, Jazzy",
+     "url": "https://docs.ros.org/en/jazzy/p/slam_toolbox/"
+    },
+    {
+     "title": "Odometri birleştirme, Nav2 kılavuzu",
+     "url": "https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/odom/setup_robot_localization/"
+    },
+    {
+     "title": "rplidar_ros, Jazzy",
+     "url": "https://docs.ros.org/en/jazzy/p/rplidar_ros/"
+    },
+    {
+     "title": "RPLIDAR C1 veri sayfası",
+     "url": "https://files.waveshare.com/wiki/RPLIDAR-C1/SLAMTEC_rplidar_datasheet_C1_v1.0_en.pdf"
+    }
+   ],
+   "measured": [
+    {
+     "text": "Haritadaki kutuların yer hatası",
+     "value": "3 - 4 cm",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Düz gidişte birleşik odometrinin hatası",
+     "value": "yaklaşık 1 cm",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Rover deneme alanını tanımadan 22 metrelik tur atar. Odometri bilerek kaydırılır, küçük bir tarama eşleştirici yeri ve haritayı bulur.",
+    "limits": "Rover'da bu eşleştirici değil slam_toolbox çalışır. Denemede LiDAR ve odometri simülasyondan gelir.",
+    "seconds": 3
+   }
+  },
+  {
+   "id": "opencv",
+   "name": "OpenCV",
+   "layer": "algi",
+   "purpose": "Kamera görüntüsünde kayaları ve numune alanlarını bulur, uzaklıklarını hesaplar. Rover'da numune taşının tam yerini ölçer.",
+   "how": [
+    "Simülasyon kareleriyle eğitilmiş küçük bir sinir ağı OpenCV'nin DNN modülünde çalışır, ekran kartı istemez.",
+    "Zemin düz sayılarak kutunun alt kenarından uzaklık hesaplanır. Güvenilmeyecek kadar uzak nesnede uzaklık yazılmaz.",
+    "Numune taşını ayrı bir yöntem bulur: zeminden farklı renkteki lekeler seçilir ve kameranın açısıyla yere izdüşürülür.",
+    "Tutucu kapandıktan sonra rover geri çekilir ve taşın yerinden alındığını kamerayla denetler."
+   ],
+   "inputs": [
+    {
+     "topic": "/camera/image_raw/compressed",
+     "text": "Ön kamera"
+    },
+    {
+     "topic": "Stereo kamera",
+     "text": "Direkteki iki göz"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/detections",
+     "text": "Kaya ve numune kutuları"
+    },
+    {
+     "topic": "/stones",
+     "text": "Taşların yeri"
+    },
+    {
+     "topic": "/stereo/scan",
+     "text": "Alçak engeller"
+    }
+   ],
+   "topics": [
+    "/detections",
+    "/stones"
+   ],
+   "files": [
+    {
+     "path": "backend/igdir/core/vision.py",
+     "text": "Nesne algılayıcı"
+    },
+    {
+     "path": "backend/igdir/robot/stones.py",
+     "text": "Numune taşı bulucu"
+    },
+    {
+     "path": "backend/igdir/robot/depth.py",
+     "text": "Stereo derinlik"
+    },
+    {
+     "path": "ros2_ws/src/igdir_vision/igdir_vision/detector.py",
+     "text": "Algılama düğümü"
+    },
+    {
+     "path": "ros2_ws/src/igdir_vision/igdir_vision/stereo.py",
+     "text": "Stereo düğümü"
+    },
+    {
+     "path": "ml/train.py",
+     "text": "Ağın eğitimi"
+    }
+   ],
+   "deps": [
+    {
+     "name": "opencv-python-headless",
+     "need": "Görüntü işleme",
+     "where": "platform",
+     "dist": "opencv-python-headless"
+    },
+    {
+     "name": "python3-opencv",
+     "need": "Görüntü işleme (Ubuntu paketi)",
+     "where": "rover",
+     "dist": ""
+    },
+    {
+     "name": "numpy",
+     "need": "Hesap",
+     "where": "her yer",
+     "dist": "numpy"
+    }
+   ],
+   "install": [
+    {
+     "title": "Stereo kamerayı kalibre edin",
+     "where": "Rover",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 run camera_calibration cameracalibrator --approximate 0.1 --size 8x6 --square 0.025 --ros-args -r left:=/stereo/left/image_raw -r right:=/stereo/right/image_raw"
+    }
+   ],
+   "docs": [
+    {
+     "title": "Stereo kalibrasyon",
+     "url": "https://docs.ros.org/en/jazzy/p/camera_calibration/doc/tutorial_stereo.html"
+    },
+    {
+     "title": "OpenCV StereoSGBM",
+     "url": "https://docs.opencv.org/4.x/d2/d85/classcv_1_1StereoSGBM.html"
+    }
+   ],
+   "measured": [
+    {
+     "text": "Eğitimden ayrılan 164 karede kaya: doğruluk / bulma",
+     "value": "%75 / %58",
+     "where": "Simülasyon",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Aynı karelerde numune alanı: doğruluk / bulma",
+     "value": "%87 / %61",
+     "where": "Simülasyon",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Uzaklık hatası, ortanca",
+     "value": "26 cm",
+     "where": "Simülasyon",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Algılayıcı, eğitimde görmediği kareler üstünde çalıştırılır ve doğru kutularla karşılaştırılır. Numune taşı bulucu, yeri bilinen çizilmiş taşlarda denenir.",
+    "limits": "Bütün görüntüler simülasyondan ya da çizimdendir. Gerçek zeminde başarı ölçülmedi, sahada yeniden eğitim gerekebilir.",
+    "seconds": 2
+   }
+  },
+  {
+   "id": "sensor",
+   "name": "Sensör işleme",
+   "layer": "algi",
+   "purpose": "Kartlardan ve kameralardan gelen ham ölçümü uzaklık, hız, eğim ve konuma çevirir, bozuk ölçümü ayıklar.",
+   "how": [
+    "İki ESP32-S3 kartı tekerleri, IMU'yu, ultrasonikleri, GNSS alıcısını ve batarya ölçerini okur, sonuçları seri hattan çerçeve çerçeve gönderir.",
+    "Her çerçevede CRC-16 denetimi vardır. Bozulan çerçeve atılır, ölçüm sayılmaz.",
+    "LiDAR taramasından rover'ın kendi direği, anteni ve kolu silinir.",
+    "Stereo kamera LiDAR'ın göremediği alçak engelleri bulur ve ayrı bir tarama olarak verir.",
+    "Teker odometrisi her yandaki üç tekerin ortancasını alır, patinaj yapan tek teker sonucu bozmaz."
+   ],
+   "inputs": [
+    {
+     "topic": "ESP32 sol ve sağ",
+     "text": "USB seri hat, 921600 baud"
+    },
+    {
+     "topic": "/scan_raw",
+     "text": "LiDAR'ın ham taraması"
+    },
+    {
+     "topic": "Stereo kamera",
+     "text": "Derinlik"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "/joint_states",
+     "text": "Teker ve eklem açıları"
+    },
+    {
+     "topic": "/imu/data",
+     "text": "Yön ve dönüş hızı"
+    },
+    {
+     "topic": "/battery_state",
+     "text": "Batarya"
+    },
+    {
+     "topic": "/fix",
+     "text": "GNSS konumu"
+    },
+    {
+     "topic": "/ultrasonic/*",
+     "text": "Dört ultrasonik ölçüm"
+    },
+    {
+     "topic": "/scan",
+     "text": "Süzülmüş tarama"
+    }
+   ],
+   "topics": [
+    "/scan",
+    "/imu/data",
+    "/battery_state",
+    "/joint_states"
+   ],
+   "files": [
+    {
+     "path": "backend/igdir/core/sensors.py",
+     "text": "LiDAR ve ultrasonik hesapları"
+    },
+    {
+     "path": "backend/igdir/robot/protocol.py",
+     "text": "Kart protokolü"
+    },
+    {
+     "path": "backend/igdir/robot/odometry.py",
+     "text": "Teker odometrisi"
+    },
+    {
+     "path": "backend/igdir/robot/depth.py",
+     "text": "Stereo derinlik"
+    },
+    {
+     "path": "backend/igdir/robot/nmea.py",
+     "text": "GNSS satırları"
+    },
+    {
+     "path": "ros2_ws/src/igdir_base/igdir_base/base.py",
+     "text": "Donanım düğümü"
+    },
+    {
+     "path": "firmware/igdir_esp32/src/main.cpp",
+     "text": "Kart yazılımı"
+    }
+   ],
+   "deps": [
+    {
+     "name": "pyserial",
+     "need": "Kartlarla seri hat",
+     "where": "rover",
+     "dist": "pyserial"
+    },
+    {
+     "name": "numpy",
+     "need": "Hesap",
+     "where": "her yer",
+     "dist": "numpy"
+    },
+    {
+     "name": "PlatformIO",
+     "need": "Kart yazılımının derlenmesi",
+     "where": "geliştirme",
+     "dist": ""
+    }
+   ],
+   "install": [
+    {
+     "title": "Kart yazılımını yükleyin",
+     "where": "Geliştirme bilgisayarı",
+     "code": "cd firmware/igdir_esp32\npio run -e sol -t upload   # sol kart\npio run -e sag -t upload   # sağ kart"
+    },
+    {
+     "title": "Kartları ve sensörleri deneyin",
+     "where": "Rover",
+     "code": "python3 scripts/robot/bench.py durum\npython3 scripts/robot/bench.py olc"
+    },
+    {
+     "title": "Kartsız deneyin",
+     "where": "Geliştirme bilgisayarı",
+     "code": "python3 scripts/robot/bench.py durum --sanal"
+    }
+   ],
+   "docs": [
+    {
+     "title": "ESP32-S3-DevKitC-1",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+    },
+    {
+     "title": "INA226 veri sayfası",
+     "url": "https://www.ti.com/lit/gpn/INA226"
+    }
+   ],
+   "measured": [
+    {
+     "text": "Kart yazılımının kendi testleri",
+     "value": "16 testin 16'sı",
+     "where": "Bilgisayarda derlenen C++ çekirdeği",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Teker odometrisinin sıklığı",
+     "value": "50 Hz",
+     "where": "Sanal kart, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Yeri bilinen engellerde LiDAR, ultrasonik ve stereo kamera uzaklığı, teker odometrisi ve GNSS satırları denetlenir. Kart protokolüne bilerek bozuk çerçeveler verilir.",
+    "limits": "Ölçümler simülasyondan ve çizilmiş görüntülerden gelir. Gerçek kart, LiDAR ve kamera kılavuzun kalibrasyon adımında denenir.",
+    "seconds": 3
+   }
+  },
+  {
+   "id": "ros2",
+   "name": "ROS 2",
+   "layer": "taban",
+   "purpose": "Rover'daki düğümleri ROS 2 Jazzy yürütür. Platform onlara rosbridge üzerinden WebSocket ile bağlanır, platform bilgisayarında ROS gerekmez.",
+   "how": [
+    "Her iş ayrı bir düğümdür: `igdir_base` motorları ve sensörleri, `igdir_vision` kameraları, `igdir_arm` kolu, `igdir_merak5` görevi yürütür.",
+    "`rosbridge_server` konuları JSON olarak ağa açar. Platform ölçümlere abone olur, komutları kendi konularında yayınlar.",
+    "Aynı düğümler gerçek rover'da, sanal kartla ve Gazebo'da çalışır. Fark tek bir açılış ayarıdır: `kaynak`.",
+    "Bağlantı kopunca ekran eski değeri göstermez, hareket izni düşer ve rover en geç 5 saniyede durur."
+   ],
+   "inputs": [
+    {
+     "topic": "Bütün konular",
+     "text": "ROS 2 ağı"
+    }
+   ],
+   "outputs": [
+    {
+     "topic": "ws://rover:9090",
+     "text": "rosbridge, WebSocket"
+    }
+   ],
+   "topics": [
+    "/robot/source",
+    "/diagnostics"
+   ],
+   "files": [
+    {
+     "path": "backend/igdir/server/bridge/rosbridge.py",
+     "text": "Platformun köprüsü"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/launch/rover.launch.py",
+     "text": "Rover'ın açılış dosyası"
+    },
+    {
+     "path": "ros2_ws/src/igdir_bringup/launch/sim.launch.py",
+     "text": "Gazebo açılış dosyası"
+    },
+    {
+     "path": "ros2_ws/src/igdir_base/igdir_base/base.py",
+     "text": "Donanım düğümü"
+    },
+    {
+     "path": "backend/igdir/robot/arbiter.py",
+     "text": "Komut önceliği"
+    },
+    {
+     "path": "backend/igdir/robot/fake.py",
+     "text": "ROS'suz sahte rover"
+    }
+   ],
+   "deps": [
+    {
+     "name": "ros-jazzy-ros-base",
+     "need": "ROS 2 Jazzy, Ubuntu 24.04",
+     "where": "rover",
+     "dist": ""
+    },
+    {
+     "name": "ros-jazzy-rosbridge-server",
+     "need": "WebSocket köprüsü",
+     "where": "rover",
+     "dist": ""
+    },
+    {
+     "name": "websockets",
+     "need": "Platformun istemcisi",
+     "where": "platform",
+     "dist": "websockets"
+    }
+   ],
+   "install": [
+    {
+     "title": "Rover'ı kurun",
+     "where": "Rover",
+     "code": "git clone https://github.com/waxvalla09-wq/Kamerar-ta.git\ncd Kamerar-ta/igdir-explorer-x\n./scripts/robot/setup.sh"
+    },
+    {
+     "title": "Düğümleri başlatın",
+     "where": "Rover",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 launch igdir_bringup rover.launch.py"
+    },
+    {
+     "title": "Çalışma alanını yeniden derleyin",
+     "where": "Rover",
+     "code": "cd ~/Kamerar-ta/igdir-explorer-x/ros2_ws\nsource /opt/ros/jazzy/setup.bash\ncolcon build --symlink-install"
+    },
+    {
+     "title": "ROS 2 kurmadan deneyin",
+     "where": "Platform bilgisayarı",
+     "code": "cd igdir-explorer-x/backend\nuv run python -m igdir.robot.fake"
+    }
+   ],
+   "docs": [
+    {
+     "title": "ROS 2 Jazzy kurulumu",
+     "url": "https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html"
+    },
+    {
+     "title": "rosbridge protokolü, Jazzy",
+     "url": "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/ROSBRIDGE_PROTOCOL.md"
+    }
+   ],
+   "measured": [
+    {
+     "text": "Platformun köprüye bağlanması",
+     "value": "0,05 s",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    },
+    {
+     "text": "Haritadan verilen hedefin kabulü",
+     "value": "0,17 s",
+     "where": "Gazebo, ROS 2 Jazzy",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Platformun köprüsü, bu bilgisayarda çalışan sahte rover'a gerçek WebSocket üzerinden bağlanır: konu hızları, sürüş, acil durdurma ve hedef komutları denenir. Ardından ROS 2 paketlerinin dosyaları denetlenir.",
+    "limits": "ROS 2 düğümlerinin kendisi bu denemede çalışmaz. Onlar Gazebo'da `sim.launch.py` ile denenir.",
+    "seconds": 6
+   }
+  },
+  {
+   "id": "python",
+   "name": "Python çekirdeği",
+   "layer": "taban",
+   "purpose": "Rover'ın hesapları tek bir Python paketindedir. Simülasyon, rover'daki düğümler, testler ve bu sayfadaki betikler aynı kodu kullanır.",
+   "how": [
+    "`igdir.core` hesapları içerir ve yalnız numpy ile scipy ister. `igdir.robot` kartlarla konuşur, `igdir.server` web sunucusudur.",
+    "Ölçüler ve sınırlar tek dosyadadır: `rover_spec.json`. Üç boyutlu model, simülasyon, URDF ve kart yazılımı aynı dosyadan okur.",
+    "Rover'da Ubuntu 24.04'ün kendi paketleri kullanılır, ayrı bir sanal ortam gerekmez."
+   ],
+   "inputs": [],
+   "outputs": [],
+   "topics": [],
+   "files": [
+    {
+     "path": "backend/pyproject.toml",
+     "text": "Paket ve bağımlılıklar"
+    },
+    {
+     "path": "backend/igdir/data/rover_spec.json",
+     "text": "Rover'ın ölçüleri ve sınırları"
+    },
+    {
+     "path": "backend/igdir/core/spec.py",
+     "text": "Ölçülerin okunması"
+    },
+    {
+     "path": "backend/igdir/core/simulation.py",
+     "text": "Simülasyon"
+    },
+    {
+     "path": "backend/igdir/software/sdk.py",
+     "text": "Betiklerin komutları"
+    },
+    {
+     "path": "backend/tests/test_core.py",
+     "text": "Çekirdeğin testleri"
+    }
+   ],
+   "deps": [],
+   "install": [
+    {
+     "title": "Geliştirme ortamı",
+     "where": "Platform bilgisayarı",
+     "code": "cd igdir-explorer-x/backend\nuv venv\nuv pip install -e \".[server,dev]\""
+    },
+    {
+     "title": "Bütün testler",
+     "where": "Platform bilgisayarı",
+     "code": "cd igdir-explorer-x/backend\nuv run pytest -n auto"
+    }
+   ],
+   "docs": [],
+   "measured": [
+    {
+     "text": "Rover'daki sürümlerle birim testleri (Python 3.12, numpy 1.26, OpenCV 4.6)",
+     "value": "hepsi geçti",
+     "where": "Ayrı sanal ortam",
+     "date": "2026-12-25"
+    }
+   ],
+   "test": {
+    "text": "Kurulu paketler istenen sürümlerle karşılaştırılır, projenin bütün Python dosyaları okunur ve çekirdeğin birim testleri çalıştırılır.",
+    "limits": "Sunucu ve kart testleri bu denemede yoktur, uçbirimden `uv run pytest` ile çalışır.",
+    "seconds": 20
+   }
+  }
+ ]
+}

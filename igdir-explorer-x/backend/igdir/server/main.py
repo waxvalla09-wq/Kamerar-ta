@@ -13,13 +13,14 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from websockets import WebSocketException
 
-from .api import auth, guide, live, materials, missions, ops, vision, ws
+from .api import auth, guide, live, materials, missions, ops, software, vision, ws
 from .bridge.cameras import CameraHub
 from .config import Settings, get_settings
 from .db import Database
 from .prices import PriceChecker
 from .runtime import Runtime
 from .security import AuthService
+from .software import SoftwareLab
 
 CSP = "; ".join([
     "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https:", "font-src 'self' data:",
@@ -40,8 +41,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         rt.cameras = CameraHub(rt.ros, settings.usb_camera_enabled)
         app.state.runtime = rt
         app.state.prices = PriceChecker(db, settings.data_dir, settings.price_check_enabled)
+        app.state.software = SoftwareLab(settings, db)
         rt.start()
         yield
+        await app.state.software.close()
         await app.state.prices.stop()
         await rt.close()
         db.close()
@@ -69,7 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(ConnectionError, link_lost)
     app.add_exception_handler(WebSocketException, link_lost)
 
-    for r in (auth.router, ops.router, missions.router, live.router, vision.router, materials.router, guide.router, ws.router):
+    for r in (auth.router, ops.router, missions.router, live.router, vision.router, materials.router, guide.router, software.router, ws.router):
         app.include_router(r)
 
     @app.get("/api/{path:path}", include_in_schema=False)
