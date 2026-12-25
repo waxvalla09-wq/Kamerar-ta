@@ -9,122 +9,11 @@ from igdir.core.gridworld import GridWorld
 from igdir.core.mission import MissionConfig
 from igdir.core.planner import STYLE_BY_ID, CostMap
 from igdir.robot.collect import REACH, plan
+from igdir.robot.fake import Fake, field
 from igdir.robot.mission import FieldMission, read_targets
 from igdir.robot.odometry import Odometry, Ramp
 
 DT = 0.2
-
-
-def field(wall: bool = True) -> np.ndarray:
-    """10 x 10 m alan, 5 cm çözünürlük: çevre duvarı ve ortada 3 m'lik engel."""
-    g = np.zeros((200, 200), dtype=np.int8)
-    g[:3] = g[-3:] = 100
-    g[:, :3] = g[:, -3:] = 100
-    if wall:
-        g[60:120, 100:104] = 100
-    return g
-
-
-class Fake:
-    """Nav2'nin ve kolun yerine geçen, planlanan yolu sabit hızla izleyen rover."""
-
-    def __init__(self) -> None:
-        self.world = GridWorld(field(), 0.05, (-2.0, -5.0))
-        self.x, self.y, self.yaw = 0.0, 0.0, 0.0
-        self.used, self.left = 3.0, 80.0
-        self.path: list = []
-        self.state = "done"
-        self.cmd = (0.0, 0.0)
-        self.arm = ("done", "")
-        self.arm_left = 0.0
-        self.stones: dict[tuple[float, float], tuple[float, float]] = {}
-        self.events: list[tuple[str, str]] = []
-        self.blind = False
-        self.fail_nav = 0
-        self.dither = False  # Nav2 varışta yönünü bir türlü tutturamıyor
-        self.fail_arm = 0
-        self.tubes: list[int] = []
-        self.slip = 0  # tutucunun boş kapanacağı deneme sayısı
-        self.dark = False  # kamera görüntüsü yok
-        self.burn = 0.0012  # Wh/s
-
-    def pose(self):
-        return None if self.blind else (self.x, self.y, self.yaw)
-
-    def energy(self):
-        return self.used, self.left
-
-    def knowledge(self):
-        return self.world.knowledge()
-
-    def navigate(self, x, y, yaw):
-        self.cmd = (0.0, 0.0)
-        if self.fail_nav:
-            self.fail_nav -= 1
-            self.state = "failed"
-            return
-        r = CostMap(self.knowledge()).tree(self.x, self.y, STYLE_BY_ID["dengeli"]).route(x, y)
-        assert r is not None
-        self.path, self.goal_yaw, self.state = [tuple(p) for p in r.points], yaw, "active"
-
-    def nav_state(self):
-        return self.state
-
-    def drive(self, v, w):
-        self.cmd = (v, w)
-
-    def sighting(self, x, y):
-        return next((s for s in self.stones.values() if math.dist(s, (x, y)) < 0.35 and math.dist(s, (self.x, self.y)) < 1.6), None)
-
-    def looked(self, since):
-        return not self.dark
-
-    def collect(self, x, y, tube, drill):
-        self.drilled, self.at = drill, (x, y)
-        bx = (x - self.x) * math.cos(self.yaw) + (y - self.y) * math.sin(self.yaw)
-        by = -(x - self.x) * math.sin(self.yaw) + (y - self.y) * math.cos(self.yaw)
-        self.reach = (bx, by)
-        self.tubes.append(tube)
-        self.arm, self.arm_left = ("active", ""), 20.0
-
-    def collect_state(self):
-        return self.arm
-
-    def halt(self):
-        self.path, self.cmd = [], (0.0, 0.0)
-        self.state = "failed" if self.state == "active" else self.state
-
-    def event(self, level, text, source):
-        self.events.append((level, text))
-
-    def step(self, dt=DT):
-        self.used += self.burn * dt
-        self.left -= self.burn * dt
-        if self.state == "active":
-            go = 0.3 * dt
-            while go > 0 and self.path:
-                d = math.dist((self.x, self.y), self.path[0])
-                if d <= go:
-                    self.x, self.y = self.path.pop(0)
-                    go -= d
-                else:
-                    self.x += (self.path[0][0] - self.x) * go / d
-                    self.y += (self.path[0][1] - self.y) * go / d
-                    go = 0
-            if not self.path:
-                self.yaw = self.goal_yaw + 0.2  # Nav2 yönü tam tutturmaz
-                self.state = "active" if self.dither else "done"
-        v, w = self.cmd
-        self.yaw += w * dt
-        self.x += v * math.cos(self.yaw) * dt
-        self.y += v * math.sin(self.yaw) * dt
-        if self.arm[0] == "active":
-            self.arm_left -= dt
-            if self.arm_left <= 0:
-                self.arm = ("failed", "Numune kolun erişimi dışında") if self.fail_arm else ("done", "")
-                if not self.fail_arm and not self.slip:
-                    self.stones = {k: v for k, v in self.stones.items() if math.dist(v, self.at) > 0.05}
-                self.fail_arm, self.slip = max(self.fail_arm - 1, 0), max(self.slip - 1, 0)
 
 
 TARGETS = [
@@ -255,6 +144,20 @@ def test_pause_and_resume(body):
     m.resume(t)
     run(m, body, 900, t)
     assert m.mission.status == "completed" and m.mission.elapsed > before
+
+
+def test_corrected_place_survives_a_pause(body):
+    """Taşın dibindeyken kamera onu göremez: sürdürülen görev, düzelttiği yeri unutmamalı."""
+    body.stones[(2.0, 3.0)] = (2.1, 3.12)
+    m = begin(body, TARGETS[1:2])
+    t = run(m, body, 200, until=lambda: m.mission.phase == "sample")
+    assert body.at == (2.1, 3.12)
+    m.pause("Acil durdurma.")
+    body.sighting = lambda x, y: None
+    body.arm = ("done", "")
+    m.resume(t)
+    run(m, body, 60, t, until=lambda: len(body.tubes) == 2)
+    assert len(body.tubes) == 2 and body.at == (2.1, 3.12)
 
 
 def test_lost_pose_pauses(body):

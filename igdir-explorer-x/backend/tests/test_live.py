@@ -120,7 +120,8 @@ def test_rover_messages_reach_the_screen_and_gaps_stay_empty(live, bridge):
         bridge.send("/joint_states", {"name": ["teker_sol_on", "kol_j2", "mast_pan", "mast_tilt"], "position": [2.0, math.radians(140), 0.5, None], "velocity": [1.5, 0, 0, 0]})
         # `byte` alanı köprüden base64 olarak gelir
         bridge.send("/diagnostics", {"status": [{"name": "sol kart", "level": base64.b64encode(b"\x02").decode(), "message": "Kart yanıt vermiyor", "values": [{"key": "yas", "value": "3 s"}]}]})
-        d = wait_for(ws, "state", cond=lambda m: m["data"] and m["data"]["diagnostics"])["data"]
+        bridge.send("/diagnostics", {"status": [{"name": "scan_filter: Heartbeat", "level": 0, "message": "Alive", "values": []}]})
+        d = wait_for(ws, "state", cond=lambda m: m["data"] and len(m["data"]["diagnostics"] or []) == 2)["data"]
         assert d["source"] == "gazebo" and d["estop"] is False
         assert (d["pose"]["x"], d["pose"]["y"], d["pose"]["frame"]) == (3, -2, "map") and d["pose"]["yaw"] == pytest.approx(0.5, abs=1e-3)
         assert d["pose"]["pitch"] == pytest.approx(-0.1, abs=1e-3)  # platformda burun yukarı artı, ROS'ta eksi

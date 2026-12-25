@@ -69,7 +69,7 @@ export function DrivePlate({ className }: { className?: string }) {
   return (
     <Plate title="Sürüş" meta={off ? <span className="text-amber">{off}</span> : "W A S D ya da kumanda kolu"} className={className}>
       <div className="flex items-center gap-5">
-        <Joystick size={138} disabled={!ok || estop} />
+        <Joystick size={130} disabled={!ok || estop} />
         <div className="min-w-0 flex-1 space-y-2.5">
           <Slider
             label="En yüksek hız"

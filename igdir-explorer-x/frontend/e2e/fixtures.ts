@@ -29,7 +29,7 @@ const freePort = () =>
 
 /** Rover köprüsünü taklit eden programı başlatır. Dönen işlev durdurur. `speed`: zaman kaç kat hızlı aksın */
 export async function startRover({ bridge }: Server, { source = "sanal", speed = 1 } = {}) {
-  const run = spawn(PYTHON, ["-m", "tests.sahte_rover", "--port", String(bridge), "--kaynak", source, "--hiz", String(speed)], { cwd: BACKEND, env: { ...process.env, OMP_NUM_THREADS: "1" }, stdio: ["ignore", "pipe", "inherit"] });
+  const run = spawn(PYTHON, ["-m", "igdir.robot.fake", "--port", String(bridge), "--kaynak", source, "--hiz", String(speed)], { cwd: BACKEND, env: { ...process.env, OMP_NUM_THREADS: "1" }, stdio: ["ignore", "pipe", "inherit"] });
   await new Promise<void>((ok, no) => {
     run.stdout.once("data", () => ok());
     run.once("exit", () => no(new Error("Sahte rover başlamadı.")));

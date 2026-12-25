@@ -1,11 +1,11 @@
-"""Küçük bir sahte rover: rosbridge protokolünü konuşur, komutlara uyar, ROS gerektirmez.
+"""Sahte rover: rosbridge protokolünü konuşur, komutlara uyar, ROS 2 gerektirmez.
 
-Canlı operasyon ekranının uçtan uca testleri bununla çalışır. Elle denemek için:
+Canlı operasyon ekranı bununla ROS kurulmadan da denenebilir; testler ve Yazılım Merkezi de bunu kullanır:
 
-    cd backend && .venv/bin/python -m tests.sahte_rover --port 9090
+    cd backend && uv run python -m igdir.robot.fake
 
-Kendini her zaman simülasyon ("sanal") olarak bildirir. `--kaynak` yalnız testlerde, ekranın gerçek donanım görünümünü
-sınamak içindir.
+Ardından Canlı operasyon sayfasında canlı kipe geçin. Kendini her zaman simülasyon ("sanal") olarak bildirir. `--kaynak`
+yalnız testlerde, ekranın gerçek donanım görünümünü sınamak içindir.
 """
 
 from __future__ import annotations
@@ -22,20 +22,130 @@ from typing import Any
 
 import cv2
 import numpy as np
-from websockets.asyncio.server import serve
-from websockets.exceptions import ConnectionClosed
 
-from igdir.core.mission import MissionConfig
-from igdir.core.spec import SPEC, WHEEL_NAMES
-from igdir.robot.mission import FieldMission
-
-from .test_mission import Fake, field
+from ..core.gridworld import GridWorld
+from ..core.mission import MissionConfig
+from ..core.planner import STYLE_BY_ID, CostMap
+from ..core.spec import SPEC, WHEEL_NAMES
+from .mission import FieldMission
 
 HZ = 20
 ARM = [f"kol_{j['id']}" for j in SPEC["arm"]["joints"]]
 HOME = [math.radians(j["home"]) for j in SPEC["arm"]["joints"]]
 STONES = {(2.6, 2.2): "#a03c28", (3.0, -2.9): "#cdb34a", (6.4, 2.0): "#6b86a8"}
 STAMP0 = {"sec": 0, "nanosec": 0}
+
+
+def field(wall: bool = True) -> np.ndarray:
+    """10 x 10 m alan, 5 cm çözünürlük: çevre duvarı ve ortada 3 m'lik engel."""
+    g = np.zeros((200, 200), dtype=np.int8)
+    g[:3] = g[-3:] = 100
+    g[:, :3] = g[:, -3:] = 100
+    if wall:
+        g[60:120, 100:104] = 100
+    return g
+
+
+class Fake:
+    """Nav2'nin ve kolun yerine geçen, planlanan yolu sabit hızla izleyen rover."""
+
+    def __init__(self) -> None:
+        self.world = GridWorld(field(), 0.05, (-2.0, -5.0))
+        self.x, self.y, self.yaw = 0.0, 0.0, 0.0
+        self.used, self.left = 3.0, 80.0
+        self.path: list = []
+        self.state = "done"
+        self.cmd = (0.0, 0.0)
+        self.arm = ("done", "")
+        self.arm_left = 0.0
+        self.stones: dict[tuple[float, float], tuple[float, float]] = {}
+        self.events: list[tuple[str, str]] = []
+        self.blind = False
+        self.fail_nav = 0
+        self.dither = False  # Nav2 varışta yönünü bir türlü tutturamıyor
+        self.fail_arm = 0
+        self.tubes: list[int] = []
+        self.slip = 0  # tutucunun boş kapanacağı deneme sayısı
+        self.dark = False  # kamera görüntüsü yok
+        self.burn = 0.0012  # Wh/s
+
+    def pose(self):
+        return None if self.blind else (self.x, self.y, self.yaw)
+
+    def energy(self):
+        return self.used, self.left
+
+    def knowledge(self):
+        return self.world.knowledge()
+
+    def navigate(self, x, y, yaw):
+        self.cmd = (0.0, 0.0)
+        if self.fail_nav:
+            self.fail_nav -= 1
+            self.state = "failed"
+            return
+        r = CostMap(self.knowledge()).tree(self.x, self.y, STYLE_BY_ID["dengeli"]).route(x, y)
+        assert r is not None
+        self.path, self.goal_yaw, self.state = [tuple(p) for p in r.points], yaw, "active"
+
+    def nav_state(self):
+        return self.state
+
+    def drive(self, v, w):
+        self.cmd = (v, w)
+
+    def sighting(self, x, y):
+        return next((s for s in self.stones.values() if math.dist(s, (x, y)) < 0.35 and math.dist(s, (self.x, self.y)) < 1.6), None)
+
+    def looked(self, since):
+        return not self.dark
+
+    def collect(self, x, y, tube, drill):
+        self.drilled, self.at = drill, (x, y)
+        bx = (x - self.x) * math.cos(self.yaw) + (y - self.y) * math.sin(self.yaw)
+        by = -(x - self.x) * math.sin(self.yaw) + (y - self.y) * math.cos(self.yaw)
+        self.reach = (bx, by)
+        self.tubes.append(tube)
+        self.arm, self.arm_left = ("active", ""), 20.0
+
+    def collect_state(self):
+        return self.arm
+
+    def halt(self):
+        self.path, self.cmd = [], (0.0, 0.0)
+        self.state = "failed" if self.state == "active" else self.state
+
+    def event(self, level, text, source):
+        self.events.append((level, text))
+
+    def step(self, dt: float = 0.2) -> None:
+        self.used += self.burn * dt
+        self.left -= self.burn * dt
+        if self.state == "active":
+            go = 0.3 * dt
+            while go > 0 and self.path:
+                d = math.dist((self.x, self.y), self.path[0])
+                if d <= go:
+                    self.x, self.y = self.path.pop(0)
+                    go -= d
+                else:
+                    self.x += (self.path[0][0] - self.x) * go / d
+                    self.y += (self.path[0][1] - self.y) * go / d
+                    go = 0
+            if not self.path:
+                self.yaw = self.goal_yaw + 0.2  # Nav2 yönü tam tutturmaz
+                self.state = "active" if self.dither else "done"
+        v, w = self.cmd
+        self.yaw += w * dt
+        self.x += v * math.cos(self.yaw) * dt
+        self.y += v * math.sin(self.yaw) * dt
+        if self.arm[0] == "active":
+            self.arm_left -= dt
+            if self.arm_left <= 0:
+                self.arm = ("failed", "Numune kolun erişimi dışında") if self.fail_arm else ("done", "")
+                if not self.fail_arm and not self.slip:
+                    self.stones = {k: v for k, v in self.stones.items() if math.dist(v, self.at) > 0.05}
+                self.fail_arm, self.slip = max(self.fail_arm - 1, 0), max(self.slip - 1, 0)
 
 
 def quat(yaw: float) -> dict[str, float]:
@@ -90,6 +200,8 @@ class SahteRover:
         self.send(topic, {"data": json.dumps(data, ensure_ascii=False)}, latch)
 
     async def client(self, ws) -> None:
+        from websockets.exceptions import ConnectionClosed
+
         topics: set[str] = set()
         self.clients[ws] = topics
         try:
@@ -259,8 +371,12 @@ class SahteRover:
             self.send("/system/stats", {"data": [31.0, 44.0, 56.0]})
             row = lambda name, level, text, **kw: {"name": name, "level": base64.b64encode(bytes([level])).decode(), "message": text, "values": [{"key": k, "value": v} for k, v in kw.items()]}  # noqa: E731
             self.send("/diagnostics", {"status": [row("Sol kart", 0, "Çalışıyor", gerilim="11,6 V", yazılım="1.0"), row("Sağ kart", 0, "Çalışıyor", gerilim="11,6 V", yazılım="1.0"), row("GNSS", 1, "Uydu bekleniyor", uydu="3")]})
+            # Gerçek rover'da konuyu birden çok düğüm yayımlar
+            self.send("/diagnostics", {"status": [row("scan_filter: Heartbeat", 0, "Alive")]})
 
     async def loop(self) -> None:
+        from websockets.exceptions import ConnectionClosed  # saha modeli websockets kurulu olmadan da kullanılabilsin
+
         n, nxt = 0, time.monotonic()
         images = {"/camera/image_raw/compressed": "ON", "/stereo/left/image_raw/compressed": "DIREK", "/arm_camera/image_raw/compressed": "KOL"}
         while True:
@@ -290,6 +406,8 @@ class SahteRover:
 
 
 async def run(port: int, source: str, speed: float) -> None:
+    from websockets.asyncio.server import serve
+
     rover = SahteRover(source, speed)
     async with serve(rover.client, "127.0.0.1", port, max_size=None):
         print(f"Sahte rover ws://127.0.0.1:{port} adresinde", flush=True)

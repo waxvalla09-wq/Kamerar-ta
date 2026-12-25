@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -130,14 +131,20 @@ def mars(out: Path) -> str:
     axis = np.linspace(-half, half, n)
     gx, gy = np.meshgrid(axis, axis)
     gz = w.height(gx, gy)
+    dy, dx = np.gradient(gz, axis, axis)
     mesh = out / "arazi.obj"
     with mesh.open("w") as f:
         for x, y, z in zip(gx.ravel(), gy.ravel(), gz.ravel()):
             f.write(f"v {x:.3f} {y:.3f} {z:.4f}\n")
+        # Gazebo'nun fizik motoru yüzey normali olmayan ağda çöker
+        for a, b in zip(dx.ravel(), dy.ravel()):
+            k = 1 / math.sqrt(a * a + b * b + 1)
+            f.write(f"vn {-a * k:.4f} {-b * k:.4f} {k:.4f}\n")
         for j in range(n - 1):
             for i in range(n - 1):
                 a = j * n + i + 1
-                f.write(f"f {a} {a + 1} {a + n + 1}\nf {a} {a + n + 1} {a + n}\n")
+                for tri in ((a, a + 1, a + n + 1), (a, a + n + 1, a + n)):
+                    f.write("f " + " ".join(f"{v}//{v}" for v in tri) + "\n")
     shape = f"<mesh><uri>file://{mesh}</uri></mesh>"
     parts = [body("arazi", "0 0 0 0 0 0", shape, GROUND)]
     big = w.rocks[np.argsort(-w.rocks["r"])][:160]

@@ -33,7 +33,7 @@ export function LidarScope({ className }: { className?: string }) {
       c.beginPath();
       c.arc(m, m, map(r), 0, Math.PI * 2);
       c.stroke();
-      if (r < 12) {
+      if (scan && r < 12) {
         c.fillStyle = "rgba(150,172,190,.75)";
         c.fillText(`${r} m`, m + map(r) * 0.72 + 3, m + map(r) * 0.72);
       }

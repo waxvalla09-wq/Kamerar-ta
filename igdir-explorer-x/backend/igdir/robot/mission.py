@@ -342,7 +342,8 @@ class FieldMission:
             if off > 0.04 and self._told != t.id:
                 self._told = t.id
                 self._log("info", f"Kamera {t.id} numunesini verilen yerin {off * 100:.0f} cm uzağında gördü. Hedef düzeltildi.", "ALGILAMA")
-            self._aim = seen
+            # Görev duraklatılıp sürdürülse de düzeltme kaybolmaz: taş çok yakındayken kamera onu yeniden göremez
+            t.x, t.y = self._aim = seen
         x, y, yaw = self._pose
         err = wrap(math.atan2(self._aim[1] - y, self._aim[0] - x) - yaw)
         dist = math.hypot(self._aim[0] - x, self._aim[1] - y)

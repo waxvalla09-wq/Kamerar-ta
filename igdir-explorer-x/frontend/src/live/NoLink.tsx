@@ -8,6 +8,7 @@ const WAYS = {
   rover: { label: "Gerçek rover", text: "Rover'daki bilgisayarda çalıştırın. Hizmet kuruluysa rover açılınca kendiliğinden başlar.", code: "ros2 launch igdir_bringup rover.launch.py" },
   sanal: { label: "Kart olmadan", text: "ROS 2 kurulu herhangi bir bilgisayarda. Kartların yazılımı bilgisayarda çalışır, motor ve sensörler sanaldır.", code: "ros2 launch igdir_bringup rover.launch.py kaynak:=sanal" },
   gazebo: { label: "Gazebo", text: "ROS 2 ve Gazebo kurulu bilgisayarda. Rover'ın bütün yazılımı simülasyondaki rover'ı sürer.", code: "ros2 launch igdir_bringup sim.launch.py" },
+  sahte: { label: "ROS 2 olmadan", text: "Bu bilgisayarda, platformun klasöründe. Aynı mesajları gönderen küçük bir program rover'ın yerine geçer. Ekranı tanımak ve denemek içindir.", code: "cd igdir-explorer-x/backend\nuv run python -m igdir.robot.fake" },
 } as const;
 type Way = keyof typeof WAYS;
 
@@ -25,10 +26,8 @@ export function NoLink() {
         {link?.error && <p className="mt-1.5 break-words text-[12.5px] leading-[18px] text-alert">{link.error}</p>}
         <ol className="mt-3 space-y-3">
           <li>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-medium text-ink">1. Rover yazılımını başlatın</p>
-              <Segmented label="Nerede çalışacak" value={way} onChange={setWay} options={(Object.keys(WAYS) as Way[]).map((w) => ({ value: w, label: WAYS[w].label }))} />
-            </div>
+            <p className="mb-2 font-medium text-ink">1. Rover yazılımını başlatın</p>
+            <Segmented label="Nerede çalışacak" value={way} onChange={setWay} options={(Object.keys(WAYS) as Way[]).map((w) => ({ value: w, label: WAYS[w].label }))} />
             <p className="my-2">{WAYS[way].text}</p>
             <Code>{WAYS[way].code}</Code>
           </li>

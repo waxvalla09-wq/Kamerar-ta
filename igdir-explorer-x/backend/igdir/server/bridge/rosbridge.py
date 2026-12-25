@@ -26,6 +26,8 @@ from ...core.spec import SPEC, WHEEL_NAMES
 
 log = logging.getLogger("igdir.ros")
 STALE_S = 2.0
+#: Denetimler saniyede bir gelir, bu kadar süre yenilenmeyen denetim listeden düşer
+CHECK_S = 5.0
 WHEEL_JOINTS = [f"teker_{n}" for n in WHEEL_NAMES]
 ARM_JOINTS = [f"kol_{j['id']}" for j in SPEC["arm"]["joints"]]
 
@@ -52,7 +54,7 @@ SUBSCRIPTIONS: dict[str, tuple[str, int]] = {
     "/estop": ("std_msgs/msg/Bool", 0),
     "/robot/source": ("std_msgs/msg/String", 0),
     "/tf_static": ("tf2_msgs/msg/TFMessage", 0),
-    "/diagnostics": ("diagnostic_msgs/msg/DiagnosticArray", 1000),
+    "/diagnostics": ("diagnostic_msgs/msg/DiagnosticArray", 0),
     "/map": ("nav_msgs/msg/OccupancyGrid", 5000),
     "/plan": ("nav_msgs/msg/Path", 1000),
     NAV_STATUS: ("action_msgs/msg/GoalStatusArray", 0),
@@ -123,6 +125,7 @@ class RosBridge:
         self._ws: Any = None
         self._task: asyncio.Task | None = None
         self._msgs: dict[str, tuple[float, dict[str, Any]]] = {}
+        self._checks: dict[str, tuple[float, dict[str, Any]]] = {}  # denetim adı -> geliş zamanı ve sonuç
         self._times: dict[str, deque[float]] = {t: deque(maxlen=20) for t in SUBSCRIPTIONS}
         self._event = on_event or (lambda level, text, source: None)
         self._record = on_record or (lambda record: None)
@@ -163,6 +166,7 @@ class RosBridge:
     def _forget(self) -> None:
         """Bağlantı kapanınca eski ölçümler ekranda kalmaz."""
         self._msgs.clear()
+        self._checks.clear()
         self.frames.clear()
         self.decision, self.map, self.plan, self._travel, self._shift = None, None, None, None, None
         self.navigating = False
@@ -206,8 +210,8 @@ class RosBridge:
             delay = min(delay * 1.7, 10.0)
 
     async def _subscribe(self, topic: str, kind: str, throttle: int) -> None:
-        # Olaylar ve kayıtlar sıraya girer, ölçümlerin yalnız en yenisi gelir
-        queue = 20 if topic in ("/events", "/mission/record", "/merak5/decision") else 1
+        # Olaylar, kayıtlar ve denetimler sıraya girer, ölçümlerin yalnız en yenisi gelir
+        queue = 20 if topic in ("/events", "/mission/record", "/merak5/decision", "/diagnostics") else 1
         await self._ws.send(json.dumps({"op": "subscribe", "id": f"igdir:{topic}", "topic": topic, "type": kind, "throttle_rate": throttle, "queue_length": queue}))
 
     async def _heartbeat(self) -> None:
@@ -284,6 +288,14 @@ class RosBridge:
             self.plan_rev += 1
             self._arrival(NAV_END.get(states[-1] if states else 0, "canceled"))
         self.navigating = active
+        return {}
+
+    def _on_diagnostics(self, m: dict[str, Any]) -> dict[str, Any]:
+        """Konuyu birçok düğüm yayımlar, her mesajda yalnız kendi denetimleri vardır."""
+        now = time.time()
+        for s in m["status"]:
+            level = int.from_bytes(base64.b64decode(s["level"])) if isinstance(s.get("level"), str) else int(s.get("level", 0))
+            self._checks[s["name"]] = now, {"name": s["name"], "level": level, "text": s.get("message", ""), "values": [[v.get("key", ""), v.get("value", "")] for v in s.get("values", [])][:12]}
         return {}
 
     def _on_events(self, m: dict[str, Any]) -> dict[str, Any]:
@@ -531,7 +543,6 @@ class RosBridge:
         now = time.time()
         cam_ok = any(now - ts < STALE_S for ts, _ in self.frames.values())
         ranges = {n: _finite(m["range"], 2) if (m := self._fresh(f"/ultrasonic/{n}")) else None for n in ULTRASONIC}
-        diag = self._fresh("/diagnostics", 5.0)
         scan, pose = self.scan(), self.pose()
         obstacle, lim = None, SPEC["limits"]
         if scan:
@@ -546,12 +557,10 @@ class RosBridge:
         for name, ok in (("Odometri", od), ("LiDAR", scan), ("Batarya", bat)):
             if not ok:
                 alerts.append({"level": "warning", "code": "DATA", "text": f"{name} verisi gelmiyor."})
-        checks = []
-        for s in (diag or {}).get("status", []):
-            level = int.from_bytes(base64.b64decode(s["level"])) if isinstance(s.get("level"), str) else int(s.get("level", 0))
-            checks.append({"name": s.get("name", ""), "level": level, "text": s.get("message", ""), "values": [[v.get("key", ""), v.get("value", "")] for v in s.get("values", [])][:12]})
-            if level in (1, 2):
-                alerts.append({"level": "critical" if level == 2 else "warning", "code": "DIAG", "text": f"{s.get('name', '')}: {s.get('message', '')}"})
+        checks = [c for at, c in self._checks.values() if time.time() - at < CHECK_S] if self.connected else []
+        for c in checks:
+            if c["level"] in (1, 2):
+                alerts.append({"level": "critical" if c["level"] == 2 else "warning", "code": "DIAG", "text": f"{c['name']}: {c['text']}"})
         return {
             "t": now, "mode": self._doing(velocity), "source": self.source,
             "estop": bool(stop[1].get("data")) if stop else None, "night": None, "safety": None,
