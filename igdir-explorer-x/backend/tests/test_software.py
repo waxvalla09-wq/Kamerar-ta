@@ -53,6 +53,18 @@ def test_catalog_matches_checks_and_files():
             assert v["where"] and v["date"]
 
 
+def test_listed_topics_exist_in_the_rover_software():
+    """Ekrandaki veri akışı uydurma olmasın: her konu düğümlerde, ayar dosyalarında ya da köprüde geçer."""
+    text = "".join(f.read_text("utf-8") for f in (ROOT / "ros2_ws/src").rglob("*") if f.suffix in (".py", ".yaml", ".xml") and "igdir_core" not in f.parts)
+    text += (BACKEND / "igdir/server/bridge/rosbridge.py").read_text("utf-8")
+    standard = {"/plan", "/map", "/odometry/filtered", "/navigate_to_pose", "/goal_pose"}  # hazır düğümlerin kendi konu adları
+    for m in catalog()["modules"]:
+        for t in [r["topic"] for r in [*m["inputs"], *m["outputs"]]] + m["topics"]:
+            if t.startswith("/") and t not in standard:
+                name = t.removesuffix("/*").lstrip("/")
+                assert name in text, f"{m['id']}: {t}"
+
+
 @pytest.mark.parametrize("module", ["sensor", "kol", "slam", "opencv", "nav2"])
 def test_check_passes(module):
     r = Report()

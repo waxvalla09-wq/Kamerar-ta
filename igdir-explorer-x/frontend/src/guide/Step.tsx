@@ -11,7 +11,7 @@ import { CutPlan, Plates } from "./Cutting";
 import { type Guide, type GuideStep, type Mount, progressOf, useMark, useNote, type Wiring } from "./data";
 import { SheetThumb } from "./Schematic";
 import type { Marker } from "./Stage";
-import { Code, Rich } from "./Text";
+import { Code, Rich } from "@/doc/Text";
 import { WireTable } from "./Wires";
 
 function Section({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) {

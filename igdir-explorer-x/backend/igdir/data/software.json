@@ -46,12 +46,20 @@
     {
      "topic": "/system/stats",
      "text": "İşlemci, bellek, sıcaklık"
+    },
+    {
+     "topic": "/mission/status",
+     "text": "Görevin durumu"
     }
    ],
    "outputs": [
     {
      "topic": "/cmd_vel",
      "text": "Operatörün sürüş komutu"
+    },
+    {
+     "topic": "/goal_pose",
+     "text": "Haritada seçilen hedef"
     },
     {
      "topic": "/estop_request",
@@ -383,6 +391,10 @@
     {
      "topic": "/goal_pose",
      "text": "Platformdan verilen hedef"
+    },
+    {
+     "topic": "/navigate_to_pose",
+     "text": "MERAK-5'in verdiği hedef"
     }
    ],
    "outputs": [
@@ -893,12 +905,20 @@
      "text": "Teker ve eklem açıları"
     },
     {
+     "topic": "/odom",
+     "text": "Teker odometrisi"
+    },
+    {
      "topic": "/imu/data",
      "text": "Yön ve dönüş hızı"
     },
     {
      "topic": "/battery_state",
      "text": "Batarya"
+    },
+    {
+     "topic": "/battery/used_wh",
+     "text": "Harcanan enerji"
     },
     {
      "topic": "/fix",
@@ -1029,14 +1049,34 @@
    ],
    "inputs": [
     {
-     "topic": "Bütün konular",
-     "text": "ROS 2 ağı"
+     "topic": "/cmd_vel",
+     "text": "Operatörün sürüş komutu, önceliklidir"
+    },
+    {
+     "topic": "/cmd_vel_auto",
+     "text": "Navigasyonun sürüş komutu"
+    },
+    {
+     "topic": "/arm/command",
+     "text": "Eklem hedefleri"
+    },
+    {
+     "topic": "/estop_request",
+     "text": "Acil durdurma"
+    },
+    {
+     "topic": "/operator/link",
+     "text": "Operatörün bağlı olduğu sinyali"
     }
    ],
    "outputs": [
     {
+     "topic": "Motorlar ve servolar",
+     "text": "Önceliğe göre seçilen tek komut"
+    },
+    {
      "topic": "ws://rover:9090",
-     "text": "rosbridge, WebSocket"
+     "text": "rosbridge: bütün konular platforma"
     }
    ],
    "topics": [

@@ -246,7 +246,7 @@ class SoftwareLab:
             results[id] = {"ts": r["ts"], "ok": bool(r["ok"]), "summary": d["summary"], "passed": d["passed"], "total": d["total"], "took_s": d["took_s"], "stale": stale.get(id, False)}
         now = self.running
         return {
-            "running": now and {"module": now["module"], "draft": now["draft"], "step": now["step"], "since": now["since"]},
+            "running": now and {"module": now["module"], "draft": now["draft"], "step": now["step"], "elapsed": round(time.time() - now["since"], 1)},
             "queue": list(self.queue), "results": results,
         }
 

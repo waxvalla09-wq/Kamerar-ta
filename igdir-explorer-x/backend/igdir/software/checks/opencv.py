@@ -19,17 +19,27 @@ COLORS = {"kaya": (88, 178, 240), "numune": (207, 224, 63)}  # BGR
 
 
 def _drawn(image: np.ndarray, found: list[dict]) -> bytes:
-    img = image.copy()
+    """Kare iki kat büyütülür, kutular net çizilir. Yakındakiler önce yazılır, üst üste binen yazı atlanır."""
+    img = cv2.resize(image, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
     h, w = img.shape[:2]
+    font, size = cv2.FONT_HERSHEY_DUPLEX, 0.62
+    corner = lambda d: (int(d["box"][0] * w), int(d["box"][1] * h))
     for d in found:
-        x, y, bw, bh = d["box"]
-        p, q = (int(x * w), int(y * h)), (int((x + bw) * w), int((y + bh) * h))
-        cv2.rectangle(img, p, q, COLORS[d["kind"]], 2)
-        text = d["label"] + (f" {num(d['distance'], 1)} m" if d["distance"] else "")
-        text = text.replace("ı", "i").replace("ş", "s")  # OpenCV'nin yazı tipinde bu harfler yok
-        cv2.putText(img, text, (p[0], max(p[1] - 5, 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (10, 14, 18), 3, cv2.LINE_AA)
-        cv2.putText(img, text, (p[0], max(p[1] - 5, 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.42, COLORS[d["kind"]], 1, cv2.LINE_AA)
-    return cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 82])[1].tobytes()
+        x, y = corner(d)
+        cv2.rectangle(img, (x, y), (x + int(d["box"][2] * w), y + int(d["box"][3] * h)), COLORS[d["kind"]], 2, cv2.LINE_AA)
+    taken: list[tuple[int, int, int, int]] = []
+    for d in sorted(found, key=lambda d: (d["kind"] != "numune", d["distance"] or math.inf)):
+        x, y = corner(d)
+        text = ("Numune " if d["kind"] == "numune" else "") + (f"{num(d['distance'], 1)} m" if d["distance"] else "")
+        tw, th = cv2.getTextSize(text, font, size, 1)[0]
+        box = (x - 1, max(y - th - 14, 0), x + tw + 9, y - 2)
+        if not text or box[2] > w or any(box[0] < t[2] and t[0] < box[2] and box[1] < t[3] and t[1] < box[3] for t in taken):
+            continue
+        taken.append(box)
+        area = img[box[1] : box[3], max(box[0], 0) : box[2]]
+        area[:] = (area * 0.3).astype(np.uint8)
+        cv2.putText(img, text, (x + 4, y - 8), font, size, COLORS[d["kind"]], 1, cv2.LINE_AA)
+    return cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes()
 
 
 def run(r: Report) -> None:
@@ -65,7 +75,7 @@ def run(r: Report) -> None:
     assert best
     _, frame, found = best
     h, w = frame["image"].shape[:2]
-    r.add(b.image(_drawn(frame["image"], found), "Kaya ve numune kutuları çizilmiş örnek kamera karesi", "Algılayıcının eğitimde görmediği simülasyon karesi. Kutular ve uzaklıklar bu denemede hesaplandı.", width=w, height=h))
+    r.add(b.image(_drawn(frame["image"], found), "Kaya ve numune kutuları çizilmiş örnek kamera karesi", "Algılayıcının eğitimde görmediği simülasyon karesi. Sarı kutu kaya, turkuaz kutu numune alanıdır. Kutular ve uzaklıklar bu denemede hesaplandı.", width=w, height=h))
     m = det.metrics.get("classes", {})
     if m:
         r.add(b.table(

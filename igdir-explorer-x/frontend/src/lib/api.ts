@@ -11,7 +11,8 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+/** İsteği gönderir. Başarısız yanıtı, sunucunun Türkçe iletisini taşıyan hataya çevirir. */
+async function open(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
   let res: Response;
   try {
     res = await fetch(path, {
@@ -25,13 +26,30 @@ async function request<T>(method: string, path: string, body?: unknown, signal?:
     if (e instanceof DOMException && e.name === "AbortError") throw e;
     throw new ApiError(0, "offline", "Sunucuya ulaşılamıyor. Backend çalışıyor mu?");
   }
-  if (res.ok) return (await res.json()) as T;
+  if (res.ok) return res;
   const data = (await res.json().catch(() => null)) as { detail?: ({ code?: string; message?: string } & Record<string, unknown>) | unknown[] } | null;
   const detail = data?.detail;
   const known = detail && !Array.isArray(detail) ? detail : null;
   const message = known?.message ?? (res.status === 422 ? "Girilen değerlerden biri geçersiz." : `Sunucu hatası (${res.status}).`);
   if (res.status === 401 && known?.code === "no_session") useSession.getState().expire();
   throw new ApiError(res.status, known?.code ?? "http", message, known ?? {});
+}
+
+const request = async <T>(method: string, path: string, body?: unknown, signal?: AbortSignal) => (await (await open(method, path, body, signal)).json()) as T;
+
+/** Satır satır gelen JSON yanıtını okur. `onLines` aynı anda gelen satırları birlikte alır. */
+export async function stream<T>(path: string, body: unknown, onLines: (rows: T[]) => void, signal?: AbortSignal): Promise<void> {
+  const res = await open("POST", path, body, signal);
+  const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+  let rest = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    const parts = (rest + (value ?? "")).split("\n");
+    rest = done ? "" : parts.pop()!;
+    const rows = parts.filter(Boolean).map((l) => JSON.parse(l) as T);
+    if (rows.length) onLines(rows);
+    if (done) return;
+  }
 }
 
 export const api = {

@@ -1,6 +1,6 @@
 import { cx, fmt } from "@/lib/format";
 import type { Circuit } from "./data";
-import { units } from "./Text";
+import { units } from "@/doc/Text";
 
 const range = (v: Circuit["volts"]) => (v ? (v[1] - v[0] < 0.05 ? `${fmt(v[0], 1)} V` : `${fmt(v[0], 1)}-${fmt(v[1], 1)} V`) : "-");
 

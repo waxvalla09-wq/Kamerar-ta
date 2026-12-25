@@ -6,7 +6,7 @@ import { toast } from "@/ui/surface";
 /** Sayı ile birimi satır sonunda ayrılmasın */
 export const units = (s: string) => s.replace(/(\d) (?=(?:mV|mA|mAh|Ah|Wh|V|A|W|mm|cm|m|km|kg|g|Ω|AWG|MHz|kHz|Hz|dBm|µs|ms|sn|dk|Nm|kg·cm|°C)(?!\p{L}))/gu, "$1\u00a0");
 
-/** Metindeki `kod` parçalarını ayırır */
+/** Metindeki `kod` ve **kalın** parçaları ayırır */
 export function Rich({ children }: { children: string }) {
   return (
     <>
@@ -16,7 +16,7 @@ export function Rich({ children }: { children: string }) {
             {s}
           </code>
         ) : (
-          <Fragment key={i}>{units(s)}</Fragment>
+          s.split("**").map((q, j) => (j % 2 ? <strong key={`${i}-${j}`} className="font-semibold text-ink">{units(q)}</strong> : <Fragment key={`${i}-${j}`}>{units(q)}</Fragment>))
         ),
       )}
     </>

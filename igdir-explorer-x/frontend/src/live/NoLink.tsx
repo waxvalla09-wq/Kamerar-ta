@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Code } from "@/guide/Text";
+import { Code } from "@/doc/Text";
 import { useTelemetry } from "@/stores/telemetry";
 import { Segmented } from "@/ui/controls";
 

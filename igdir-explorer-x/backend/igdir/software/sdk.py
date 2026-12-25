@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 import inspect
 import math
 import time as _clock
@@ -86,6 +87,13 @@ class Rover:
         self._samples: list[Sample] = []
         self.home = (round(self._sim.world.base[0], 2), round(self._sim.world.base[1], 2))
         self._show()
+
+    def __getattr__(self, name: str) -> Any:
+        """Yalnız bulunamayan adlar için çağrılır: yanlış yazılan komutun doğrusunu önerir."""
+        if name.startswith("_"):
+            raise AttributeError(name)
+        near = difflib.get_close_matches(name, ["home", *(m for m in dir(type(self)) if not m.startswith("_"))], 1, 0.5)
+        raise AttributeError(f"rover.{name} diye bir komut yok." + (f" rover.{near[0]} mi demek istediniz?" if near else ""))
 
     # ------------------------------------------------------------------ hareket
 
