@@ -200,6 +200,10 @@ def checks(sel: dict[str, dict[str, Any] | None]) -> list[dict[str, Any]]:
     csi, ports = sum((_v(sel, i, "csi") or 0) * qty(i) for i in cams), _v(sel, "ana_bilgisayar", "csi")
     if pc and ports is not None:
         add("csi", "Kamera girişi", "ok" if csi <= ports else "fail", "Bilgisayarın CSI girişi sayısı." if csi <= ports else "Seçilen CSI kameralar için giriş yetmiyor. Birini USB sürümüyle değiştirin.", [*cams, "ana_bilgisayar"], f"{csi} giriş", f"{ports} giriş")
+    if _v(sel, "kamera_stereo", "iface") == "csi":
+        run = SPEC["geometry"]["mast"]["head_z"] - SPEC["geometry"]["body"]["bottom"] + 0.2
+        have_m = _v(sel, "kamera_kablosu", "len")
+        add("direk_kablo", "Direk kamerasının kablosu", "unknown" if have_m is None else "ok" if have_m >= run else "fail", "Şerit kablo direğin içinden gövdeye inmelidir. Türkiye'de satılan en uzun şerit kablo 500 mm. USB kamera seçin.", ["kamera_stereo", "kamera_kablosu"], f"{tr(run, 1)} m", f"{tr(have_m, 1)} m" if have_m else "boy yazmıyor")
     usb = [i for i in (*cams, "lidar", "wifi_anten") if (_v(sel, i, "iface") or "usb") == "usb" and sel.get(i)]
     limit = _v(sel, "ana_bilgisayar", "usb_a")
     if pc and limit:

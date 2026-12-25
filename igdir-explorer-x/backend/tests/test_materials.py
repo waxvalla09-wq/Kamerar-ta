@@ -91,7 +91,8 @@ def test_checks_catch_bad_choices():
     assert status(swap("orta", motor=("dfrobot-100", 6)))["motor_tork"] == "fail"
     assert status(swap("orta", motor=("dfrobot-100", 6)))["enkoder"] == "fail"
     assert status(swap("orta", motor_surucu=("vnh5019-shield", 2)))["surucu_kanal"] == "fail"
-    assert status(swap("orta", kamera_on=("imx219-160", 1)))["csi"] == "fail"
+    csi = status(swap("orta", kamera_stereo=("imx219-83-stereo", 1), kamera_kablosu=("fpc-500", 2), kamera_on=("imx219-160", 1)))
+    assert csi["csi"] == "fail" and csi["direk_kablo"] == "fail"
     assert status(swap("orta", sigorta=("sigorta-su", 1)))["sigorta"] == "ok"
     assert status(swap("orta", sigorta=None))["sigorta"] == "fail"
     assert status(swap("orta", acil_stop=None))["acil"] == "fail"

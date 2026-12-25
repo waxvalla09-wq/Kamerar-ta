@@ -1,0 +1,1186 @@
+{
+  "levels": {
+    "belge": {"name": "Üretici belgesi", "text": "Uç adları ve gerilim sınırları üreticinin belgesinden alındı."},
+    "yonga": {
+      "name": "Yonga belgesi",
+      "text": "Sınırlar üstündeki yonganın belgesinden. Kartın kendi belgesi yok, lehimden önce kart üstündeki uç yazılarını şemayla karşılaştırın."
+    },
+    "standart": {"name": "Standart işaret", "text": "Ürünün belgesi yok. Uçlar yaygın standart işarete göre çizildi, enerji vermeden önce ölçü aletiyle doğrulayın."},
+    "edilgen": {"name": "Edilgen parça", "text": "Elektronik devresi yok, belge gerektirmez."},
+    "fis": {"name": "Fişli bağlantı", "text": "USB ya da CSI fişiyle bağlanır, uç bağlantısı yapılmaz."},
+    "yok": {"name": "Belge yok", "text": "Bu ürünün bağlantı belgesi bulunamadı. Şeması çizilmedi."},
+    "disi": {"name": "Şema yok", "text": "Şema bu ürün için hazırlanmadı."}
+  },
+  "kinds": {
+    "12v": {"name": "Batarya hattı, 9,9-12,6 V", "color": "#f0604d", "print": "#c0392b"},
+    "6v": {"name": "Servo hattı, 6-7 V", "color": "#e07a2f", "print": "#b85a12"},
+    "5v": {"name": "5 V", "color": "#e6b23a", "print": "#96700a"},
+    "3v3": {"name": "3,3 V", "color": "#d8609b", "print": "#a93a74"},
+    "gnd": {"name": "Toprak (batarya eksisi)", "color": "#8fa3b5", "print": "#5a6b7a"},
+    "motor": {"name": "Motor sargısı", "color": "#c79a5b", "print": "#7d5a24"},
+    "signal": {"name": "Sinyal", "color": "#1fb5a8", "print": "#0d7f76"},
+    "i2c": {"name": "I²C", "color": "#6f9be8", "print": "#2d5fb8"},
+    "uart": {"name": "Seri hat (UART)", "color": "#9887ef", "print": "#5b45c4"},
+    "fis": {"name": "Hazır fişli kablo", "color": "#a9d8f5", "print": "#33617d"}
+  },
+  "colors": {"kırmızı": "#d8453e", "siyah": "#20262d", "mavi": "#2f6fd0", "sarı": "#e3b322", "beyaz": "#e8edf1", "yeşil": "#2e9a57", "gri": "#8b97a3"},
+  "pinmap": {
+    "board": "esp32-s3-n16r8",
+    "note": "Motor, enkoder ve ultrasonik pinleri iki kartta aynıdır. Sol kart sol tekerleri, kolu ve GNSS'i, sağ kart sağ tekerleri, IMU'yu, akım ölçeri ve telsizi yürütür. GPIO38 ya da 48 kart üstündeki RGB LED'e de bağlıdır (kart sürümüne göre), haberleşme sırasında LED yanıp sönebilir.",
+    "axles": [
+      {
+        "id": "on",
+        "name": "Ön aks",
+        "cs": 1,
+        "pwm": 5,
+        "ina": 8,
+        "inb": 9,
+        "enc_a": 14,
+        "enc_b": 15,
+        "fuse": "F1",
+        "sol": ["sc1", 1, 2],
+        "sag": ["sc3", 1, 2]
+      },
+      {
+        "id": "orta",
+        "name": "Orta aks",
+        "cs": 2,
+        "pwm": 6,
+        "ina": 10,
+        "inb": 11,
+        "enc_a": 16,
+        "enc_b": 17,
+        "fuse": "F2",
+        "sol": ["sc1", 3, 4],
+        "sag": ["sc3", 3, 4]
+      },
+      {
+        "id": "arka",
+        "name": "Arka aks",
+        "cs": 4,
+        "pwm": 7,
+        "ina": 12,
+        "inb": 13,
+        "enc_a": 18,
+        "enc_b": 21,
+        "fuse": "F3",
+        "sol": ["sc2", 1, 2],
+        "sag": ["sc4", 1, 2]
+      }
+    ],
+    "trig": 39,
+    "echo": [40, 41],
+    "sol": {"estop": 42, "gnss": 47, "sda": 38, "scl": 48},
+    "sag": {"sda": 42, "scl": 47, "rf_rx": 38, "rf_tx": 48},
+    "adc1": [1, 10],
+    "forbidden": {
+      "0": "açılış pini",
+      "3": "açılış pini",
+      "45": "açılış pini",
+      "46": "açılış pini",
+      "19": "USB D-",
+      "20": "USB D+",
+      "26": "flash",
+      "27": "flash",
+      "28": "flash",
+      "29": "flash",
+      "30": "flash",
+      "31": "flash",
+      "32": "flash",
+      "33": "oktal PSRAM",
+      "34": "oktal PSRAM",
+      "35": "oktal PSRAM",
+      "36": "oktal PSRAM",
+      "37": "oktal PSRAM",
+      "43": "seri port TX",
+      "44": "seri port RX"
+    }
+  },
+  "templates": {
+    "esp": {
+      "docs": {"esp32-s3-n16r8": "belge"},
+      "source": {
+        "label": "Espressif ESP32-S3-DevKitC-1",
+        "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+      },
+      "note": "UART yazılı USB-C girişinden beslenir ve haberleşir.",
+      "pins": {"3V3": {"t": "po", "v": [3.3, 3.3], "a": 0.4}, "GND": {"t": "g"}, "USB": {"t": "fis", "l": "USB-C UART"}},
+      "cable": "USB-A - USB-C kablo, 25 cm",
+      "else": "Pin düzeni yalnız ESP32-S3-DevKitC-1 (N16R8) için hazırlandı."
+    },
+    "gpio": {"t": "io", "hi": 3.3, "max": 3.6, "vih": 2.48},
+    "shifter": {
+      "item": "seviye_cevirici",
+      "where": "Delikli kart",
+      "docs": {"pololu-4ch": "belge", "logic-4": "yonga", "bss138-adafruit": "belge"},
+      "source": {"label": "Pololu 2595", "url": "https://www.pololu.com/product/2595"},
+      "note": "Kartta GND ucu olmayabilir. İki tarafın toprağı ortak olmalıdır.",
+      "pins": {
+        "LV": {"t": "pi", "v": [1.5, 7], "a": 0.002},
+        "HV": {"t": "pi", "v": [3.3, 18], "a": 0.002},
+        "LV1": {"t": "io", "hi": 3.3, "max": 7, "vih": 1.5},
+        "LV2": {"t": "io", "hi": 3.3, "max": 7, "vih": 1.5},
+        "LV3": {"t": "io", "hi": 3.3, "max": 7, "vih": 1.5},
+        "LV4": {"t": "io", "hi": 3.3, "max": 7, "vih": 1.5},
+        "HV1": {"t": "io", "hi": 5, "max": 18, "vih": 2},
+        "HV2": {"t": "io", "hi": 5, "max": 18, "vih": 2},
+        "HV3": {"t": "io", "hi": 5, "max": 18, "vih": 2},
+        "HV4": {"t": "io", "hi": 5, "max": 18, "vih": 2}
+      }
+    },
+    "surucu": {
+      "item": "motor_surucu",
+      "where": "Elektronik tepsisi, sağ",
+      "docs": {"vnh5019-shield": "belge", "bts7960": "yok", "zk-bm1": "yok"},
+      "source": {"label": "Pololu Dual VNH5019 kılavuzu", "url": "https://www.pololu.com/docs/0J49/all"},
+      "note": "EN/DIAG uçları kart üstünde yukarı çekilidir, boş bırakılır. M1 sol, M2 sağ motordur.",
+      "pins": {
+        "VIN": {"t": "pi", "v": [5.5, 24], "a": 11},
+        "GND": {"t": "g", "l": "GND güç"},
+        "VDD": {"t": "pi", "v": [2.5, 5], "a": 0.01},
+        "GNDS": {"t": "g", "l": "GND sinyal"},
+        "M1PWM": {"t": "si", "max": 5.5, "vih": 2.1},
+        "M1INA": {"t": "si", "max": 5.5, "vih": 2.1},
+        "M1INB": {"t": "si", "max": 5.5, "vih": 2.1},
+        "M1CS": {"t": "ao", "hi": 1.7},
+        "M2PWM": {"t": "si", "max": 5.5, "vih": 2.1},
+        "M2INA": {"t": "si", "max": 5.5, "vih": 2.1},
+        "M2INB": {"t": "si", "max": 5.5, "vih": 2.1},
+        "M2CS": {"t": "ao", "hi": 1.7},
+        "M1A": {"t": "m"},
+        "M1B": {"t": "m"},
+        "M2A": {"t": "m"},
+        "M2B": {"t": "m"}
+      },
+      "feeds": [["VIN", "M1A"], ["VIN", "M1B"], ["VIN", "M2A"], ["VIN", "M2B"]]
+    },
+    "motor": {
+      "item": "motor",
+      "where": "Teker içi",
+      "docs": {"pololu-37d-100": "belge", "pololu-37d-50": "belge", "jgb37-60": "yok"},
+      "source": {"label": "Pololu 37D kablo renkleri", "url": "https://www.pololu.com/product/4755"},
+      "pins": {
+        "R": {"t": "m", "l": "Kırmızı motor"},
+        "K": {"t": "m", "l": "Siyah motor"},
+        "Vcc": {"t": "pi", "v": [3.5, 20], "a": 0.01, "l": "Mavi Vcc"},
+        "GND": {"t": "g", "l": "Yeşil GND"},
+        "A": {"t": "so", "hi": 5, "l": "Sarı A"},
+        "B": {"t": "so", "hi": 5, "l": "Beyaz B"}
+      }
+    },
+    "sonar": {
+      "item": "ultrasonik",
+      "docs": {"jsn-sr04t": "belge"},
+      "source": {"label": "JSN-SR04T 2.0 belgesi", "url": "https://www.mikrocontroller.net/attachment/541933/JSN-SR04T-2.0.pdf"},
+      "pins": {"5V": {"t": "pi", "v": [4.5, 5.5], "a": 0.03}, "GND": {"t": "g"}, "TRIG": {"t": "si", "max": 5.5, "vih": 2}, "ECHO": {"t": "so", "hi": 5}},
+      "else": "Şema 5 V'luk TRIG ve ECHO uçlu JSN-SR04T için hazırlandı."
+    },
+    "mosfet": {
+      "item": "yuk_anahtari",
+      "docs": {"mosfet-15a": "yonga", "d4184": "yonga"},
+      "source": {"label": "Modül teknik sayfası", "url": "https://protosupplies.com/product/high-power-dual-mosfet-switch-module/"},
+      "thru": [["VIN+", "OUT+"], ["VIN-", "OUT-"]],
+      "note": "Sinyal toprağı ile yük eksisi kart üstünde birleşiktir.",
+      "pins": {
+        "VIN+": {"t": "pi", "v": [5, 36], "a": 0.01},
+        "VIN-": {"t": "g"},
+        "OUT+": {"t": "c"},
+        "OUT-": {"t": "c", "l": "OUT-"},
+        "TRIG": {"t": "si", "max": 20, "vih": 3.3},
+        "GND": {"t": "g"}
+      }
+    },
+    "servo": {
+      "servo_buyuk": {
+        "docs": {"ds5160-180": "standart", "ds5160-270": "standart"},
+        "v": [6, 8.4],
+        "a": 2,
+        "source": {"label": "DS5160 değerleri", "url": "https://aifitlab.com/collections/dsservo-motor/products/dsservo-rds5160-servo-motor"}
+      },
+      "servo_orta": {
+        "docs": {"ds3225": "standart"},
+        "v": [4.8, 6.8],
+        "a": 1.2,
+        "source": {"label": "DS3225 belgesi", "url": "https://cdn.shopify.com/s/files/1/0331/9994/7908/files/DS3225datasheet.pdf"}
+      },
+      "servo_kucuk": {
+        "docs": {"mg90s": "standart", "sg90": "standart"},
+        "v": [4.8, 6],
+        "a": 0.65,
+        "source": {"label": "MG90S uçları", "url": "https://components101.com/motors/mg90s-metal-gear-servo-motor"}
+      }
+    }
+  },
+  "devices": {
+    "batarya": {
+      "item": "batarya",
+      "name": "Batarya 3S",
+      "where": "Gövde içi, arka taban",
+      "docs": {"lipo-3s-10000": "standart", "lipo-3s-5000": "standart"},
+      "note": "XT60 gövdesinde + ve - işaretlidir.",
+      "pins": {"+": {"t": "po", "v": [9.9, 12.6], "a": 60}, "-": {"t": "g"}}
+    },
+    "sig_ana": {
+      "item": "sigorta",
+      "name": "Ana sigorta 30 A",
+      "where": "Batarya artı ucundan en çok 10 cm",
+      "docs": "edilgen",
+      "thru": [["1", "2"]],
+      "fuse": 30,
+      "pins": {"1": {"t": "c", "l": "Batarya"}, "2": {"t": "c", "l": "Yük"}}
+    },
+    "sig_pc": {
+      "item": "sigorta",
+      "name": "Bilgisayar sigortası 5 A",
+      "where": "Güç bölmesi",
+      "docs": "edilgen",
+      "thru": [["1", "2"]],
+      "fuse": 5,
+      "pins": {"1": {"t": "c", "l": "Şönt"}, "2": {"t": "c", "l": "Yük"}}
+    },
+    "sig_sen": {
+      "item": "sigorta",
+      "name": "Sensör sigortası 5 A",
+      "where": "Güç bölmesi",
+      "docs": "edilgen",
+      "thru": [["1", "2"]],
+      "fuse": 5,
+      "pins": {"1": {"t": "c", "l": "Şönt"}, "2": {"t": "c", "l": "Yük"}}
+    },
+    "sig_5v": {
+      "item": "sigorta",
+      "name": "5 V dağıtım sigortası 3 A",
+      "where": "Güç bölmesi",
+      "docs": "edilgen",
+      "thru": [["1", "2"]],
+      "fuse": 3,
+      "pins": {"1": {"t": "c", "l": "Dönüştürücü"}, "2": {"t": "c", "l": "Klemens"}}
+    },
+    "sont": {
+      "item": "sont",
+      "name": "Şönt 50 A 75 mV",
+      "where": "Güç bölmesi",
+      "docs": "edilgen",
+      "thru": [["A", "B"], ["A", "a"], ["B", "b"]],
+      "note": "Büyük cıvatalar akım, küçük vidalar ölçüm içindir. Yük tarafı cıvatası dağıtım noktasıdır.",
+      "pins": {"A": {"t": "c", "l": "A akım"}, "B": {"t": "c", "l": "B akım"}, "a": {"t": "c", "l": "a ölçüm"}, "b": {"t": "c", "l": "b ölçüm"}}
+    },
+    "role": {
+      "item": "role",
+      "name": "Güç rölesi 40 A",
+      "where": "Güç bölmesi",
+      "docs": {"jd2912": "standart", "yl314": "standart"},
+      "thru": [["30", "87"]],
+      "source": {"label": "DIN 72552 uç numaraları", "url": "https://en.wikipedia.org/wiki/DIN_72552"},
+      "note": "85-86 arasında bobin direnci, 30-87 arasında açık devre ölçülmelidir.",
+      "pins": {"30": {"t": "c"}, "87": {"t": "c"}, "86": {"t": "pi", "l": "86 bobin", "v": null, "nom": 12, "a": 0.2}, "85": {"t": "g", "l": "85 bobin"}}
+    },
+    "diyot_role": {
+      "item": "diyot",
+      "name": "Diyot",
+      "where": "Röle soketi",
+      "docs": "standart",
+      "note": "Gövdedeki çizgi katodu (K) gösterir. Ters takılırsa hattı kısa devre eder, diyot testiyle doğrulayın.",
+      "pins": {"K": {"t": "c", "l": "K çizgili"}, "A": {"t": "c", "l": "A"}}
+    },
+    "acil": {
+      "item": "acil_stop",
+      "name": "Acil durdurma",
+      "where": "Güverte arkası",
+      "docs": {"22m-q1": "standart", "ism-bs542": "standart", "xb4bs8442": "belge"},
+      "thru": [["1", "2"]],
+      "note": "Basılı değilken 1-2 arası iletmeli, basılınca açılmalıdır.",
+      "pins": {"1": {"t": "c", "l": "1 NC"}, "2": {"t": "c", "l": "2 NC"}, "3": {"t": "c", "l": "3 NO"}, "4": {"t": "c", "l": "4 NO"}},
+      "variants": {
+        "xb4bs8442": {
+          "docs": "belge",
+          "note": "Basılı değilken 1-2 arası iletmeli, basılınca açılmalıdır.",
+          "missing": "Bu düğmede ikinci kontak yok, yazılıma giden bilgi teli çekilmez. Röle yine donanımda keser.",
+          "pins": {"1": {"t": "c", "l": "1 NC"}, "2": {"t": "c", "l": "2 NC"}},
+          "source": {
+            "label": "Schneider Electric ürün sayfası",
+            "url": "https://eshop.se.com/sg/emergency-stop-switching-off-harmony-xb4-metal-red-mushroom-40mm-22mm-trigger-latching-turn-to-release-1nc-xb4bs8442.html"
+          }
+        },
+        "ism-bs542": {
+          "docs": "standart",
+          "note": "Basılı değilken 1-2 arası iletmeli, basılınca açılmalıdır.",
+          "missing": "Bu düğmede ikinci kontak yok, yazılıma giden bilgi teli çekilmez. Röle yine donanımda keser.",
+          "pins": {"1": {"t": "c", "l": "1 NC"}, "2": {"t": "c", "l": "2 NC"}}
+        }
+      }
+    },
+    "kutu": {
+      "item": "dagitim",
+      "name": "Sigorta kutusu",
+      "where": "Güç bölmesi",
+      "docs": {"sigorta-kutusu-6": "edilgen", "sigorta-kutusu-jtron": "edilgen", "sigorta-kutusu-aksa": "edilgen", "pdb-matek": "yok"},
+      "thru": [["+", "F1"], ["+", "F2"], ["+", "F3"], ["+", "F4"], ["+", "F5"], ["+", "F6"]],
+      "fuses": {"F1": 15, "F2": 15, "F3": 15, "F4": 10, "F5": 10, "F6": 2},
+      "pins": {
+        "+": {"t": "c", "l": "+ giriş"},
+        "-": {"t": "g", "l": "- bara"},
+        "F1": {"t": "c", "l": "F1 15 A"},
+        "F2": {"t": "c", "l": "F2 15 A"},
+        "F3": {"t": "c", "l": "F3 15 A"},
+        "F4": {"t": "c", "l": "F4 10 A"},
+        "F5": {"t": "c", "l": "F5 10 A"},
+        "F6": {"t": "c", "l": "F6 2 A"}
+      }
+    },
+    "dc5a": {
+      "item": "dcdc_5v",
+      "name": "5 V dönüştürücü 1",
+      "where": "Güç bölmesi, hava akımında",
+      "docs": {"d24v50f5": "belge", "xl4015": "yonga"},
+      "when": {"ana_bilgisayar": ["rpi5-8", "rpi5-8-set", "rpi5-4"]},
+      "source": {"label": "Pololu D24V50F5", "url": "https://www.pololu.com/product/2851"},
+      "limit": {"d24v50f5": 5, "xl4015": 3},
+      "pins": {"VIN": {"t": "pi", "v": [6, 38]}, "GND": {"t": "g"}, "VOUT": {"t": "po", "v": [5, 5.1], "a": 5}, "GND2": {"t": "g", "l": "GND"}},
+      "variants": {
+        "xl4015": {
+          "source": {"label": "XL4015 yonga belgesi", "url": "https://datasheetspdf.com/pdf/839854/XLSEMI/XL4015/1"},
+          "note": "Bağlamadan önce çıkış 5,1 V'a ayarlanır.",
+          "pins": {
+            "VIN": {"t": "pi", "v": [8, 36], "l": "IN+"},
+            "GND": {"t": "g", "l": "IN-"},
+            "VOUT": {"t": "po", "v": [5, 5.2], "a": 3, "l": "OUT+"},
+            "GND2": {"t": "g", "l": "OUT-"}
+          }
+        }
+      },
+      "volt": 5,
+      "eff": 0.88,
+      "in": "VIN",
+      "out": "VOUT"
+    },
+    "dc5b": {
+      "item": "dcdc_5v",
+      "name": "5 V dönüştürücü 2",
+      "where": "Güç bölmesi",
+      "docs": {"d24v50f5": "belge", "xl4015": "yonga"},
+      "source": {"label": "Pololu D24V50F5", "url": "https://www.pololu.com/product/2851"},
+      "limit": {"d24v50f5": 5, "xl4015": 3},
+      "pins": {"VIN": {"t": "pi", "v": [6, 38]}, "GND": {"t": "g"}, "VOUT": {"t": "po", "v": [5, 5.1], "a": 5}, "GND2": {"t": "g", "l": "GND"}},
+      "variants": {
+        "xl4015": {
+          "source": {"label": "XL4015 yonga belgesi", "url": "https://datasheetspdf.com/pdf/839854/XLSEMI/XL4015/1"},
+          "note": "Bağlamadan önce çıkış 5,1 V'a ayarlanır.",
+          "pins": {
+            "VIN": {"t": "pi", "v": [8, 36], "l": "IN+"},
+            "GND": {"t": "g", "l": "IN-"},
+            "VOUT": {"t": "po", "v": [5, 5.2], "a": 3, "l": "OUT+"},
+            "GND2": {"t": "g", "l": "OUT-"}
+          }
+        }
+      },
+      "volt": 5,
+      "eff": 0.88,
+      "in": "VIN",
+      "out": "VOUT"
+    },
+    "kl5": {
+      "item": "klemens",
+      "name": "5 V klemensi",
+      "where": "Elektronik tepsisi",
+      "docs": "edilgen",
+      "pins": {"+": {"t": "c", "l": "+5 V"}, "-": {"t": "g", "l": "GND"}}
+    },
+    "ina": {
+      "item": "akim_sensoru",
+      "name": "Akım ölçer INA226",
+      "where": "Şöntün yanı",
+      "docs": {"ina226": "yonga", "ina219": "yonga"},
+      "source": {"label": "TI INA226", "url": "https://www.ti.com/lit/gpn/INA226"},
+      "address": "0x40",
+      "bus": "esp_sag",
+      "note": "Karttaki R100 direnci sökülür. VBS ucu IN- ucuna kart üstünde kısa telle köprülenir.",
+      "pins": {
+        "VCC": {"t": "pi", "v": [2.7, 5.5], "a": 0.01},
+        "GND": {"t": "g"},
+        "SDA": {"t": "io", "hi": 3.3, "max": 6, "vih": 2.31},
+        "SCL": {"t": "io", "hi": 3.3, "max": 6, "vih": 2.31},
+        "IN+": {"t": "c"},
+        "IN-": {"t": "c"},
+        "VBS": {"t": "c"}
+      }
+    },
+    "r_a": {
+      "item": "direnc",
+      "name": "10 Ω, A tarafı",
+      "where": "Şöntün ölçüm vidası",
+      "docs": "edilgen",
+      "thru": [["1", "2"]],
+      "ohm": 10,
+      "pins": {"1": {"t": "c", "l": "1"}, "2": {"t": "c", "l": "2"}},
+      "needs": "akim_sensoru"
+    },
+    "r_b": {
+      "item": "direnc",
+      "name": "10 Ω, B tarafı",
+      "where": "Şöntün ölçüm vidası",
+      "docs": "edilgen",
+      "thru": [["1", "2"]],
+      "ohm": 10,
+      "pins": {"1": {"t": "c", "l": "1"}, "2": {"t": "c", "l": "2"}},
+      "needs": "akim_sensoru"
+    },
+    "bno": {
+      "item": "imu",
+      "name": "IMU BNO055",
+      "where": "Taban plakası, mil ekseni yanı",
+      "docs": {"bno055-adafruit": "belge", "bno055": "yonga", "bno055-boardoza": "yonga"},
+      "source": {"label": "Adafruit BNO055 uçları", "url": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts"},
+      "address": "0x28",
+      "bus": "esp_sag",
+      "pins": {
+        "VIN": {"t": "pi", "v": [3.3, 5], "a": 0.02},
+        "GND": {"t": "g"},
+        "SDA": {"t": "io", "hi": 3.3, "max": 5, "vih": 2.31},
+        "SCL": {"t": "io", "hi": 3.3, "max": 5, "vih": 2.31}
+      }
+    },
+    "esp_sol": {"esp": "sol", "item": "mikrodenetleyici", "name": "ESP32-S3 sol", "where": "Elektronik tepsisi, sol"},
+    "esp_sag": {"esp": "sag", "item": "mikrodenetleyici", "name": "ESP32-S3 sağ", "where": "Elektronik tepsisi, sol"},
+    "kart_sol": {
+      "item": "plaket",
+      "name": "Sol kart hatları",
+      "where": "Elektronik tepsisi",
+      "docs": "edilgen",
+      "note": "Delikli kartın kenarındaki üç besleme yolu.",
+      "pins": {"5V": {"t": "c", "l": "5 V"}, "3V3": {"t": "c", "l": "3,3 V"}, "GND": {"t": "g", "l": "GND"}}
+    },
+    "kart_sag": {
+      "item": "plaket",
+      "name": "Sağ kart hatları",
+      "where": "Elektronik tepsisi",
+      "docs": "edilgen",
+      "note": "Delikli kartın kenarındaki üç besleme yolu.",
+      "pins": {"5V": {"t": "c", "l": "5 V"}, "3V3": {"t": "c", "l": "3,3 V"}, "GND": {"t": "g", "l": "GND"}}
+    },
+    "sc1": {"tpl": "shifter", "name": "Seviye çevirici 1", "where": "Sol kart"},
+    "sc2": {"tpl": "shifter", "name": "Seviye çevirici 2", "where": "Sol kart"},
+    "sc3": {"tpl": "shifter", "name": "Seviye çevirici 3", "where": "Sağ kart"},
+    "sc4": {"tpl": "shifter", "name": "Seviye çevirici 4", "where": "Sağ kart"},
+    "sc5": {"tpl": "shifter", "name": "Seviye çevirici 5", "where": "Sağ kart"},
+    "dc6a": {
+      "item": "dcdc_6v",
+      "name": "Servo dönüştürücü 7 V",
+      "where": "Güç bölmesi",
+      "docs": {"xl4016": "yonga", "xh-m401": "yonga"},
+      "source": {"label": "XL4016 yonga belgesi", "url": "https://datasheetspdf.com/pdf/839856/Xlsemi/XL4016/1"},
+      "limit": {"xl4016": 8, "xh-m401": 8},
+      "note": "Servo bağlamadan önce çıkış 7,0 V'a ayarlanır ve ölçülür.",
+      "pins": {"IN+": {"t": "pi", "v": [8, 40]}, "IN-": {"t": "g"}, "OUT+": {"t": "po", "v": [7, 7], "a": 8}, "OUT-": {"t": "g"}},
+      "eff": 0.85,
+      "volt": 7,
+      "in": "IN+",
+      "out": "OUT+"
+    },
+    "dc6b": {
+      "item": "dcdc_6v",
+      "name": "Servo dönüştürücü 6 V",
+      "where": "Güç bölmesi",
+      "docs": {"xl4016": "yonga", "xh-m401": "yonga"},
+      "source": {"label": "XL4016 yonga belgesi", "url": "https://datasheetspdf.com/pdf/839856/Xlsemi/XL4016/1"},
+      "limit": {"xl4016": 8, "xh-m401": 8},
+      "note": "Servo bağlamadan önce çıkış 6,0 V'a ayarlanır ve ölçülür.",
+      "pins": {"IN+": {"t": "pi", "v": [8, 40]}, "IN-": {"t": "g"}, "OUT+": {"t": "po", "v": [6, 6], "a": 8}, "OUT-": {"t": "g"}},
+      "eff": 0.85,
+      "volt": 6,
+      "in": "IN+",
+      "out": "OUT+"
+    },
+    "kl6a": {
+      "item": "klemens",
+      "name": "7 V klemensi",
+      "where": "Kol tabanı altı",
+      "docs": "edilgen",
+      "pins": {"+": {"t": "c", "l": "+7 V"}, "-": {"t": "g", "l": "GND"}}
+    },
+    "kl6b": {
+      "item": "klemens",
+      "name": "6 V klemensi",
+      "where": "Kol tabanı altı",
+      "docs": "edilgen",
+      "pins": {"+": {"t": "c", "l": "+6 V"}, "-": {"t": "g", "l": "GND"}}
+    },
+    "pca": {
+      "item": "servo_surucu",
+      "name": "Servo sürücü PCA9685",
+      "where": "Kol tabanı altı",
+      "docs": {"pca9685": "yonga"},
+      "source": {"label": "Adafruit PCA9685 uçları", "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts"},
+      "address": "0x40",
+      "bus": "esp_sol",
+      "note": "VCC ucu 3,3 V'a, V+ klemensi 6 V'a bağlanır. İkisi karışırsa kart ve kontrol kartı zarar görür. Servo sinyali 3,3 V'tur.",
+      "pins": {
+        "VCC": {"t": "pi", "v": [3, 5], "a": 0.01},
+        "GND": {"t": "g"},
+        "SDA": {"t": "io", "hi": 3.3, "max": 5.5, "vih": 2.31},
+        "SCL": {"t": "io", "hi": 3.3, "max": 5.5, "vih": 2.31},
+        "V+": {"t": "pi", "v": [4.8, 6], "a": 2.6},
+        "V-": {"t": "g", "l": "V+ GND"},
+        "0": {"t": "so", "hi": 3.3, "l": "Kanal 0"},
+        "1": {"t": "so", "hi": 3.3, "l": "Kanal 1"},
+        "2": {"t": "so", "hi": 3.3, "l": "Kanal 2"},
+        "3": {"t": "so", "hi": 3.3, "l": "Kanal 3"},
+        "4": {"t": "so", "hi": 3.3, "l": "Kanal 4"},
+        "5": {"t": "so", "hi": 3.3, "l": "Kanal 5"},
+        "6": {"t": "fis", "l": "Kanal 6"},
+        "7": {"t": "fis", "l": "Kanal 7"},
+        "8": {"t": "fis", "l": "Kanal 8"},
+        "9": {"t": "fis", "l": "Kanal 9"},
+        "11": {"t": "so", "hi": 3.3, "l": "Kanal 11"},
+        "G11": {"t": "g", "l": "Kanal 11 GND"},
+        "10": {"t": "so", "hi": 3.3, "l": "Kanal 10"},
+        "G10": {"t": "g", "l": "Kanal 10 GND"}
+      }
+    },
+    "s_omuz1": {"tpl": "servo", "item": "servo_buyuk", "name": "Omuz servosu 1", "where": "Omuz mili, sol"},
+    "s_omuz2": {"tpl": "servo", "item": "servo_buyuk", "name": "Omuz servosu 2", "where": "Omuz mili, sağ"},
+    "s_dirsek": {"tpl": "servo", "item": "servo_buyuk", "name": "Dirsek servosu", "where": "Dirsek eklemi"},
+    "s_taban": {"tpl": "servo", "item": "servo_orta", "name": "Taban servosu", "where": "Güverte altı"},
+    "s_bilek": {"tpl": "servo", "item": "servo_orta", "name": "Bilek servosu", "where": "Ön kolun ucu"},
+    "s_tutucu": {"tpl": "servo", "item": "servo_orta", "name": "Tutucu servosu", "where": "Bilek takım plakası"},
+    "s_pan": {"tpl": "servo", "item": "servo_kucuk", "name": "Direk dönüş servosu", "where": "Direk ucu"},
+    "s_tilt": {"tpl": "servo", "item": "servo_kucuk", "name": "Direk eğim servosu", "where": "Direk ucu"},
+    "s_roll": {"tpl": "servo", "item": "servo_kucuk", "name": "Bilek dönüş servosu", "where": "Bilek"},
+    "s_karusel": {"tpl": "servo", "item": "servo_kucuk", "name": "Karusel servosu", "where": "Güverte altı"},
+    "pi": {
+      "item": "ana_bilgisayar",
+      "name": "Raspberry Pi 5",
+      "where": "Elektronik tepsisi, sol ön",
+      "docs": {"rpi5-8": "belge", "rpi5-8-set": "belge", "rpi5-4": "belge"},
+      "source": {"label": "Raspberry Pi donanım belgesi", "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"},
+      "note": "Sayılar 40 pinli başlığın pin numarasıdır. Teller, başlığa oturan 2 x 20 soketli karta lehimlenir.",
+      "pins": {
+        "2": {"t": "pi", "v": [4.75, 5.25], "a": 2.5, "l": "2 · 5 V"},
+        "4": {"t": "pi", "v": [4.75, 5.25], "a": 2.5, "l": "4 · 5 V"},
+        "6": {"t": "g", "l": "6 · GND"},
+        "14": {"t": "g", "l": "14 · GND"},
+        "USB3a": {"t": "fis", "l": "USB 3.0 (1)"},
+        "USB3b": {"t": "fis", "l": "USB 3.0 (2)"},
+        "USB2a": {"t": "fis", "l": "USB 2.0 (1)"},
+        "USB2b": {"t": "fis", "l": "USB 2.0 (2)"},
+        "CAM0": {"t": "fis", "l": "CAM0"},
+        "CAM1": {"t": "fis", "l": "CAM1"}
+      },
+      "usb": ["USB3a", "USB3b", "USB2a", "USB2b"],
+      "csi": ["CAM0", "CAM1"],
+      "variants": {
+        "jetson-orin-nano": {
+          "name": "Jetson Orin Nano",
+          "source": {"label": "NVIDIA donanım düzeni sayfası", "url": "https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html"},
+          "docs": "belge",
+          "note": "DC jak 5,5 x 2,5 mm, orta uç artıdır. Fişi takmadan önce ölçü aletiyle doğrulayın.",
+          "usb": ["USB1", "USB2", "USB3", "USB4"],
+          "csi": ["CAM0", "CAM1"],
+          "pins": {
+            "DC+": {"t": "pi", "v": [9, 20], "a": 2.6, "l": "DC jak +"},
+            "DC-": {"t": "g", "l": "DC jak -"},
+            "USB1": {"t": "fis", "l": "USB 1"},
+            "USB2": {"t": "fis", "l": "USB 2"},
+            "USB3": {"t": "fis", "l": "USB 3"},
+            "USB4": {"t": "fis", "l": "USB 4"},
+            "CAM0": {"t": "fis", "l": "CAM0"},
+            "CAM1": {"t": "fis", "l": "CAM1"}
+          }
+        }
+      }
+    },
+    "hub": {
+      "item": "usb_hub",
+      "name": "USB çoklayıcı",
+      "where": "Elektronik tepsisi",
+      "docs": "fis",
+      "note": "Ek besleme girişi mikro USB'dir. Kesilen mikro USB kablosunun kırmızı ve siyah teli klemense bağlanır.",
+      "pins": {
+        "PC": {"t": "fis", "l": "Bilgisayar"},
+        "1": {"t": "fis", "l": "Port 1"},
+        "2": {"t": "fis", "l": "Port 2"},
+        "3": {"t": "fis", "l": "Port 3"},
+        "4": {"t": "fis", "l": "Port 4"},
+        "5V": {"t": "pi", "v": [4.75, 5.25], "a": 1.2, "l": "+5 V (kırmızı)"},
+        "GND": {"t": "g", "l": "GND (siyah)"}
+      },
+      "usb": ["1", "2", "3", "4"],
+      "cable": "Çoklayıcının kendi kablosu",
+      "variants": {
+        "ednet-4": {
+          "note": "Aygıtlar bilgisayarın USB akımını paylaşır.",
+          "missing": "Bu çoklayıcının ek besleme girişinin gerilimi ve ucu belgelenmemiş. 5 V klemensinden beslenmesi çizilmedi.",
+          "pins": {
+            "PC": {"t": "fis", "l": "Bilgisayar"},
+            "1": {"t": "fis", "l": "Port 1"},
+            "2": {"t": "fis", "l": "Port 2"},
+            "3": {"t": "fis", "l": "Port 3"},
+            "4": {"t": "fis", "l": "Port 4"}
+          }
+        },
+        "ata-4": {
+          "note": "Aygıtlar bilgisayarın USB akımını paylaşır.",
+          "missing": "Bu çoklayıcının ek besleme girişinin gerilimi ve ucu belgelenmemiş. 5 V klemensinden beslenmesi çizilmedi.",
+          "pins": {
+            "PC": {"t": "fis", "l": "Bilgisayar"},
+            "1": {"t": "fis", "l": "Port 1"},
+            "2": {"t": "fis", "l": "Port 2"},
+            "3": {"t": "fis", "l": "Port 3"},
+            "4": {"t": "fis", "l": "Port 4"}
+          }
+        },
+        "uh700": {
+          "note": "Aygıtlar bilgisayarın USB akımını paylaşır.",
+          "missing": "Bu çoklayıcının ek besleme girişinin gerilimi ve ucu belgelenmemiş. 5 V klemensinden beslenmesi çizilmedi.",
+          "pins": {
+            "PC": {"t": "fis", "l": "Bilgisayar"},
+            "1": {"t": "fis", "l": "Port 1"},
+            "2": {"t": "fis", "l": "Port 2"},
+            "3": {"t": "fis", "l": "Port 3"},
+            "4": {"t": "fis", "l": "Port 4"}
+          }
+        },
+        "ugreen-4": {
+          "note": "Aygıtlar bilgisayarın USB akımını paylaşır.",
+          "missing": "Bu çoklayıcının ek besleme girişinin gerilimi ve ucu belgelenmemiş. 5 V klemensinden beslenmesi çizilmedi.",
+          "pins": {
+            "PC": {"t": "fis", "l": "Bilgisayar"},
+            "1": {"t": "fis", "l": "Port 1"},
+            "2": {"t": "fis", "l": "Port 2"},
+            "3": {"t": "fis", "l": "Port 3"},
+            "4": {"t": "fis", "l": "Port 4"}
+          }
+        }
+      }
+    },
+    "lidar": {
+      "item": "lidar",
+      "name": "LiDAR",
+      "where": "Güverte ortası",
+      "docs": "fis",
+      "note": "Kutudaki USB çeviricisiyle bağlanır.",
+      "pins": {"USB": {"t": "fis"}},
+      "cable": "Kutudaki USB çevirici ve kablosu"
+    },
+    "kam_on": {
+      "item": "kamera_on",
+      "name": "Ön kamera",
+      "where": "Ön panel",
+      "docs": "fis",
+      "pins": {"USB": {"t": "fis"}, "CSI": {"t": "fis"}},
+      "cable": {"usb": "Kameranın kendi USB kablosu", "csi": "22 pin - 15 pin şerit kablo"}
+    },
+    "kam_kol": {
+      "item": "kamera_kol",
+      "name": "Kol kamerası",
+      "where": "Bilek",
+      "docs": {"ov5640-usb-af": "fis", "ov5640-usb-ff": "fis", "arducam-ov5648": "fis", "esp32-cam": "fis"},
+      "pins": {"USB": {"t": "fis"}},
+      "cable": {"usb": "Kameranın kablosu ve 1,5 m USB uzatma, kolun içinden"},
+      "variants": {
+        "esp32-cam": {
+          "note": "Görüntü Wi-Fi ile gelir, veri kablosu yoktur.",
+          "missing": "ESP32-CAM kartının 5 V beslemesi için üretici belgesi bulunamadı. Besleme teli çizilmedi.",
+          "pins": {"5V": {"t": "c", "l": "5V"}}
+        }
+      }
+    },
+    "kam_stereo": {
+      "item": "kamera_stereo",
+      "name": "Direk kamerası",
+      "where": "Direk ucu",
+      "docs": "fis",
+      "pins": {"SOL": {"t": "fis", "l": "CSI sol"}, "SAG": {"t": "fis", "l": "CSI sağ"}, "CSI": {"t": "fis"}, "USB": {"t": "fis"}},
+      "cable": {"usb": "Kameranın kablosu ve 1,5 m USB uzatma, direğin içinden", "csi": "22 pin - 15 pin şerit kablo", "d435if": "USB 3.0 A - C kablo, 1 m"}
+    },
+    "wifi": {
+      "item": "wifi_anten",
+      "name": "Wi-Fi bağdaştırıcısı",
+      "where": "Güverte sol arka",
+      "docs": "fis",
+      "pins": {"USB": {"t": "fis"}},
+      "cable": "Doğrudan porta takılır"
+    },
+    "e32": {
+      "item": "telemetri",
+      "name": "Telsiz E32-433T20D",
+      "where": "Güverte sağ arka",
+      "docs": {"e32-433": "belge"},
+      "source": {"label": "EBYTE E32-433T20D kılavuzu", "url": "https://manualshive.com/en/manual/ebyte/e32-433t20d/530516"},
+      "note": "Anten takılmadan enerji verilmez.",
+      "pins": {
+        "VCC": {"t": "pi", "v": [2.3, 5.5], "a": 0.12},
+        "GND": {"t": "g"},
+        "RXD": {"t": "si", "max": 3.6, "vih": 2.3},
+        "TXD": {"t": "so", "hi": 3.3},
+        "M0": {"t": "si", "max": 3.6, "vih": 2.3},
+        "M1": {"t": "si", "max": 3.6, "vih": 2.3},
+        "AUX": {"t": "so", "hi": 3.3}
+      }
+    },
+    "gnss": {
+      "item": "gnss",
+      "name": "GNSS alıcısı",
+      "where": "Güverte sağ arka",
+      "docs": {"neo-6m": "yonga", "l76x-hat": "belge", "neo-m8n": "yok"},
+      "source": {"label": "GY-NEO6MV2 uçları", "url": "https://raw.org/electronics/gps/neo-6m-gps-module-with-arduino/"},
+      "note": "3,3 V ile beslenir. RX ucu 5 V'a dayanıklı değildir.",
+      "pins": {"VCC": {"t": "pi", "v": [2.7, 3.6], "a": 0.07}, "GND": {"t": "g"}, "RX": {"t": "si", "max": 3.6, "vih": 2.1}, "TX": {"t": "so", "hi": 3.3}},
+      "variants": {
+        "l76x-hat": {
+          "source": {"label": "Waveshare L76X belgesi", "url": "https://www.waveshare.com/wiki/L76X_GPS_HAT"},
+          "note": "Kart HAT biçimindedir. Bilgisayara takılmaz, dört uç ayrı telle bağlanır.",
+          "pins": {"VCC": {"t": "pi", "v": [2.7, 5], "a": 0.07}, "GND": {"t": "g"}, "RX": {"t": "si", "max": 3.6, "vih": 2.1}, "TX": {"t": "so", "hi": 3.3}}
+        }
+      }
+    },
+    "us_osol": {"tpl": "sonar", "name": "Ultrasonik ön sol", "where": "Ön panel"},
+    "us_osag": {"tpl": "sonar", "name": "Ultrasonik ön sağ", "where": "Ön panel"},
+    "us_asol": {"tpl": "sonar", "name": "Ultrasonik arka sol", "where": "Arka panel"},
+    "us_asag": {"tpl": "sonar", "name": "Ultrasonik arka sağ", "where": "Arka panel"},
+    "mos_far": {"tpl": "mosfet", "name": "Far anahtarı", "where": "Güç bölmesi"},
+    "mos_mat": {"tpl": "mosfet", "name": "Matkap anahtarı", "where": "Güç bölmesi", "needs": "matkap_motoru"},
+    "far_sol": {
+      "item": "led_far",
+      "name": "Sol far",
+      "where": "Ön panel",
+      "docs": {"cob-24w": "standart", "cob-2w": "standart"},
+      "note": "Kırmızı tel artıdır.",
+      "pins": {"+": {"t": "pi", "v": null, "nom": 12, "a": 0.2, "l": "+ kırmızı"}, "-": {"t": "c", "l": "- siyah"}}
+    },
+    "far_sag": {
+      "item": "led_far",
+      "name": "Sağ far",
+      "where": "Ön panel",
+      "docs": {"cob-24w": "standart", "cob-2w": "standart"},
+      "note": "Kırmızı tel artıdır.",
+      "pins": {"+": {"t": "pi", "v": null, "nom": 12, "a": 0.2, "l": "+ kırmızı"}, "-": {"t": "c", "l": "- siyah"}}
+    },
+    "matkap": {
+      "item": "matkap_motoru",
+      "name": "Delme motoru",
+      "where": "Bilek",
+      "docs": "edilgen",
+      "note": "Kutbu yoktur. Uçları değiştirmek dönüş yönünü değiştirir.",
+      "pins": {"1": {"t": "c", "l": "Uç 1", "load": true}, "2": {"t": "c", "l": "Uç 2"}}
+    },
+    "diyot_mat": {
+      "item": "diyot",
+      "name": "Diyot",
+      "where": "Motor uçları",
+      "docs": "standart",
+      "note": "Gövdedeki çizgi katodu (K) gösterir. Ters takılırsa hattı kısa devre eder, diyot testiyle doğrulayın.",
+      "pins": {"K": {"t": "c", "l": "K çizgili"}, "A": {"t": "c", "l": "A"}},
+      "needs": "matkap_motoru"
+    },
+    "surucu_on": {"tpl": "surucu", "name": "Motor sürücü, ön aks"},
+    "motor_on_sol": {"tpl": "motor", "name": "Motor, ön sol"},
+    "motor_on_sag": {"tpl": "motor", "name": "Motor, ön sağ"},
+    "surucu_orta": {"tpl": "surucu", "name": "Motor sürücü, orta aks"},
+    "motor_orta_sol": {"tpl": "motor", "name": "Motor, orta sol"},
+    "motor_orta_sag": {"tpl": "motor", "name": "Motor, orta sağ"},
+    "surucu_arka": {"tpl": "surucu", "name": "Motor sürücü, arka aks"},
+    "motor_arka_sol": {"tpl": "motor", "name": "Motor, arka sol"},
+    "motor_arka_sag": {"tpl": "motor", "name": "Motor, arka sağ"}
+  },
+  "groups": [
+    {
+      "id": "G",
+      "name": "Ana güç",
+      "wires": [
+        {"a": "batarya.+", "b": "sig_ana.1", "awg": 12, "c": "kırmızı", "l": 0.1, "n": "Bu parça sigortasızdır, 10 cm'yi geçmemelidir."},
+        {"a": "sig_ana.2", "b": "sont.A", "awg": 12, "c": "kırmızı", "l": 0.15},
+        {"a": "sont.B", "b": "role.30", "awg": 12, "c": "kırmızı", "l": 0.15},
+        {"a": "role.87", "b": "kutu.+", "awg": 12, "c": "kırmızı", "l": 0.15},
+        {"a": "batarya.-", "b": "kutu.-", "awg": 12, "c": "siyah", "l": 0.25, "n": "Bütün eksi hatlar bu barada birleşir."},
+        {"a": "sont.B", "b": "sig_pc.1", "awg": 14, "c": "kırmızı", "l": 0.1},
+        {"a": "sont.B", "b": "sig_sen.1", "awg": 14, "c": "kırmızı", "l": 0.1},
+        {"a": "sig_pc.2", "b": "dc5a.VIN", "awg": 18, "c": "kırmızı", "l": 0.15},
+        {"a": "dc5a.GND", "b": "kutu.-", "awg": 18, "c": "siyah", "l": 0.25},
+        {"a": "sig_pc.2", "b": "pi.DC+", "awg": 18, "c": "kırmızı", "l": 0.4, "only": "jetson-orin-nano"},
+        {"a": "pi.DC-", "b": "kutu.-", "awg": 18, "c": "siyah", "l": 0.5, "only": "jetson-orin-nano"},
+        {"a": "sig_sen.2", "b": "dc5b.VIN", "awg": 18, "c": "kırmızı", "l": 0.15},
+        {"a": "dc5b.GND", "b": "kutu.-", "awg": 18, "c": "siyah", "l": 0.25},
+        {"a": "sont.a", "b": "r_a.1", "kart": true, "n": "Direnç doğrudan ölçüm vidasına takılır."},
+        {"a": "sont.b", "b": "r_b.1", "kart": true},
+        {"a": "r_a.2", "b": "ina.IN+", "awg": 24, "c": "sarı", "l": 0.1},
+        {"a": "r_b.2", "b": "ina.IN-", "awg": 24, "c": "beyaz", "l": 0.1},
+        {"a": "ina.IN-", "b": "ina.VBS", "kart": true, "n": "Kart üstünde kısa köprü."}
+      ]
+    },
+    {
+      "id": "A",
+      "name": "Acil durdurma",
+      "wires": [
+        {"a": "sig_sen.2", "b": "acil.1", "awg": 18, "c": "kırmızı", "l": 0.35},
+        {"a": "acil.2", "b": "role.86", "awg": 18, "c": "kırmızı", "l": 0.35},
+        {"a": "role.85", "b": "kutu.-", "awg": 18, "c": "siyah", "l": 0.15},
+        {"a": "role.86", "b": "diyot_role.K", "kart": true, "n": "Çizgili uç 86 tarafında."},
+        {"a": "role.85", "b": "diyot_role.A", "kart": true},
+        {"a": "acil.3", "b": "esp_sol.{sol_estop}", "awg": 24, "c": "beyaz", "l": 0.35, "n": "Basılınca pin toprağa çekilir. Pinin iç direnci yukarı çeker."},
+        {"a": "acil.4", "b": "kart_sol.GND", "awg": 24, "c": "siyah", "l": 0.35}
+      ]
+    },
+    {
+      "id": "B",
+      "name": "5 V dağıtımı ve kontrol kartları",
+      "wires": [
+        {"a": "dc5b.VOUT", "b": "sig_5v.1", "awg": 18, "c": "kırmızı", "l": 0.1},
+        {"a": "sig_5v.2", "b": "kl5.+", "awg": 18, "c": "kırmızı", "l": 0.15},
+        {"a": "dc5b.GND2", "b": "kl5.-", "awg": 18, "c": "siyah", "l": 0.2},
+        {"a": "kl5.+", "b": "kart_sol.5V", "awg": 24, "c": "kırmızı", "l": 0.25},
+        {"a": "kl5.-", "b": "kart_sol.GND", "awg": 24, "c": "siyah", "l": 0.25},
+        {"a": "kl5.+", "b": "kart_sag.5V", "awg": 24, "c": "kırmızı", "l": 0.25},
+        {"a": "kl5.-", "b": "kart_sag.GND", "awg": 24, "c": "siyah", "l": 0.25},
+        {"a": "kl5.+", "b": "hub.5V", "awg": 24, "c": "kırmızı", "l": 0.15, "own": true, "n": "Mikro USB kablonun kendi kırmızı teli."},
+        {"a": "kl5.-", "b": "hub.GND", "awg": 24, "c": "siyah", "l": 0.15, "own": true, "n": "Mikro USB kablonun kendi siyah teli."},
+        {"a": "esp_sol.3V3", "b": "kart_sol.3V3", "kart": true},
+        {"a": "esp_sol.GND", "b": "kart_sol.GND", "kart": true},
+        {"a": "kart_sol.3V3", "b": "sc1.LV", "kart": true},
+        {"a": "kart_sol.5V", "b": "sc1.HV", "kart": true},
+        {"a": "kart_sol.3V3", "b": "sc2.LV", "kart": true},
+        {"a": "kart_sol.5V", "b": "sc2.HV", "kart": true},
+        {"a": "esp_sag.3V3", "b": "kart_sag.3V3", "kart": true},
+        {"a": "esp_sag.GND", "b": "kart_sag.GND", "kart": true},
+        {"a": "kart_sag.3V3", "b": "sc3.LV", "kart": true},
+        {"a": "kart_sag.5V", "b": "sc3.HV", "kart": true},
+        {"a": "kart_sag.3V3", "b": "sc4.LV", "kart": true},
+        {"a": "kart_sag.5V", "b": "sc4.HV", "kart": true},
+        {"a": "kart_sag.3V3", "b": "sc5.LV", "kart": true},
+        {"a": "kart_sag.5V", "b": "sc5.HV", "kart": true}
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Aks başına motor bağlantısı",
+      "per": "axle",
+      "wires": [
+        {"a": "kutu.{fuse}", "b": "surucu_{ax}.VIN", "awg": 14, "c": "kırmızı", "l": 0.35},
+        {"a": "surucu_{ax}.GND", "b": "kutu.-", "awg": 14, "c": "siyah", "l": 0.35},
+        {"a": "kart_sol.3V3", "b": "surucu_{ax}.VDD", "awg": 24, "c": "kırmızı", "l": 0.2},
+        {"a": "kart_sol.GND", "b": "surucu_{ax}.GNDS", "awg": 24, "c": "siyah", "l": 0.2},
+        {"a": "esp_sol.{pwm}", "b": "surucu_{ax}.M1PWM", "awg": 24, "c": "yeşil", "l": 0.2},
+        {"a": "esp_sol.{ina}", "b": "surucu_{ax}.M1INA", "awg": 24, "c": "mavi", "l": 0.2},
+        {"a": "esp_sol.{inb}", "b": "surucu_{ax}.M1INB", "awg": 24, "c": "beyaz", "l": 0.2},
+        {"a": "surucu_{ax}.M1CS", "b": "esp_sol.{cs}", "awg": 24, "c": "mavi", "l": 0.2},
+        {"a": "esp_sag.{pwm}", "b": "surucu_{ax}.M2PWM", "awg": 24, "c": "yeşil", "l": 0.2},
+        {"a": "esp_sag.{ina}", "b": "surucu_{ax}.M2INA", "awg": 24, "c": "mavi", "l": 0.2},
+        {"a": "esp_sag.{inb}", "b": "surucu_{ax}.M2INB", "awg": 24, "c": "beyaz", "l": 0.2},
+        {"a": "surucu_{ax}.M2CS", "b": "esp_sag.{cs}", "awg": 24, "c": "mavi", "l": 0.2},
+        {"a": "surucu_{ax}.M1A", "b": "motor_{ax}_sol.R", "awg": 18, "c": "kırmızı", "l": 0.7},
+        {"a": "surucu_{ax}.M1B", "b": "motor_{ax}_sol.K", "awg": 18, "c": "siyah", "l": 0.7},
+        {"a": "surucu_{ax}.M2A", "b": "motor_{ax}_sag.R", "awg": 18, "c": "kırmızı", "l": 0.5, "n": "Sağ motorlar ters baktığı için yön yazılımda çevrilir, teller değiştirilmez."},
+        {"a": "surucu_{ax}.M2B", "b": "motor_{ax}_sag.K", "awg": 18, "c": "siyah", "l": 0.5},
+        {"a": "kart_sol.5V", "b": "motor_{ax}_sol.Vcc", "awg": 24, "c": "mavi", "l": 0.5},
+        {"a": "kart_sol.GND", "b": "motor_{ax}_sol.GND", "awg": 24, "c": "yeşil", "l": 0.5},
+        {"a": "motor_{ax}_sol.A", "b": "{sol0}.HV{sol1}", "awg": 24, "c": "sarı", "l": 0.5},
+        {"a": "motor_{ax}_sol.B", "b": "{sol0}.HV{sol2}", "awg": 24, "c": "beyaz", "l": 0.5},
+        {"a": "{sol0}.LV{sol1}", "b": "esp_sol.{enc_a}", "kart": true},
+        {"a": "{sol0}.LV{sol2}", "b": "esp_sol.{enc_b}", "kart": true},
+        {"a": "kart_sag.5V", "b": "motor_{ax}_sag.Vcc", "awg": 24, "c": "mavi", "l": 0.7},
+        {"a": "kart_sag.GND", "b": "motor_{ax}_sag.GND", "awg": 24, "c": "yeşil", "l": 0.7},
+        {"a": "motor_{ax}_sag.A", "b": "{sag0}.HV{sag1}", "awg": 24, "c": "sarı", "l": 0.7},
+        {"a": "motor_{ax}_sag.B", "b": "{sag0}.HV{sag2}", "awg": 24, "c": "beyaz", "l": 0.7},
+        {"a": "{sag0}.LV{sag1}", "b": "esp_sag.{enc_a}", "kart": true},
+        {"a": "{sag0}.LV{sag2}", "b": "esp_sag.{enc_b}", "kart": true}
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Servolar",
+      "wires": [
+        {"a": "kutu.F4", "b": "dc6a.IN+", "awg": 14, "c": "kırmızı", "l": 0.4},
+        {"a": "dc6a.IN-", "b": "kutu.-", "awg": 14, "c": "siyah", "l": 0.4},
+        {"a": "dc6a.OUT+", "b": "kl6a.+", "awg": 14, "c": "kırmızı", "l": 0.2},
+        {"a": "dc6a.OUT-", "b": "kl6a.-", "awg": 14, "c": "siyah", "l": 0.2},
+        {"a": "kutu.F5", "b": "dc6b.IN+", "awg": 14, "c": "kırmızı", "l": 0.4},
+        {"a": "dc6b.IN-", "b": "kutu.-", "awg": 14, "c": "siyah", "l": 0.4},
+        {"a": "dc6b.OUT+", "b": "kl6b.+", "awg": 14, "c": "kırmızı", "l": 0.2},
+        {"a": "dc6b.OUT-", "b": "kl6b.-", "awg": 14, "c": "siyah", "l": 0.2},
+        {"a": "kl6a.+", "b": "s_omuz1.+", "awg": 18, "c": "kırmızı", "l": 0.3},
+        {"a": "kl6a.-", "b": "s_omuz1.-", "awg": 18, "c": "siyah", "l": 0.3},
+        {"a": "pca.1", "b": "s_omuz1.S", "awg": 24, "c": "sarı", "l": 0.3},
+        {"a": "kl6a.+", "b": "s_omuz2.+", "awg": 18, "c": "kırmızı", "l": 0.3},
+        {"a": "kl6a.-", "b": "s_omuz2.-", "awg": 18, "c": "siyah", "l": 0.3},
+        {"a": "pca.2", "b": "s_omuz2.S", "awg": 24, "c": "sarı", "l": 0.3},
+        {"a": "kl6a.+", "b": "s_dirsek.+", "awg": 18, "c": "kırmızı", "l": 0.65},
+        {"a": "kl6a.-", "b": "s_dirsek.-", "awg": 18, "c": "siyah", "l": 0.65},
+        {"a": "pca.3", "b": "s_dirsek.S", "awg": 24, "c": "sarı", "l": 0.65},
+        {"a": "kl6b.+", "b": "s_taban.+", "awg": 18, "c": "kırmızı", "l": 0.2},
+        {"a": "kl6b.-", "b": "s_taban.-", "awg": 18, "c": "siyah", "l": 0.2},
+        {"a": "pca.0", "b": "s_taban.S", "awg": 24, "c": "sarı", "l": 0.2},
+        {"a": "kl6b.+", "b": "s_bilek.+", "awg": 18, "c": "kırmızı", "l": 0.9},
+        {"a": "kl6b.-", "b": "s_bilek.-", "awg": 18, "c": "siyah", "l": 0.9},
+        {"a": "pca.4", "b": "s_bilek.S", "awg": 24, "c": "sarı", "l": 0.9},
+        {"a": "kl6b.+", "b": "s_tutucu.+", "awg": 18, "c": "kırmızı", "l": 1.05},
+        {"a": "kl6b.-", "b": "s_tutucu.-", "awg": 18, "c": "siyah", "l": 1.05},
+        {"a": "pca.5", "b": "s_tutucu.S", "awg": 24, "c": "sarı", "l": 1.05},
+        {"a": "kl6b.+", "b": "pca.V+", "awg": 18, "c": "kırmızı", "l": 0.15},
+        {"a": "kl6b.-", "b": "pca.V-", "awg": 18, "c": "siyah", "l": 0.15},
+        {"a": "pca.6", "b": "s_pan.F", "cable": "Servonun kendi 3 telli fişi ve uzatması"},
+        {"a": "pca.7", "b": "s_tilt.F", "cable": "Servonun kendi 3 telli fişi ve uzatması"},
+        {"a": "pca.8", "b": "s_roll.F", "cable": "Servonun kendi 3 telli fişi ve uzatması"},
+        {"a": "pca.9", "b": "s_karusel.F", "cable": "Servonun kendi 3 telli fişi"},
+        {"a": "kart_sol.3V3", "b": "pca.VCC", "awg": 24, "c": "kırmızı", "l": 0.4, "n": "3,3 V. V+ klemensine değmemelidir."},
+        {"a": "kart_sol.GND", "b": "pca.GND", "awg": 24, "c": "siyah", "l": 0.4},
+        {"a": "esp_sol.{sol_sda}", "b": "pca.SDA", "awg": 24, "c": "mavi", "l": 0.4},
+        {"a": "esp_sol.{sol_scl}", "b": "pca.SCL", "awg": 24, "c": "sarı", "l": 0.4}
+      ]
+    },
+    {
+      "id": "V",
+      "name": "Bilgisayar beslemesi",
+      "wires": [
+        {"a": "dc5a.VOUT", "b": "pi.2", "awg": 18, "c": "kırmızı", "l": 0.2},
+        {"a": "dc5a.VOUT", "b": "pi.4", "awg": 18, "c": "kırmızı", "l": 0.2, "n": "İki pin akımı paylaşır."},
+        {"a": "dc5a.GND2", "b": "pi.6", "awg": 18, "c": "siyah", "l": 0.2},
+        {"a": "dc5a.GND2", "b": "pi.14", "awg": 18, "c": "siyah", "l": 0.2}
+      ]
+    },
+    {
+      "id": "T",
+      "name": "Telsiz ve GNSS",
+      "wires": [
+        {"a": "kart_sag.3V3", "b": "e32.VCC", "awg": 24, "c": "kırmızı", "l": 0.35},
+        {"a": "kart_sag.GND", "b": "e32.GND", "awg": 24, "c": "siyah", "l": 0.35},
+        {"a": "esp_sag.{sag_rf_tx}", "b": "e32.RXD", "awg": 24, "c": "yeşil", "l": 0.35},
+        {"a": "e32.TXD", "b": "esp_sag.{sag_rf_rx}", "awg": 24, "c": "beyaz", "l": 0.35},
+        {"a": "kart_sag.GND", "b": "e32.M0", "awg": 24, "c": "siyah", "l": 0.35, "n": "M0 ve M1 toprakta: normal çalışma. Boş bırakılmaz."},
+        {"a": "kart_sag.GND", "b": "e32.M1", "awg": 24, "c": "siyah", "l": 0.35},
+        {"a": "kart_sol.3V3", "b": "gnss.VCC", "awg": 24, "c": "kırmızı", "l": 0.35},
+        {"a": "kart_sol.GND", "b": "gnss.GND", "awg": 24, "c": "siyah", "l": 0.35},
+        {"a": "gnss.TX", "b": "esp_sol.{sol_gnss}", "awg": 24, "c": "beyaz", "l": 0.35, "n": "Alıcının RX ucu boş kalır, fabrika ayarı 9600 bit/s yeterlidir."}
+      ]
+    },
+    {
+      "id": "I",
+      "name": "IMU ve akım ölçer",
+      "wires": [
+        {"a": "kart_sag.3V3", "b": "bno.VIN", "awg": 24, "c": "kırmızı", "l": 0.25},
+        {"a": "kart_sag.GND", "b": "bno.GND", "awg": 24, "c": "siyah", "l": 0.25},
+        {"a": "esp_sag.{sag_sda}", "b": "bno.SDA", "awg": 24, "c": "mavi", "l": 0.25},
+        {"a": "esp_sag.{sag_scl}", "b": "bno.SCL", "awg": 24, "c": "sarı", "l": 0.25},
+        {"a": "kart_sag.3V3", "b": "ina.VCC", "awg": 24, "c": "kırmızı", "l": 0.3},
+        {"a": "kart_sag.GND", "b": "ina.GND", "awg": 24, "c": "siyah", "l": 0.3},
+        {"a": "esp_sag.{sag_sda}", "b": "ina.SDA", "awg": 24, "c": "mavi", "l": 0.3},
+        {"a": "esp_sag.{sag_scl}", "b": "ina.SCL", "awg": 24, "c": "sarı", "l": 0.3}
+      ]
+    },
+    {
+      "id": "U",
+      "name": "Ultrasonik sensörler",
+      "wires": [
+        {"a": "kl5.+", "b": "us_osol.5V", "awg": 24, "c": "kırmızı", "l": 0.45},
+        {"a": "kl5.-", "b": "us_osol.GND", "awg": 24, "c": "siyah", "l": 0.45},
+        {"a": "sc5.HV1", "b": "us_osol.TRIG", "awg": 24, "c": "yeşil", "l": 0.45},
+        {"a": "us_osol.ECHO", "b": "sc2.HV3", "awg": 24, "c": "beyaz", "l": 0.45},
+        {"a": "sc2.LV3", "b": "esp_sol.{echo0}", "kart": true},
+        {"a": "kl5.+", "b": "us_osag.5V", "awg": 24, "c": "kırmızı", "l": 0.5},
+        {"a": "kl5.-", "b": "us_osag.GND", "awg": 24, "c": "siyah", "l": 0.5},
+        {"a": "sc5.HV1", "b": "us_osag.TRIG", "awg": 24, "c": "yeşil", "l": 0.5},
+        {"a": "us_osag.ECHO", "b": "sc2.HV4", "awg": 24, "c": "beyaz", "l": 0.5},
+        {"a": "sc2.LV4", "b": "esp_sol.{echo1}", "kart": true},
+        {"a": "kl5.+", "b": "us_asol.5V", "awg": 24, "c": "kırmızı", "l": 0.45},
+        {"a": "kl5.-", "b": "us_asol.GND", "awg": 24, "c": "siyah", "l": 0.45},
+        {"a": "sc5.HV2", "b": "us_asol.TRIG", "awg": 24, "c": "yeşil", "l": 0.45},
+        {"a": "us_asol.ECHO", "b": "sc4.HV3", "awg": 24, "c": "beyaz", "l": 0.45},
+        {"a": "sc4.LV3", "b": "esp_sag.{echo0}", "kart": true},
+        {"a": "kl5.+", "b": "us_asag.5V", "awg": 24, "c": "kırmızı", "l": 0.4},
+        {"a": "kl5.-", "b": "us_asag.GND", "awg": 24, "c": "siyah", "l": 0.4},
+        {"a": "sc5.HV2", "b": "us_asag.TRIG", "awg": 24, "c": "yeşil", "l": 0.4},
+        {"a": "us_asag.ECHO", "b": "sc4.HV4", "awg": 24, "c": "beyaz", "l": 0.4},
+        {"a": "sc4.LV4", "b": "esp_sag.{echo1}", "kart": true},
+        {"a": "esp_sol.{trig}", "b": "sc5.LV1", "awg": 24, "c": "yeşil", "l": 0.1, "n": "Sol karttan sağ karta geçer."},
+        {"a": "esp_sag.{trig}", "b": "sc5.LV2", "kart": true}
+      ]
+    },
+    {
+      "id": "Y",
+      "name": "Farlar ve delme motoru",
+      "wires": [
+        {"a": "sig_sen.2", "b": "mos_far.VIN+", "awg": 18, "c": "kırmızı", "l": 0.15},
+        {"a": "mos_far.VIN-", "b": "kutu.-", "awg": 18, "c": "siyah", "l": 0.2},
+        {"a": "pca.10", "b": "mos_far.TRIG", "awg": 24, "c": "yeşil", "l": 0.3},
+        {"a": "pca.G10", "b": "mos_far.GND", "awg": 24, "c": "siyah", "l": 0.3},
+        {"a": "mos_far.OUT+", "b": "far_sol.+", "awg": 18, "c": "kırmızı", "l": 0.6},
+        {"a": "mos_far.OUT-", "b": "far_sol.-", "awg": 18, "c": "siyah", "l": 0.6},
+        {"a": "mos_far.OUT+", "b": "far_sag.+", "awg": 18, "c": "kırmızı", "l": 0.6},
+        {"a": "mos_far.OUT-", "b": "far_sag.-", "awg": 18, "c": "siyah", "l": 0.6},
+        {"a": "kutu.F6", "b": "mos_mat.VIN+", "awg": 18, "c": "kırmızı", "l": 0.2},
+        {"a": "mos_mat.VIN-", "b": "kutu.-", "awg": 18, "c": "siyah", "l": 0.2},
+        {"a": "pca.11", "b": "mos_mat.TRIG", "awg": 24, "c": "yeşil", "l": 0.3},
+        {"a": "pca.G11", "b": "mos_mat.GND", "awg": 24, "c": "siyah", "l": 0.3},
+        {"a": "mos_mat.OUT+", "b": "matkap.1", "awg": 24, "c": "kırmızı", "l": 1.05},
+        {"a": "mos_mat.OUT-", "b": "matkap.2", "awg": 24, "c": "siyah", "l": 1.05},
+        {"a": "matkap.1", "b": "diyot_mat.K", "kart": true, "n": "Diyot motorun uçlarına lehimlenir, çizgili uç artı tarafta."},
+        {"a": "matkap.2", "b": "diyot_mat.A", "kart": true}
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "id": "guc",
+      "name": "Ana güç hattı",
+      "step": "guc",
+      "gnd": "tel",
+      "lead": "Akım bataryadan sigortaya, şönte ve röleye gider. Bilgisayar ile sensörler rölenin önünden ayrılır, acil durdurmada açık kalırlar.",
+      "boxes": {
+        "batarya": {"at": [0, 6], "l": [], "r": ["+", "-"]},
+        "sig_ana": {"at": [22, 4], "l": ["1"], "r": ["2"]},
+        "sont": {"at": [46, 4], "l": ["A", "a"], "r": ["B", "b"]},
+        "role": {"at": [74, 4], "l": ["30"], "r": ["87"]},
+        "kutu": {"at": [100, 4], "l": ["+", "-"], "r": ["F1", "F2", "F3", "F4", "F5", "F6"]},
+        "r_a": {"at": [46, 17], "l": ["1"], "r": ["2"]},
+        "r_b": {"at": [46, 25], "l": ["1"], "r": ["2"]},
+        "ina": {"at": [74, 16], "l": ["IN+", "IN-", "VBS"], "r": ["VCC", "GND", "SDA", "SCL"]},
+        "sig_pc": {"at": [22, 34], "l": ["1"], "r": ["2"]},
+        "sig_sen": {"at": [22, 43], "l": ["1"], "r": ["2"]},
+        "dc5a": {"at": [74, 32], "l": ["VIN", "GND"], "r": ["VOUT", "GND2"]},
+        "dc5b": {"at": [74, 43], "l": ["VIN", "GND"], "r": ["VOUT", "GND2"]}
+      }
+    },
+    {
+      "id": "acil",
+      "name": "Acil durdurma devresi",
+      "step": "guc",
+      "lead": "Düğme basılınca rölenin bobini kesilir ve motor ile servo hattı donanımda ayrılır. Yazılımın çalışması gerekmez. İkinci kontak yalnızca bilgi verir.",
+      "boxes": {
+        "sig_sen": {"at": [0, 4], "l": ["1"], "r": ["2"]},
+        "acil": {"at": [26, 4], "l": ["1", "3"], "r": ["2", "4"]},
+        "role": {"at": [56, 4], "l": ["86", "85", "30"], "r": ["87"]},
+        "diyot_role": {"at": [56, 18], "l": ["K", "A"], "r": []},
+        "kutu": {"at": [84, 6], "l": ["+", "-"], "r": []},
+        "esp_sol": {"at": [26, 18], "l": ["{sol_estop}"], "r": []},
+        "kart_sol": {"at": [56, 30], "l": ["GND"], "r": []}
+      }
+    },
+    {
+      "id": "bes",
+      "name": "5 V dağıtımı ve kontrol kartları",
+      "step": "elektronik",
+      "lead": "3 A sigortadan sonra 5 V klemense gelir. Her delikli kartın kenarında 5 V, 3,3 V ve GND yolu vardır. Aynı karttaki parçalar bu yollara lehimlenir.",
+      "boxes": {
+        "dc5b": {"at": [0, 4], "l": ["VIN", "GND"], "r": ["VOUT", "GND2"]},
+        "sig_5v": {"at": [24, 4], "l": ["1"], "r": ["2"]},
+        "kl5": {"at": [48, 4], "l": ["+", "-"], "r": []},
+        "hub": {"at": [0, 18], "l": [], "r": ["5V", "GND"]},
+        "kart_sol": {"at": [48, 16], "l": ["5V", "3V3", "GND"], "r": []},
+        "esp_sol": {"at": [24, 30], "l": [], "r": ["3V3", "GND"]},
+        "sc1": {"at": [76, 4], "l": ["HV", "LV"], "r": []},
+        "sc2": {"at": [76, 14], "l": ["HV", "LV"], "r": []},
+        "kart_sag": {"at": [48, 44], "l": ["5V", "3V3", "GND"], "r": []},
+        "esp_sag": {"at": [24, 46], "l": [], "r": ["3V3", "GND"]},
+        "sc3": {"at": [76, 28], "l": ["HV", "LV"], "r": []},
+        "sc4": {"at": [76, 38], "l": ["HV", "LV"], "r": []},
+        "sc5": {"at": [76, 48], "l": ["HV", "LV"], "r": []}
+      }
+    },
+    {
+      "id": "motor",
+      "name": "Motor bağlantısı",
+      "step": "motor",
+      "per": "axle",
+      "lead": "Her sürücü kartı bir aksın iki motorunu sürer: M1 sol, M2 sağ. Enkoderin 5 V'luk çıkışı seviye çeviriciden geçerek ESP32'ye gider.",
+      "boxes": {
+        "esp_sol": {"at": [0, 4], "l": [], "r": ["{pwm}", "{ina}", "{inb}", "{cs}", "{enc_a}", "{enc_b}"]},
+        "esp_sag": {"at": [0, 30], "l": [], "r": ["{pwm}", "{ina}", "{inb}", "{cs}", "{enc_a}", "{enc_b}"]},
+        "surucu_{ax}": {
+          "at": [34, 4],
+          "l": ["M1PWM", "M1INA", "M1INB", "M1CS", "VDD", "GNDS", "M2PWM", "M2INA", "M2INB", "M2CS"],
+          "r": ["M1A", "M1B", "VIN", "GND", "M2A", "M2B"]
+        },
+        "motor_{ax}_sol": {"at": [80, 4], "l": ["R", "K", "A", "B", "Vcc", "GND"], "r": []},
+        "motor_{ax}_sag": {"at": [80, 30], "l": ["R", "K", "A", "B", "Vcc", "GND"], "r": []},
+        "{sol0}": {"at": [34, 34], "l": ["LV{sol1}", "LV{sol2}"], "r": ["HV{sol1}", "HV{sol2}"]},
+        "{sag0}": {"at": [34, 44], "l": ["LV{sag1}", "LV{sag2}"], "r": ["HV{sag1}", "HV{sag2}"]}
+      }
+    },
+    {
+      "id": "servo",
+      "name": "Kol ve direk servoları",
+      "step": "kol",
+      "lead": "Büyük servoların akımı PCA9685 kartından geçmez, klemensten gelir. Omuz ve dirsek 7 V, öteki servolar 6 V alır. Mikro servolar doğrudan karta takılır.",
+      "boxes": {
+        "dc6a": {"at": [0, 4], "l": ["IN+", "IN-"], "r": ["OUT+", "OUT-"]},
+        "kl6a": {"at": [28, 4], "l": ["+", "-"], "r": []},
+        "dc6b": {"at": [0, 46], "l": ["IN+", "IN-"], "r": ["OUT+", "OUT-"]},
+        "kl6b": {"at": [28, 46], "l": ["+", "-"], "r": []},
+        "esp_sol": {"at": [0, 20], "l": [], "r": ["{sol_sda}", "{sol_scl}"]},
+        "pca": {"at": [28, 17], "l": ["VCC", "GND", "SDA", "SCL", "V+", "V-"], "r": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]},
+        "s_omuz1": {"at": [76, 0], "l": ["+", "-", "S"], "r": []},
+        "s_omuz2": {"at": [76, 13], "l": ["+", "-", "S"], "r": []},
+        "s_dirsek": {"at": [76, 26], "l": ["+", "-", "S"], "r": []},
+        "s_taban": {"at": [76, 39], "l": ["+", "-", "S"], "r": []},
+        "s_bilek": {"at": [76, 52], "l": ["+", "-", "S"], "r": []},
+        "s_tutucu": {"at": [76, 65], "l": ["+", "-", "S"], "r": []},
+        "s_pan": {"at": [50, 60], "l": ["F"], "r": []},
+        "s_tilt": {"at": [50, 69], "l": ["F"], "r": []},
+        "s_roll": {"at": [28, 60], "l": ["F"], "r": []},
+        "s_karusel": {"at": [28, 69], "l": ["F"], "r": []}
+      }
+    },
+    {
+      "id": "veri",
+      "name": "Bilgisayar, USB ve kameralar",
+      "step": "elektronik",
+      "auto": "veri",
+      "lead": "Kontrol kartları ve LiDAR beslemeli çoklayıcıya bağlanır. Böylece bilgisayarın USB akım sınırı aşılmaz.",
+      "boxes": {}
+    },
+    {
+      "id": "radyo",
+      "name": "Telsiz ve GNSS",
+      "step": "lidar",
+      "lead": "Telsiz sağ kontrol kartına, GNSS sol karta bağlanır. Durdurma komutu bilgisayardan geçmeden kontrol kartına ulaşır. İki modül de 3,3 V ile beslenir, seviye çevirici gerekmez.",
+      "boxes": {
+        "esp_sag": {"at": [0, 2], "l": [], "r": ["{sag_rf_tx}", "{sag_rf_rx}"]},
+        "e32": {"at": [38, 0], "l": ["VCC", "GND", "RXD", "TXD", "M0", "M1", "AUX"], "r": []},
+        "esp_sol": {"at": [0, 24], "l": [], "r": ["{sol_gnss}"]},
+        "gnss": {"at": [38, 22], "l": ["VCC", "GND", "TX", "RX"], "r": []}
+      }
+    },
+    {
+      "id": "sensor",
+      "name": "IMU ve akım ölçer",
+      "step": "elektronik",
+      "lead": "İki sensör sağ kontrol kartının I²C hattını paylaşır. Adresleri farklıdır: IMU 0x28, akım ölçer 0x40.",
+      "boxes": {
+        "esp_sag": {"at": [0, 6], "l": [], "r": ["{sag_sda}", "{sag_scl}"]},
+        "bno": {"at": [38, 0], "l": ["VIN", "GND", "SDA", "SCL"], "r": []},
+        "ina": {"at": [38, 16], "l": ["VCC", "GND", "SDA", "SCL"], "r": []}
+      }
+    },
+    {
+      "id": "ultra",
+      "name": "Ultrasonik sensörler",
+      "step": "lidar",
+      "lead": "Ön çifti sol kart, arka çifti sağ kart okur. Bir çiftin iki sensörü aynı anda tetiklenir.",
+      "boxes": {
+        "esp_sol": {"at": [0, 4], "l": [], "r": ["{trig}", "{echo0}", "{echo1}"]},
+        "esp_sag": {"at": [0, 30], "l": [], "r": ["{trig}", "{echo0}", "{echo1}"]},
+        "sc2": {"at": [32, 0], "l": ["LV3", "LV4"], "r": ["HV3", "HV4"]},
+        "sc5": {"at": [32, 16], "l": ["LV1", "LV2"], "r": ["HV1", "HV2"]},
+        "sc4": {"at": [32, 34], "l": ["LV3", "LV4"], "r": ["HV3", "HV4"]},
+        "us_osol": {"at": [72, 0], "l": ["5V", "GND", "TRIG", "ECHO"], "r": []},
+        "us_osag": {"at": [72, 15], "l": ["5V", "GND", "TRIG", "ECHO"], "r": []},
+        "us_asol": {"at": [72, 30], "l": ["5V", "GND", "TRIG", "ECHO"], "r": []},
+        "us_asag": {"at": [72, 45], "l": ["5V", "GND", "TRIG", "ECHO"], "r": []}
+      }
+    },
+    {
+      "id": "yuk",
+      "name": "Farlar ve delme motoru",
+      "step": "numune",
+      "lead": "Kartın pini 12 V'luk yükü süremez. Akımı MOSFET modülü anahtarlar, servo kartının boş kanalı yalnızca tetik verir.",
+      "boxes": {
+        "mos_far": {"at": [26, 4], "l": ["VIN+", "VIN-", "TRIG", "GND"], "r": ["OUT+", "OUT-"]},
+        "far_sol": {"at": [58, 0], "l": ["+", "-"], "r": []},
+        "far_sag": {"at": [58, 10], "l": ["+", "-"], "r": []},
+        "mos_mat": {"at": [26, 24], "l": ["VIN+", "VIN-", "TRIG", "GND"], "r": ["OUT+", "OUT-"]},
+        "matkap": {"at": [58, 22], "l": ["1", "2"], "r": []},
+        "diyot_mat": {"at": [58, 32], "l": ["K", "A"], "r": []},
+        "pca": {"at": [0, 12], "l": [], "r": ["10", "G10", "11", "G11"]}
+      }
+    }
+  ]
+}

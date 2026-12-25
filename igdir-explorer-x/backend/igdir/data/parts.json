@@ -71,20 +71,20 @@
     },
     {
       "id": "guc_dagitim", "name": "Güç dağıtım bölmesi", "system": "guc", "step": "guc",
-      "function": "Ana sigorta, acil durdurma rölesi, hat sigortaları ve DC-DC dönüştürücüler. Acil durdurma yalnızca motor hattını keser, bilgisayar çalışmaya devam eder.",
+      "function": "Ana sigorta, acil durdurma rölesi, hat sigortaları ve DC-DC dönüştürücüler. Acil durdurma motor ve servo hattını keser, bilgisayar çalışmaya devam eder.",
       "specs": [["Ana sigorta", "30 A"], ["Motor hattı", "Röle üzerinden 12 V"], ["Bilgisayar beslemesi", "5 V, 5 A, ayrı dönüştürücü"], ["Sensör beslemesi", "5 V, 5 A, ayrı dönüştürücü"], ["Servo beslemesi", "2 x 6 V, 8 A sınıfı"], ["Hat sigortası", "6 bıçak sigorta"], ["Ölçüm", "INA226, gerilim ve akım"]],
       "mount": "Gövde içi, bataryanın iki yanı."
     },
     {
       "id": "acil_stop", "name": "Acil durdurma düğmesi", "system": "guc", "step": "guc",
       "function": "Basıldığında normalde kapalı kontağı açar, röle düşer ve motor hattının enerjisi donanım düzeyinde kesilir. Yazılımın çalışmasına bağlı değildir.",
-      "specs": [["Tip", "Mantar başlı, kilitlemeli"], ["Kontak", "1 NC"], ["Etkilediği hat", "Motor sürücü beslemesi"], ["Serbest bırakma", "Çevirerek"]],
+      "specs": [["Tip", "Mantar başlı, kilitlemeli"], ["Kontak", "1 NC güç, 1 NO bilgi"], ["Etkilediği hat", "Motor sürücü ve servo beslemesi"], ["Serbest bırakma", "Çevirerek"]],
       "mount": "Güverte arkası, her yönden erişilebilir."
     },
     {
       "id": "ana_bilgisayar", "name": "Ana bilgisayar", "system": "elektronik", "step": "elektronik",
       "function": "ROS 2, SLAM, Nav2, görüntü işleme ve MERAK-5 burada çalışır. Motor zamanlaması ESP32 kartlarına bırakılır.",
-      "specs": [["Model", "Raspberry Pi 5, 8 GB"], ["Besleme", "5 V, 5 A"], ["Soğutma", "Aktif soğutucu"], ["USB", "LiDAR, ön ve kol kamerası, iki ESP32"], ["CSI", "Stereo kamera, iki hat"], ["Güç tüketimi", "5 W boşta, 11 W yükte (tasarım kabulü)"]],
+      "specs": [["Model", "Raspberry Pi 5, 8 GB"], ["Besleme", "5 V, 5 A"], ["Soğutma", "Aktif soğutucu"], ["USB", "Üç kamera, Wi-Fi ve çoklayıcı (LiDAR, iki ESP32)"], ["CSI", "Boş, iki giriş"], ["Güç tüketimi", "5 W boşta, 11 W yükte (tasarım kabulü)"]],
       "mount": "Gövde içi, sol ön. Hava panjurunun arkasında."
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": "kamera_kafasi", "name": "Kamera başlığı", "system": "algilama", "step": "kamera",
       "function": "Yan yana iki sensörle uzaklık ölçer. Hedef tanıma ve panorama da bu başlıktan yapılır.",
-      "specs": [["Kamera", "Waveshare IMX219-83 stereo"], ["Dönüş", "±170°"], ["Eğim", "-45° / +40°, MG90S servo"], ["Stereo açıklık", "60 mm"], ["Görüş açısı", "73° yatay"], ["Algılama menzili", "9 m (simülasyon kabulü)"], ["Bağlantı", "2 x MIPI CSI"]],
+      "specs": [["Kamera", "ELP çift lensli, global obtüratör"], ["Dönüş", "±170°"], ["Eğim", "-45° / +40°, MG90S servo"], ["Stereo açıklık", "60 mm (model), kalibrasyonda ölçülür"], ["Görüş açısı", "90° (satıcı beyanı), simülasyonda 75°"], ["Algılama menzili", "9 m (simülasyon kabulü)"], ["Bağlantı", "USB, direğin içinden uzatma kablosuyla"]],
       "mount": "Direğin ucundaki iki eksenli çatal."
     },
     {
@@ -144,7 +144,7 @@
     {
       "id": "gnss", "name": "GNSS anteni", "system": "haberlesme", "step": "lidar",
       "function": "Açık alanda mutlak konum verir. Teker kayması ve IMU sürüklenmesi bu ölçümle düzeltilir.",
-      "specs": [["Model", "u-blox M8N, pusulalı"], ["Doğruluk", "2,0 m CEP (RTK olmadan)"], ["Arayüz", "UART"], ["Zemin plakası", "Ø72 mm"]],
+      "specs": [["Model", "u-blox NEO-6M"], ["Doğruluk", "2,5 m (RTK olmadan)"], ["Arayüz", "UART"], ["Zemin plakası", "Ø72 mm"]],
       "mount": "Güverte sağ arka, metal parçalardan uzakta."
     },
     {

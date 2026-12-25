@@ -105,7 +105,7 @@
  "tiers": {
   "ekonomik": {
    "name": "Ekonomik",
-   "summary": "Hareket, haritalama ve kamera temel düzeyde. Matkap, stereo derinlik ve yedek telsiz yok. Eğimli arazi önerilmez.",
+   "summary": "Hareket, haritalama ve kamera temel düzeyde. Matkap, stereo derinlik, uzun menzilli Wi-Fi ve yedek telsiz yok. Eğimli arazi önerilmez.",
    "picks": {
     "ana_bilgisayar": {
      "option": "rpi5-4",
@@ -136,7 +136,7 @@
      "qty": 1
     },
     "kamera_stereo": {
-     "option": "rpi-cam3",
+     "option": "direk-ov5640",
      "qty": 1
     },
     "kamera_kol": {
@@ -145,7 +145,7 @@
     },
     "kamera_kablosu": {
      "option": "fpc-500",
-     "qty": 2
+     "qty": 1
     },
     "led_far": {
      "option": "cob-24w",
@@ -255,7 +255,7 @@
     },
     "sigorta": {
      "option": "sigorta-30",
-     "qty": 3
+     "qty": 4
     },
     "sigorta_seti": {
      "option": "sigorta-set-120",
@@ -360,11 +360,11 @@
     },
     "kablo_motor": {
      "option": "18awg-set",
-     "qty": 5
+     "qty": 8
     },
     "kablo_sinyal": {
      "option": "mc-022-10",
-     "qty": 5
+     "qty": 6
     },
     "usb_kablo": {
      "option": "ugreen-60119",
@@ -394,12 +394,29 @@
      "option": "bag-25x100",
      "qty": 2
     },
-    "wifi_anten": {
-     "option": "archer-t2u-plus",
+    "wifi_anten": null,
+    "telemetri": null,
+    "anten_433": null,
+    "direnc": {
+     "option": "direnc-600",
      "qty": 1
     },
-    "telemetri": null,
-    "anten_433": null
+    "header_disi": {
+     "option": "disi-1x40",
+     "qty": 4
+    },
+    "header_pi": {
+     "option": "disi-2x20",
+     "qty": 1
+    },
+    "usb_mikro": null,
+    "usb_uzatma": {
+     "option": "dark-150",
+     "qty": 1
+    },
+    "usb3_kablo": null,
+    "usb_ttl": null,
+    "dc_jak": null
    }
   },
   "orta": {
@@ -435,17 +452,14 @@
      "qty": 1
     },
     "kamera_stereo": {
-     "option": "imx219-83-stereo",
+     "option": "elp-stereo",
      "qty": 1
     },
     "kamera_kol": {
      "option": "ov5640-usb-af",
      "qty": 1
     },
-    "kamera_kablosu": {
-     "option": "fpc-500",
-     "qty": 2
-    },
+    "kamera_kablosu": null,
     "led_far": {
      "option": "cob-24w",
      "qty": 2
@@ -459,7 +473,7 @@
      "qty": 1
     },
     "gnss": {
-     "option": "neo-m8n",
+     "option": "neo-6m",
      "qty": 1
     },
     "ultrasonik": {
@@ -557,7 +571,7 @@
     },
     "sigorta": {
      "option": "sigorta-30",
-     "qty": 3
+     "qty": 4
     },
     "sigorta_seti": {
      "option": "sigorta-set-120",
@@ -665,7 +679,7 @@
     },
     "kablo_motor": {
      "option": "18awg-set",
-     "qty": 5
+     "qty": 12
     },
     "kablo_sinyal": {
      "option": "mc-022-10",
@@ -710,7 +724,33 @@
     "anten_433": {
      "option": "sma-50-90",
      "qty": 2
-    }
+    },
+    "direnc": {
+     "option": "direnc-600",
+     "qty": 1
+    },
+    "header_disi": {
+     "option": "disi-1x40",
+     "qty": 4
+    },
+    "header_pi": {
+     "option": "disi-2x20",
+     "qty": 1
+    },
+    "usb_mikro": {
+     "option": "mikro-30",
+     "qty": 1
+    },
+    "usb_uzatma": {
+     "option": "dark-150",
+     "qty": 2
+    },
+    "usb3_kablo": null,
+    "usb_ttl": {
+     "option": "cp2102-6pin",
+     "qty": 1
+    },
+    "dc_jak": null
    }
   },
   "gelismis": {
@@ -753,7 +793,7 @@
     },
     "led_far": {
      "option": "cob-24w",
-     "qty": 4
+     "qty": 2
     },
     "lidar": {
      "option": "stl27l",
@@ -764,7 +804,7 @@
      "qty": 1
     },
     "gnss": {
-     "option": "neo-m8n",
+     "option": "neo-6m",
      "qty": 1
     },
     "ultrasonik": {
@@ -862,7 +902,7 @@
     },
     "sigorta": {
      "option": "sigorta-30",
-     "qty": 3
+     "qty": 4
     },
     "sigorta_seti": {
      "option": "sigorta-set-120",
@@ -970,7 +1010,7 @@
     },
     "kablo_motor": {
      "option": "18awg-set",
-     "qty": 5
+     "qty": 12
     },
     "kablo_sinyal": {
      "option": "mc-022-10",
@@ -1015,6 +1055,35 @@
     "anten_433": {
      "option": "sma-50-90",
      "qty": 2
+    },
+    "direnc": {
+     "option": "direnc-600",
+     "qty": 1
+    },
+    "header_disi": {
+     "option": "disi-1x40",
+     "qty": 4
+    },
+    "header_pi": null,
+    "usb_mikro": {
+     "option": "mikro-30",
+     "qty": 1
+    },
+    "usb_uzatma": {
+     "option": "dark-150",
+     "qty": 1
+    },
+    "usb3_kablo": {
+     "option": "ugreen-20882",
+     "qty": 1
+    },
+    "usb_ttl": {
+     "option": "cp2102-6pin",
+     "qty": 1
+    },
+    "dc_jak": {
+     "option": "dc-klemens-25",
+     "qty": 1
     }
    }
   }
@@ -2008,6 +2077,122 @@
    "critical": false,
    "options": [
     {
+     "id": "elp-stereo",
+     "name": "ELP çift lensli USB kamera, global obtüratör",
+     "brand": "ELP",
+     "model": "1200P, 120 fps, 90°",
+     "specs": [
+      [
+       "Lens",
+       "2 adet, eşzamanlı"
+      ],
+      [
+       "Obtüratör",
+       "Global"
+      ],
+      [
+       "Açı",
+       "90° (satıcı beyanı)"
+      ],
+      [
+       "Kart",
+       "80 x 16,5 mm"
+      ],
+      [
+       "Bağlantı",
+       "USB, sürücüsüz (UVC)"
+      ]
+     ],
+     "props": {
+      "w": 1.5,
+      "iface": "usb",
+      "depth": true
+     },
+     "note": "İki görüntü tek karede yan yana gelir. Lens aralığı satıcı sayfasında yazmıyor, stereo kalibrasyonda ölçülür.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/ELP-Global-Shutter-Senkronizasyon-Bilgisayar/dp/B07D3KDPG1",
+       "price": 7099,
+       "stock": "bilinmiyor",
+       "id": "elp-stereo@amazon"
+      }
+     ]
+    },
+    {
+     "id": "elp-stereo-ar0330",
+     "name": "ELP çift lensli USB kamera, 2 x 1080p",
+     "brand": "ELP",
+     "model": "AR0330, 90°",
+     "specs": [
+      [
+       "Lens",
+       "2 adet, M9"
+      ],
+      [
+       "Sensör",
+       "2 x AR0330, 2 MP"
+      ],
+      [
+       "Bağlantı",
+       "USB"
+      ]
+     ],
+     "props": {
+      "w": 1.5,
+      "iface": "usb",
+      "depth": true
+     },
+     "caution": "Obtüratörü global değildir. Sürüş sırasında iki görüntü birbirinden kayabilir, ölçümü durarak yapın.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/ELP-2megapiksel-90degree-G%C3%B6zetim-Kameras%C4%B1/dp/B078TGFZ22",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "elp-stereo-ar0330@amazon"
+      }
+     ]
+    },
+    {
+     "id": "direk-ov5640",
+     "name": "OV5640 USB kamera, sabit odak",
+     "brand": "Waveshare sınıfı",
+     "model": "OV5640 5MP FF",
+     "specs": [
+      [
+       "Çözünürlük",
+       "5 MP, 1080p video"
+      ],
+      [
+       "Bağlantı",
+       "USB"
+      ],
+      [
+       "Odak",
+       "Sabit"
+      ],
+      [
+       "Derinlik",
+       "Yok"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "usb"
+     },
+     "caution": "Derinlik ölçmez. Hedef uzaklığı zemin düzlemi varsayımıyla kestirilir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/ov5640-usb-camera-5mp-1080p",
+       "price": 2105.39,
+       "stock": "bilinmiyor",
+       "id": "direk-ov5640@robotistan"
+      }
+     ]
+    },
+    {
      "id": "imx219-83-stereo",
      "name": "Waveshare IMX219-83 stereo kamera",
      "brand": "Waveshare",
@@ -2053,7 +2238,8 @@
        "stock": "yok",
        "id": "imx219-83-stereo@robotistan"
       }
-     ]
+     ],
+     "caution": "Şerit kablosu en çok 500 mm boyda satılıyor. Direk ucundan bilgisayara yaklaşık 0,9 m gerekir, bu yüzden direğe takılamaz."
     },
     {
      "id": "oak-d-lite",
@@ -2225,7 +2411,7 @@
       "label": "Raspberry Pi ürün özeti",
       "url": "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf"
      },
-     "caution": "Derinlik ölçmez. Hedef uzaklığı zemin düzlemi varsayımıyla kestirilir.",
+     "caution": "Şerit kablosu en çok 500 mm boyda satılıyor. Direk ucundan bilgisayara yaklaşık 0,9 m gerekir, bu yüzden direğe takılamaz. Derinlik de ölçmez.",
      "offers": [
       {
        "seller": "robotistan",
@@ -2406,12 +2592,11 @@
    "id": "kamera_kablosu",
    "category": "B",
    "name": "Kamera şerit kablosu",
-   "where": "CSI kameralar ile bilgisayar arasında.",
+   "where": "CSI ön kamera ile bilgisayar arasında.",
    "why": "Raspberry Pi 5 ve Jetson 22 pin, kamera modülleri 15 pin bağlantı kullanır. Modülle gelen kablo doğrudan uymaz.",
    "unit": "adet",
    "step": "kamera",
    "parts": [
-    "kamera_kafasi",
     "on_kamera"
    ],
    "critical": false,
@@ -2473,7 +2658,10 @@
        "stock": "bilinmiyor",
        "id": "fpc-300@robocombo"
       }
-     ]
+     ],
+     "props": {
+      "len": 0.3
+     }
     },
     {
      "id": "fpc-500",
@@ -2490,7 +2678,7 @@
        "500 mm"
       ]
      ],
-     "note": "Direk kamerası için 500 mm bile kısa kalabilir. Kablo boyunu montajdan önce ölçün.",
+     "note": "Ön kamera için yeterlidir. Direk ucuna yetişmez.",
      "offers": [
       {
        "seller": "robotistan",
@@ -2506,7 +2694,10 @@
        "stock": "bilinmiyor",
        "id": "fpc-500@robocombo"
       }
-     ]
+     ],
+     "props": {
+      "len": 0.5
+     }
     }
    ]
   },
@@ -2979,7 +3170,15 @@
       ],
       [
        "Arayüz",
-       "UART, 9600 bit/s"
+       "UART 3,3 V, 9600 bit/s"
+      ],
+      [
+       "Besleme",
+       "3,3 V (bütün kart sürümlerinde güvenli)"
+      ],
+      [
+       "Uçlar",
+       "VCC, RX, TX, GND"
       ],
       [
        "Anten",
@@ -3011,7 +3210,12 @@
        "stock": "bilinmiyor",
        "id": "neo-6m@motorobit"
       }
-     ]
+     ],
+     "note": "Uçları kart üzerinde yazılıdır. 3,3 V ile beslendiğinde hem yongaya hem Raspberry Pi'ye uygundur.",
+     "source": {
+      "label": "Kart uçları ve besleme",
+      "url": "https://raw.org/electronics/gps/neo-6m-gps-module-with-arduino/"
+     }
     },
     {
      "id": "neo-m8n",
@@ -3050,6 +3254,47 @@
        "price": 2631.6,
        "stock": "bilinmiyor",
        "id": "neo-m8n@motorobit"
+      }
+     ],
+     "caution": "Satılan kartın konektör uçları için üretici belgesi bulunamadı. Bağlantı şeması çizilmez, uç dizilimini satıcıdan isteyin."
+    },
+    {
+     "id": "l76x-hat",
+     "name": "Waveshare L76X Multi-GNSS HAT",
+     "brand": "Waveshare",
+     "model": "L76X GPS HAT",
+     "specs": [
+      [
+       "Sistem",
+       "GPS, BeiDou, QZSS"
+      ],
+      [
+       "Arayüz",
+       "UART, 9600 bit/s"
+      ],
+      [
+       "Besleme",
+       "2,7-5 V"
+      ],
+      [
+       "Uçlar",
+       "VCC, GND, TX, RX, PPS"
+      ]
+     ],
+     "props": {
+      "w": 0.2
+     },
+     "source": {
+      "label": "Waveshare belge sayfası",
+      "url": "https://www.waveshare.com/wiki/L76X_GPS_HAT"
+     },
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-icin-l76x-multi-gnss-hat",
+       "price": 2031.27,
+       "stock": "yok",
+       "id": "l76x-hat@samm"
       }
      ]
     }
@@ -4837,7 +5082,7 @@
    "category": "E",
    "name": "Servo sürücü kartı",
    "where": "Gövde içi, kol tabanının altı.",
-   "why": "On servoya titreşimsiz PWM üretir, bilgisayarın pinlerini boşta bırakır.",
+   "why": "On servoya titreşimsiz PWM üretir. Sol kontrol kartına I²C ile bağlanır, bilgisayar susarsa kol da durur.",
    "unit": "adet",
    "step": "kol",
    "parts": [
@@ -5835,8 +6080,8 @@
    "id": "sigorta",
    "category": "F",
    "name": "Kablolu sigorta yuvası",
-   "where": "Biri bataryanın artı ucundan en çok 10 cm sonra (30 A). İkisi bilgisayar ve sensör hatlarında (5 A).",
-   "why": "Kısa devrede kabloyu ve bataryayı korur. Bilgisayar ve sensör hatları rölenin önünden ayrıldığı için kendi sigortalarını taşır.",
+   "where": "Biri bataryanın artı ucundan en çok 10 cm sonra (30 A). İkisi bilgisayar ve sensör hatlarında (5 A), biri 5 V sensör dağıtımında (3 A).",
+   "why": "Kısa devrede kabloyu ve bataryayı korur. Her sigorta, arkasındaki en ince kablonun taşıyabileceği akımdan küçük seçildi.",
    "unit": "adet",
    "step": "guc",
    "parts": [
@@ -5938,7 +6183,7 @@
        "Karışık"
       ]
      ],
-     "caution": "Sigorta boyu ile kutunun yuvası aynı olmalı (mini ya da standart).",
+     "caution": "Takımda 2, 3, 5, 10, 15 ve 30 A bulunduğunu ve sigorta boyunun kutunun yuvasına uyduğunu (mini ya da standart) satıcı sayfasından doğrulayın.",
      "offers": [
       {
        "seller": "motorobit",
@@ -6530,6 +6775,118 @@
    ]
   },
   {
+   "id": "direnc",
+   "category": "F",
+   "name": "Direnç takımı, 1/4 W",
+   "where": "Şöntün ölçüm vidaları (2 adet 10 Ω).",
+   "why": "Akım ölçerin girişlerini gerilim sıçramasından, ince ölçüm tellerini kısa devreden korur.",
+   "unit": "takım",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "direnc-600",
+     "name": "1/4 W direnç takımı, 30 değer, 600 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "30 x 20",
+     "specs": [
+      [
+       "Güç",
+       "1/4 W"
+      ],
+      [
+       "Çeşit",
+       "30 değer"
+      ],
+      [
+       "Parça",
+       "600"
+      ]
+     ],
+     "caution": "Takımda 10 Ω bulunduğunu satıcı sayfasından doğrulayın.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/600-parca-30-cesit-direnc-seti-14w-4246",
+       "price": 148.2,
+       "stock": "bilinmiyor",
+       "id": "direnc-600@robocombo"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/resistor-set-30-types-20-pieces-600-pieces-14w",
+       "price": 195,
+       "stock": "bilinmiyor",
+       "id": "direnc-600@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "direnc-metal",
+     "name": "1/4 W metal film direnç paketi, 600 adet",
+     "brand": "Marka belirtilmemiş",
+     "model": "Metal film",
+     "specs": [
+      [
+       "Güç",
+       "1/4 W"
+      ],
+      [
+       "Tür",
+       "Metal film"
+      ],
+      [
+       "Parça",
+       "600"
+      ]
+     ],
+     "caution": "Takımda 10 Ω bulunduğunu satıcı sayfasından doğrulayın.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/1/4w-metal-film-direnc-paketi-600-adet",
+       "price": 145.29,
+       "stock": "bilinmiyor",
+       "id": "direnc-metal@direnc"
+      }
+     ]
+    },
+    {
+     "id": "direnc-500",
+     "name": "1/4 W direnç takımı, 20 değer, 500 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "20 x 25",
+     "specs": [
+      [
+       "Güç",
+       "1/4 W"
+      ],
+      [
+       "Çeşit",
+       "20 değer"
+      ],
+      [
+       "Parça",
+       "500"
+      ]
+     ],
+     "caution": "Takımda 10 Ω bulunduğunu satıcı sayfasından doğrulayın.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/14w-resistor-kit-500",
+       "price": 152.21,
+       "stock": "bilinmiyor",
+       "id": "direnc-500@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "acil_stop",
    "category": "F",
    "name": "Acil durdurma düğmesi",
@@ -6804,9 +7161,9 @@
   {
    "id": "dcdc_6v",
    "category": "F",
-   "name": "6 V servo dönüştürücü",
+   "name": "Servo dönüştürücüsü",
    "where": "Güç dağıtım bölmesi. Biri omuz ve dirsek, biri diğer servolar için.",
-   "why": "Servolar kalkışta ani akım çeker. Ayrı hat, bilgisayarın gerilimini etkilemesini önler.",
+   "why": "Servolar kalkışta ani akım çeker. Ayrı hat, bilgisayarın gerilimini etkilemesini önler. Omuz ve dirsek hattı 7 V'a, öteki hat 6 V'a ayarlanır.",
    "unit": "adet",
    "step": "guc",
    "parts": [
@@ -6903,11 +7260,90 @@
    ]
   },
   {
+   "id": "dc_jak",
+   "category": "F",
+   "name": "DC güç fişi, 5,5 x 2,5 mm erkek",
+   "where": "Jetson'ın DC girişi.",
+   "why": "Jetson bataryadan bu fişle beslenir. 5,5 x 2,1 mm fiş aynı görünür ama girişe oturmaz.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "dc-klemens-25",
+     "name": "Klemens girişli DC fiş, 5,5 x 2,5 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "5,5 x 2,5 mm erkek",
+     "specs": [
+      [
+       "Uçlar",
+       "Vidalı, + ve - işaretli"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/klemens-girisli-dc-barrel-jack-55x2",
+       "price": 10.5,
+       "stock": "bilinmiyor",
+       "id": "dc-klemens-25@robolink"
+      }
+     ]
+    },
+    {
+     "id": "dc-022",
+     "name": "DC-022 DC fiş, 5,5 x 2,5 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "DC-022",
+     "specs": [
+      [
+       "Uçlar",
+       "Lehimli"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/dc-022-55x25mm-male-dc-jack-plug-dc-barrel-jack",
+       "price": 9.18,
+       "stock": "bilinmiyor",
+       "id": "dc-022@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "xt60-dc",
+     "name": "XT60 - DC 5,5 x 2,5 mm kablo",
+     "brand": "Marka belirtilmemiş",
+     "model": "XT60 - 5525",
+     "specs": [
+      [
+       "Uçlar",
+       "XT60 erkek, DC erkek"
+      ]
+     ],
+     "caution": "XT60 ucu kesilir, teller 5 A sigortadan sonra bağlanır.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/xt60-erkek-bullet-konektorden-erkek-dc-55x25mm-guc-kablosuna-donusturucu-ts100-havya-uyumlu",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "xt60-dc@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "yuk_anahtari",
    "category": "F",
    "name": "MOSFET anahtar modülü",
    "where": "Gövde içi, sigorta kutusunun yanı. Biri farlar, biri delme motoru için.",
-   "why": "3,3 V'luk kontrol sinyaliyle 12 V'luk yükü açıp kapatır. Mikrodenetleyici pini bu akımı doğrudan veremez.",
+   "why": "3,3 V'luk sinyalle 12 V'luk yükü açıp kapatır. Kontrol kartının pini bu akımı doğrudan veremez.",
    "unit": "adet",
    "step": "elektronik",
    "parts": [
@@ -8831,7 +9267,8 @@
       ]
      ],
      "props": {
-      "awg": 24
+      "awg": 24,
+      "reel": 10
      },
      "note": "Her makarayı ayrı renkte seçin.",
      "offers": [
@@ -8873,7 +9310,8 @@
       ]
      ],
      "props": {
-      "awg": 22
+      "awg": 22,
+      "reel": 15
      },
      "offers": [
       {
@@ -8902,7 +9340,9 @@
       ]
      ],
      "props": {
-      "awg": 24
+      "awg": 24,
+      "reel": 20,
+      "colors": 5
      },
      "offers": [
       {
@@ -8994,6 +9434,336 @@
        "price": 112,
        "stock": "yok",
        "id": "xlevel-30@vatan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usb_mikro",
+   "category": "G",
+   "name": "Mikro USB kablo",
+   "where": "USB çoklayıcının ek besleme girişi.",
+   "why": "Kablo kesilir, kırmızı ve siyah teli 5 V klemensine bağlanır. Çoklayıcıya bağlı aygıtlar bilgisayarın akımını kullanmaz.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "mikro-30",
+     "name": "USB-A - mikro USB kablo, 30 cm",
+     "brand": "Marka belirtilmemiş",
+     "model": "30 cm",
+     "specs": [
+      [
+       "Boy",
+       "30 cm"
+      ],
+      [
+       "Uçlar",
+       "USB-A erkek, mikro USB erkek"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/micro-usb-cable",
+       "price": 32.88,
+       "stock": "bilinmiyor",
+       "id": "mikro-30@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "mikro-guc",
+     "name": "Mikro USB güç kablosu, anahtarlı, 1,5 m",
+     "brand": "Marka belirtilmemiş",
+     "model": "1,5 m",
+     "specs": [
+      [
+       "Boy",
+       "1,5 m"
+      ],
+      [
+       "Veri",
+       "Yok, yalnız besleme"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/usb-power-cable-internalpowerswitch",
+       "price": 75.14,
+       "stock": "bilinmiyor",
+       "id": "mikro-guc@samm"
+      }
+     ]
+    },
+    {
+     "id": "mikro-150",
+     "name": "USB-A - mikro USB kablo, 1,5 m",
+     "brand": "Marka belirtilmemiş",
+     "model": "1,5 m",
+     "specs": [
+      [
+       "Boy",
+       "1,5 m"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/micro-b-usb-cable-1",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "mikro-150@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usb_uzatma",
+   "category": "G",
+   "name": "USB uzatma kablosu, 1-1,5 m",
+   "where": "Direk ve kol kamerası ile bilgisayar arasında, direğin ve kolun içinden geçer.",
+   "why": "Kamera modüllerinin kendi kablosu direk ucuna ya da bileğe yetişmez.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "kamera_kafasi",
+    "kol_kamera"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "dark-150",
+     "name": "Dark USB 2.0 uzatma kablosu, 1,5 m",
+     "brand": "Dark",
+     "model": "DK-CB-USB2EXTL150",
+     "specs": [
+      [
+       "Boy",
+       "1,5 m"
+      ],
+      [
+       "Veri",
+       "USB 2.0, 480 Mbit/s"
+      ],
+      [
+       "İletken",
+       "Bakır (satıcı beyanı)"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/dark/1-5m-am-af-usb-2-0-uzatma-kablosu-dk-cb-usb2extl150-p-3581127",
+       "price": 167.61,
+       "stock": "bilinmiyor",
+       "id": "dark-150@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "alfais-4224",
+     "name": "Alfais USB uzatma kablosu, 1,5 m",
+     "brand": "Alfais",
+     "model": "4224",
+     "specs": [
+      [
+       "Boy",
+       "1,5 m"
+      ],
+      [
+       "Uçlar",
+       "USB-A erkek, USB-A dişi"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/alfais/4224-usb-disi-erkek-uzatma-ekleme-kablosu-1-5-metre-p-36413364",
+       "price": 84.9,
+       "stock": "bilinmiyor",
+       "id": "alfais-4224@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "ugreen-10315",
+     "name": "UGREEN USB 2.0 uzatma kablosu, 1,5 m",
+     "brand": "UGREEN",
+     "model": "10315",
+     "specs": [
+      [
+       "Boy",
+       "1,5 m"
+      ],
+      [
+       "Veri",
+       "USB 2.0"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/ugreen-usb-a-2-0-uzatma-kablosu-siyah-1-5-metre-10315-pm-HB00000OTVJN",
+       "price": 239,
+       "stock": "bilinmiyor",
+       "note": "Arama kaydındaki fiyat eski görünüyor.",
+       "id": "ugreen-10315@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "ugreen-10368",
+     "name": "UGREEN USB 3.0 uzatma kablosu, 1 m",
+     "brand": "UGREEN",
+     "model": "10368",
+     "specs": [
+      [
+       "Boy",
+       "1 m"
+      ],
+      [
+       "Veri",
+       "USB 3.0"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/ugreen-usb-3-0-uzatma-kablosu-1-metre-p-HBV000011B8OB",
+       "price": 417.47,
+       "stock": "bilinmiyor",
+       "id": "ugreen-10368@hepsiburada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usb3_kablo",
+   "category": "G",
+   "name": "USB 3.0 A - C kablosu, 1 m",
+   "where": "Derinlik kamerası ile bilgisayar arasında, direğin içinden geçer.",
+   "why": "Derinlik görüntüsü USB 2.0 hattına sığmaz. Kablo 5 Gbit/s veri taşımalıdır, şarj kabloları taşımaz.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "kamera_kafasi"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "ugreen-20882",
+     "name": "UGREEN USB 3.0 A - C veri kablosu, 1 m",
+     "brand": "UGREEN",
+     "model": "20882",
+     "specs": [
+      [
+       "Boy",
+       "1 m"
+      ],
+      [
+       "Veri",
+       "5 Gbit/s"
+      ],
+      [
+       "Akım",
+       "3 A"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Ugreen-Type-C-Data-Kablosu-Metre/dp/B07G5M8C3H",
+       "price": 519.98,
+       "stock": "var",
+       "id": "ugreen-20882@amazon"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/ugreen/usb-3-0-type-c-data-ve-sarj-kablosu-1-metre-p-36835863",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "ugreen-20882@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "ugreen-20883",
+     "name": "UGREEN USB 3.0 A - C veri kablosu, 1,5 m",
+     "brand": "UGREEN",
+     "model": "20883",
+     "specs": [
+      [
+       "Boy",
+       "1,5 m"
+      ],
+      [
+       "Veri",
+       "USB 3.0"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Ugreen-20883-%C5%9Earj-Data-Kablosu-Siyah/dp/B082JQ3JR8",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "ugreen-20883@amazon"
+      }
+     ]
+    },
+    {
+     "id": "tipc-usb-veri",
+     "name": "USB-A - USB-C veri kablosu, 5 Gbit/s",
+     "brand": "Marka belirtilmemiş",
+     "model": "USB 3.1 Gen 1",
+     "specs": [
+      [
+       "Veri",
+       "5 Gbit/s (satıcı beyanı)"
+      ]
+     ],
+     "caution": "Boyu ve uçları arama kaydında belli değil, sayfadan doğrulayın.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/type-c-to-usb-data-transfer-cable-en",
+       "price": 64.07,
+       "stock": "bilinmiyor",
+       "id": "tipc-usb-veri@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "trust-5g",
+     "name": "Trust USB 3.1 A - C kablo, 1 m",
+     "brand": "Trust",
+     "model": "5 Gbps 1M",
+     "specs": [
+      [
+       "Boy",
+       "1 m"
+      ],
+      [
+       "Veri",
+       "5 Gbit/s"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "vatan",
+       "url": "https://www.vatanbilgisayar.com/trust-usb3-1-usb-c-den-usb-a-kablo-5gbps-1m.html",
+       "price": 56,
+       "stock": "yok",
+       "id": "trust-5g@vatan"
       }
      ]
     }
@@ -9100,6 +9870,224 @@
        "price": null,
        "stock": "bilinmiyor",
        "id": "plaket-5x7@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "header_disi",
+   "category": "G",
+   "name": "Dişi header, 1 x 40, 2,54 mm",
+   "where": "Delikli kartlar: ESP32 soketleri, seviye çeviriciler ve enkoder girişleri.",
+   "why": "Kartlar lehimlenmeden takılıp sökülür. Bir çubuktan 22 pinlik bir ESP32 sırası ve çevirici soketi çıkar.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "motor_kontrol"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "disi-1x40",
+     "name": "1 x 40 dişi header, 180°",
+     "brand": "Marka belirtilmemiş",
+     "model": "1x40",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ],
+      [
+       "Pin",
+       "40"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/1x40-180c-disi-header",
+       "price": 4.65,
+       "stock": "bilinmiyor",
+       "id": "disi-1x40@direnc"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/1x40-180-degree-female-pin-header",
+       "price": 11.4,
+       "stock": "bilinmiyor",
+       "id": "disi-1x40@robotistan"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/1x40-female-header-40-pin-180-degree",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "disi-1x40@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "disi-1x40-hassas",
+     "name": "1 x 40 hassas dişi header",
+     "brand": "Marka belirtilmemiş",
+     "model": "1x40 hassas",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ],
+      [
+       "Pin",
+       "40"
+      ],
+      [
+       "Tür",
+       "Yuvarlak delikli"
+      ]
+     ],
+     "caution": "Kare pinli kartların bacağı yuvarlak deliğe girmeyebilir.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/1x40-precision-disi-header",
+       "price": 20.34,
+       "stock": "bilinmiyor",
+       "id": "disi-1x40-hassas@direnc"
+      }
+     ]
+    },
+    {
+     "id": "disi-1x40-uzun",
+     "name": "1 x 40 uzun bacaklı dişi header, 10,9 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "1x40 uzun",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ],
+      [
+       "Bacak",
+       "10,9 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/1x40-uzun-bacakli-disi-header",
+       "price": 33.1,
+       "stock": "bilinmiyor",
+       "id": "disi-1x40-uzun@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "header_pi",
+   "category": "G",
+   "name": "Dişi header, 2 x 20, 2,54 mm",
+   "where": "Bilgisayarın 40 pinli başlığına oturan delikli kart.",
+   "why": "5 V beslemesi tek tek pine takılmaz, sökülüp takılabilen bu karta lehimlenir.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "disi-2x20",
+     "name": "2 x 20 dişi header",
+     "brand": "Marka belirtilmemiş",
+     "model": "2x20",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ],
+      [
+       "Pin",
+       "40"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/2x20-pin-header-disi",
+       "price": 12,
+       "stock": "bilinmiyor",
+       "id": "disi-2x20@robolink"
+      }
+     ]
+    },
+    {
+     "id": "disi-2x20-5",
+     "name": "2 x 20 dişi header, 5 adet",
+     "brand": "Marka belirtilmemiş",
+     "model": "2x20",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ],
+      [
+       "Paket",
+       "5 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/5pcs-01-2x20-pin-double-row-female-straight-socket-header-with-raspberry-pi",
+       "price": 10.67,
+       "stock": "bilinmiyor",
+       "id": "disi-2x20-5@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "pi-2x20-uzun",
+     "name": "Raspberry Pi 2 x 20 uzun header",
+     "brand": "Marka belirtilmemiş",
+     "model": "2x20 yükseltici",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ],
+      [
+       "Pin",
+       "40"
+      ],
+      [
+       "Kullanım",
+       "Soğutucunun üstüne taşar"
+      ]
+     ],
+     "note": "Aktif soğutucu takılı kartta kısa header'ın oturmadığı durumda gerekir.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/raspberry-pi-2x20-ekstra-uzun-header-yukseltici-parca-en",
+       "price": 60.49,
+       "stock": "bilinmiyor",
+       "id": "pi-2x20-uzun@direnc"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-2-x-20-extra-long-header-dual-row-extender-16-mm-730mm-en",
+       "price": 66.03,
+       "stock": "bilinmiyor",
+       "id": "pi-2x20-uzun@samm"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-2x20-header",
+       "price": 66.87,
+       "stock": "bilinmiyor",
+       "id": "pi-2x20-uzun@robotistan"
       }
      ]
     }
@@ -9678,7 +10666,7 @@
    "category": "H",
    "name": "Yedek telemetri modülü",
    "where": "Güverte sağ arka ve üs istasyonu (birer adet).",
-   "why": "Wi-Fi koptuğunda durum bilgisini taşır ve durdurma komutunu iletir.",
+   "why": "Wi-Fi koptuğunda durum bilgisini taşır. Kontrol kartına doğrudan bağlı olduğu için bilgisayar kilitlense de durdurma komutunu iletir.",
    "unit": "adet",
    "step": "elektronik",
    "parts": [
@@ -9802,6 +10790,118 @@
        "price": null,
        "stock": "bilinmiyor",
        "id": "sx1278@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usb_ttl",
+   "category": "H",
+   "name": "USB - seri çevirici, 3,3 V",
+   "where": "Yer istasyonundaki telsiz ile dizüstü bilgisayar arasında.",
+   "why": "Telsiz modülü UART konuşur. İki modülün ayarı ve yer istasyonu bağlantısı bu çeviriciyle yapılır.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "telsiz"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "cp2102-6pin",
+     "name": "CP2102 USB - UART çevirici, 6 pin",
+     "brand": "Marka belirtilmemiş",
+     "model": "CP2102",
+     "specs": [
+      [
+       "Uçlar",
+       "3,3 V, TXD, RXD, GND, 5 V"
+      ],
+      [
+       "Bağlantı",
+       "Mikro USB"
+      ]
+     ],
+     "note": "Telsiz 3,3 V ucundan beslenir, 5 V ucu boş kalır.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/cp2102-micro-usb-20-uart-ttl-6pin-serial-converter-module",
+       "price": 180,
+       "stock": "bilinmiyor",
+       "id": "cp2102-6pin@motorobit"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/cp2102-6-pin-usb-20-uart-ttl-seri-donusturucu-arduino-modul",
+       "price": 138.17,
+       "stock": "yok",
+       "id": "cp2102-6pin@direnc"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/cp2102-usb-uart-board",
+       "price": 195,
+       "stock": "bilinmiyor",
+       "id": "cp2102-6pin@robolink"
+      }
+     ]
+    },
+    {
+     "id": "cp2102-ws",
+     "name": "Waveshare CP2102 USB - UART kartı",
+     "brand": "Waveshare",
+     "model": "CP2102 USB UART Board",
+     "specs": [
+      [
+       "Seviye",
+       "3,3 V ya da 5 V, atlama teliyle seçilir"
+      ]
+     ],
+     "note": "Atlama teli 3,3 V konumuna alınır.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/cp2102-usb-uart-converter",
+       "price": 317.76,
+       "stock": "bilinmiyor",
+       "id": "cp2102-ws@robotistan"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/cp2102-usb-uart-cevirici-usb-a-en",
+       "price": 326.07,
+       "stock": "bilinmiyor",
+       "id": "cp2102-ws@direnc"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/cp2102-usb-uart-board-type-a-en",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "cp2102-ws@samm"
+      }
+     ]
+    },
+    {
+     "id": "cp2102-mini",
+     "name": "CP2102 USB - UART kartı, mini",
+     "brand": "Marka belirtilmemiş",
+     "model": "CP2102 mini",
+     "specs": [
+      [
+       "Seviye",
+       "3,3 V ya da 5 V, seçilebilir"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/cp2102-usb-uart-karti-mini",
+       "price": 294.01,
+       "stock": "bilinmiyor",
+       "id": "cp2102-mini@samm"
       }
      ]
     }
