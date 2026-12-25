@@ -15,6 +15,8 @@ export interface Sample {
 }
 
 interface TelemetryState {
+  /** Sunucu kipi bildirdi. Bildirmeden önce `mode` bilinmez. */
+  ready: boolean;
   socket: SocketStatus;
   latency: number | null;
   mode: Mode;
@@ -38,6 +40,7 @@ interface TelemetryState {
 const HISTORY = 240;
 
 export const useTelemetry = create<TelemetryState>(() => ({
+  ready: false,
   socket: "connecting",
   latency: null,
   mode: "demo",
@@ -149,7 +152,7 @@ function onMessage(raw: string) {
     case "hello": {
       const changed = m.mode !== useTelemetry.getState().mode;
       useTelemetry.setState({
-        mode: m.mode, worldRev: m.world_rev, timescale: m.timescale, armed: m.armed, hardwareCommands: m.hardware_commands,
+        ready: true, mode: m.mode, worldRev: m.world_rev, timescale: m.timescale, armed: m.armed, hardwareCommands: m.hardware_commands,
         ...(changed ? { history: [], events: [], rover: null, scan: null, map: null, grid: null, decision: null, route: { points: null, goal: null } } : {}),
       });
       if (changed) {
@@ -205,7 +208,7 @@ export function connectTelemetry() {
     ws = null;
     frames.prev = frames.next = null;
     gridRev = -1;
-    useTelemetry.setState({ rover: null, history: [], events: [], decision: null, map: null, grid: null, scan: null });
+    useTelemetry.setState({ ready: false, rover: null, history: [], events: [], decision: null, map: null, grid: null, scan: null });
   };
 }
 

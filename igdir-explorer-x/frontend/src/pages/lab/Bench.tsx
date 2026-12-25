@@ -1,12 +1,13 @@
 import { download } from "@/lib/download";
 import type { CameraControls } from "@react-three/drei";
-import { Html, Line } from "@react-three/drei";
+import { Line } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { type RefObject, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { PARTS, SHELL } from "@/lib/parts";
 import { SPEC } from "@/lib/spec";
 import { useLab, type ViewId } from "@/stores/lab";
+import { Label } from "@/three/labels";
 import { cloneJoints, readTwin, REST } from "@/three/rover/joints";
 import { dust, ledLevel, materials } from "@/three/rover/materials";
 import { RoverRig } from "@/three/rover/rig";
@@ -123,9 +124,9 @@ export function Dimensions() {
               <meshBasicMaterial color="#f5b84b" />
             </mesh>
           ))}
-          <Html center position={r.a.map((v, i) => (v + r.b[i]) / 2) as [number, number, number]} zIndexRange={[5, 0]}>
+          <Label center position={r.a.map((v, i) => (v + r.b[i]) / 2) as [number, number, number]}>
             <span className="num pointer-events-none whitespace-nowrap rounded-[3px] border border-amber/40 bg-void/85 px-1.5 py-0.5 text-[11.5px] font-medium text-amber">{r.text}</span>
-          </Html>
+          </Label>
         </group>
       ))}
     </group>

@@ -1,10 +1,10 @@
-import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { type ReactNode, useRef, useState } from "react";
 import * as THREE from "three";
 import { cx, fmt } from "@/lib/format";
 import { G } from "@/lib/spec";
 import { useTelemetry } from "@/stores/telemetry";
+import { Label } from "@/three/labels";
 import type { RoverRig } from "@/three/rover/rig";
 import type { Stage } from "./WorldScene";
 
@@ -26,12 +26,12 @@ function Callout({ stage, pick, at = [0, 0, 0], rise, reach = 46, title, childre
     const c = v.current.copy(stage.focus).project(camera).x;
     // Küçük bir ölü bölge, etiketin iki yan arasında gidip gelmesini önler
     if (Math.abs(x - c) > 0.02) setSide(x > c ? 1 : -1);
-    // Html konumunu 0 önceliğinde hesaplar: bağlantı noktası ondan önce güncellenmeli
+    // Etiketin konumu 0 önceliğinde hesaplanır: bağlantı noktası ondan önce güncellenmeli
   }, -0.5);
   const w = reach * side;
   return (
     <group ref={ref}>
-      <Html zIndexRange={[3, 0]} pointerEvents="none">
+      <Label>
         <svg width="1" height="1" className="absolute overflow-visible" aria-hidden>
           <circle r="3" fill="#04070c" stroke="#a9d8f5" strokeWidth="1.4" />
           <path d={`M${3 * side} ${-Math.sign(rise) * 2}L${w * 0.5} ${-rise}H${w}`} fill="none" stroke="#a9d8f5" strokeOpacity=".75" />
@@ -40,7 +40,7 @@ function Callout({ stage, pick, at = [0, 0, 0], rise, reach = 46, title, childre
           <div className="text-[11.5px] leading-4 text-ice/85 [text-shadow:0_1px_3px_#04070c,0_0_8px_#04070c]">{title}</div>
           <div className={cx("num text-[14px] font-semibold leading-[18px] [text-shadow:0_1px_3px_#04070c,0_0_10px_#04070c]", tone ?? "text-ink")}>{children}</div>
         </div>
-      </Html>
+      </Label>
     </group>
   );
 }

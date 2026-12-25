@@ -7,6 +7,7 @@ import { usePrefs } from "@/stores/prefs";
 import { useTelemetry } from "@/stores/telemetry";
 import { type CameraMode, useView } from "@/stores/view";
 import { Spinner } from "@/ui/controls";
+import { LabelContext, LabelLayer, useLabels } from "@/three/labels";
 import { Pace, softwareGL, useSoftDpr } from "@/three/pace";
 import { FollowCamera } from "./FollowCamera";
 import { GoalMarker, ObstacleMarker, RoverArrow, RouteLine, ScanCloud, TargetMarkers } from "./overlays";
@@ -17,6 +18,7 @@ export function SceneCanvas({ className, exposure, children, wait }: { className
   const quality = usePrefs((s) => s.quality);
   const soft = softwareGL();
   const softDpr = useSoftDpr(0.6);
+  const labels = useLabels();
   return (
     <div className={cx("absolute inset-0 bg-void", className)}>
       <Canvas
@@ -31,9 +33,12 @@ export function SceneCanvas({ className, exposure, children, wait }: { className
           if (import.meta.env.DEV) Object.assign(window, { __dunya: { gl, scene, camera } });
         }}
       >
-        <Pace />
-        {children}
+        <LabelContext value={labels}>
+          <Pace />
+          {children}
+        </LabelContext>
       </Canvas>
+      <LabelLayer store={labels} />
       {wait && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center">
           <span className="flex items-center gap-2.5 text-[13px] text-soft">{wait}</span>

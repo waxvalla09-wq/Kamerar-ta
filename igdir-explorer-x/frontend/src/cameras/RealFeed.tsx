@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTelemetry } from "@/stores/telemetry";
 import { type FeedId, feedFps, publish, type SourceId, useFeedInfo, useFeeds, useStamp } from "./feeds";
 
 const reason = (e: unknown) => {
@@ -19,6 +20,12 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
   const mark = useStamp(source);
   const burn = useRef<string | null>(null);
   burn.current = mark.sim ? mark.text : null;
+
+  // Köprü kopukken yayın istenmez, bağlanınca kendiliğinden açılır
+  const cut = useTelemetry((s) => source.startsWith("ros-") && !s.link?.connected);
+  useEffect(() => {
+    if (cut) report.current("Rover bağlı değil.");
+  }, [cut]);
 
   useEffect(() => {
     if (source !== "browser") return;
@@ -65,7 +72,7 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
 
   const hidden = "pointer-events-none fixed left-0 top-0 -z-10 h-[180px] w-[320px] opacity-0";
   if (source === "browser") return <video ref={video} muted playsInline aria-hidden className={hidden} />;
-  return alive ? (
+  return alive && !cut ? (
     <img
       ref={img}
       key={source}

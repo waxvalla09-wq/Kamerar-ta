@@ -166,7 +166,8 @@ async def goal(body: GoalBody, rt: Rt) -> dict:
         if (rt.ros.mission_status() or {}).get("status") == "active":
             raise fail(409, "mission_active", "Görev sürerken ayrı hedef verilemez. Önce görevi duraklatın.")
         try:
-            await rt.live_goal(body.x, body.y)
+            if not await rt.live_goal(body.x, body.y):
+                raise fail(504, "nav_silent", "Rover'daki navigasyon yanıt vermedi. nav.launch.py ya da mission.launch.py çalışıyor mu?")
         except ValueError as e:
             raise fail(409, "goal_rejected", str(e))
         return {"ok": True}

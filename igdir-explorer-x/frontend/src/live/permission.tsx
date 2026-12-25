@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useShallow } from "zustand/shallow";
 import { useTelemetry } from "@/stores/telemetry";
 
@@ -10,11 +10,16 @@ export function useMovement(): { ok: boolean; why: string | null } {
 }
 
 /** Canlı kipte izin yoksa kumandanın neden kapalı olduğunu söyler */
-export const Locked = ({ why }: { why: string }) => (
-  <p className="text-[12.5px] leading-[18px] text-amber">
-    {why}{" "}
-    <Link to="/canli" className="text-cyan hover:underline">
-      Canlı operasyonu aç
-    </Link>
-  </p>
-);
+export function Locked({ why }: { why: string }) {
+  const { pathname } = useLocation();
+  return (
+    <p className="text-[12.5px] leading-[18px] text-amber">
+      {why}{" "}
+      {pathname !== "/canli" && (
+        <Link to="/canli" className="text-cyan hover:underline">
+          Canlı operasyonu aç
+        </Link>
+      )}
+    </p>
+  );
+}

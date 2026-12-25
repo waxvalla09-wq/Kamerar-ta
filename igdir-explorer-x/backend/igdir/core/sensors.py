@@ -66,6 +66,22 @@ def corridor_clearance(scan: np.ndarray, half_width: float = 0.42, back: bool = 
     return float(fx[i]), float(_ANGLES[i])
 
 
+_SONAR = {name: (x, y, 1 if x > 0 else -1) for name, (x, y, _) in SPEC["geometry"]["ultrasonic"].items()}
+SONAR_RANGE: float = SPEC["sensors"]["ultrasonic"]["range"]
+SONAR_CONE = math.tan(math.radians(15))
+
+
+def ultrasonic(scan: np.ndarray) -> dict[str, float]:
+    """Ultrasonik sensörlerin ölçümü (m): 30° koninin içindeki en yakın engel, yankı yoksa en uzun menzil."""
+    px, py = scan * np.cos(_ANGLES), scan * np.sin(_ANGLES)
+    out = {}
+    for name, (sx, sy, way) in _SONAR.items():
+        ahead, side = (px - sx) * way, py - sy
+        d = np.hypot(ahead, side)[(ahead > 0) & (np.abs(side) < ahead * SONAR_CONE + 0.02) & (scan < LIDAR_RANGE - 1e-6)]
+        out[name] = round(min(float(d.min()), SONAR_RANGE), 2) if len(d) else SONAR_RANGE
+    return out
+
+
 @dataclass
 class Knowledge:
     """Rover'ın arazi hakkında bildikleri. Planlayıcı ve MERAK-5 yalnızca bunu görür, gerçek araziyi görmez."""

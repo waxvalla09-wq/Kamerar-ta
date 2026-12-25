@@ -6,6 +6,7 @@ import { clock, compass, cx, duration, fmt } from "@/lib/format";
 import { useOrigin } from "@/lib/origin";
 import { useWorld } from "@/lib/world";
 import { useShownTargets } from "@/live/targets";
+import { Devices } from "@/sim/Devices";
 import { Attitude, EventLog, HeadingTape, LidarScope } from "@/sim/Instruments";
 import { MISSION_STATUS, PhaseTrack, SuccessBar, useMissionAct } from "@/sim/MissionPanel";
 import { Motors } from "@/sim/Motors";
@@ -20,7 +21,7 @@ import { Button, IconButton, Segmented } from "@/ui/controls";
 import { Meter, Row, Stat, Trend } from "@/ui/readouts";
 import { LevelIcon, Plate, Tag } from "@/ui/surface";
 
-const MODE_TEXT: Record<string, string> = { idle: "Beklemede", manual: "Elle sürülüyor", goal: "Hedefe gidiyor", mission: "Otonom görevde", estop: "Acil durdurma etkin", stuck: "Kurtarma manevrası" };
+const MODE_TEXT: Record<string, string> = { idle: "Beklemede", moving: "Hareket hâlinde", manual: "Elle sürülüyor", goal: "Hedefe gidiyor", mission: "Otonom görevde", estop: "Acil durdurma etkin", stuck: "Kurtarma manevrası" };
 const CARDINAL = ["Kuzey", "Kuzeydoğu", "Doğu", "Güneydoğu", "Güney", "Güneybatı", "Batı", "Kuzeybatı"];
 
 export default function Command() {
@@ -203,28 +204,11 @@ function ComputerPlate() {
 }
 
 function LinksPlate() {
-  const { devices, comms, gnss, demo, latency } = useTelemetry(useShallow((s) => ({ devices: s.rover?.devices, comms: s.rover?.comms, gnss: s.rover?.gnss, demo: s.mode === "demo", latency: s.latency })));
-  // Gazebo ve sanal kart da simülasyondur, yeşil "bağlı" yalnız gerçek donanımda yanar
+  const { known, comms, demo, latency } = useTelemetry(useShallow((s) => ({ known: !!s.rover, comms: s.rover?.comms, demo: s.mode === "demo", latency: s.latency })));
   const sim = useOrigin().look !== "real";
-  const row = (id: keyof NonNullable<typeof devices>, label: string, extra?: string) => {
-    const ok = devices?.[id] === "ok";
-    return (
-      <li key={id} className="flex items-center gap-2 border-t border-line/70 py-[5px] text-[13px] leading-5 first:border-t-0">
-        <span className={cx("size-1.5 rounded-full", ok ? (sim ? "bg-amber" : "bg-good") : "bg-line-strong")} />
-        <span className="flex-1 text-soft">{label}</span>
-        <span className={cx("num", ok ? "font-medium text-ink" : "text-faint")}>{!devices ? "—" : ok ? (extra ?? (sim ? "Simüle" : "Bağlı")) : "Yok"}</span>
-      </li>
-    );
-  };
   return (
-    <Plate title="Bağlantılar" meta={sim && devices ? "simülasyon" : undefined}>
-      <ul>
-        {row("camera", "Kameralar")}
-        {row("lidar", "LiDAR")}
-        {row("imu", "Ataletsel ölçüm")}
-        {row("gnss", "GNSS", gnss?.sats != null ? `${fmt(gnss.sats)} uydu` : undefined)}
-        {row("arm", "Robot kol")}
-      </ul>
+    <Plate title="Bağlantılar" meta={sim && known ? "simülasyon" : undefined}>
+      <Devices />
       <div className="mt-2 border-t border-line pt-2">
         <Meter label="Telsiz bağlantısı" value={comms ? comms.quality * 100 : null} low warn={40} crit={20} display={comms ? `${fmt(comms.rssi)} dBm` : undefined} />
         <p className="mt-1.5 text-[12px] leading-4 text-faint">

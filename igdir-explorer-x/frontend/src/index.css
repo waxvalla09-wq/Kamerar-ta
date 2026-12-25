@@ -225,3 +225,13 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* ROS 2 şemasında akan veri: noktalar yayınlayandan dinleyene doğru ilerler */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.flow {
+  animation: flow 0.9s linear infinite;
+}

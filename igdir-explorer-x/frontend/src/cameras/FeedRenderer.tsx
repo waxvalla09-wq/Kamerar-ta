@@ -19,7 +19,7 @@ const ASPECT = 16 / 9;
 /** Kameralar ve arayüzün geri kalanı aynı kare içinde aynı sahneyi görsün diye tek çizim döngüsü kullanılır */
 export const shared: { stage: Stage | null; world: WorldModel | null; gl: THREE.WebGLRenderer | null; scene: THREE.Scene | null; busy: boolean } = { stage: null, world: null, gl: null, scene: null, busy: false };
 
-function Loop({ world, stage }: { world: WorldModel; stage: Stage }) {
+function Loop({ world, stage, single }: { world: WorldModel; stage: Stage; single: boolean }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const quality = usePrefs((s) => s.quality);
@@ -47,7 +47,7 @@ function Loop({ world, stage }: { world: WorldModel; stage: Stage }) {
     const s = useFeeds.getState();
     const { night } = useTelemetry.getState().rover ?? {};
     const now = performance.now();
-    const late = IDS.filter((id) => id !== s.main && sourceOf(id) === "sim" && now - last.current[id] > (soft ? 2500 : 110)).sort((a, b) => last.current[a] - last.current[b])[0];
+    const late = single ? undefined : IDS.filter((id) => id !== s.main && sourceOf(id) === "sim" && now - last.current[id] > (soft ? 2500 : 110)).sort((a, b) => last.current[a] - last.current[b])[0];
     const due = [...(sourceOf(s.main) === "sim" ? [s.main] : []), ...(late ? [late] : [])];
     if (due.length) gl.shadowMap.needsUpdate = true;
     for (const id of due) {
@@ -73,8 +73,8 @@ function Loop({ world, stage }: { world: WorldModel; stage: Stage }) {
   return null;
 }
 
-/** Üç kameranın görüntüsünü üreten gizli 3B sahne. Kareler görünen tuvallere kopyalanır. */
-export function FeedRenderer() {
+/** Üç kameranın görüntüsünü üreten gizli 3B sahne. Kareler görünen tuvallere kopyalanır. `single`: yalnız seçili kamera çizilir. */
+export function FeedRenderer({ single = false }: { single?: boolean }) {
   const world = useWorld();
   const env = useEnvironment();
   const stage = useMemo(createStage, []);
@@ -99,7 +99,7 @@ export function FeedRenderer() {
         {world && (
           <>
             <WorldScene world={world} stage={stage} env={env} overlay={false} />
-            <Loop world={world} stage={stage} />
+            <Loop world={world} stage={stage} single={single} />
           </>
         )}
       </Canvas>

@@ -3,6 +3,7 @@ import { Canvas, type CanvasProps, useThree } from "@react-three/fiber";
 import { forwardRef, type ReactNode, Suspense, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { usePrefs } from "@/stores/prefs";
+import { LabelContext, LabelLayer, useLabels } from "./labels";
 import { Pace, softwareGL, useSoftDpr } from "./pace";
 
 /** Stüdyo ışığı: üstte geniş yumuşak kutu, solda soğuk, sağda sıcak şerit. Dış HDR dosyası kullanılmaz. */
@@ -52,33 +53,37 @@ export const Studio = forwardRef<CameraControls, { children: ReactNode; camera?:
   const quality = usePrefs((s) => s.quality);
   const soft = softwareGL();
   const softDpr = useSoftDpr(0.75);
+  const labels = useLabels();
   return (
-    <Canvas
-      dpr={soft ? softDpr : quality === "low" ? 1 : quality === "medium" ? [1, 1.5] : [1, 2]}
-      frameloop={soft ? "never" : "always"}
-      shadows={quality !== "low" ? "percentage" : false}
-      camera={{ position: camera, fov: 32, near: 0.02, far: 60 }}
-      gl={{ antialias: !soft, powerPreference: "high-performance", preserveDrawingBuffer: true }}
-      onCreated={({ gl }) => {
-        gl.toneMapping = THREE.NeutralToneMapping;
-        gl.toneMappingExposure = 1.15;
-      }}
-      {...canvas}
-    >
-      <Pace fps={3} />
-      <Suspense fallback={null}>
-        <StudioLight />
-        <directionalLight position={[2.4, 4.2, 2.2]} intensity={1.9} color="#fff4e6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} shadow-normalBias={0.004}>
-          <orthographicCamera attach="shadow-camera" args={[-1.3, 1.3, 1.3, -1.3, 0.5, 9]} />
-        </directionalLight>
-        <directionalLight position={[-3, 2, -2.5]} intensity={0.8} color="#c6e4f2" />
-        {children}
-        {floor && <Floor />}
-        {floor && <ContactShadows position={[0, -0.001, 0]} scale={3.4} far={0.7} blur={2.2} opacity={shadowOpacity} resolution={512} color="#000000" />}
-      </Suspense>
-      <CameraControls ref={ref} makeDefault minDistance={0.25} maxDistance={6} smoothTime={0.28} draggingSmoothTime={0.09} dollySpeed={0.7} />
-      <Aim target={target} camera={camera} />
-    </Canvas>
+    <>
+      <Canvas
+        dpr={soft ? softDpr : quality === "low" ? 1 : quality === "medium" ? [1, 1.5] : [1, 2]}
+        frameloop={soft ? "never" : "always"}
+        shadows={quality !== "low" ? "percentage" : false}
+        camera={{ position: camera, fov: 32, near: 0.02, far: 60 }}
+        gl={{ antialias: !soft, powerPreference: "high-performance", preserveDrawingBuffer: true }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.NeutralToneMapping;
+          gl.toneMappingExposure = 1.15;
+        }}
+        {...canvas}
+      >
+        <Pace fps={3} />
+        <Suspense fallback={null}>
+          <StudioLight />
+          <directionalLight position={[2.4, 4.2, 2.2]} intensity={1.9} color="#fff4e6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} shadow-normalBias={0.004}>
+            <orthographicCamera attach="shadow-camera" args={[-1.3, 1.3, 1.3, -1.3, 0.5, 9]} />
+          </directionalLight>
+          <directionalLight position={[-3, 2, -2.5]} intensity={0.8} color="#c6e4f2" />
+          <LabelContext value={labels}>{children}</LabelContext>
+          {floor && <Floor />}
+          {floor && <ContactShadows position={[0, -0.001, 0]} scale={3.4} far={0.7} blur={2.2} opacity={shadowOpacity} resolution={512} color="#000000" />}
+        </Suspense>
+        <CameraControls ref={ref} makeDefault minDistance={0.25} maxDistance={6} smoothTime={0.28} draggingSmoothTime={0.09} dollySpeed={0.7} />
+        <Aim target={target} camera={camera} />
+      </Canvas>
+      <LabelLayer store={labels} />
+    </>
   );
 });
 

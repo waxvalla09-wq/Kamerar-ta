@@ -11,7 +11,7 @@ import time
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 from fastapi import WebSocket, WebSocketDisconnect
@@ -21,7 +21,7 @@ from ..core.merak5 import Memory, Visit
 from ..core.mission import Mission
 from ..core.simulation import Simulation
 from ..core.world import WorldParams
-from .bridge.rosbridge import RosBridge
+from .bridge.rosbridge import NAV_STATUS, RosBridge
 from .config import Settings
 from .db import Database
 
@@ -32,6 +32,8 @@ DEADMAN_S = {"demo": 1.0, "live": 0.5}
 TIMESCALES = (1, 2, 4, 8)
 #: Hareket izni açıkken bu kadar süre hiçbir platform ekranı açık değilse izin düşer
 ALONE_S = 10.0
+#: Rover bir hedefe ya da görev komutuna en geç bu sürede yanıt verir
+ANSWER_S = 4.0
 
 
 def world_key(p: WorldParams) -> str:
@@ -325,11 +327,39 @@ class Runtime:
         level, text = {"done": ("success", "Hedefe varıldı."), "failed": ("warning", "Hedefe gidilemedi, navigasyon vazgeçti.")}.get(result, ("info", "Hedefe gidiş kesildi."))
         self._live_event(level, text, "NAVİGASYON")
 
-    async def live_goal(self, x: float, y: float) -> None:
+    async def answered(self, ready: Callable[[], bool]) -> bool:
+        """Rover'ın komuta yanıt vermesini bekler. Köprü, komutu dinleyen düğüm olup olmadığını söylemez."""
+        end = time.monotonic() + ANSWER_S
+        while not ready():
+            if time.monotonic() > end:
+                return False
+            await asyncio.sleep(0.05)
+        return True
+
+    async def live_goal(self, x: float, y: float) -> bool:
+        """Navigasyon hedefi alınca True döner"""
+        sent = time.time()
         await self.ros.goal(x, y)
+        if not await self.answered(lambda: self.ros.heard(NAV_STATUS, sent)):
+            return False
         self._live_goal = [x, y]
         self._live_event("info", f"Navigasyon hedefi gönderildi: {x:.1f}, {y:.1f} m".replace(".", ","), "OPERATÖR")
         self.broadcast(self.live_route())
+        return True
+
+    async def live_mission(self, command: dict[str, Any]) -> str | None:
+        """Görevi rover'a başlatır. Başlamazsa nedenini döndürür."""
+        old, seq = (self.ros.mission_status() or {}).get("id"), self._live_seq
+        await self.ros.mission(command)
+        why: list[str] = []
+
+        def ready() -> bool:
+            why[:] = [e["text"] for e in self.live_events if e["seq"] > seq and e["text"].startswith("Görev komutu kabul edilmedi")]
+            return bool(why) or (self.ros.mission_status() or {}).get("id") not in (None, old)
+
+        if not await self.answered(ready):
+            return "Rover'daki görev düğümü yanıt vermedi. mission.launch.py çalışıyor mu?"
+        return why[-1] if why else None
 
     def _publish(self, n: int) -> None:
         if not self.clients:

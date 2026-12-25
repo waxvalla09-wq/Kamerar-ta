@@ -17,7 +17,7 @@ export function useSink(feed: FeedId, main: boolean) {
 }
 
 /** Seçili kameranın büyük görüntüsü: fotoğraf, video kaydı, tam ekran. Direk kamerası sürüklenerek döner. */
-export function MainFeed({ boxes, error }: { boxes: Detection[]; error?: string | null }) {
+export function MainFeed({ boxes, error, compact }: { boxes: Detection[]; error?: string | null; /** Küçük pencerede yalnız görüntü, çerçeveler ve düğmeler */ compact?: boolean }) {
   const { main, hfov, source: chosen, set } = useFeeds();
   const source = useSources()[main];
   const stamp = useStamp(source);
@@ -114,7 +114,7 @@ export function MainFeed({ boxes, error }: { boxes: Detection[]; error?: string 
         }}
       >
         <canvas ref={canvas} className="absolute inset-0 size-full" role="img" aria-label={`${feedOf(main).name} görüntüsü`} />
-        <Osd feed={main} boxes={boxes} />
+        <Osd feed={main} boxes={boxes} compact={compact} />
         {error && (
           <div className="absolute inset-0 grid place-items-center bg-void/85 p-6">
             <Note level="warning" title="Görüntü yok" className="max-w-[420px]" actions={!live && <Button size="sm" onClick={() => set({ source: { ...chosen, [main]: "sim" } })}>Simülasyona dön</Button>}>
@@ -122,7 +122,7 @@ export function MainFeed({ boxes, error }: { boxes: Detection[]; error?: string 
             </Note>
           </div>
         )}
-        <div className="absolute right-3 top-3 flex items-center gap-1 rounded-[5px] bg-void/60 p-0.5">
+        <div className={cx("absolute flex items-center gap-1 rounded-[5px] bg-void/60 p-0.5", compact ? "right-1.5 top-1.5" : "right-3 top-3")}>
           {recorder && <span className="live-dot mx-2 size-2 rounded-full bg-alert text-alert" role="status" aria-label="Kayıt sürüyor" />}
           <IconButton label="Fotoğraf çek" onClick={() => void photo()}>
             <Camera className="size-4" />
@@ -134,7 +134,7 @@ export function MainFeed({ boxes, error }: { boxes: Detection[]; error?: string 
             <Maximize className="size-4" />
           </IconButton>
         </div>
-        <p className="absolute left-3 top-[52px] text-[13px] font-medium text-ink [text-shadow:0_1px_3px_#04070c] max-sm:hidden">{feedOf(main).name}</p>
+        {!compact && <p className="absolute left-3 top-[52px] text-[13px] font-medium text-ink [text-shadow:0_1px_3px_#04070c] max-sm:hidden">{feedOf(main).name}</p>}
       </div>
     </div>
   );

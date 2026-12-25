@@ -19,7 +19,7 @@ from .merak5 import Context, Memory, Merak5, Target, Visit, belief, targets_from
 from .mission import APPROACH, STRATEGIES, Mission, MissionConfig, decide
 from .planner import STYLE_BY_ID, CostMap, Follower, Route
 from .text import tr
-from .sensors import LIDAR_RANGE, Knowledge, Odometry, corridor_clearance, lidar_scan, to_geodetic
+from .sensors import LIDAR_RANGE, Knowledge, Odometry, corridor_clearance, lidar_scan, to_geodetic, ultrasonic
 from .spec import LIMITS, SPEC, TRACK
 from .world import HAZARD_KINDS, ROLLING, SAMPLE_KINDS, SAND, SLIP_GAIN, WorldParams, get_world, smoothstep
 
@@ -832,6 +832,7 @@ class Simulation:
             "arm": {"q": r1(self.arm.q), "gripper": round(self.arm.gripper, 1), "tip": r3(self.arm.tip()), "busy": self.arm.busy, "drilling": self._drilling, "step": self._seq[0][2] if self._seq else None},
             "mast": {"pan": round(self.pan, 1), "tilt": round(self.tilt, 1), "auto": self.mast_auto},
             "obstacle": {"distance": round(self.clearance[0], 2) if self.clearance[0] < LIDAR_RANGE else None, "bearing": round(math.degrees(self.clearance[1]), 1), "level": self.obstacle_level},
+            "ranges": ultrasonic(self.scan),
             "terrain": {"type": self.world.terrain_type(self.x, self.y), "slope": round(self.world.slope_at(self.x, self.y), 1), "hazard": self.hazard_id},
             "nav": {"goal": [round(self.goal[0], 2), round(self.goal[1], 2)] if self.goal else None, "remaining": round(f.remaining(self.x, self.y), 1) if f else None},
             "explored": round(self.know.explored_ratio, 4),

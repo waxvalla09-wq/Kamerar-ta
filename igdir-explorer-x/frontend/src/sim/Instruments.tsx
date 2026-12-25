@@ -94,7 +94,7 @@ export function LidarScope({ className }: { className?: string }) {
   return (
     <figure className={className}>
       <canvas ref={ref} className="aspect-square w-full" role="img" aria-label="LiDAR taraması, kuş bakışı" />
-      <figcaption className="mt-1 flex justify-between text-[12px] text-faint">
+      <figcaption className="mt-1 flex flex-wrap justify-between gap-x-2 text-[12px] leading-[18px] text-faint">
         <span>
           En yakın <span className="num font-medium text-ink">{near < 1e9 ? `${fmt(near / 100, 2)} m` : "yok"}</span>
         </span>

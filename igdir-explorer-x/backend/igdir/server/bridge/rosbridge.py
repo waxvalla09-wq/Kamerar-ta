@@ -30,6 +30,7 @@ WHEEL_JOINTS = [f"teker_{n}" for n in WHEEL_NAMES]
 ARM_JOINTS = [f"kol_{j['id']}" for j in SPEC["arm"]["joints"]]
 
 #: ROS eyleminin durum kodları: 1-3 sürüyor, sonrası bitti
+NAV_STATUS = "/navigate_to_pose/_action/status"
 NAV_END = {4: "done", 5: "canceled", 6: "failed"}
 ULTRASONIC = list(SPEC["geometry"]["ultrasonic"])
 LIDAR = SPEC["geometry"]["lidar"]
@@ -54,7 +55,7 @@ SUBSCRIPTIONS: dict[str, tuple[str, int]] = {
     "/diagnostics": ("diagnostic_msgs/msg/DiagnosticArray", 1000),
     "/map": ("nav_msgs/msg/OccupancyGrid", 5000),
     "/plan": ("nav_msgs/msg/Path", 1000),
-    "/navigate_to_pose/_action/status": ("action_msgs/msg/GoalStatusArray", 0),
+    NAV_STATUS: ("action_msgs/msg/GoalStatusArray", 0),
     "/detections": ("std_msgs/msg/String", 250),
     "/stones": ("std_msgs/msg/String", 500),
     "/events": ("std_msgs/msg/String", 0),
@@ -387,6 +388,11 @@ class RosBridge:
         hit = self._msgs.get(topic)
         return hit[1] if hit and time.time() - hit[0] < max_age else None
 
+    def heard(self, topic: str, since: float) -> bool:
+        """Bu andan sonra konudan mesaj geldi mi?"""
+        hit = self._msgs.get(topic)
+        return bool(hit and hit[0] >= since)
+
     @property
     def alive(self) -> bool:
         """Rover'ın temel düğümü konuşuyor mu?"""
@@ -445,7 +451,16 @@ class RosBridge:
         return out
 
     def status(self) -> dict[str, Any]:
-        return {"connected": self.connected, "url": self.url, "error": self.error, "topics": self.topics()}
+        return {"connected": self.connected, "url": self.url, "error": self.error, "topics": self.topics(), "commands": [{"topic": t, "type": k} for t, k in ADVERTISEMENTS.items()]}
+
+    def _doing(self, velocity: dict[str, Any] | None) -> str:
+        """Rover'ın ne yaptığı, bildirdiği görevden, navigasyondan ve ölçülen hızdan çıkarılır."""
+        if (self.mission_status() or {}).get("status") == "active":
+            return "mission"
+        if self.navigating:
+            return "goal"
+        moving = velocity and (abs(velocity["v"] or 0) > 0.01 or abs(velocity["w"] or 0) > 0.02)
+        return "moving" if moving else "idle"
 
     def _vision(self, topic: str) -> dict[str, Any] | None:
         hit = self._fresh(topic)
@@ -538,11 +553,11 @@ class RosBridge:
             if level in (1, 2):
                 alerts.append({"level": "critical" if level == 2 else "warning", "code": "DIAG", "text": f"{s.get('name', '')}: {s.get('message', '')}"})
         return {
-            "t": now, "mode": "live", "source": self.source,
+            "t": now, "mode": self._doing(velocity), "source": self.source,
             "estop": bool(stop[1].get("data")) if stop else None, "night": None, "safety": None,
             "pose": pose, "suspension": None, "wheels": wheels, "velocity": velocity, "odometer": round(self._travel[2], 2) if self._travel and od else None, "battery": battery,
             "computer": {"cpu": _finite(stats[0], 1), "ram": _finite(stats[1], 1), "temp": _finite(stats[2], 1)} if len(stats) >= 3 else None,
-            "devices": {"camera": "ok" if cam_ok else "none", "lidar": "ok" if scan else "none", "imu": "ok" if self._fresh("/imu/data") else "none", "gnss": "ok" if fix else "none", "arm": "ok" if arm else "none"},
+            "devices": {"camera": "ok" if cam_ok else "none" if any(self._viewers.values()) else "idle", "lidar": "ok" if scan else "none", "imu": "ok" if self._fresh("/imu/data") else "none", "gnss": "ok" if fix else "none", "arm": "ok" if arm else "none"},
             "comms": None,
             "gnss": {"lat": _finite(fix.get("latitude"), 7), "lon": _finite(fix.get("longitude"), 7), "alt": _finite(fix.get("altitude"), 1), "sats": None} if fix else None,
             "arm": arm, "mast": mast,

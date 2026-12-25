@@ -44,7 +44,8 @@ export interface RoverState {
   odometer: N;
   battery: { soc: N; voltage: N; current: N; power: N; temp: N; used_wh: N; remaining_wh: N } | null;
   computer: { cpu: N; ram: N; temp: N } | null;
-  devices: Record<"camera" | "lidar" | "imu" | "gnss" | "arm", "ok" | "none">;
+  /** `idle`: kamera yayını yalnız izlenirken istenir, şu an izleyen yok */
+  devices: Record<"camera" | "lidar" | "imu" | "gnss" | "arm", "ok" | "none" | "idle">;
   comms: { rssi: number; quality: number; los: boolean; latency_ms: number; loss: number; range_m: number } | null;
   gnss: { lat: N; lon: N; alt: N; sats: N } | null;
   arm: { q: N[]; gripper: N; tip: [number, number, number] | null; busy: boolean | null; drilling: boolean | null; step: string | null } | null;
@@ -55,9 +56,10 @@ export interface RoverState {
   explored: N;
   mission: MissionSummary | null;
   alerts: Alert[];
+  /** Ultrasonik ölçümler. Yankı yoksa en uzun menzil gelir, sensör susmuşsa null */
+  ranges?: Record<UltrasonicId, N>;
   // Yalnız canlı kipte
   source?: LiveSource | null;
-  ranges?: Record<UltrasonicId, N>;
   detections?: { detections: RoverDetection[]; ms: number; method: string; size: [number, number]; t: number; hfov?: number } | null;
   stones?: { t: number; frame: string; stones: SeenStone[] } | null;
   diagnostics?: Diagnostic[] | null;
@@ -294,6 +296,8 @@ export interface LinkStatus {
   url: string;
   error: string | null;
   topics: RosTopic[];
+  /** Platformun rover'a yazdığı konular */
+  commands: { topic: string; type: string }[];
   mode: Mode;
   armed: boolean;
   hardware_commands: boolean;

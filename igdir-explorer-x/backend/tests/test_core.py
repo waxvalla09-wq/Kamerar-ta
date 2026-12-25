@@ -28,6 +28,22 @@ def known(world):
 # ---------------------------------------------------------------- arazi
 
 
+def test_ultrasonic_sensors_look_ahead_and_back():
+    """Rover'ın 1 m önünde ve 0,8 m arkasında birer engel, yanlarda duvar var. Yanları ultrasonikler görmez."""
+    from igdir.core.sensors import LIDAR_RANGE, LIDAR_RAYS, ultrasonic
+
+    scan = np.full(LIDAR_RAYS, LIDAR_RANGE)
+    front = LIDAR_RAYS // 2
+    scan[front - 6 : front + 7] = 1.0
+    scan[:3] = scan[-2:] = 0.8
+    scan[front // 2] = scan[front + front // 2] = 0.5
+    r = ultrasonic(scan)
+    assert set(r) == {"on_sol", "on_sag", "arka_sol", "arka_sag"}
+    assert r["on_sol"] == pytest.approx(0.70, abs=0.02) and r["on_sag"] == pytest.approx(0.70, abs=0.02)
+    assert r["arka_sol"] == pytest.approx(0.505, abs=0.02)
+    assert set(ultrasonic(np.full(LIDAR_RAYS, LIDAR_RANGE)).values()) == {3.0}  # yankı yok
+
+
 def test_world_is_deterministic():
     a, b = World(WorldParams(seed=5)), World(WorldParams(seed=5))
     assert np.array_equal(a.height_map, b.height_map)

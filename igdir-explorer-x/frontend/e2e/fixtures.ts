@@ -14,6 +14,8 @@ export interface Server {
   url: string;
   password: string;
   api: APIRequestContext;
+  /** Canlı kipte aranan rover köprüsünün kapısı. `startRover` çağrılana dek kapalıdır */
+  bridge: number;
   state: Awaited<ReturnType<APIRequestContext["storageState"]>>;
 }
 
@@ -25,6 +27,16 @@ const freePort = () =>
     });
   });
 
+/** Rover köprüsünü taklit eden programı başlatır. Dönen işlev durdurur. `speed`: zaman kaç kat hızlı aksın */
+export async function startRover({ bridge }: Server, { source = "sanal", speed = 1 } = {}) {
+  const run = spawn(PYTHON, ["-m", "tests.sahte_rover", "--port", String(bridge), "--kaynak", source, "--hiz", String(speed)], { cwd: BACKEND, env: { ...process.env, OMP_NUM_THREADS: "1" }, stdio: ["ignore", "pipe", "inherit"] });
+  await new Promise<void>((ok, no) => {
+    run.stdout.once("data", () => ok());
+    run.once("exit", () => no(new Error("Sahte rover başlamadı.")));
+  });
+  return () => void run.kill();
+}
+
 /** Sunucudan gelen son telemetri. Tarayıcıdan bağımsız kendi bağlantısını kullanır */
 type Rover = () => RoverState;
 
@@ -34,9 +46,9 @@ export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { serve
   server: [
     async ({}, use) => {
       const dir = mkdtempSync(join(tmpdir(), "igdir-e2e-"));
-      const [port, password] = [await freePort(), randomBytes(9).toString("hex")];
+      const [port, bridge, password] = [await freePort(), await freePort(), randomBytes(9).toString("hex")];
       const url = `http://127.0.0.1:${port}`;
-      const env = { ...process.env, IGDIR_DATA_DIR: dir, IGDIR_ADMIN_PASSWORD: password, IGDIR_ADMIN_PASSWORD_HASH: "", IGDIR_PRICE_CHECK_ENABLED: "false", IGDIR_USB_CAMERA_ENABLED: "false", OMP_NUM_THREADS: "1" };
+      const env = { ...process.env, IGDIR_DATA_DIR: dir, IGDIR_ADMIN_PASSWORD: password, IGDIR_ADMIN_PASSWORD_HASH: "", IGDIR_PRICE_CHECK_ENABLED: "false", IGDIR_USB_CAMERA_ENABLED: "false", IGDIR_ROSBRIDGE_URL: `ws://127.0.0.1:${bridge}`, IGDIR_ALLOW_HARDWARE_COMMANDS: "true", OMP_NUM_THREADS: "1" };
       const run = spawn(PYTHON, ["-m", "uvicorn", "igdir.server.main:app", "--port", String(port), "--log-level", "warning"], { cwd: BACKEND, env, stdio: ["ignore", "inherit", "inherit"] });
       for (let i = 0; ; i++) {
         if (await fetch(`${url}/api/auth/session`).then((r) => r.ok, () => false)) break;
@@ -47,7 +59,7 @@ export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { serve
       expect((await api.post("/api/auth/login", { data: { password } })).ok()).toBe(true);
       // Yazılımla çizilen 3B sahne testleri yavaşlatmasın diye en hafif çizim ayarı seçilir
       const prefs = { name: "igdir-tercihler", value: JSON.stringify({ state: { quality: "low", callouts: true }, version: 0 }) };
-      await use({ url, password, api, state: { ...(await api.storageState()), origins: [{ origin: url, localStorage: [prefs] }] } });
+      await use({ url, password, api, bridge, state: { ...(await api.storageState()), origins: [{ origin: url, localStorage: [prefs] }] } });
       await api.dispose();
       run.kill();
       rmSync(dir, { recursive: true, force: true });

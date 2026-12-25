@@ -1,4 +1,3 @@
-import { Html } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -6,6 +5,7 @@ import { cx, fmt } from "@/lib/format";
 import { LIDAR_RANGE } from "@/lib/spec";
 import type { Terrain } from "@/lib/world";
 import { useTelemetry } from "@/stores/telemetry";
+import { Label } from "@/three/labels";
 import type { Stage } from "./WorldScene";
 
 type P2 = [number, number];
@@ -132,7 +132,8 @@ function Beam({ color, height, active }: { color: string; height: number; active
   );
 }
 
-function Pulse({ color, radius = 0.55 }: { color: string; radius?: number }) {
+/** Yerde genişleyen halka */
+export function Pulse({ color, radius = 0.55 }: { color: string; radius?: number }) {
   const mat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -178,7 +179,7 @@ export function Pins({ world, items, selected, onSelect, labels = true, scores }
             <Beam color={c} height={on ? 2.6 : 1.7} active={on} />
             {(on || selected === s.id) && <Pulse color={c} radius={0.9} />}
             {labels && (
-              <Html position={[0, on ? 2.75 : 1.85, 0]} center zIndexRange={[4, 0]} pointerEvents={onSelect ? "auto" : "none"}>
+              <Label position={[0, on ? 2.75 : 1.85, 0]} center pointer={!!onSelect}>
                 <button
                   type="button"
                   onClick={() => onSelect?.(s.id)}
@@ -190,7 +191,7 @@ export function Pins({ world, items, selected, onSelect, labels = true, scores }
                   <span>{s.name}</span>
                   {scores?.[s.id] !== undefined && <span className="num font-medium text-ink">{fmt(scores[s.id])}</span>}
                 </button>
-              </Html>
+              </Label>
             )}
           </group>
         );
@@ -319,11 +320,11 @@ export function GroundPicker({ world, onPick }: { world: Terrain; onPick: (x: nu
       {at && (
         <group position={[at[0], at[2], -at[1]]}>
           <Pulse color="#f5b84b" radius={0.6} />
-          <Html center zIndexRange={[6, 5]} pointerEvents="none">
+          <Label center>
             <span className="num block -translate-y-7 whitespace-nowrap rounded-[3px] bg-void/85 px-1.5 py-0.5 text-[11.5px] text-amber">
               {fmt(at[0], 1)}, {fmt(at[1], 1)}
             </span>
-          </Html>
+          </Label>
         </group>
       )}
     </>
@@ -339,11 +340,11 @@ export function ObstacleMarker({ stage }: { stage: Stage }) {
   const c = o.level === "stop" ? "#ff6b61" : "#f5b84b";
   return (
     <group position={[x + Math.cos(a) * o.distance, z + 0.25, -(y + Math.sin(a) * o.distance)]}>
-      <Html center zIndexRange={[5, 0]} pointerEvents="none">
+      <Label center>
         <span className="num whitespace-nowrap rounded-[3px] border bg-void/85 px-1.5 py-0.5 text-[12px] font-semibold" style={{ color: c, borderColor: c }}>
           Engel {fmt(o.distance, 2)} m
         </span>
-      </Html>
+      </Label>
     </group>
   );
 }

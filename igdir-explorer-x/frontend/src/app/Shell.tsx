@@ -16,6 +16,13 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(connectTelemetry, []);
   const main = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
+  // Sayfalar kipi bilmeden çizilmez: canlı kipte bir an demo ekranı görünmesin. Sunucu susarsa yine de açılırlar.
+  const ready = useTelemetry((s) => s.ready);
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setLate(true), 2500);
+    return () => window.clearTimeout(id);
+  }, []);
   useEffect(() => {
     main.current?.scrollTo(0, 0);
     const item = NAV.find((n) => (n.path === "/" ? pathname === "/" : pathname.startsWith(n.path)));
@@ -31,7 +38,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <ModeBand />
       <Rail />
       <main ref={main} id="icerik" tabIndex={-1} className="relative row-start-3 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden outline-none lg:col-start-2">
-        <Suspense fallback={<Loading className="h-full" />}>{children}</Suspense>
+        {ready || late ? <Suspense fallback={<Loading className="h-full" />}>{children}</Suspense> : <Loading className="h-full">Sunucuya bağlanılıyor</Loading>}
       </main>
       <SessionGuard />
       <Toaster />
@@ -120,7 +127,7 @@ function MissionBar() {
             </span>
           </>
         ) : (
-          <span className="truncate text-faint">{socket !== "open" ? "Telemetri bekleniyor" : mode === "live" ? "Rover görev durumu bildirmiyor" : "Etkin görev yok"}</span>
+          <span className="truncate text-faint">{socket !== "open" ? "Telemetri bekleniyor" : mode === "live" && !rover ? "Rover verisi yok" : "Etkin görev yok"}</span>
         )}
       </div>
 

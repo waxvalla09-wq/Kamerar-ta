@@ -83,7 +83,8 @@ async def start(body: LiveMissionBody, rt: Rt, db: Db) -> dict:
     except ValueError as e:
         raise fail(422, "mission", str(e))
     config.pop("targets", None)
-    await rt.ros.mission({"cmd": "start", "config": config, "targets": rows, "drill": body.drill})
+    if why := await rt.live_mission({"cmd": "start", "config": config, "targets": rows, "drill": body.drill}):
+        raise fail(409, "mission_refused", why)
     db.audit("live_mission", body.name)
     return {"ok": True}
 

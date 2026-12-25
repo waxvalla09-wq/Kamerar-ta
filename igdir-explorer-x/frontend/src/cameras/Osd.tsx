@@ -122,7 +122,7 @@ function PanTilt() {
   );
 }
 
-export function Osd({ feed, boxes }: { feed: FeedId; boxes: Detection[] }) {
+export function Osd({ feed, boxes, compact }: { feed: FeedId; boxes: Detection[]; compact?: boolean }) {
   const guides = useFeeds((s) => s.guides);
   const { fps, size } = useFeedInfo();
   const sim = useSources()[feed] === "sim";
@@ -133,7 +133,7 @@ export function Osd({ feed, boxes }: { feed: FeedId; boxes: Detection[] }) {
         <path d="M28 4v14M28 38v14M4 28h14M38 28h14" stroke="currentColor" strokeWidth="1" />
         <circle cx="28" cy="28" r="1.4" fill="currentColor" />
       </svg>
-      {feed === "mast" && <PanTilt />}
+      {feed === "mast" && !compact && <PanTilt />}
       <Boxes list={boxes} />
       <p className="num absolute bottom-2 left-3 text-[12px] leading-4 text-ink/90 [text-shadow:0_1px_3px_#04070c]">
         {size[0]} × {size[1]}, {fmt(fps, fps < 10 ? 1 : 0)} kare/sn

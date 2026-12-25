@@ -27,6 +27,7 @@ class FakeBridge:
         self.ops: queue.Queue[dict] = queue.Queue()
         self.log: list[dict] = []
         self.sock = None
+        self.replies = {}  # konu -> komut gelince çalışan yanıt
         self.server = serve(self._client, "127.0.0.1", 0, max_size=None)
         self.url = f"ws://127.0.0.1:{self.server.socket.getsockname()[1]}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
@@ -34,7 +35,10 @@ class FakeBridge:
     def _client(self, ws):
         self.sock = ws
         for raw in ws:
-            self.log.append(json.loads(raw))
+            m = json.loads(raw)
+            self.log.append(m)
+            if m["op"] == "publish" and (reply := self.replies.get(m["topic"])):
+                reply(m["msg"])
 
     def close(self):
         self.server.shutdown()
@@ -217,14 +221,20 @@ def test_commands_report_a_lost_link(live, bridge):
     assert live.post("/api/rover/estop").status_code == 503
 
 
-def test_goal_needs_permission_and_map_position(live, bridge):
+def test_goal_needs_permission_and_map_position(live, bridge, monkeypatch):
     goal = lambda: live.post("/api/rover/goal", json={"x": 2, "y": 3})  # noqa: E731
     assert goal().json()["detail"]["code"] == "not_armed"
     arm(live)
     assert goal().json()["detail"]["code"] == "goal_rejected"
     bridge.send("/odometry/filtered", odom(0, 0))
     bridge.send("/robot/pose", at(2, 1))
-    until(lambda: goal().status_code == 200)
+    until(lambda: (live.app.state.runtime.ros.pose() or {}).get("frame") == "map")
+    monkeypatch.setattr(runtime, "ANSWER_S", 0.2)  # navigasyon çalışmıyor: komut gider, yanıt gelmez
+    assert goal().json()["detail"]["code"] == "nav_silent"
+    assert live.app.state.runtime.live_route()["goal"] is None
+    monkeypatch.setattr(runtime, "ANSWER_S", 3)
+    bridge.replies["/goal_pose"] = lambda _: bridge.send("/navigate_to_pose/_action/status", {"status_list": [{"status": 1}]})
+    assert goal().status_code == 200
     m = bridge.expect("/goal_pose")["msg"]
     assert m["header"]["frame_id"] == "map" and m["pose"]["position"]["y"] == 3
     assert (m["pose"]["orientation"]["z"], m["pose"]["orientation"]["w"]) == pytest.approx((quat(math.pi / 2)["z"], quat(math.pi / 2)["w"]))
@@ -280,19 +290,27 @@ def test_driving_stops_when_keys_are_released(live, bridge):
         assert 0.3 < time.time() - t < 0.9
 
 
-def test_mission_on_the_rover(live, bridge):
+def test_mission_on_the_rover(live, bridge, monkeypatch):
     rows = [{"id": "A", "kind": "hematit", "x": 2.4, "y": 2.4, "expected": 0.55}, {"id": "B", "kind": "kil", "x": 6, "y": 1.8, "expected": 0.7}]
     assert live.put("/api/live/targets", json={"targets": rows + rows[:1]}).status_code == 422
     assert live.put("/api/live/targets", json={"targets": rows}).status_code == 200
     start = lambda **kw: live.post("/api/live/mission", json={"name": "Bahçe denemesi"} | kw)  # noqa: E731
     assert start().json()["detail"]["code"] == "not_armed"
     arm(live)
+    monkeypatch.setattr(runtime, "ANSWER_S", 0.2)
+    assert "mission.launch.py" in start().json()["detail"]["message"]  # görev düğümü çalışmıyor
+    monkeypatch.setattr(runtime, "ANSWER_S", 3)
+    bridge.replies["/mission/command"] = lambda _: bridge.text("/events", {"level": "warning", "text": "Görev komutu kabul edilmedi: Harita gelmedi.", "source": "GÖREV"})
+    assert start().json()["detail"] == {"code": "mission_refused", "message": "Görev komutu kabul edilmedi: Harita gelmedi."}
+    bridge.log.clear()
+    status = {"id": "canli-7", "name": "Bahçe denemesi", "strategy": "merak5", "status": "active", "phase": "navigate", "target": "A", "home": [0, 0]}
+    bridge.replies["/mission/command"] = lambda _: bridge.text("/mission/status", status)
     assert start(drill=True).status_code == 200
+    bridge.replies.clear()
     cmd = json.loads(bridge.expect("/mission/command")["msg"]["data"])
     assert cmd["cmd"] == "start" and cmd["drill"] is True and [t["id"] for t in cmd["targets"]] == ["A", "B"]
     assert cmd["config"]["name"] == "Bahçe denemesi" and cmd["config"]["strategy"] == "merak5"
-    bridge.text("/mission/status", {"id": "canli-7", "name": "Bahçe denemesi", "strategy": "merak5", "status": "active", "phase": "navigate", "target": "A", "home": [0, 0]})
-    until(lambda: start().status_code == 409)
+    assert start().json()["detail"]["code"] == "mission"  # ikinci görev başlamaz
     # Tam kayıt görev bitince gelir, o zamana kadar gelen kararlar gösterilir
     bridge.text("/merak5/decision", {"mission": "eski", "seq": 4})
     for seq in (1, 2, 2):

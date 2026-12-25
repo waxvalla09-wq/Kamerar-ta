@@ -154,7 +154,7 @@ class SahteRover:
             else:
                 self.field.abort("Operatör bitirdi.")
         except ValueError as e:
-            self.say("/events", {"level": "warning", "text": f"Görev komutu reddedildi: {e}", "source": "GÖREV"})
+            self.say("/events", {"level": "warning", "text": f"Görev komutu kabul edilmedi: {e}", "source": "GÖREV"})
 
     def nav(self, status: int) -> None:
         self.nav_status = status
