@@ -1,6 +1,7 @@
 import { cx } from "@/lib/format";
 import { Note } from "@/ui/surface";
 import { Chart } from "./Chart";
+import { Drawing } from "./Drawing";
 import { Code, Rich } from "./Text";
 import type { Block } from "./types";
 
@@ -17,10 +18,27 @@ export function Blocks({ blocks, className }: { blocks: Block[]; className?: str
   );
 }
 
+/** Numaralı belge başlığı. Bölüm listesi buraya kayar */
+function Section({ no, text, small }: { no: string; text: string; small: boolean }) {
+  const H = small ? "h3" : "h2";
+  return (
+    <H id={`bolum-${no}`} tabIndex={-1} className={cx("flex scroll-mt-20 items-baseline font-semibold text-ink outline-none first:mt-0", small ? "mt-4 gap-3 text-[15px] leading-6" : "mt-10 gap-3.5 text-[21px] leading-8 tracking-[-0.012em]")}>
+      <span className="num shrink-0 text-cyan">{no}</span>
+      {text}
+    </H>
+  );
+}
+
 function One({ b }: { b: Block }) {
   switch (b.type) {
     case "h":
-      return b.level <= 2 ? <h2 className="mt-5 text-[18px] font-semibold leading-7 tracking-[-0.01em] text-ink first:mt-0">{b.text}</h2> : <h3 className="mt-2 text-[14.5px] font-semibold leading-6 text-ink first:mt-0">{b.text}</h3>;
+      return b.no ? (
+        <Section no={b.no} text={b.text} small={b.level > 2} />
+      ) : b.level <= 2 ? (
+        <h2 className="mt-5 text-[18px] font-semibold leading-7 tracking-[-0.01em] text-ink first:mt-0">{b.text}</h2>
+      ) : (
+        <h3 className="mt-2 text-[14.5px] font-semibold leading-6 text-ink first:mt-0">{b.text}</h3>
+      );
     case "p":
       return (
         <p className="max-w-[78ch]">
@@ -93,10 +111,25 @@ function One({ b }: { b: Block }) {
     case "image":
       return (
         <figure className="min-w-0">
+          {b.title && <figcaption className="mb-1.5 text-[13px] font-semibold leading-5 text-ink">{b.title}</figcaption>}
           <img src={b.src} alt={b.alt} width={b.width || undefined} height={b.height || undefined} className="h-auto max-w-full rounded-[4px] border border-line" />
-          {b.caption && <figcaption className="mt-1.5 max-w-[78ch] text-[12px] leading-[18px] text-faint">{b.caption}</figcaption>}
+          {b.caption && <p className="mt-1.5 max-w-[78ch] text-[12px] leading-[18px] text-faint">{b.caption}</p>}
         </figure>
       );
+    case "drawing":
+      return (
+        <figure className="min-w-0">
+          {b.title && <figcaption className="mb-2 text-[13px] font-semibold leading-5 text-ink">{b.title}</figcaption>}
+          <div className="overflow-x-auto">
+            <div style={{ minWidth: b.min_px || undefined, maxWidth: b.max_px || undefined }}>
+              <Drawing d={b} />
+            </div>
+          </div>
+          {b.caption && <p className="mt-1.5 max-w-[78ch] text-[12px] leading-[18px] text-faint">{b.caption}</p>}
+        </figure>
+      );
+    case "page":
+      return null;
     case "chart":
       return <Chart figure={b} />;
   }

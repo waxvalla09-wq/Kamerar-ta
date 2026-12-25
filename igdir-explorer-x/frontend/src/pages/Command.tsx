@@ -109,8 +109,8 @@ function StatusPlate() {
         <Attitude size={62} />
       </div>
       <div className="mt-2">
-        <Row label="Konum (x, y)">{r?.pose ? `${fmt(r.pose.x, 1)}, ${fmt(r.pose.y, 1)} m` : "—"}</Row>
-        <Row label="GNSS">{r?.gnss?.lat != null ? `${fmt(r.gnss.lat, 5)}, ${fmt(r.gnss.lon, 5)}` : "—"}</Row>
+        <Row label="Konum (x, y)">{r?.pose ? `${fmt(r.pose.x, 1)}; ${fmt(r.pose.y, 1)} m` : "—"}</Row>
+        <Row label="GNSS">{r?.gnss?.lat != null ? `${fmt(r.gnss.lat, 5)}; ${fmt(r.gnss.lon, 5)}` : "—"}</Row>
         <Row label="Yön">{h === null ? "—" : `${CARDINAL[Math.round(h / 45) % 8]}, ${fmt(h)}°`}</Row>
       </div>
     </Plate>

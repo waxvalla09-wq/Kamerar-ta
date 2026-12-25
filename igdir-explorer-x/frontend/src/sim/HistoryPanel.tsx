@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
+import { Link } from "react-router";
 import { api } from "@/lib/api";
 import { cx, dateTime, duration, fmt } from "@/lib/format";
 import { recordOrigin } from "@/lib/origin";
@@ -58,8 +59,11 @@ export function HistoryPanel({ selected, onSelect }: { selected: string | null; 
                       {"seed" in d.world ? <Row label="Arazi tohumu">{d.world.seed}</Row> : <Row label="Kaynak">{recordOrigin(d).title}</Row>}
                     </div>
                     {d.summary.samples.length > 0 && <Samples list={d.summary.samples} />}
+                    <p className="text-[12px] text-faint">{"seed" in d.world ? "Rota haritada sarı çizgiyle gösteriliyor." : "Canlı görev: rota bu araziye ait değil."}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] text-faint">{"seed" in d.world ? "Rota haritada sarı çizgiyle gösteriliyor." : "Canlı görev: rota bu araziye ait değil."}</span>
+                      <Link to={`/belgeler?gorev=${m.id}`} className="text-[13px] text-cyan hover:underline">
+                        Görev raporunu aç
+                      </Link>
                       <IconButton label="Kaydı sil" onClick={() => void remove(m.id)}>
                         <Trash2 className="size-4" />
                       </IconButton>

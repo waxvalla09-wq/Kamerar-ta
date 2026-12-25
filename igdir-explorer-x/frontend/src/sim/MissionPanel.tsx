@@ -195,6 +195,9 @@ export function Finished({ m, onNew }: { m: MissionSummary; onNew: () => void })
       <Button variant="primary" className="w-full" onClick={onNew}>
         Yeni görev hazırla
       </Button>
+      <Link to={`/belgeler?gorev=${m.id}`} className="block text-[13px] text-cyan hover:underline">
+        Görev raporunu aç
+      </Link>
     </div>
   );
 }

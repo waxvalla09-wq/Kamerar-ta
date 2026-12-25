@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from ...core.merak5 import CRITERIA, CRITERION_NAMES, PROFILES
 from ...core.text import num
 from .. import art
 from ..blocks import Block, bars, figure, table
 from ..source import TIER_NAMES, Source, data, minutes, tl
-from .common import outer
+from .common import SLOGAN, outer
 from .engine import example_plan
 from .intro import FAR_KM, NEAR_KM, flow_drawing, light_minutes
 from .stock import cost_chart
@@ -32,7 +33,7 @@ def build(s: Source) -> list[dict[str, Any]]:
     near = "En yakın hedefe gitmekle arasında anlamlı fark yok." if not rows["nearest"]["significant"] else f"En yakın hedefe gitmekten %{num(rows['nearest']['gain_pct'])} fazla."
     hero = figure("hero-genis.jpg", "Rover Mars benzeri arazide")
     return [x for x in [
-        slide("İĞDIR-EXPLORER X", "Nereye gideceğine kendisi karar veren keşif aracı", [who or "Beyond Navigation. Towards Autonomous Discovery."], hero, layout="cover") if hero else slide("İĞDIR-EXPLORER X", "Nereye gideceğine kendisi karar veren keşif aracı", [who] if who else []),
+        slide("İĞDIR-EXPLORER X", "Nereye gideceğine kendisi karar veren keşif aracı", [who or SLOGAN], hero, layout="cover") if hero else slide("İĞDIR-EXPLORER X", "Nereye gideceğine kendisi karar veren keşif aracı", [who] if who else []),
         slide("Uzaktaki araç her adımı soramaz", "Mars'a giden komut ışık hızıyla bile dakikalar sürer. Araç beklemek yerine karar vermeli, kararını da açıklamalıdır.", stats=[
             (f"{num(NEAR_KM / 1e6)} - {num(FAR_KM / 1e6)}", "milyon km", "Mars'ın Dünya'ya uzaklığı"), (f"{num(lo)} - {num(hi)}", "dk", "Komutun tek yönde yolculuğu"), (f"{num(2 * lo)} - {num(2 * hi)}", "dk", "Bir sorunun yanıtı")],
             points=["Engelden kaçmak yetmez: hangi hedefin gitmeye değdiği de seçilmelidir.", "Enerji ve süre sınırlıdır, dönüşe pay kalmalıdır.", "Her gözlem beklentiyi değiştirir, karar yenilenir."]),
@@ -45,11 +46,11 @@ def build(s: Source) -> list[dict[str, Any]]:
         slide("Aynı kod, üç ortam", "Karar, planlama ve kol hesabı tek pakettedir. Simülasyon, Gazebo ve rover aynı paketi çağırır.", visual=art.stack(s.software["layers"], s.software["modules"]), layout="full"),
         slide("MERAK-5 nasıl karar verir", "Her hedef altı ölçütle puanlanır. Dönüşe enerji bırakmayan ya da riski yüksek olan elenir. Sonra kalan bütçeyle en iyi hedef sırası aranır.", [
             "Bilimsel değer: beklenen değer ve yenilik", "Bilinmeyen alan: yolda ilk kez görülecek yer", "Risk: yol boyunca olay olasılığı", "Enerji ve süre: numune ve dönüş içinde", "Hafıza: önceki ziyaretler ve başarısızlıklar"],
-            bars("Dengeli profilin ağırlıkları", ["Bilimsel değer", "Bilinmeyen alan", "Risk", "Enerji", "Süre", "Hafıza"], [34, 12, 20, 14, 10, 10], "%", 0)),
+            bars("Dengeli profilin ağırlıkları", [CRITERION_NAMES[k] for k in CRITERIA], [100 * PROFILES["dengeli"]["weights"][k] for k in CRITERIA], "%", 0)),
         slide("Her kararın gerekçesi var", ex["decisions"][0]["explanation"][0], [ex["decisions"][0]["explanation"][1], ex["decisions"][0]["explanation"][-1]], example_plan(ex, ex["decisions"][0]), note=f"Örnek görev, {ex['seed']} tohumlu arazi, simülasyon."),
         slide("Karşılaştırma: 40 arazi, dört yöntem", f"En yüksek değerli hedefe gitmekten %{num(rows['science']['gain_pct'])}, rastgele seçimden %{num(rows['random']['gain_pct'])} fazla bilimsel değer. {near}", [f"Görevlerin {'hepsinde' if m['return_rate'] == 1 else '%' + num(100 * m['return_rate']) + ' kadarında'} üsse döndü.", "Aynı arazi, aynı rota planlayıcı, aynı bütçe."],
               bars("Görev başına bilimsel değer", [r["name"] for r in rows.values()], [r["value"] for r in rows.values()], "", 2, errors=[r["value_ci"] for r in rows.values()]), note="Simülasyon. İnce çizgi %95 güven aralığıdır."),
-        slide("Gazebo'da tam görev", "Rover haritasını çıkardı, hedeflerini seçti, numuneleri aldı ve başlangıca döndü. Operatör yardımı olmadı.", visual=table(["Görev", "Numune", "Süre", "Yol", "Enerji"], [[r["name"], r["samples"], minutes(r["time_s"]), f"{num(r['distance_m'], 1)} m", f"{num(r['energy_wh'], 2)} Wh"] for r in done], "lrrrr"),
+        slide("Gazebo'da tam görev", "Rover haritasını çıkardı, hedeflerini seçti, numuneleri aldı ve başlangıca döndü. Durdurulan görev kaldığı yerden sürdü.", visual=table(["Görev", "Numune", "Süre", "Yol", "Enerji"], [[r["name"], r["samples"], minutes(r["time_s"]), f"{num(r['distance_m'], 1)} m", f"{num(r['energy_wh'], 2)} Wh"] for r in done], "lrrrr"),
               points=["Kutuların haritadaki yer hatası 3 - 4 cm", "Beklenmeyen engelde 0,1 - 0,2 saniyede durdu", "Operatör araya girince hedef iptal oldu"], note="Numuneyi tutma Gazebo'da geometriyle hesaplandı. Gerçek rover'da denenmedi."),
         slide("Dijital ikiz", "Platform rover'ı tasarımdan göreve kadar tek yerden yönetir.", ["3B laboratuvar, kamera merkezi ve simülasyon", "Malzeme, şema ve 16 adımlık üretim kılavuzu", "Rover bağlanınca aynı ekran gerçek ölçümü gösterir", "Gelmeyen ölçüm simülasyonla doldurulmaz"], figure("ekran-simulasyon.jpg", "Simülasyon sayfası")),
         slide("Birbirinden bağımsız durdurma yolları", visual=table(["Katman", "Ne zaman", "Ölçülen"], [

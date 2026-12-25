@@ -19,7 +19,8 @@ const login = await context.request.post(`${base}/api/auth/login`, { headers, da
 if (!login.ok()) throw new Error(`Giriş yapılamadı: ${login.status()}`);
 const send = async (path, data) => {
   const r = await context.request.post(base + path, { headers, data });
-  if (!r.ok()) console.warn(path, r.status(), await r.text());
+  if (r.ok()) return r.json();
+  console.warn(path, r.status(), await r.text());
 };
 
 /** 3B sayfayı tam kalitede açar. Tuval küçük tutulur, resim istenen boyda ayrıca çizilir */
@@ -97,17 +98,24 @@ const figures = {
     await shot("patlatilmis.jpg", { explode: 1 }, { eye: [2.9, 1.8, 2.9], at: [0.03, 0.55, 0.03], fov: 28, w: 1800, h: 1260, exposure: 1.75, floor: false });
     await page.close();
   },
-  /** Uygulamanın kendi sayfaları */
+  /** Simülasyon sayfası, otonom görev sürerken. Görev kaydı sonra silinir */
   async simulasyon() {
+    await send("/api/rover/reset", {});
     const page = await context.newPage();
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.addInitScript(() => sessionStorage.setItem("igdir-tam-cizim", "1"));
     await page.goto(`${base}/simulasyon`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => window.__dunya && window.__stage?.rig, null, { timeout: 90000 });
-    await page.waitForTimeout(16000);
+    await view(page, { azimuth: 60, elevation: 24, haze: 0.18, scan: true, targets: true, hazards: true, route: true });
+    const mission = await send("/api/missions", { name: "Örnek görev" });
+    await page.waitForTimeout(26000);
     await page.screenshot({ path: join(out, "ekran-simulasyon.jpg"), type: "jpeg", quality: 86, timeout: 60000 });
     console.log("ekran-simulasyon.jpg");
     await page.close();
+    await send("/api/missions/current/abort", {});
+    await new Promise((r) => setTimeout(r, 1500)); // kayıt veritabanına yazılsın
+    if (mission) await context.request.delete(`${base}/api/missions/${mission.id}`, { headers });
+    await send("/api/rover/reset", {});
   },
 };
 

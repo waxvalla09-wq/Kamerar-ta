@@ -11,7 +11,7 @@ from ..blocks import Block, bullets, facts, h, note, p, plan, series, table
 from ..source import clock, minutes
 from .common import share
 
-STATUS = {"active": "sürüyor", "paused": "duraklatıldı", "completed": "tamamlandı", "aborted": "iptal edildi", "failed": "başarısız"}
+STATUS = {"active": "sürüyor", "paused": "duraklatıldı", "completed": "tamamlandı", "aborted": "sonlandırıldı", "failed": "başarısız"}
 #: Görevin hangi ortamda yürüdüğü
 WHERE = {"demo": "Simülasyon", "gazebo": "Gazebo", "sanal": "Sanal kart", "donanim": "Gerçek rover"}
 LEVEL = {"info": "", "success": "", "warning": "uyarı", "critical": "kritik"}
@@ -63,7 +63,8 @@ def _picked(rows: list[dict[str, Any]]) -> list[Block | None]:
         last = q["selected"]
         out.append(h(f"{minutes(q['t'])}: " + (f"{q['selected']} hedefi" if q["selected"] else "üsse dönüş"), 3))
         out.append(bullets([tr(x) for x in q["explanation"]]) if q["explanation"] else None)
-        bad = [f"{c['id']}: {tr(c['rejected'])}" for c in q["candidates"] if c["rejected"]]
+        told = " ".join(q["explanation"])
+        bad = [f"{c['id']}: {tr(c['rejected'])}" for c in q["candidates"] if c["rejected"] and f"{c['id']} elendi" not in told and f"Hedef {c['id']}:" not in told]
         out.append(p("Elenen hedefler: " + "; ".join(bad) + ".") if bad else None)
     return out
 
@@ -96,8 +97,9 @@ def build(rec: dict[str, Any]) -> list[Block | None]:
         for x in s["samples"]:
             v = x.get("value") if x.get("value") is not None else x.get("expected")
             seen = {True: "taş yerinde yok", False: "doğrulanmadı", None: "—"}[x.get("confirmed")]
-            rows.append([x["id"], x["name"], minutes(x["t"]), f"{num(x['x'], 1)}; {num(x['y'], 1)}", num(v, 2) if v is not None else "—", str(x.get("tube") or "—"), seen])
-        out.append(table(["Hedef", "Tür", "Zaman", "Konum (m)", unit, "Tüp", "Kamera denetimi"], rows, "llrrrrl"))
+            rows.append([x["id"], x["name"], minutes(x["t"]), f"{num(x['x'], 1)}; {num(x['y'], 1)}", num(v, 2) if v is not None else "—", *([str(x.get("tube") or "—"), seen] if real else [])])
+        # Tüp numarası ve kamera denetimi yalnız rover'ın kendi görev düğümünde vardır
+        out.append(table(["Hedef", "Tür", "Zaman", "Konum (m)", unit, *(["Tüp", "Kamera denetimi"] if real else [])], rows, "llrrr" + ("rl" if real else "")))
         if real:
             out.append(p("Rover'da numunenin değerini ölçen bir aygıt yoktur. Tablodaki değer, hedefe gidilirken beklenen değerdir. Tür, operatörün hedefi eklerken verdiği türdür."))
         else:
@@ -106,7 +108,7 @@ def build(rec: dict[str, Any]) -> list[Block | None]:
         out.append(p("Bu görevde numune alınmadı."))
     out.append(h("Kararlar"))
     if decisions:
-        out += [p(f"{s['strategy_name']} görev boyunca {len(decisions)} kez karar verdi."), table(["Zaman", "Neden", "Seçim", "Puan", "Güven"], _decision_rows(decisions), "rllrr", widths=[14, 50, 14, 11, 11]), *_picked(decisions)]
+        out += [p(f"{s['strategy_name']} görev boyunca {len(decisions)} kez karar verdi."), table(["Zaman", "Neden", "Seçim", "Puan", "Güven"], _decision_rows(decisions), "lllrr", widths=[14, 50, 14, 11, 11]), *_picked(decisions)]
         first = decisions[0]
         if first["candidates"] and s["strategy"] == "merak5":
             keys = [k for k in CRITERION_NAMES if k in first["candidates"][0]["criteria"]]
@@ -123,10 +125,10 @@ def build(rec: dict[str, Any]) -> list[Block | None]:
         ], "lrrl", widths=[22, 11, 11, 56]),
     ]
     if s["incidents"]:
-        out += [h("Olaylar", 3), table(["Zaman", "Olay", "Konum (m)"], [[minutes(x["t"]), tr(x["text"]), f"{num(x['x'], 1)}; {num(x['y'], 1)}"] for x in s["incidents"]], "rlr", widths=[15, 65, 20])]
+        out += [h("Olaylar", 3), table(["Zaman", "Olay", "Konum (m)"], [[minutes(x["t"]), tr(x["text"]), f"{num(x['x'], 1)}; {num(x['y'], 1)}"] for x in s["incidents"]], "llr", widths=[15, 65, 20])]
     if log:
         cut = log[-LOG_MAX:]
-        out += [h("Olay günlüğü"), p(f"Son {LOG_MAX} kayıt gösteriliyor, toplam {len(log)} kayıt var.") if len(log) > LOG_MAX else None, table(["Zaman", "Kaynak", "Kayıt", ""], [[minutes(x["t"]), x["source"], tr(x["text"]), LEVEL.get(x["level"], "")] for x in cut], "rlll", widths=[13, 14, 64, 9])]
+        out += [h("Olay günlüğü"), p(f"Son {LOG_MAX} kayıt gösteriliyor, toplam {len(log)} kayıt var.") if len(log) > LOG_MAX else None, table(["Zaman", "Kaynak", "Kayıt", ""], [[minutes(x["t"]), x["source"], tr(x["text"]), LEVEL.get(x["level"], "")] for x in cut], "llll", widths=[13, 14, 64, 9])]
     if cfg:
         out += [h("Görev ayarları"), facts([
             ("Dönüş payı", share(cfg.get("reserve", 0))), ("Rota riski sınırı", share(cfg.get("risk_max", 0))), ("Ufuk ağırlığı", num(cfg.get("horizon_weight", 0), 2)),

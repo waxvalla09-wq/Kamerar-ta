@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from ...core.text import num
 from .. import art
-from ..blocks import Block, bars, bullets, facts, figure, h, note, p, table
+from ..blocks import Block, bars, bullets, facts, figure, h, p, table
 from ..source import Source
-from .common import SLOGAN, honest, rover_facts, status_table, tier_table
+from .common import honest, rover_facts, status_table, tier_table
 
 #: Işığın Mars ile Dünya arasındaki yolu: en yakın 54,6, en uzak 401 milyon km
 NEAR_KM, FAR_KM, LIGHT_KM_S = 54.6e6, 401e6, 299_792.458
@@ -22,6 +22,7 @@ PAGES = [
     ["Yazılım merkezi", "10 modülün kaynağı, kurulumu ve sanal denemesi. Rover'ı süren betikler."],
     ["Canlı operasyon", "ROS 2 ile bağlanan rover'ın ölçümleri, kameraları ve görevi."],
     ["Belgeler", "Bu belge ve öteki raporlar. Proje değiştikçe yeniden üretilir, PDF olarak indirilir."],
+    ["Sistem", "Parola, oturumlar, denetim kaydı, bağlantı ayarları ve sunucunun durumu."],
 ]
 
 FLOW = [
@@ -64,7 +65,6 @@ def build(s: Source) -> list[Block | None]:
         p("İĞDIR-EXPLORER X, **nereye gideceğine kendisi karar veren** altı tekerlekli bir keşif aracı ve onu tasarımdan göreve kadar yöneten platformdur."),
         p(f"Dünya ile Mars arasındaki uzaklık 55 ile 401 milyon km arasında değişir. Işık bu yolu {num(lo)} ile {num(hi)} dakikada alır, bir sorunun yanıtı {num(2 * lo)} ile {num(2 * hi)} dakika sonra gelir. Böyle bir araç adım adım uzaktan sürülemez."),
         p("Engelden kaçması da yetmez. Enerjisi ve süresi sınırlı olduğu için hangi hedefin gitmeye değdiğini, hangisinin riskli ya da uzak olduğunu araç kendisi tartmalıdır. Proje bu kararı MERAK-5 adlı motora verir ve motorun her kararını gerekçesiyle gösterir."),
-        note(SLOGAN, "info", "Slogan"),
         h("Rover"),
         figure("govde.jpg", "Rover'ın önden ve yandan görünümü", "3B model. Bütün ölçüler tasarım dosyasından okunur."),
         facts(rover_facts(s)),

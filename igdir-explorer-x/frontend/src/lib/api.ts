@@ -57,6 +57,7 @@ export const api = {
   post: <T = { ok: boolean }>(path: string, body: unknown = {}) => request<T>("POST", path, body),
   put: <T = { ok: boolean }>(path: string, body: unknown = {}) => request<T>("PUT", path, body),
   del: <T = { ok: boolean }>(path: string) => request<T>("DELETE", path),
+  blob: async (path: string) => (await open("GET", path)).blob(),
 };
 
 export const errorText = (e: unknown) => (e instanceof Error ? e.message : "Bilinmeyen hata.");

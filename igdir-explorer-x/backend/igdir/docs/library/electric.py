@@ -34,7 +34,7 @@ def wire_table(s: Source) -> Block:
     names = {d["id"]: {"name": d["name"], "pins": {q["id"]: q["label"] for q in d["pins"]}} for d in s.wiring["devices"]}
     end = lambda e: f"{names[e[0]]['name']} · {names[e[0]]['pins'].get(e[1], e[1])}"
     rows = [[w["id"], end(w["a"]), end(w["b"]), "kart üstü" if w["kart"] else f"{w['awg']} AWG" if w["awg"] else w["cable"] or "—", "" if w["kart"] else w["color"], "" if w["kart"] or not w["length"] else f"{num(w['length'] * 100)} cm"] for w in s.wiring["wires"]]
-    return table(["Kod", "Bir ucu", "Öbür ucu", "Tel", "Renk", "Boy"], rows, "lllllr", widths=[8, 32, 32, 11, 9, 8])
+    return table(["Kod", "Bir ucu", "Öbür ucu", "Tel", "Renk", "Boy"], rows, "lllllr", widths=[7, 28, 28, 22, 8, 7])
 
 
 def build(s: Source) -> list[Block | None]:
@@ -75,9 +75,10 @@ def build(s: Source) -> list[Block | None]:
     if w["missing"]:
         out.append(note("Planda yeri olan ama çizilmeyen ürünler: " + ", ".join(str(m.get("name", m)) if isinstance(m, dict) else str(m) for m in w["missing"]) + ".", "warning"))
     for q in w["sheets"]:
-        out += [page(True), h(f"Şema: {q['name']}"), p(q["lead"]), art.sheet(q, w), art.legend(w, {x["kind"] for x in q["wires"]} | {f["kind"] for f in q["flags"]})]
+        out += [page(True), h(f"Şema: {q['name']}"), p(q["lead"]), art.legend(w, {x["kind"] for x in q["wires"]} | {f["kind"] for f in q["flags"]})]
         if q["undrawn"]:
             out.append(p("Belgesi olmadığı için çizilmeyenler: " + ", ".join(map(str, q["undrawn"])) + "."))
+        out.append(art.sheet(q, w))
     out += [
         page(True), h("Tel listesi"), p("Boylar 3B modelden hesaplandı ve hareket payı eklendi. Kesmeden önce yerinde ölçün. Etiket kodu şemadaki kodla aynıdır."), wire_table(s),
         page(False), h("Kesilecek kablo"),

@@ -166,10 +166,55 @@ class Pen:
         c.setFillColor(self.color(color))
         c.drawString(x, self.h - y, text)
 
+    def clip(self, x: float, y: float, w: float, h: float) -> None:
+        """Bundan sonra çizilenler dikdörtgenin dışına taşmaz. `unclip` ile biter."""
+        self.c.saveState()
+        p = self.c.beginPath()
+        p.rect(x, self.h - y - h, w, h)
+        self.c.clipPath(p, stroke=0)
+
+    def unclip(self) -> None:
+        self.c.restoreState()
+
     def head(self, tip: Sequence[float], tail: Sequence[float], size: float, color: str) -> None:
         a = math.atan2(tip[1] - tail[1], tip[0] - tail[0])
         side = [(tip[0] - size * math.cos(a + d), tip[1] - size * math.sin(a + d)) for d in (0.36, -0.36)]
         self.path([tip, *side], fill=color, close=True)
+
+
+class Recorder(Pen):
+    """Kâğıda çizmez, `docs/draw.py` öğelerini biriktirir. Slayttaki grafik ekranda PDF'tekiyle aynı görünür."""
+
+    def __init__(self) -> None:
+        self.items: list[Block] = []
+        self.box: list[float] | None = None
+        self.inside = False
+
+    def _add(self, kind: str, **values: Any) -> None:
+        r = lambda v: round(v, 2) if isinstance(v, float) else v
+        self.items.append({"k": kind, **{a: r(v) for a, v in values.items() if v is not None and v is not False}, **({"c": True} if self.inside else {})})
+
+    def rect(self, x: float, y: float, w: float, h: float, r: float = 0, fill: str | None = None, stroke: str | None = None, sw: float = 0.6, dash: Any = None, o: float | None = None) -> None:
+        self._add("rect", x=x, y=y, w=w, h=h, r=r, f=fill, s=stroke, sw=sw if stroke else None, d=dash, o=o)
+
+    def circle(self, x: float, y: float, r: float, fill: str | None = None, stroke: str | None = None, sw: float = 0.6, dash: Any = None, o: float | None = None) -> None:
+        self._add("circle", x=x, y=y, r=r, f=fill, s=stroke, sw=sw if stroke else None, d=dash, o=o)
+
+    def path(self, pts: Sequence[Sequence[float]], stroke: str | None = None, sw: float = 1, dash: Any = None, fill: str | None = None, close: bool = False, o: float | None = None) -> None:
+        if len(pts) > 1:
+            self._add("poly" if close else "line", p=[[round(x, 2), round(y, 2)] for x, y in pts], s=stroke, sw=sw if stroke else None, d=dash, f=fill, o=o)
+
+    def text(self, x: float, y: float, text: str, size: float, color: str = "ink", anchor: str = "start", font: str = REG, halo: str | None = None) -> None:
+        if halo:
+            w = pdfmetrics.stringWidth(text, font, size)
+            self.rect(x - (0 if anchor == "start" else w / 2 if anchor == "middle" else w) - 1.5, y - size * 0.86, w + 3, size * 1.14, fill=halo)
+        self._add("text", x=x, y=y, t=text, z=size, f=color, a=None if anchor == "start" else anchor, b=font in (SEMI, BOLD), m=font == MONO)
+
+    def clip(self, x: float, y: float, w: float, h: float) -> None:
+        self.box, self.inside = [round(v, 2) for v in (x, y, w, h)], True
+
+    def unclip(self) -> None:
+        self.inside = False
 
 
 # ---------------------------------------------------------------- grafikler
@@ -310,11 +355,7 @@ def _plan(p: Pen, b: Block, w: float, h: float, k: float) -> None:
     for i, v in enumerate(tx):
         p.path([(sx(v), top + 4 * k), (sx(v), top + 4 * k + ph)], "line", 0.5 * k)
         p.text(sx(v), top + ph + 14 * k, num(v, dx) + (" m" if i == len(tx) - 1 else ""), size, "faint", "middle")
-    c = p.c
-    c.saveState()
-    clip = c.beginPath()
-    clip.rect(left, p.h - (top + 4 * k + ph), pw, ph)
-    c.clipPath(clip, stroke=0)
+    p.clip(left, top + 4 * k, pw, ph)
     for x, y, rw, rh in b["rects"]:
         p.rect(sx(x), sy(y + rh), rw * s, rh * s, 0, "part", "edge", 0.6 * k)
     for x, y, r in b["circles"]:
@@ -324,7 +365,7 @@ def _plan(p: Pen, b: Block, w: float, h: float, k: float) -> None:
     for i, r in enumerate(b["series"]):
         if r["points"]:
             p.path([(sx(x), sy(y)) for x, y in r["points"]], _tone(r, i), 1.4 * k, [3.6 * k, 3 * k] if r["dash"] else None)
-    c.restoreState()
+    p.unclip()
     for x, y, text in b["marks"]:
         p.circle(sx(x), sy(y), 3 * k, "ink", "plate", 1.2 * k)
         p.text(sx(x) + 6 * k, sy(y) - 5 * k, text, 8.2 * k, "ink", font=SEMI, halo="plate")
@@ -475,23 +516,34 @@ class Title(Paragraph):
 
 
 def _hold(out: list[Flowable], items: Sequence[Flowable]) -> None:
-    """Parçaları sayfada bölünmeden ekler. Hemen üstlerindeki başlık da onlardan ayrılmaz."""
+    """Parçaları sayfada bölünmeden ekler. Üstlerindeki başlık ve tek paragraflık giriş de onlardan ayrılmaz."""
     lead: list[Flowable] = []
+    if len(out) > 1 and type(out[-1]) is Paragraph and isinstance(out[-2], Title):
+        lead.insert(0, out.pop())
     while out and isinstance(out[-1], (Title, CondPageBreak)):
         lead.insert(0, out.pop())
     out.append(KeepTogether([*lead, *items]))
 
 
+def _tall(f: Flowable, w: float) -> float:
+    """Parçanın sayfada tutacağı yükseklik."""
+    if isinstance(f, KeepTogether):
+        return sum(_tall(x, w) for x in f._content)
+    return 0.0 if isinstance(f, (CondPageBreak, NextPageTemplate, PageBreak)) else f.wrap(w, 9999)[1] + f.getSpaceBefore() + f.getSpaceAfter()
+
+
 def flow(blocks: list[Block], w: float, wide: float, room: float, wide_room: float, st: dict[str, ParagraphStyle], t: dict[str, str]) -> list[Flowable]:
     out: list[Flowable] = []
     width, height = w, room
+    top = 0  # yatay sayfanın ilk parçası
     for i, b in enumerate(blocks):
         kind = b["type"]
         if kind == "page":
             width, height = (wide, wide_room) if b["wide"] else (w, room)
             out += [NextPageTemplate("genis" if b["wide"] else "metin"), PageBreak()]
+            top = len(out)
         elif kind == "h":
-            out += [CondPageBreak(110 if b["level"] <= 2 else 70), Title(b, st, t)]
+            out += [CondPageBreak(140 if b["level"] <= 2 else 80), Title(b, st, t)]
         elif kind == "p":
             out.append(Paragraph(rich(b["text"], t), st["p"]))
         elif kind == "list":
@@ -521,7 +573,10 @@ def flow(blocks: list[Block], w: float, wide: float, room: float, wide_room: flo
         elif kind in ("chart", "drawing", "image"):
             head = [Paragraph(rich(b["title"], t), st["fig"])] if b.get("title") else []
             tail = [Paragraph(rich(b["caption"], t), st["cap"])] if b["caption"] else [Spacer(1, 12)]
-            space = height - 24 * len(head) - (34 if b["caption"] else 0) - (54 if width == wide else 0)
+            space = height - 24 * len(head) - (34 if b["caption"] else 0)
+            if width == wide:  # yatay sayfada çizim, üstündeki metinden kalan yere sığar
+                used = sum(_tall(f, width) for f in out[top:]) + 18
+                space -= used if used < 0.5 * height else 54
             body = Photo(b["src"], width, min(space, 330)) if kind == "image" else art(b, width, space, t)
             _hold(out, [*head, Spacer(1, 2), body, *tail])
     return out
@@ -582,6 +637,7 @@ def _cover_art(c: Canvas, doc: Block, w: float, h: float) -> None:
     p.path([(MARGIN, 52), (w - MARGIN, 52)], "edge", 0.5)
     p.text(MARGIN, 42, "İĞDIR-EXPLORER X", 9.5, "ink", font=SEMI)
     p.text(w - MARGIN, 42, "Autonomous Planetary Exploration Center", 8.5, "faint", "end")
+    p.text(MARGIN, h - 40, "Beyond Navigation. Towards Autonomous Discovery.", 8.5, "faint")
 
 
 def _cover(doc: Block, st: dict[str, ParagraphStyle], w: float) -> list[Flowable]:
@@ -656,6 +712,22 @@ def _put(c: Canvas, items: Sequence[Flowable], x: float, y: float, w: float, h: 
         f.drawOn(c, x, SLIDE[1] - y - need)
         y += need + getattr(getattr(f, "style", None), "spaceAfter", 0)
     return y
+
+
+def on_screen(doc: Block) -> Block:
+    """Slaytlardaki grafikleri tarayıcının çizeceği öğelere çevirir. Öteki belgeler olduğu gibi kalır."""
+    if not doc.get("slides"):
+        return doc
+    fonts()
+
+    def convert(v: Block | None) -> Block | None:
+        if not v or v["type"] != "chart":
+            return v
+        a, pen = art(v, 477, 384, DARK, True, 1.7, fill=True), Recorder()
+        a.paint(pen, a.width, a.height)
+        return {"type": "drawing", "title": "", "caption": v["caption"], "alt": v["title"], "view": [0, 0, round(a.width, 1), round(a.height, 1)], "items": pen.items, "clip": pen.box, "min_px": 0, "max_px": 0}
+
+    return doc | {"slides": [x | {"visual": convert(x["visual"])} for x in doc["slides"]]}
 
 
 def render_slides(doc: Block) -> bytes:

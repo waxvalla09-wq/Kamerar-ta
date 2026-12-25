@@ -1,26 +1,38 @@
 import { Check as Tick, Copy } from "lucide-react";
-import { Fragment, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { cx } from "@/lib/format";
 import { toast } from "@/ui/surface";
 
 /** Sayı ile birimi satır sonunda ayrılmasın */
 export const units = (s: string) => s.replace(/(\d) (?=(?:mV|mA|mAh|Ah|Wh|V|A|W|mm|cm|m|km|kg|g|Ω|AWG|MHz|kHz|Hz|dBm|µs|ms|sn|dk|Nm|kg·cm|°C)(?!\p{L}))/gu, "$1\u00a0");
 
-/** Metindeki `kod` ve **kalın** parçaları ayırır */
+const MARK = /`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:[^)\s]+)\)/g;
+
+/** Metindeki `kod`, **kalın** ve [bağlantı](https://…) parçalarını ayırır */
 export function Rich({ children }: { children: string }) {
-  return (
-    <>
-      {children.split("`").map((s, i) =>
-        i % 2 ? (
-          <code key={i} className="rounded-[3px] bg-white/[0.06] px-1 py-px font-mono text-[0.92em] text-ice [overflow-wrap:anywhere]">
-            {s}
-          </code>
-        ) : (
-          s.split("**").map((q, j) => (j % 2 ? <strong key={`${i}-${j}`} className="font-semibold text-ink">{units(q)}</strong> : <Fragment key={`${i}-${j}`}>{units(q)}</Fragment>))
-        ),
-      )}
-    </>
-  );
+  const out: ReactNode[] = [];
+  let at = 0;
+  for (const m of children.matchAll(MARK)) {
+    if (m.index > at) out.push(units(children.slice(at, m.index)));
+    at = m.index + m[0].length;
+    out.push(
+      m[1] ? (
+        <code key={m.index} className="rounded-[3px] bg-white/[0.06] px-1 py-px font-mono text-[0.92em] text-ice [overflow-wrap:anywhere]">
+          {m[1]}
+        </code>
+      ) : m[2] ? (
+        <strong key={m.index} className="font-semibold text-ink">
+          {units(m[2])}
+        </strong>
+      ) : (
+        <a key={m.index} href={m[4]} target="_blank" rel="noreferrer" className="text-cyan underline decoration-cyan/35 underline-offset-[3px] transition-colors hover:decoration-cyan">
+          {m[3]}
+        </a>
+      ),
+    );
+  }
+  out.push(units(children.slice(at)));
+  return <>{out}</>;
 }
 
 export function Code({ children, className }: { children: string; className?: string }) {

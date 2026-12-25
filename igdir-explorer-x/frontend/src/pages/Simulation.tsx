@@ -155,7 +155,7 @@ function Telemetry({ route, className }: { route: { length: number; energy_wh: n
       <Attitude />
       <div>
         <Row label="Konum (x, y)">
-          {r?.pose ? `${fmt(r.pose.x, 1)}, ${fmt(r.pose.y, 1)} m` : "—"}
+          {r?.pose ? `${fmt(r.pose.x, 1)}; ${fmt(r.pose.y, 1)} m` : "—"}
         </Row>
         <Row label="Zemin ve eğim">{terrain ? `${TERRAIN[terrain.type]}, ${fmt(terrain.slope)}°` : "—"}</Row>
         <Row label="Teker kayması">{r?.wheels ? `%${fmt((r.wheels.slip ?? 0) * 100)}` : "—"}</Row>

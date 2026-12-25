@@ -122,7 +122,7 @@ export function Readouts({ className }: { className?: string }) {
           <Attitude size={56} />
         </div>
         <div className="mt-2">
-          <Row label="Konum (x, y)">{r?.pose ? `${fmt(r.pose.x, 2)}, ${fmt(r.pose.y, 2)} m` : "—"}</Row>
+          <Row label="Konum (x, y)">{r?.pose ? `${fmt(r.pose.x, 2)}; ${fmt(r.pose.y, 2)} m` : "—"}</Row>
           <Row label={live ? "Yön (haritada)" : "Yön"}>{r?.pose ? `${fmt(live ? deg(r.pose.yaw) : compass(r.pose.yaw))}°` : "—"}</Row>
           <Row label="Dönüş hızı">{r?.velocity?.w != null ? `${fmt(deg(r.velocity.w))} °/sn` : "—"}</Row>
           <Row label="Gidilen yol">{r?.odometer != null ? `${fmt(r.odometer, 1)} m` : "—"}</Row>

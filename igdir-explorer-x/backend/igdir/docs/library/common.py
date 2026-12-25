@@ -9,7 +9,7 @@ from typing import Any
 from ...core.energy import rolling_force
 from ...core.text import num
 from ..blocks import Block, note, table
-from ..source import TIER_NAMES, Source, day, tl
+from ..source import TIER_NAMES, Source, tl
 
 SLOGAN = "Beyond Navigation. Towards Autonomous Discovery."
 
@@ -93,13 +93,6 @@ def torque_rows(s: Source) -> list[list[str]]:
     return out
 
 
-def sample_facts(x: dict[str, Any]) -> str:
-    """Bir numunenin sonucu tek satırda."""
-    if x.get("value") is None:
-        return "Alındı, değeri ölçülmedi"
-    return f"Ölçülen değer {num(x['value'], 2)}"
-
-
 def identity_rows(s: Source) -> list[tuple[str, str]]:
     """Kapakta görünen takım bilgileri. Girilmeyen alan yazılmaz."""
     q = s.identity
@@ -117,7 +110,7 @@ def product_links(s: Source) -> dict[str, str]:
 
 
 def references(s: Source) -> Block:
-    """Projede kullanılan belgelerin bağlantıları, iki sütunda: yazılım ve ürünler."""
+    """Projede kullanılan belgelerin bağlantıları: solda yazılım, sağdaki iki sütunda ürünler."""
     soft: dict[str, str] = {}
     for m in s.software["modules"]:
         for d in m["docs"]:
@@ -128,10 +121,6 @@ def references(s: Source) -> Block:
             if d["url"] not in soft:
                 parts.setdefault(d["url"], d["label"])
     col = lambda q: [f"[{text}]({url})" for url, text in sorted(q.items(), key=lambda x: x[1].lower())]
-    return table(["Yazılım", "Ürün ve montaj"], [list(r) for r in zip_longest(col(soft), col(parts), fillvalue="")], widths=[50, 50])
-
-
-def made_on(s: Source) -> str:
-    return day(s.now)
-
-
+    a, b = col(soft), col(parts)
+    n = (len(b) + 1) // 2
+    return table(["Yazılım", "Ürün ve montaj", ""], [list(r) for r in zip_longest(a, b[:n], b[n:], fillvalue="")], widths=[32, 34, 34])

@@ -71,4 +71,4 @@ def mission_report(rec: dict[str, Any], s: Source) -> dict[str, Any]:
     """Bir görev kaydının raporu."""
     q = rec["summary"]
     rows = [*identity_rows(s), ("Ortam", mission.origin(rec)), ("Görev tarihi", clock(rec["created_at"])), ("Başarı puanı", f"{q['success']['total']:.0f} / 100"), ("Rapor tarihi", day(s.now))]
-    return {"id": f"gorev-{rec['id']}", "title": f"Görev raporu: {q['name']}", "lead": "Görevin yolu, kararları ve gerekçeleri, numuneleri ve başarı puanı.", "cover": "hero.jpg", "stamp": f"Görev kaydı {rec['id']}", "author": s.identity["team"], "facts": [list(r) for r in rows], "blocks": numbered(mission.build(rec))}
+    return {"id": f"gorev-raporu-{rec['id']}", "title": f"Görev raporu: {q['name']}", "lead": "Görevin yolu, kararları ve gerekçeleri, numuneleri ve başarı puanı.", "cover": "hero.jpg", "stamp": f"Görev kaydı {rec['id']}", "author": s.identity["team"], "facts": [list(r) for r in rows], "blocks": numbered(mission.build(rec))}
