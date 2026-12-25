@@ -141,8 +141,12 @@ export const DRAWINGS: Record<string, (d: Draft) => unknown> = {
     d.tube("z", 4, 11, 0, 3.1, 2.4, "white", 1.5, 6).tube("z", 14, 6, 0, 3.6, 0.6, "white", 1.7).tube("z", 24, 1, 0, 3.1, 2.4, "white", 1.5, 6);
   },
   vida_m5: (d) => {
-    screw(d, 0, 0, 2.5, 8), screw(d, 15, -9, 2.5, 12), screw(d, 30, -18, 2.5, 8);
+    screw(d, 0, 0, 2.5, 8), screw(d, 15, -9, 2.5, 8), screw(d, 30, -18, 2.5, 8);
     d.box(4, 12, 0, 16, 10, 3, "steel").tube("z", 12, 17, 3, 2.6, 0.2, "black").tube("z", 34, 4, 0, 5, 1, "white", 2.7);
+  },
+  vida_m5_uzun: (d) => {
+    screw(d, 0, 0, 2.5, 20), screw(d, 16, -9, 2.5, 20);
+    d.tube("z", 6, 18, 0, 4.6, 4, "white", 2.5, 6).tube("z", 22, 9, 0, 4.6, 4, "white", 2.5, 6).tube("z", 36, 1, 0, 5, 1, "white", 2.7);
   },
   vida_m6: (d) => {
     screw(d, 0, 0, 3, 20), screw(d, 19, -11, 3, 20);

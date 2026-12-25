@@ -356,7 +356,11 @@
      "qty": 1
     },
     "vida_m5": {
-     "option": "m5-411",
+     "option": "m5x8-robolink",
+     "qty": 8
+    },
+    "vida_m5_uzun": {
+     "option": "m5x20-robolink",
      "qty": 1
     },
     "vida_m6": {
@@ -426,7 +430,7 @@
      "qty": 1
     },
     "pabuc": {
-     "option": "gyu502",
+     "option": "pabuc-345",
      "qty": 1
     },
     "makaron": {
@@ -707,7 +711,11 @@
      "qty": 1
     },
     "vida_m5": {
-     "option": "m5-411",
+     "option": "m5x8-robolink",
+     "qty": 8
+    },
+    "vida_m5_uzun": {
+     "option": "m5x20-robolink",
      "qty": 1
     },
     "vida_m6": {
@@ -780,7 +788,7 @@
      "qty": 2
     },
     "pabuc": {
-     "option": "gyu502",
+     "option": "pabuc-345",
      "qty": 1
     },
     "makaron": {
@@ -1073,7 +1081,11 @@
      "qty": 1
     },
     "vida_m5": {
-     "option": "m5-411",
+     "option": "m5x8-robolink",
+     "qty": 8
+    },
+    "vida_m5_uzun": {
+     "option": "m5x20-robolink",
      "qty": 1
     },
     "vida_m6": {
@@ -1143,7 +1155,7 @@
      "qty": 2
     },
     "pabuc": {
-     "option": "gyu502",
+     "option": "pabuc-345",
      "qty": 1
     },
     "makaron": {
@@ -9103,16 +9115,152 @@
   {
    "id": "vida_m5",
    "category": "G",
-   "name": "M5 cıvata takımı",
-   "where": "Profil köşeleri, taban plakası, güverte, paneller ve mil tutucular.",
-   "why": "20 serisi profilin T-somunları M5 dişlidir. Köşe başına iki M5 x 8 cıvata gerekir.",
-   "unit": "takım",
+   "name": "M5 x 8 cıvata",
+   "where": "Profil köşeleri, taban plakası, güverte, paneller ve mil plakaları.",
+   "why": "T-somunların cıvatasıdır, 74 adet gerekir. 3 mm levhada kanala en çok 5 mm diş girebilir, bu yüzden boyu 8 mm'dir.",
+   "unit": "paket",
    "step": "sasi",
    "parts": [
     "sasi"
    ],
    "critical": false,
    "options": [
+    {
+     "id": "m5x8-robolink",
+     "name": "M5 x 8 imbus vida, somun ve pul, 10'lu paket",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5 x 8 imbus",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Boy",
+       "8 mm"
+      ],
+      [
+       "Paket",
+       "10 vida, 10 somun, 10 pul"
+      ]
+     ],
+     "units": 10,
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m5x8-imbus-vida-somun-ve-pul-seti-10lu-paket",
+       "price": 58.5,
+       "stock": "bilinmiyor",
+       "id": "m5x8-robolink@robolink"
+      }
+     ]
+    },
+    {
+     "id": "m5x8-robotistan",
+     "name": "M5 8 mm imbus cıvata, 10 adet",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5 x 8 imbus",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Boy",
+       "8 mm"
+      ],
+      [
+       "Paket",
+       "10 adet"
+      ]
+     ],
+     "units": 10,
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/m5-8mm-imbus-civata",
+       "price": 3.09,
+       "stock": "yok",
+       "note": "Stokta yok yazıyor, fiyat eski olabilir",
+       "id": "m5x8-robotistan@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "m5x8-sigma",
+     "name": "Sigma profil bağlantı alın cıvatası, M5 x 8",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5 x 8",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Boy",
+       "8 mm"
+      ],
+      [
+       "Kullanım",
+       "20 serisi profil"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/sigma-profil-baglanti-alin-civatasi-m5x8mm-3500452",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m5x8-sigma@n11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida_m5_uzun",
+   "category": "G",
+   "name": "M5 x 20 cıvata, somun ve pul",
+   "where": "Mil tutucular: ikisi mil plakalarında, ikisi bogie düğümlerinde.",
+   "why": "Dört mil tutucunun her birini iki cıvata sıkar, toplam 8 adet gerekir. Profil cıvataları burada kısa kalır.",
+   "unit": "paket",
+   "step": "rocker",
+   "parts": [
+    "sasi",
+    "bogie"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m5x20-robolink",
+     "name": "M5 x 20 imbus vida, somun ve pul, 10'lu paket",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5 x 20 imbus",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Boy",
+       "20 mm"
+      ],
+      [
+       "Paket",
+       "10 vida, 10 somun, 10 pul"
+      ]
+     ],
+     "units": 10,
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m5x20-imbus-vida-somun-ve-pul-seti-10lu-paket",
+       "price": 66,
+       "stock": "bilinmiyor",
+       "id": "m5x20-robolink@robolink"
+      }
+     ]
+    },
     {
      "id": "m5-411",
      "name": "AY-CİV M5 imbus cıvata takımı, 411 parça",
@@ -9126,6 +9274,10 @@
       [
        "Parça",
        "411"
+      ],
+      [
+       "Boylar",
+       "İlanda yazmıyor, M5 x 20 içerdiğini sorun"
       ]
      ],
      "offers": [
@@ -9151,6 +9303,10 @@
       [
        "Parça",
        "284"
+      ],
+      [
+       "Boylar",
+       "İlanda yazmıyor, M5 x 20 içerdiğini sorun"
       ]
      ],
      "offers": [
@@ -9167,31 +9323,6 @@
        "price": 1024.81,
        "stock": "bilinmiyor",
        "id": "m5-284@trendyol"
-      }
-     ]
-    },
-    {
-     "id": "m5-437",
-     "name": "M5 cıvata, somun, pul takımı, 437 parça",
-     "brand": "Marka belirtilmemiş",
-     "model": "M5",
-     "specs": [
-      [
-       "Diş",
-       "M5"
-      ],
-      [
-       "Parça",
-       "437"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "robolink",
-       "url": "https://www.robolinkmarket.com/m5-ysb-vida-somun-ve-pul-seti-437-parca",
-       "price": null,
-       "stock": "bilinmiyor",
-       "id": "m5-437@robolink"
       }
      ]
     }
@@ -10976,9 +11107,9 @@
   {
    "id": "pabuc",
    "category": "G",
-   "name": "Halka uçlu kablo pabucu, M5",
-   "where": "Şönt, sigorta kutusu ve batarya eksi barası.",
-   "why": "Yüksek akımlı vidalı bağlantıda telin dağılmasını ve gevşemesini önler.",
+   "name": "Halka uçlu kablo pabucu takımı",
+   "where": "Şöntün iki ucu, sigorta kutusunun artı girişi ve eksi barası.",
+   "why": "Ana hat 12 AWG'dir (3,3 mm²), sarı 4-6 mm² pabuç ister. 14 AWG kollara mavi 1,5-2,5 mm² pabuç uyar. Karışık takım ikisini de içerir.",
    "unit": "takım",
    "step": "kablo",
    "parts": [
@@ -10987,89 +11118,89 @@
    "critical": false,
    "options": [
     {
-     "id": "gyu502",
-     "name": "GWEST GYU502 izoleli yuvarlak uç, M5, 100 adet",
-     "brand": "GWEST",
-     "model": "GYU502",
+     "id": "pabuc-345",
+     "name": "İzoleli yuvarlak kablo ucu takımı, 345 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "345 parça",
      "specs": [
       [
-       "Delik",
-       "M5"
+       "Kesit",
+       "0,5-1,5 / 1,5-2,5 / 4-6 mm²"
       ],
       [
-       "Kesit",
-       "1,5-2,5 mm²"
+       "Delik",
+       "M3 - M10"
       ],
       [
        "Paket",
-       "100 adet"
+       "15 gözlü kutu"
       ]
      ],
      "offers": [
       {
-       "seller": "hepsiburada",
-       "url": "https://www.hepsiburada.com/gyu502-yuvarlak-uclu-izoleli-kablo-ucu-100-adet-pm-HBC00000S4015",
-       "price": 126.99,
+       "seller": "n11",
+       "url": "https://urun.n11.com/kablo-pabuclari/345-parca-yuvarlak-tip-izoleli-kablo-ucu-terminal-seti-P488277620",
+       "price": 321.13,
        "stock": "bilinmiyor",
-       "id": "gyu502@hepsiburada"
+       "note": "Aynı takım başka ilanlarda 1.785,90 TL",
+       "id": "pabuc-345@n11"
       }
-     ]
+     ],
+     "caution": "Şöntün cıvata ölçüsünü kumpasla ölçüp pabucu ona göre seçin. Ürün sayfasında cıvata ölçüsü yazmıyor."
     },
     {
-     "id": "nexo-m5",
-     "name": "Nexo izoleli yuvarlak pabuç, M5, 100 adet",
-     "brand": "Nexo",
-     "model": "M5",
+     "id": "pabuc-maasco-490",
+     "name": "Maasco izoleli kablo ucu takımı, 490 parça",
+     "brand": "Maasco",
+     "model": "490 parça",
      "specs": [
       [
-       "Delik",
-       "M5"
-      ],
-      [
        "Kesit",
-       "1,5-2,5 mm²"
+       "0,5-6 mm²"
       ],
       [
-       "Paket",
-       "100 adet"
+       "Delik",
+       "M5, M6, M8 dahil"
       ]
      ],
      "offers": [
       {
-       "seller": "trendyol",
-       "url": "https://www.trendyol.com/nexo/m5-1-50x2-5mm2-izoleli-yuvarlak-kablo-pabucu-100-adet-p-1050048845",
-       "price": 340,
-       "stock": "bilinmiyor",
-       "id": "nexo-m5@trendyol"
-      }
-     ]
-    },
-    {
-     "id": "stronger-m6",
-     "name": "Stronger izoleli yuvarlak pabuç, M6, 100 adet",
-     "brand": "Stronger",
-     "model": "M6",
-     "specs": [
-      [
-       "Delik",
-       "M6"
-      ],
-      [
-       "Kesit",
-       "1,5-2,5 mm²"
-      ],
-      [
-       "Paket",
-       "100 adet"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "hepsiburada",
-       "url": "https://www.hepsiburada.com/stronger-100-adet-yuvarlak-1-5-2-5-mm2-m6-mavi-izoleli-kablo-pabuc-pm-HBC000078NPEQ",
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/490-parca-set-maasco-yuvarlak-yarim-izoleli-kablu-ucu-05-6-mm2-20911661?magaza=maasco",
        "price": null,
        "stock": "bilinmiyor",
-       "id": "stronger-m6@hepsiburada"
+       "id": "pabuc-maasco-490@n11"
+      }
+     ],
+     "caution": "Şöntün cıvata ölçüsünü kumpasla ölçüp pabucu ona göre seçin. Ürün sayfasında cıvata ölçüsü yazmıyor."
+    },
+    {
+     "id": "pabuc-gyu806",
+     "name": "GWEST GYU-806 izoleli yuvarlak uç, 4-6 mm², M8, 100 adet",
+     "brand": "GWEST",
+     "model": "GYU-806",
+     "specs": [
+      [
+       "Kesit",
+       "4-6 mm²"
+      ],
+      [
+       "Delik",
+       "M8"
+      ],
+      [
+       "Paket",
+       "100 adet"
+      ]
+     ],
+     "caution": "Yalnız M8 deliklidir. Şöntün cıvatası M8 değilse karışık takımı alın.",
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://m.n11.com/urun/gwest-gyu-806-yuvarlak-tip-izoleli-kablo-ucu-4-6mm-m8-20912848",
+       "price": 752.6,
+       "stock": "bilinmiyor",
+       "id": "pabuc-gyu806@n11"
       }
      ]
     }

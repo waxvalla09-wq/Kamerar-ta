@@ -117,7 +117,7 @@
       "note": "Kartta GND ucu olmayabilir. İki tarafın toprağı ortak olmalıdır.",
       "pins": {
         "LV": {"t": "pi", "v": [1.5, 7], "a": 0.002},
-        "HV": {"t": "pi", "v": [3.3, 18], "a": 0.002},
+        "HV": {"t": "pi", "v": [3.3, 18], "a": 0.002, "as": "Seviye çevirici"},
         "LV1": {"t": "io", "hi": 3.3, "max": 7, "vih": 1.5},
         "LV2": {"t": "io", "hi": 3.3, "max": 7, "vih": 1.5},
         "LV3": {"t": "io", "hi": 3.3, "max": 7, "vih": 1.5},
@@ -162,7 +162,7 @@
       "pins": {
         "R": {"t": "m", "l": "Kırmızı motor"},
         "K": {"t": "m", "l": "Siyah motor"},
-        "Vcc": {"t": "pi", "v": [3.5, 20], "a": 0.01, "l": "Mavi Vcc"},
+        "Vcc": {"t": "pi", "v": [3.5, 20], "a": 0.01, "l": "Mavi Vcc", "as": "Motor enkoderi"},
         "GND": {"t": "g", "l": "Yeşil GND"},
         "A": {"t": "so", "hi": 5, "l": "Sarı A"},
         "B": {"t": "so", "hi": 5, "l": "Beyaz B"}
@@ -172,7 +172,7 @@
       "item": "ultrasonik",
       "docs": {"jsn-sr04t": "belge"},
       "source": {"label": "JSN-SR04T 2.0 belgesi", "url": "https://www.mikrocontroller.net/attachment/541933/JSN-SR04T-2.0.pdf"},
-      "pins": {"5V": {"t": "pi", "v": [4.5, 5.5], "a": 0.03}, "GND": {"t": "g"}, "TRIG": {"t": "si", "max": 5.5, "vih": 2}, "ECHO": {"t": "so", "hi": 5}},
+      "pins": {"5V": {"t": "pi", "v": [4.5, 5.5], "a": 0.03, "as": "Ultrasonik sensör"}, "GND": {"t": "g"}, "TRIG": {"t": "si", "max": 5.5, "vih": 2}, "ECHO": {"t": "so", "hi": 5}},
       "else": "Şema 5 V'luk TRIG ve ECHO uçlu JSN-SR04T için hazırlandı."
     },
     "mosfet": {
@@ -273,7 +273,7 @@
       "thru": [["30", "87"]],
       "source": {"label": "DIN 72552 uç numaraları", "url": "https://en.wikipedia.org/wiki/DIN_72552"},
       "note": "85-86 arasında bobin direnci, 30-87 arasında açık devre ölçülmelidir.",
-      "pins": {"30": {"t": "c"}, "87": {"t": "c"}, "86": {"t": "pi", "l": "86 bobin", "v": null, "nom": 12, "a": 0.2}, "85": {"t": "g", "l": "85 bobin"}}
+      "pins": {"30": {"t": "c"}, "87": {"t": "c"}, "86": {"t": "pi", "l": "86 bobin", "v": null, "nom": 12, "a": 0.2, "as": "Röle bobini"}, "85": {"t": "g", "l": "85 bobin"}}
     },
     "diyot_role": {
       "item": "diyot",
@@ -519,7 +519,7 @@
         "GND": {"t": "g"},
         "SDA": {"t": "io", "hi": 3.3, "max": 5.5, "vih": 2.31},
         "SCL": {"t": "io", "hi": 3.3, "max": 5.5, "vih": 2.31},
-        "V+": {"t": "pi", "v": [4.8, 6], "a": 2.6},
+        "V+": {"t": "pi", "v": [4.8, 6], "a": 2.6, "as": "Küçük servolar, servo kartı üzerinden"},
         "V-": {"t": "g", "l": "V+ GND"},
         "0": {"t": "so", "hi": 3.3, "l": "Kanal 0"},
         "1": {"t": "so", "hi": 3.3, "l": "Kanal 1"},

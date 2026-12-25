@@ -90,7 +90,8 @@ def sizing_report() -> dict[str, float]:
     f_slope = rolling_force(0.15, worst, g)
     f_flat = rolling_force(0.11, 0.0, g)
     t_wheel = f_slope * WHEEL_RADIUS / 6
-    stall = _D["motor_kt_out"] * _D["motor_stall_current"]
+    # motor_kt_out: Pololu 4755'in durma torku (34 kg·cm) ile durma ve boşta akımının farkından
+    stall = _D["motor_kt_out"] * (_D["motor_stall_current"] - _D["motor_no_load_current"])
     flat_w = drive_power(0.35, 0.0, 0.11, 0.0, g) + hotel_load(moving=True, computing=True, lights=False)
     usable = _B["nominal_v"] * _B["capacity_ah"] * 0.8
     return {

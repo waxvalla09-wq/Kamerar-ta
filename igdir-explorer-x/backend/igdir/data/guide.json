@@ -1,0 +1,3669 @@
+{
+ "groups": [
+  {
+   "id": "mekanik",
+   "name": "Mekanik"
+  },
+  {
+   "id": "elektrik",
+   "name": "Elektrik"
+  },
+  {
+   "id": "algilama",
+   "name": "Algılama ve kol"
+  },
+  {
+   "id": "kablo",
+   "name": "Kablo ve yazılım"
+  },
+  {
+   "id": "test",
+   "name": "Testler"
+  }
+ ],
+ "tools": {
+  "alyan": {
+   "name": "Alyan takımı",
+   "note": "1,5-6 mm"
+  },
+  "tornavida": {
+   "name": "Tornavida takımı",
+   "note": "Yıldız, düz ve ince klemens ucu"
+  },
+  "anahtar": {
+   "name": "Açık ağız anahtar",
+   "note": "7, 8, 10 ve 13 mm"
+  },
+  "matkap": {
+   "name": "Matkap",
+   "note": "2,7 / 3,2 / 4,2 / 5,2 / 6,2 / 8,2 mm uç, 22 ve 28 mm panç"
+  },
+  "testere": {
+   "name": "Demir testeresi ve gönye kutusu",
+   "note": "İnce dişli ağız"
+  },
+  "mengene": {
+   "name": "Mengene",
+   "note": "Alüminyum için yumuşak çeneli"
+  },
+  "ege": {
+   "name": "Eğe",
+   "note": "İnce diş, düz ve yuvarlak"
+  },
+  "kumpas": {
+   "name": "Dijital kumpas",
+   "note": "150 mm"
+  },
+  "metre": {
+   "name": "Şerit metre",
+   "note": "5 m"
+  },
+  "gonye": {
+   "name": "Gönye",
+   "note": ""
+  },
+  "su_terazisi": {
+   "name": "Su terazisi",
+   "note": ""
+  },
+  "aciolcer": {
+   "name": "Dijital açı ölçer",
+   "note": "Telefon uygulaması da yeter"
+  },
+  "havya": {
+   "name": "Havya",
+   "note": "Isı ayarlı, lehim teli ve pasta ile"
+  },
+  "soyma": {
+   "name": "Kablo soyma pensesi",
+   "note": "10-26 AWG"
+  },
+  "pabuc_pensesi": {
+   "name": "İzoleli pabuç pensesi",
+   "note": "0,5-6 mm²"
+  },
+  "jst_pensesi": {
+   "name": "JST-XH pensesi",
+   "note": "28-20 AWG"
+  },
+  "sicak_hava": {
+   "name": "Sıcak hava tabancası",
+   "note": "Makaron için"
+  },
+  "olcu_aleti": {
+   "name": "Ölçü aleti",
+   "note": "Gerilim, süreklilik, 10 A akım kademesi"
+  },
+  "guc_kaynagi": {
+   "name": "Ayarlı güç kaynağı",
+   "note": "0-15 V, akım sınırı ayarlanır, en az 3 A"
+  },
+  "yazici": {
+   "name": "3B yazıcı",
+   "note": "En az 220 x 220 mm tabla, PETG ve TPU"
+  },
+  "dizustu": {
+   "name": "Dizüstü bilgisayar",
+   "note": "USB girişli"
+  },
+  "sehpa": {
+   "name": "Montaj sehpası",
+   "note": "Gövdeyi taşır, tekerler yere değmez"
+  },
+  "terazi": {
+   "name": "El terazisi",
+   "note": "5 kg ve üstü"
+  },
+  "gozluk": {
+   "name": "Koruyucu gözlük",
+   "note": ""
+  },
+  "maske": {
+   "name": "Toz maskesi",
+   "note": "FFP2"
+  },
+  "kum": {
+   "name": "Kum kovası",
+   "note": "En az 15 cm derinlik"
+  }
+ },
+ "steps": [
+  {
+   "id": "sasi",
+   "no": 1,
+   "group": "mekanik",
+   "title": "Şasi tasarımı",
+   "goal": "Köşegenleri eşit, plakaları takılı 500 x 336 x 162 mm iskelet",
+   "summary": "İskelet on iki parça 20 x 20 sigma profilden kurulur ve bütün yükü taşır. Rocker mili iki iç plakaya, elektronik taban plakasına, kol ile direk güverteye bağlanır.",
+   "view": {
+    "camera": [
+     1.15,
+     1.05,
+     1.0
+    ],
+    "target": [
+     0,
+     0,
+     0.34
+    ],
+    "ghost": [
+     "govde",
+     "guverte"
+    ],
+    "focus": [
+     "sasi"
+    ]
+   },
+   "cuts": [
+    "profil_2020"
+   ],
+   "plates": true,
+   "mounts": [
+    {
+     "item": "profil_2020",
+     "part": "sasi",
+     "where": "Dört boy, dört ara profil ve dört dikme",
+     "fix": "Uçlardan köşe bağlantısıyla",
+     "at": [
+      0.1,
+      0.158,
+      0.427
+     ]
+    },
+    {
+     "item": "kose_baglanti",
+     "part": "sasi",
+     "where": "Sekiz köşenin her birinde ikişer adet",
+     "fix": "Her birine 2 adet M5 x 8 ve T-somun",
+     "at": [
+      0.232,
+      0.15,
+      0.415
+     ]
+    },
+    {
+     "item": "t_somun",
+     "part": "sasi",
+     "where": "Profil kanalları. Köşelerde 32, taban plakasında 8, güvertede 14, panellerde 12, mil plakalarında 8 adet",
+     "fix": "Çerçeve kapanmadan kanala baştan sürülür",
+     "at": [
+      -0.1,
+      0.158,
+      0.285
+     ]
+    },
+    {
+     "item": "levha",
+     "part": "sasi",
+     "where": "Taban plakası alt çerçevenin altında, güverte üst çerçevenin üstünde, iki mil plakası boy profillerinin iç yüzünde",
+     "fix": "M5 x 8 ve T-somun",
+     "at": [
+      0,
+      0.146,
+      0.345
+     ]
+    },
+    {
+     "item": "vida_m5",
+     "part": "sasi",
+     "where": "Köşelerde 32, güvertede 14, panellerde 12, taban ve mil plakalarında sekizer adet",
+     "fix": "Kanala giren diş en çok 5 mm, bu yüzden her yerde M5 x 8",
+     "at": [
+      -0.238,
+      0.158,
+      0.44
+     ]
+    },
+    {
+     "item": "filament",
+     "part": "govde",
+     "where": "Ön, arka ve iki yan panel. Aynı makaralar jantlara ve kelepçelere de yeter",
+     "fix": "Paneller M5 x 8 ve T-somunla profilin dış yüzüne",
+     "at": [
+      0.142,
+      0.18,
+      0.338
+     ]
+    },
+    {
+     "item": "vida_seti",
+     "part": "guverte",
+     "where": "Güverteye ve taban plakasına gelen parçalar (sonraki adımlar)",
+     "fix": "M4 cıvata, alttan pul ve somun",
+     "at": [
+      0.13,
+      0.05,
+      0.44
+     ]
+    },
+    {
+     "item": "vida_m3",
+     "part": null,
+     "where": "Motor yüzleri ve devre kartları (4. ve 5. adım)",
+     "fix": "Motorda M3 x 6, kartlarda aralayıcıyla"
+    }
+   ],
+   "tools": [
+    "testere",
+    "mengene",
+    "ege",
+    "kumpas",
+    "metre",
+    "gonye",
+    "alyan",
+    "matkap",
+    "yazici",
+    "gozluk"
+   ],
+   "prints": [
+    {
+     "id": "panel_yan",
+     "name": "Yan gövde paneli",
+     "qty": 2,
+     "material": "PETG",
+     "note": "560 x 170 mm. 220 mm'lik tablaya sığmaz, üç parça basılıp birleştirilir ya da 3 mm levhadan kesilir."
+    },
+    {
+     "id": "panel_uc",
+     "name": "Ön ve arka panel",
+     "qty": 2,
+     "material": "PETG",
+     "note": "354 mm genişlikte, iki parça basılır. Ön panelde kamera, far ve iki ultrasonik yuvası vardır."
+    }
+   ],
+   "actions": [
+    {
+     "id": "kes",
+     "title": "Profilleri kesin",
+     "text": "Kesim planındaki sırayla kesin. Aynı adlı parçaların boyu birbirinden en çok 0,5 mm farklı olsun. Uçlardaki çapağı eğeleyin."
+    },
+    {
+     "id": "somun",
+     "title": "T-somunları kanallara sürün",
+     "text": "Çerçeve kapanınca kanala somun girmez. 74 somunu çizimdeki yerlerine göre baştan dağıtın."
+    },
+    {
+     "id": "cerceve",
+     "title": "Alt ve üst çerçeveyi kurun",
+     "text": "İki boy ve iki ara profil bir çerçevedir. Cıvataları bu aşamada yalnız elle tutturun."
+    },
+    {
+     "id": "dikme",
+     "title": "Dikmeleri takın",
+     "text": "Dört dikme iki çerçeveyi birbirine bağlar, iskeletin yüksekliği 162 mm olur."
+    },
+    {
+     "id": "kosegen",
+     "title": "Köşegenleri eşitleyin, sonra sıkın",
+     "text": "Çerçevenin köşegeni 602 mm'dir. İki köşegenin farkı 1 mm'nin altına inince köşeleri çapraz sırayla sıkın."
+    },
+    {
+     "id": "mil_plaka",
+     "title": "Mil plakalarını takın",
+     "text": "62 x 162 mm iki plaka boy profillerinin iç yüzüne, tam ortaya gelir (iki uçtan 250 mm). Mil deliği alt profilin alt yüzünden 70 mm yukarıdadır."
+    },
+    {
+     "id": "taban",
+     "title": "Taban plakasını takın, güverteyi hazırlayın",
+     "text": "Taban plakasını sekiz cıvatayla bağlayın. Güverteyi şimdilik dört cıvatayla tutturun: 6. adımın sonuna kadar açılıp kapanacak."
+    }
+   ],
+   "electrical": "Bu adımda elektrik bağlantısı yok. Alüminyum iskelet iletkendir, sonraki adımlarda hiçbir besleme ucu gövdeye değmemelidir.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [],
+   "cables": false,
+   "software": [],
+   "softwareNote": "Yazılım kurulumu yok. Bir ölçüyü değiştirirseniz `backend/igdir/data/rover_spec.json` içindeki `geometry.chassis` değerini de değiştirin. 3B model, kesim planı ve kinematik bu dosyayı okur.",
+   "docs": [],
+   "tests": [
+    {
+     "id": "zemin",
+     "do": "Çerçeveyi düz zemine koyup dört köşesine sırayla bastırın.",
+     "expect": "Hiçbir köşe oynamaz."
+    },
+    {
+     "id": "yuk",
+     "do": "Taban plakasının ortasına 10 kg koyun.",
+     "expect": "Plaka en çok 2 mm esner, yük kalkınca düzelir."
+    },
+    {
+     "id": "mil",
+     "do": "12 mm mili iki mil plakasından geçirin.",
+     "expect": "Zorlanmadan geçer. Sıkışıyorsa plakaları gevşetin, mil içindeyken yeniden sıkın."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Köşeleri tek tek sonuna kadar sıkmak",
+     "fix": "Önce hepsini elle tutturun, köşegenleri eşitleyin, sonra çapraz sırayla sıkın."
+    },
+    {
+     "wrong": "3 mm levhada uzun M5 cıvata kullanmak",
+     "fix": "Cıvata kanalın dibine dayanır, sıkılmış gibi durur ama parçayı tutmaz. 8 mm boy kullanın."
+    },
+    {
+     "wrong": "T-somunları koymadan çerçeveyi kapatmak",
+     "fix": "Eksik somun için köşe yeniden sökülür. Kapatmadan önce sayın."
+    },
+    {
+     "wrong": "Güverteyi erken kapatmak",
+     "fix": "Batarya, kartlar ve kablolar yerleşmeden güverteyi bütün cıvatalarıyla bağlamayın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "Kesim ve delmede koruyucu gözlük takın, parçayı mengeneye bağlayın."
+    },
+    {
+     "level": "warning",
+     "text": "Alüminyum talaşı iletkendir. Kesimi elektronikten uzakta yapın, elektronik girmeden önce iskeleti silin."
+    }
+   ]
+  },
+  {
+   "id": "teker",
+   "no": 2,
+   "group": "mekanik",
+   "title": "Altı tekerlekli hareket sistemi",
+   "goal": "Göbeği takılmış, salgısı ölçülmüş altı teker",
+   "summary": "Her teker 200 mm çapında ve 105 mm genişliğindedir. PETG jantın üstündeki TPU lastik tutuşu sağlar, çelik göbek motorun D kesitli milini janta bağlar. Altı teker birbirinin aynıdır.",
+   "view": {
+    "camera": [
+     1.35,
+     1.25,
+     0.75
+    ],
+    "target": [
+     0.05,
+     0.1,
+     0.2
+    ],
+    "ghost": [
+     "govde",
+     "guverte"
+    ],
+    "focus": [
+     "tekerlek_sol_on",
+     "tekerlek_sol_orta",
+     "tekerlek_sol_arka",
+     "tekerlek_sag_on",
+     "tekerlek_sag_orta",
+     "tekerlek_sag_arka"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "teker",
+     "part": "tekerlek",
+     "where": "Altı süspansiyon ucu. Aynı yandaki tekerlerin arası 360 mm, iz genişliği 620 mm",
+     "fix": "Göbek üzerinden motor miline",
+     "at": [
+      0.36,
+      0.36,
+      0.1
+     ]
+    },
+    {
+     "item": "gobek",
+     "part": "tekerlek",
+     "where": "Jantın ortasındaki yuva",
+     "fix": "Setuskur milin düz yüzüne basar, cıvata sabitleyiciyle",
+     "at": [
+      0,
+      0.375,
+      0.1
+     ]
+    },
+    {
+     "item": "filament_tpu",
+     "part": "tekerlek",
+     "where": "Jantın dış yüzü. Tutucunun parmak uçlarına da yeter",
+     "fix": "Lastik janta esnetilerek geçer",
+     "at": [
+      -0.36,
+      0.36,
+      0.1
+     ]
+    }
+   ],
+   "tools": [
+    "yazici",
+    "kumpas",
+    "alyan",
+    "terazi"
+   ],
+   "prints": [
+    {
+     "id": "jant",
+     "name": "Jant",
+     "qty": 6,
+     "material": "PETG",
+     "note": "Göbek yuvasını ilk jantta deneyin. Kaplin elle itilerek girmeli, boşluk kalmamalı."
+    },
+    {
+     "id": "lastik",
+     "name": "Tırnaklı lastik",
+     "qty": 6,
+     "material": "TPU 95A",
+     "note": "26 tırnak, 7,5 mm yükseklik. Yavaş basın, geri çekmeyi azaltın."
+    }
+   ],
+   "actions": [
+    {
+     "id": "deneme",
+     "title": "Önce tek teker basın",
+     "text": "Göbek yuvasını ve lastiğin sıkılığını bu parçada deneyin. Uyuyorsa kalan beş takımı basın."
+    },
+    {
+     "id": "gobek",
+     "title": "Göbeği takın",
+     "text": "Altıgen kaplini janttaki yuvaya itin. Pololu göbek seçtiyseniz jant yüzeyine dört vidayla bağlayın."
+    },
+    {
+     "id": "lastik",
+     "title": "Lastiği geçirin",
+     "text": "Lastiği bir kenardan başlayıp jantın kanalına oturtun. Dilin kanala tam girdiğini iki yandan da görün."
+    },
+    {
+     "id": "salgi",
+     "title": "Salgıyı ölçün",
+     "text": "Tekeri 6 mm mile takıp çevirin, yanına sabit bir cetvel koyun. Kenarın cetvele uzaklığı bir turda en çok 1,5 mm değişmeli."
+    }
+   ],
+   "electrical": "Bu adımda elektrik bağlantısı yok.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [],
+   "cables": false,
+   "software": [],
+   "softwareNote": "Yazılım kurulumu yok. Teker çapı `rover_spec.json` içindeki `wheel.radius` değeridir. Lastik takılıyken çapı ölçüp farklıysa düzeltin, odometri bu değerle hesaplanır.",
+   "docs": [],
+   "tests": [
+    {
+     "id": "yuk",
+     "do": "Tekeri el terazisiyle 5 kg kuvvetle yere bastırın.",
+     "expect": "Jant çatlamaz ve ses çıkarmaz. Düz zeminde teker başına yük yaklaşık 2,8 kg'dır."
+    },
+    {
+     "id": "kayma",
+     "do": "Göbeği tutup tekeri elle zorlayın.",
+     "expect": "Göbek jantın içinde dönmez, lastik jantın üstünde kaymaz."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Setuskuru milin yuvarlak yüzüne sıkmak",
+     "fix": "Teker yük altında milde kayar. Setuskur milin düz yüzüne bakmalı."
+    },
+    {
+     "wrong": "Jantı düşük dolguyla basmak",
+     "fix": "Göbek çevresi ezilir. En az dört çevre duvarı ve %40 dolgu kullanın."
+    },
+    {
+     "wrong": "Altı takımı denemeden basmak",
+     "fix": "Yazıcı ölçüsü birkaç ondalık kaçıksa hepsi boşa gider. Önce bir takım basın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "info",
+     "text": "3B modeldeki teker metal görünür, listedeki teker ise baskıdır. Ölçüler aynıdır."
+    }
+   ]
+  },
+  {
+   "id": "rocker",
+   "no": 3,
+   "group": "mekanik",
+   "title": "Rocker-bogie",
+   "goal": "Altı ucu da yere basan, gövdesi yatay süspansiyon",
+   "summary": "Her yanda rocker kolu ana milin çevresinde, bogie kolu rocker'ın arka ucunda döner. Güvertedeki çubuk iki rocker'ı bağlar: biri kalkınca öteki aynı açıyla iner, gövde iki açının ortalamasında kalır.",
+   "view": {
+    "camera": [
+     1.1,
+     1.35,
+     0.8
+    ],
+    "target": [
+     0,
+     0.05,
+     0.28
+    ],
+    "ghost": [
+     "govde",
+     "guverte"
+    ],
+    "focus": [
+     "rocker_sol",
+     "rocker_sag",
+     "bogie_sol",
+     "bogie_sag",
+     "diferansiyel"
+    ]
+   },
+   "cuts": [
+    "profil_kol"
+   ],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "profil_kol",
+     "part": "rocker",
+     "where": "Rocker ön kolu iki parça, arka kolu tek parça. Bogie kolları ve diferansiyel çubuğu da aynı profildendir",
+     "fix": "Düğüme 40 mm geçer, uç başına 2 adet M4 boydan boya",
+     "at": [
+      0.13,
+      0.2165,
+      0.336
+     ]
+    },
+    {
+     "item": "rulman",
+     "part": "rocker",
+     "where": "Rocker kökünde ve arka ucunda, iki yüzde birer adet",
+     "fix": "İki yüzdeki rulmanı aynı iki M6 x 40 cıvata sıkar",
+     "at": [
+      -0.004,
+      0.232,
+      0.345
+     ]
+    },
+    {
+     "item": "mil",
+     "part": "rocker",
+     "where": "480 mm parça şasinin içinden geçip iki yandan 72 mm taşar. 90 mm parçalar bogie milidir",
+     "fix": "Ana mil dönmez, bogie mili rocker'ın rulmanlarında döner",
+     "at": [
+      0,
+      0.24,
+      0.362
+     ]
+    },
+    {
+     "item": "mil_tutucu",
+     "part": "bogie",
+     "where": "İkisi mil plakalarının iç yüzünde, birer tanesi bogie düğümlerinde",
+     "fix": "Tutucu başına 2 adet M5 x 20. Düğümde somun baskıdaki yuvaya gömülür",
+     "at": [
+      -0.18,
+      0.258,
+      0.235
+     ]
+    },
+    {
+     "item": "vida_m5_uzun",
+     "part": "bogie",
+     "where": "Dört mil tutucu",
+     "fix": "Plakada somunlu, düğümde gömme somuna",
+     "at": [
+      -0.18,
+      0.262,
+      0.217
+     ]
+    },
+    {
+     "item": "vida_m6",
+     "part": "rocker",
+     "where": "Rulman flanşlarında 8, mafsal gözlerinde 4 adet",
+     "fix": "Sabitleyiciyle, somun dış yüzde",
+     "at": [
+      0.026,
+      0.228,
+      0.341
+     ]
+    },
+    {
+     "item": "mafsal_erkek",
+     "part": "diferansiyel",
+     "where": "Bağlantı çubuğunun bir ucu",
+     "fix": "Dişi mafsala vidalanır, M6 somunla kilitlenir",
+     "at": [
+      -0.05,
+      0.2,
+      0.4475
+     ]
+    },
+    {
+     "item": "mafsal_disi",
+     "part": "diferansiyel",
+     "where": "Bağlantı çubuğunun öteki ucu. Göz merkezleri arası 56 mm",
+     "fix": "Rocker dikmesine yatay M6 cıvatayla, pivotun 102,5 mm üstünden",
+     "at": [
+      -0.006,
+      0.197,
+      0.4475
+     ]
+    },
+    {
+     "item": "rulman_608",
+     "part": "diferansiyel",
+     "where": "Diferansiyel çubuğunun göbeğinde iki adet. Öteki ikisi kol tabanına gider",
+     "fix": "Baskı göbeğe geçme",
+     "at": [
+      -0.056,
+      0,
+      0.452
+     ]
+    },
+    {
+     "item": "vida_m8",
+     "part": "diferansiyel",
+     "where": "Çubuğun düşey pivotu, rocker ekseninin 56 mm gerisi",
+     "fix": "Güverteden ve kaideden alttan geçer, üstten somun",
+     "at": [
+      -0.056,
+      0,
+      0.476
+     ]
+    },
+    {
+     "item": "sabitleyici",
+     "part": null,
+     "where": "Süspansiyon, göbek ve motor cıvataları",
+     "fix": "Dişe bir damla. Baskı parçaya bulaşırsa silin"
+    }
+   ],
+   "tools": [
+    "testere",
+    "mengene",
+    "ege",
+    "matkap",
+    "alyan",
+    "anahtar",
+    "kumpas",
+    "su_terazisi",
+    "sehpa",
+    "yazici",
+    "gozluk"
+   ],
+   "prints": [
+    {
+     "id": "rocker_kok",
+     "name": "Rocker kök düğümü",
+     "qty": 2,
+     "material": "PETG",
+     "note": "Sol ve sağ aynalıdır. Rulman yüzleri ve diferansiyel dikmesi bu parçadadır."
+    },
+    {
+     "id": "rocker_dirsek",
+     "name": "Rocker dirsek düğümü",
+     "qty": 2,
+     "material": "PETG",
+     "note": "Ön kolun iki parçasını birleştirir."
+    },
+    {
+     "id": "rocker_arka",
+     "name": "Rocker arka düğümü",
+     "qty": 2,
+     "material": "PETG",
+     "note": "Bogie milinin iki rulmanını taşır."
+    },
+    {
+     "id": "bogie_dugum",
+     "name": "Bogie düğümü",
+     "qty": 2,
+     "material": "PETG",
+     "note": "Mil tutucunun oturduğu yüz dışa bakar."
+    },
+    {
+     "id": "diferansiyel_gobek",
+     "name": "Diferansiyel göbeği",
+     "qty": 1,
+     "material": "PETG",
+     "note": "İki 608ZZ yuvası ve çubuğun iki uç parçası."
+    }
+   ],
+   "actions": [
+    {
+     "id": "kes",
+     "title": "Kolları kesin",
+     "text": "Kesim planındaki boyları kesin. Kutu profilin iç çapağını da eğeleyin, düğüm 40 mm içeri girecek."
+    },
+    {
+     "id": "dugum",
+     "title": "Düğümleri geçirip delin",
+     "text": "Profili düğüme dayanana kadar itin. Düğümdeki M4 deliğini kılavuz alıp profili 4,2 mm uçla delin, cıvatayı hemen takın."
+    },
+    {
+     "id": "rulman",
+     "title": "Rulmanları mille hizalayın",
+     "text": "İki rulmanı düğümün iki yüzüne gevşek takın, 12 mm mili içlerinden geçirin. Mil elle dönerken M6 cıvataları sıkın."
+    },
+    {
+     "id": "ana_mil",
+     "title": "Ana mili sabitleyin",
+     "text": "480 mm mili iki plakadan geçirip ortalayın, her yandan 72 mm taşmalı. Mil tutucuları sıkın."
+    },
+    {
+     "id": "rocker",
+     "title": "Rocker kollarını takın",
+     "text": "Kolu mile sürün, rulmanların setuskurlarını mile sıkın. Kol serbest dönmeli, mil boyunca kaymamalı."
+    },
+    {
+     "id": "bogie",
+     "title": "Bogie'leri takın",
+     "text": "90 mm mili bogie düğümündeki tutucuya sıkın, rocker'ın arka rulmanlarından geçirin, setuskurları sıkın."
+    },
+    {
+     "id": "diferansiyel",
+     "title": "Diferansiyeli kurun",
+     "text": "Çubuğu güvertedeki M8 pivota oturtun. Bağlantı çubuğu yatay durur: bir gözü çubuğun ucundaki düşey cıvatada, öteki gözü rocker dikmesindeki yatay cıvatadadır."
+    },
+    {
+     "id": "yatay",
+     "title": "Gövdeyi yataylayın",
+     "text": "Rover'ı düz zemine indirin. Gövde öne ya da arkaya yatıksa iki bağlantı çubuğunun boyunu aynı miktarda değiştirin, sonra somunları kilitleyin."
+    }
+   ],
+   "electrical": "Bu adımda elektrik bağlantısı yok. Motor kablosu 11. adımda kolun iç yüzünden geçer, kelepçe deliklerini şimdiden delin.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [],
+   "cables": false,
+   "software": [],
+   "softwareNote": "Yazılım kurulumu yok. Pivot yerleri ve kol boyları `rover_spec.json` içindeki `geometry` bölümündedir. Simülasyon ve robotun URDF modeli aynı değerleri okur.",
+   "docs": [
+    {
+     "label": "KFL001 rulman ölçüleri",
+     "url": "https://vxb.com/products/12mm-flange-bearing-kfl001-miniature-pillow-block"
+    },
+    {
+     "label": "POS6 mafsal ölçüleri",
+     "url": "https://bearing-king.co.uk/bearing/mp-m06-dunlop-right-hand-metric-steel--nylon-male-rod-end-m6x100-thread-6mm-bore/40528"
+    }
+   ],
+   "tests": [
+    {
+     "id": "ters",
+     "do": "Gövdeyi sehpaya bağlayın, bir rocker'ın ön ucunu 100 mm kaldırın.",
+     "expect": "Öteki rocker'ın ön ucu 95-105 mm iner."
+    },
+    {
+     "id": "bosluk",
+     "do": "Her kolu mil boyunca çekip itin.",
+     "expect": "Elle hissedilen boşluk yoktur, kol dönerken takılmaz."
+    },
+    {
+     "id": "takoz",
+     "do": "Altı uca teker takılıyken bir tekerin altına 20 mm takoz sürün.",
+     "expect": "Öteki beş teker yerde kalır, gövde en çok birkaç derece eğilir."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Bağlantı çubuğunu düşey takmak",
+     "fix": "Düşey çubuk rocker'ın dönüşünü diferansiyele aktarmaz, gövde boşta kalır. Çubuk yatay olmalı."
+    },
+    {
+     "wrong": "Rulmanları mil yokken sıkmak",
+     "fix": "İki yatak kaçık kalır, kol sıkışır. Cıvataları mil içindeyken sıkın."
+    },
+    {
+     "wrong": "Sol ve sağ düğümü karıştırmak",
+     "fix": "Kök düğümleri aynalıdır. Baskıdan çıkar çıkmaz SOL ve SAĞ yazın."
+    },
+    {
+     "wrong": "Rulman setuskurlarını kuru bırakmak",
+     "fix": "Titreşimle gevşer, kol mil üstünde kayar. Sabitleyici kullanın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "Rocker ile gövde arasına parmak sıkışabilir. Kolu oynatırken elinizi pivotlardan uzak tutun."
+    },
+    {
+     "level": "warning",
+     "text": "Gövdeyi sehpaya bağlamadan altına elinizi sokmayın."
+    }
+   ]
+  },
+  {
+   "id": "motor",
+   "no": 4,
+   "group": "mekanik",
+   "title": "Motor montajı",
+   "goal": "Altı motoru denenmiş, tekerleri takılı süspansiyon",
+   "summary": "Her teker kendi motoruyla döner. Motor kolun ucundaki baskı yuvaya girer, redüktör yüzünden altı M3 vidayla bağlanır. İki güç ve dört enkoder teli kolun iç yüzünden gövdeye çıkar.",
+   "view": {
+    "camera": [
+     1.0,
+     1.15,
+     0.45
+    ],
+    "target": [
+     0.05,
+     0.15,
+     0.18
+    ],
+    "ghost": [
+     "govde",
+     "guverte",
+     "tekerlek_sol_on",
+     "tekerlek_sol_orta",
+     "tekerlek_sol_arka",
+     "tekerlek_sag_on",
+     "tekerlek_sag_orta",
+     "tekerlek_sag_arka"
+    ],
+    "focus": [
+     "motor_sol_on",
+     "motor_sol_orta",
+     "motor_sol_arka",
+     "motor_sag_on",
+     "motor_sag_orta",
+     "motor_sag_arka"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "motor",
+     "part": "motor",
+     "where": "Kol uçlarındaki altı yuva. Mil dışa, enkoder içe bakar",
+     "fix": "Redüktör yüzünden 6 adet M3 x 6",
+     "at": [
+      0.36,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "item": "motor_braketi",
+     "part": "motor",
+     "where": "Rocker'ın ön ucu ve bogie'nin iki ucu",
+     "fix": "Kutu profile 40 mm geçer, 2 adet M4",
+     "at": [
+      0,
+      0.2415,
+      0.13
+     ]
+    }
+   ],
+   "tools": [
+    "alyan",
+    "guc_kaynagi",
+    "olcu_aleti",
+    "havya",
+    "sicak_hava",
+    "jst_pensesi",
+    "sehpa",
+    "yazici"
+   ],
+   "prints": [
+    {
+     "id": "motor_yuvasi_on",
+     "name": "Motor yuvası, rocker ucu",
+     "qty": 2,
+     "material": "PETG",
+     "note": "Mil ekseni tablaya dik basılır, böylece katmanlar mile dik olur."
+    },
+    {
+     "id": "motor_yuvasi_bogie",
+     "name": "Motor yuvası, bogie ucu",
+     "qty": 4,
+     "material": "PETG",
+     "note": "Kol açısı farklıdır, rocker ucundakiyle karıştırmayın."
+    }
+   ],
+   "actions": [
+    {
+     "id": "masa",
+     "title": "Motoru masada deneyin",
+     "text": "Kırmızı ve siyah teli ayarlı güç kaynağına bağlayın: 6 V, akım sınırı 1 A. Motor iki yönde de düzgün dönmeli, boşta 0,2 A dolayında çekmeli."
+    },
+    {
+     "id": "enkoder",
+     "title": "Enkoderi deneyin",
+     "text": "Mavi tele 5 V, yeşil tele toprak verin. Mili elle çevirirken sarı ve beyaz telin gerilimi 0 ile 5 V arasında gidip gelmeli."
+    },
+    {
+     "id": "yuva",
+     "title": "Motoru yuvaya takın",
+     "text": "Yuvaya itin, redüktör yüzündeki altı deliğe M3 x 6 vida takın. Vida dişliye en çok 3 mm girebilir."
+    },
+    {
+     "id": "tel",
+     "title": "Telleri etiketleyin",
+     "text": "Her telin iki ucuna şemadaki kodu yazın. Örnek: ön sol motorun kırmızı teli M1-13."
+    },
+    {
+     "id": "renk",
+     "title": "Altı motoru aynı renk düzeninde bağlayın",
+     "text": "Sağdaki motorlar ters bakar. Kırmızı ile siyahı değiştirmeyin: dönüş yönünü ve enkoder işaretini kontrol kartının yazılımı çevirir."
+    },
+    {
+     "id": "teker",
+     "title": "Tekerleri takın",
+     "text": "Göbeği mile oturtun, setuskuru milin düz yüzüne sabitleyiciyle sıkın."
+    }
+   ],
+   "electrical": "Bu adımda yalnız masa denemesi yapılır. Motorlar sürücülere 11. adımda bağlanır, ilk enerji 6. adımdaki ölçümlerden sonra verilir.",
+   "circuits": [
+    "kutu.F1",
+    "kutu.F2",
+    "kutu.F3",
+    "sig_5v.2"
+   ],
+   "sheets": [
+    "motor-on",
+    "motor-orta",
+    "motor-arka"
+   ],
+   "polarity": [
+    "Motorun kırmızı teli sürücünün A, siyah teli B çıkışına gider. Ters bağlanan motor bozulmaz, ters döner.",
+    "Enkoder beslemesi mavi, toprağı yeşil teldir. Ters bağlanan enkoder bozulabilir.",
+    "Enkoderin A ve B çıkışları 5 V verir. ESP32'ye yalnız seviye çeviriciden geçerek girer."
+   ],
+   "cables": false,
+   "software": [],
+   "softwareNote": "Yazılım 5. ve 12. adımda yüklenir. Bir teker turu 6533 enkoder sayımıdır. Bu sabit `rover_spec.json` içindeki `drive.encoder_counts` değeridir.",
+   "docs": [
+    {
+     "label": "Pololu 4755 motor",
+     "url": "https://www.pololu.com/product/4755"
+    },
+    {
+     "label": "Pololu Dual VNH5019 kılavuzu",
+     "url": "https://www.pololu.com/docs/0J49/all"
+    }
+   ],
+   "tests": [
+    {
+     "id": "hiz",
+     "do": "Tekeri takılı motoru havada 12 V ve 1 A sınırıyla çalıştırın.",
+     "expect": "Teker dakikada 100 dolayında döner, bir yana yalpalamaz."
+    },
+    {
+     "id": "govde",
+     "do": "Ölçü aletiyle motor telleri ile motor gövdesi arasında süreklilik arayın.",
+     "expect": "Süreklilik yoktur."
+    },
+    {
+     "id": "kol",
+     "do": "Kolu iki sınırı arasında oynatın.",
+     "expect": "Tel gerilmez, tekere değmez."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Uzun M3 vida kullanmak",
+     "fix": "Vida redüktörün içindeki dişliye dayanır ve motoru kilitler. M3 x 6 kullanın."
+    },
+    {
+     "wrong": "Sağ motorların tellerini ters çevirmek",
+     "fix": "Yön yazılımda bir kez daha çevrilir. Enkoder işareti ters kalırsa hız döngüsü motoru sonuna kadar hızlandırır."
+    },
+    {
+     "wrong": "Enkoderi 3,3 V ile beslemek",
+     "fix": "Üretici en az 3,5 V ister. 5 V verin, sinyali seviye çeviriciden geçirin."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "Motor denenirken teker havada olmalı. Elinizi, saçınızı ve kablo uçlarını tekerden uzak tutun."
+    },
+    {
+     "level": "info",
+     "text": "Motorlar enerjisizken rover'ı eğimde tutmaz. Park ederken tekerin önüne takoz koyun."
+    }
+   ]
+  },
+  {
+   "id": "elektronik",
+   "no": 5,
+   "group": "elektrik",
+   "title": "Elektronik kontrol kutusu",
+   "goal": "Taban plakasında sabit, programlanmış ve kısa devresi olmayan kartlar",
+   "summary": "Gövdenin önünde elektronik, arkasında güç bölmesi bulunur. Bilgisayar sol önde, motor sürücüler sağda, iki ESP32 taşıyıcısı soldadır. Yüksek akım sağdan, sinyaller soldan gider.",
+   "view": {
+    "camera": [
+     0.75,
+     0.55,
+     1.0
+    ],
+    "target": [
+     0.05,
+     0.02,
+     0.31
+    ],
+    "hide": [
+     "govde",
+     "guverte",
+     "diferansiyel"
+    ],
+    "focus": [
+     "ana_bilgisayar",
+     "motor_kontrol",
+     "motor_suruculer"
+    ],
+    "external": [
+     "hga",
+     "telsiz"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "ana_bilgisayar",
+     "part": "ana_bilgisayar",
+     "where": "Sol ön, hava panjurunun arkası. USB girişleri öne bakar",
+     "fix": "Dört köşeden M2,5 aralayıcı",
+     "at": [
+      0.16,
+      0.085,
+      0.325
+     ]
+    },
+    {
+     "item": "sogutucu",
+     "part": "ana_bilgisayar",
+     "where": "Bilgisayarın üstü",
+     "fix": "Kendi iki yaylı pimi, fan fişi kartın FAN girişine",
+     "at": [
+      0.152,
+      0.085,
+      0.332
+     ]
+    },
+    {
+     "item": "aralayici_pi",
+     "part": "ana_bilgisayar",
+     "where": "Bilgisayarın dört köşesi",
+     "fix": "Delikler M2,5'tir, M3 vida karta zarar verir",
+     "at": [
+      0.198,
+      0.11,
+      0.306
+     ]
+    },
+    {
+     "item": "mikrodenetleyici",
+     "part": "motor_kontrol",
+     "where": "Sol orta: panele yakın kart SOL, içteki kart SAĞ",
+     "fix": "Delikli karttaki dişi header'a takılır, sökülebilir",
+     "at": [
+      0.035,
+      0.115,
+      0.318
+     ]
+    },
+    {
+     "item": "plaket",
+     "part": "motor_kontrol",
+     "where": "İkisi ESP32 taşıyıcısı, ikisi seviye çeviricileri taşır",
+     "fix": "Köşelerden M3 aralayıcı",
+     "at": [
+      0.035,
+      0.072,
+      0.312
+     ]
+    },
+    {
+     "item": "seviye_cevirici",
+     "part": "motor_kontrol",
+     "where": "Taşıyıcı kartların kenarı. Enkoder, ECHO ve TRIG hatları buradan geçer",
+     "fix": "Dişi header'a takılır",
+     "at": [
+      0.062,
+      0.094,
+      0.308
+     ]
+    },
+    {
+     "item": "header_disi",
+     "part": "motor_kontrol",
+     "where": "ESP32 soketleri, seviye çeviriciler, enkoder girişleri",
+     "fix": "Delikli karta lehim"
+    },
+    {
+     "item": "header_pi",
+     "part": "ana_bilgisayar",
+     "where": "Bilgisayarın 40 pinli başlığı",
+     "fix": "5 V hattı bu header üzerinden 2, 4, 6 ve 14. pinlere gelir",
+     "at": [
+      0.15,
+      0.109,
+      0.32
+     ]
+    },
+    {
+     "item": "motor_surucu",
+     "part": "motor_suruculer",
+     "where": "Sağ taraf, önden arkaya ön, orta ve arka aks",
+     "fix": "Kart başına dört M3 aralayıcı",
+     "at": [
+      0.068,
+      -0.093,
+      0.322
+     ]
+    },
+    {
+     "item": "yuk_anahtari",
+     "part": "guc_dagitim",
+     "where": "Güç bölmesinde sigorta kutusunun yanı. Biri farlar, biri matkap için",
+     "fix": "M3 aralayıcı",
+     "at": [
+      -0.09,
+      0.104,
+      0.318
+     ]
+    },
+    {
+     "item": "usb_hub",
+     "part": "ana_bilgisayar",
+     "where": "Bilgisayarın yanı, taban plakası",
+     "fix": "İki kablo bağı ya da çift yüzlü bant",
+     "at": [
+      0.16,
+      0.02,
+      0.305
+     ]
+    },
+    {
+     "item": "aralayici",
+     "part": null,
+     "where": "Sürücüler, taşıyıcılar ve dağıtım kartları",
+     "fix": "Kartın altı plakadan en az 8 mm yukarıda kalır"
+    },
+    {
+     "item": "wifi_anten",
+     "part": "hga",
+     "where": "Güverte sol arka, anten kaidesi",
+     "fix": "USB uzatmasıyla bilgisayara. Modeldeki yönlü anten sonraki aşama içindir",
+     "at": [
+      -0.21,
+      0.115,
+      0.49
+     ]
+    },
+    {
+     "item": "telemetri",
+     "part": "telsiz",
+     "where": "Biri güverte sağ arkada rover'da, biri yer istasyonunda",
+     "fix": "Kart gövde içinde, anten çıkışı güvertede",
+     "at": [
+      -0.235,
+      -0.148,
+      0.46
+     ]
+    },
+    {
+     "item": "anten_433",
+     "part": "telsiz",
+     "where": "Güverte sağ arka ve yer istasyonu",
+     "fix": "SMA, elle sıkılır. Modeldeki çubuk temsilidir",
+     "at": [
+      -0.235,
+      -0.148,
+      0.56
+     ]
+    },
+    {
+     "item": "usb_ttl",
+     "part": null,
+     "where": "Yer istasyonu. Telsizi dizüstüne bağlar, rover'da durmaz",
+     "fix": "Yalnız ayar ve yer telsizi için"
+    }
+   ],
+   "tools": [
+    "havya",
+    "tornavida",
+    "olcu_aleti",
+    "soyma",
+    "matkap",
+    "dizustu",
+    "gozluk"
+   ],
+   "prints": [],
+   "actions": [
+    {
+     "id": "yerlesim",
+     "title": "Yerleşimi deneyin",
+     "text": "Kartları taban plakasına koyun, fişlere ve vidalara ulaşılabildiğini görün. Deliklerin yerini işaretleyip 3,2 mm uçla delin (bilgisayar için 2,7 mm)."
+    },
+    {
+     "id": "tasiyici",
+     "title": "Taşıyıcı kartları lehimleyin",
+     "text": "Her delikli kartta dişi header'lar ile 5 V, 3,3 V ve GND hatları bulunur. Şemada kesik çizgiyle görünen bağlantılar bu kartların üstünde kalır."
+    },
+    {
+     "id": "kisa",
+     "title": "Kısa devre arayın",
+     "text": "ESP32'ler takılı değilken 5 V - GND, 3,3 V - GND ve 5 V - 3,3 V arasında süreklilik arayın. Hiçbirinde olmamalı."
+    },
+    {
+     "id": "program",
+     "title": "ESP32'leri masada programlayın",
+     "text": "Motor ve servo bağlı değilken iki karta da yazılımı yükleyin. UART yazılı USB-C girişini kullanın."
+    },
+    {
+     "id": "telsiz",
+     "title": "Telsizleri ayarlayın",
+     "text": "İki modülün gücünü 10 dBm'e, kanalını 434 MHz'e getirin. Anten takılı değilken enerji vermeyin."
+    },
+    {
+     "id": "vida",
+     "title": "Kartları yerlerine bağlayın",
+     "text": "Sürücüleri, bilgisayarı ve taşıyıcıları aralayıcıların üstüne vidalayın. Taşıyıcılara SOL ve SAĞ yazın, pin görevleri farklıdır."
+    }
+   ],
+   "electrical": "",
+   "circuits": [
+    "sig_pc.2",
+    "dc5a.VOUT",
+    "sig_sen.2",
+    "sig_5v.2"
+   ],
+   "sheets": [
+    "bes",
+    "veri"
+   ],
+   "polarity": [
+    "ESP32 kartları USB'den beslenir. Kartın 5V ucuna tel bağlanmaz, 3V3 ucu yalnız seviye çeviricileri ve düşük akımlı sensörleri besler.",
+    "Telsizin M0 ve M1 uçları boş bırakılmaz, normal çalışmada GND'ye bağlanır.",
+    "Raspberry Pi'nin 5 V pinleri sigortasızdır ve ters bağlantıya karşı korunmaz. Header'ın yönünü 1 numaralı pinden doğrulayın."
+   ],
+   "cables": false,
+   "software": [
+    {
+     "title": "ESP32 yazılımını yükleyin",
+     "text": "PlatformIO dizüstünde kurulu olmalı. İki kartı birer birer bağlayın.",
+     "code": "cd firmware/igdir_esp32\npio run -e sol -t upload\npio run -e sag -t upload"
+    },
+    {
+     "title": "Kartları okuyun",
+     "text": "Kart kendi adını ve gördüğü aygıtları bildirir. Hiçbir çıkış açılmaz.",
+     "code": "python3 scripts/robot/bench.py durum"
+    },
+    {
+     "title": "Telsizi ayarlayın",
+     "text": "Modülü CP2102 çeviriciye 3,3 V ile bağlayın, M0 ve M1'i 3,3 V'a alın. Ayardan sonra ikisini de GND'ye geri alın.",
+     "code": "python3 scripts/robot/e32_config.py --port /dev/ttyUSB0 --guc 10 --kanal 24"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [
+    {
+     "label": "ESP32-S3-DevKitC-1 kılavuzu",
+     "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+    },
+    {
+     "label": "PlatformIO kurulumu",
+     "url": "https://docs.platformio.org/en/latest/core/installation/methods/installer-script.html"
+    },
+    {
+     "label": "E32-433T20D kılavuzu",
+     "url": "https://manualshive.com/en/manual/ebyte/e32-433t20d/530516"
+    },
+    {
+     "label": "Raspberry Pi 5 belgeleri",
+     "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+    }
+   ],
+   "tests": [
+    {
+     "id": "durum",
+     "do": "İki kartı da takıp durum komutunu çalıştırın.",
+     "expect": "Kartlar sol ve sağ olarak görünür, hata satırı yoktur."
+    },
+    {
+     "id": "yanlis",
+     "do": "Sol karta sağ yazılımı yüklenmediğini doğrulayın: sol taşıyıcıdaki kartın adını okuyun.",
+     "expect": "Ad, taşıyıcıdaki yazıyla aynıdır."
+    },
+    {
+     "id": "telsiz",
+     "do": "İki telsizi 2 m arayla çalıştırıp birinden metin gönderin.",
+     "expect": "Öteki aynı metni alır."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "GPIO35, 36 ya da 37'yi kullanmak",
+     "fix": "N16R8 sınıfı kartta bu pinler belleğe ayrılmıştır. Pin tablosundaki görevlere uyun."
+    },
+    {
+     "wrong": "Kartı USB yazılı girişten bağlamak",
+     "fix": "Rover'ın kabloları UART yazılı girişe göre hazırlandı. Öteki giriş boş kalır."
+    },
+    {
+     "wrong": "Telsizi antensiz çalıştırmak",
+     "fix": "Çıkış katı bozulabilir. Önce anten, sonra enerji."
+    },
+    {
+     "wrong": "Kartı doğrudan metal plakaya oturtmak",
+     "fix": "Alttaki lehim noktaları kısa devre olur. Her kart aralayıcı üstünde durmalı."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "Bu adımda bataryayı bağlamayın. Kartlar yalnız USB'den beslenir."
+    },
+    {
+     "level": "info",
+     "text": "Kartlara dokunmadan önce topraklı bir metale dokunun. Lehimlerken ortamı havalandırın."
+    }
+   ]
+  },
+  {
+   "id": "guc",
+   "no": 6,
+   "group": "elektrik",
+   "title": "Güç sistemi",
+   "goal": "Sigortalı, acil durdurmalı ve ölçülmüş 12, 7, 6 ve 5 V hatları",
+   "summary": "Akım bataryadan 30 A ana sigortaya, şönte ve röleye gider. Röle motor ve servo hatlarını besler. Bilgisayar ile sensörler rölenin önünden ayrılır: acil durdurmada motorlar durur, bilgisayar açık kalır.",
+   "view": {
+    "camera": [
+     -0.85,
+     0.5,
+     0.95
+    ],
+    "target": [
+     -0.13,
+     0,
+     0.32
+    ],
+    "hide": [
+     "govde",
+     "guverte",
+     "diferansiyel"
+    ],
+    "focus": [
+     "batarya",
+     "guc_dagitim",
+     "acil_stop"
+    ],
+    "external": [
+     "acil_stop"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "batarya",
+     "part": "batarya",
+     "where": "Arka taban, tam ortada",
+     "fix": "İki cırtlı kayış, XT60 konektör en son takılır",
+     "at": [
+      -0.15,
+      0,
+      0.336
+     ]
+    },
+    {
+     "item": "batarya_kayisi",
+     "part": "batarya",
+     "where": "Taban plakasındaki dört yarıktan geçip bataryayı iki yerinden sarar",
+     "fix": "Elle sıkılır",
+     "at": [
+      -0.212,
+      0,
+      0.334
+     ]
+    },
+    {
+     "item": "pil_alarmi",
+     "part": "batarya",
+     "where": "Bataryanın balans konektörü",
+     "fix": "Eşik hücre başına 3,5 V",
+     "at": [
+      -0.066,
+      -0.02,
+      0.322
+     ]
+    },
+    {
+     "item": "sigorta",
+     "part": "guc_dagitim",
+     "where": "Biri artı uçtan en çok 10 cm sonra (30 A), ikisi bilgisayar ve sensör hattında (5 A), biri 5 V dağıtımında (3 A)",
+     "fix": "Kablo üstünde, yuvası plakaya bağlı",
+     "at": [
+      -0.235,
+      0,
+      0.325
+     ]
+    },
+    {
+     "item": "sont",
+     "part": "guc_dagitim",
+     "where": "Ana sigortadan sonra, röleden önce",
+     "fix": "Yalıtkan altlık üstünde, uçları açık metaldir",
+     "at": [
+      -0.235,
+      0.05,
+      0.31
+     ]
+    },
+    {
+     "item": "akim_sensoru",
+     "part": "guc_dagitim",
+     "where": "Şöntün hemen yanı",
+     "fix": "M3 aralayıcı. Üstündeki R100 sökülür",
+     "at": [
+      -0.235,
+      0.075,
+      0.31
+     ]
+    },
+    {
+     "item": "direnc",
+     "part": "guc_dagitim",
+     "where": "Şöntün iki küçük ölçüm vidası, 2 adet 10 Ω",
+     "fix": "Vidanın altına kıvrılır, makaronla örtülür",
+     "at": [
+      -0.22,
+      0.05,
+      0.315
+     ]
+    },
+    {
+     "item": "role",
+     "part": "guc_dagitim",
+     "where": "Şönt ile sigorta kutusu arası",
+     "fix": "Soketinden M5 cıvatayla plakaya",
+     "at": [
+      -0.052,
+      -0.052,
+      0.326
+     ]
+    },
+    {
+     "item": "diyot",
+     "part": "guc_dagitim",
+     "where": "Biri röle bobininin uçlarında, öteki matkap motorunda (10. adım)",
+     "fix": "Çizgili uç artı tarafta, lehim",
+     "at": [
+      -0.052,
+      -0.07,
+      0.312
+     ]
+    },
+    {
+     "item": "dagitim",
+     "part": "guc_dagitim",
+     "where": "Bataryanın solu",
+     "fix": "Dört köşeden M4",
+     "at": [
+      -0.155,
+      0.104,
+      0.322
+     ]
+    },
+    {
+     "item": "sigorta_seti",
+     "part": "guc_dagitim",
+     "where": "Sigorta kutusu: F1, F2, F3 15 A. F4, F5 10 A. F6 2 A",
+     "fix": "Yuvaya itilir",
+     "at": [
+      -0.13,
+      0.117,
+      0.324
+     ]
+    },
+    {
+     "item": "dcdc_6v",
+     "part": "guc_dagitim",
+     "where": "Bataryanın sağı. Biri 7,0 V, biri 6,0 V",
+     "fix": "M3 aralayıcı, soğutucunun üstü açık kalır",
+     "at": [
+      -0.195,
+      -0.108,
+      0.326
+     ]
+    },
+    {
+     "item": "dcdc_5v",
+     "part": "guc_dagitim",
+     "where": "Servo dönüştürücülerinin yanı, hava akımının önü. Biri bilgisayar, biri sensörler için",
+     "fix": "M2 vida ya da delikli kart üstünde",
+     "at": [
+      -0.128,
+      -0.108,
+      0.326
+     ]
+    },
+    {
+     "item": "klemens",
+     "part": "guc_dagitim",
+     "where": "7 V ve 6 V servo hatları, 5 V sensör hattı",
+     "fix": "Plakaya iki M3 cıvata"
+    },
+    {
+     "item": "acil_stop",
+     "part": "acil_stop",
+     "where": "Güverte arkası, her yönden erişilir",
+     "fix": "22 mm delik, alttan somun",
+     "at": [
+      -0.235,
+      0,
+      0.49
+     ]
+    },
+    {
+     "item": "dc_jak",
+     "part": "ana_bilgisayar",
+     "where": "Yalnız Jetson: bilgisayarın DC girişi",
+     "fix": "Klemensli fiş, iç uç artı"
+    },
+    {
+     "item": "sarj_aleti",
+     "part": null,
+     "where": "Atölye. Rover'a takılmaz",
+     "fix": "Dengeli kip, en çok 1C"
+    },
+    {
+     "item": "lipo_canta",
+     "part": null,
+     "where": "Şarjda ve saklamada bataryanın çevresinde",
+     "fix": "Ağzı kapalı"
+    },
+    {
+     "item": "bms",
+     "part": null,
+     "where": "Yalnız hücreden kendi paketini yapanlar için, paketin içinde",
+     "fix": "Hazır LiPo pakette gerekmez"
+    }
+   ],
+   "tools": [
+    "olcu_aleti",
+    "guc_kaynagi",
+    "havya",
+    "soyma",
+    "pabuc_pensesi",
+    "tornavida",
+    "anahtar",
+    "sicak_hava"
+   ],
+   "prints": [
+    {
+     "id": "batarya_yatagi",
+     "name": "Batarya yatağı",
+     "qty": 1,
+     "material": "PETG",
+     "note": "182 x 84 mm. Kayış yarıkları taban plakasındakilerle aynı hizadadır."
+    }
+   ],
+   "actions": [
+    {
+     "id": "bataryasiz",
+     "title": "Bütün hatları bataryasız kurun",
+     "text": "XT60 konektörü boşta bırakın, batarya en son adımda takılır."
+    },
+    {
+     "id": "ana_sigorta",
+     "title": "Ana sigortayı artı uca yakın koyun",
+     "text": "Artı uç ile sigorta arasındaki kablo korumasızdır, 10 cm'yi geçmemeli."
+    },
+    {
+     "id": "olcum",
+     "title": "Şöntü ve ölçeri bağlayın",
+     "text": "INA226 kartındaki R100 yazılı direnci sökün, VBS ucunu IN- ucuna köprüleyin. IN+ ve IN- uçlarını 10 Ω dirençlerle şöntün küçük vidalarına bağlayın."
+    },
+    {
+     "id": "role",
+     "title": "Röleyi ve düğmeyi bağlayın",
+     "text": "Düğmenin NC kontağı bobinin artı hattındadır. Kontak numarasını bağlamadan önce ölçü aletiyle bulun: düğme serbestken süreklilik vardır, basılınca kesilir."
+    },
+    {
+     "id": "diyot",
+     "title": "Bobin diyotunu takın",
+     "text": "1N5822'nin çizgili ucu 86, öteki ucu 85 tarafına gelir."
+    },
+    {
+     "id": "ayar",
+     "title": "Dönüştürücüleri yüksüz ayarlayın",
+     "text": "Çıkışları ölçü aletiyle 7,0 V ve 6,0 V yapın, trimpotu bir damla boyayla sabitleyin. XL4015 kullanıyorsanız onu 5,1 V'a getirin."
+    },
+    {
+     "id": "toprak",
+     "title": "Eksi hatları birleştirin",
+     "text": "Bütün eksiler sigorta kutusunun eksi barasında buluşur. Ortak toprak olmadan sinyaller okunmaz."
+    },
+    {
+     "id": "ilk",
+     "title": "İlk enerjiyi güç kaynağından verin",
+     "text": "Bilgisayarın fişini ayırın. XT60'a batarya yerine ayarlı kaynağı bağlayın: 12,0 V, akım sınırı 1 A. Kısa devre varsa gerilim çöker, hiçbir şey yanmaz. Gerilimler doğruysa bilgisayarı bağlayıp sınırı 3 A'e çıkarın."
+    },
+    {
+     "id": "batarya",
+     "title": "Bataryayı takın",
+     "text": "Aşağıdaki testlerin hepsi geçtiyse kaynağı ayırın, bataryayı kayışlarla bağlayın, alarmı takın ve XT60'ı birleştirin."
+    }
+   ],
+   "electrical": "",
+   "circuits": [
+    "sig_ana.2",
+    "sig_pc.2",
+    "sig_sen.2",
+    "sig_5v.2",
+    "kutu.F1",
+    "kutu.F2",
+    "kutu.F3",
+    "kutu.F4",
+    "kutu.F5",
+    "kutu.F6",
+    "dc5a.VOUT",
+    "dc5b.VOUT",
+    "dc6a.OUT+",
+    "dc6b.OUT+"
+   ],
+   "sheets": [
+    "guc",
+    "acil"
+   ],
+   "polarity": [
+    "Kırmızı artı, siyah eksidir. XT60 gövdesinde + ve - yazar, her seferinde ölçü aletiyle de doğrulayın.",
+    "Diyodun çizgili ucu artı taraftadır. Ters takılan diyot kısa devre olur ve sigortayı attırır.",
+    "XL4016 kartında ters kutup koruması belgelenmemiştir. Girişi ters bağlamayın, IN ile OUT uçlarını karıştırmayın.",
+    "12 V'luk hat batarya boşken 9,9 V, doluyken 12,6 V'tur."
+   ],
+   "cables": false,
+   "software": [],
+   "softwareNote": "Yazılım kurulumu yok. Batarya gerilimi ve akımı sağ ESP32'den okunur, ölçü 13. adımda ayarlanır. Motor akımının sınırı `rover_spec.json` içindeki `drive.current_limit_a` değeridir: motor başına sürekli 3 A, basamakta en çok 2 saniye 5 A. Bu sınır olmasa altı motor birlikte kilitlendiğinde ana sigorta atar.",
+   "docs": [
+    {
+     "label": "INA226 veri sayfası",
+     "url": "https://www.ti.com/lit/gpn/INA226"
+    },
+    {
+     "label": "Pololu D24V50F5",
+     "url": "https://www.pololu.com/product/2851"
+    },
+    {
+     "label": "XL4016 veri sayfası",
+     "url": "https://datasheetspdf.com/pdf/839856/Xlsemi/XL4016/1"
+    },
+    {
+     "label": "LiPo kullanım ve saklama",
+     "url": "https://hobbyking.com/blog/lipo-battery-safety-storage-discharge-guide"
+    },
+    {
+     "label": "LiPo güvenliği, BYU",
+     "url": "https://combatrobotics.byu.edu/getting-started/lipo-safety"
+    }
+   ],
+   "tests": [
+    {
+     "id": "volt",
+     "do": "Güç kaynağı bağlıyken bütün çıkışları ölçün.",
+     "expect": "Sigorta kutusu 12,0 V, servo klemensleri 7,0 ve 6,0 V (±0,1), 5 V hatları 4,9-5,2 V."
+    },
+    {
+     "id": "acil",
+     "do": "Acil durdurmaya basın.",
+     "expect": "Sigorta kutusunda ve servo klemenslerinde gerilim birkaç saniyede sıfırlanır. 5 V hatları değişmez."
+    },
+    {
+     "id": "kopuk",
+     "do": "Enerjiyi kesin, düğmeye giden tellerden birini sökün, yeniden enerji verin.",
+     "expect": "Röle çekmez, motor hattı enerjisiz kalır. Kopan tel rover'ı durdurur."
+    },
+    {
+     "id": "secici",
+     "do": "F4 sigortasını çıkarın.",
+     "expect": "Yalnız 7 V klemensi enerjisiz kalır."
+    },
+    {
+     "id": "isi",
+     "do": "Bilgisayar açıkken 15 dakika çalıştırın.",
+     "expect": "Dönüştürücülere parmakla dokunulabilir, koku yoktur."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Atan sigortanın yerine büyüğünü takmak",
+     "fix": "Sigorta kabloyu korur. Sürekli atıyorsa nedenini bulun, değeri değiştirmeyin."
+    },
+    {
+     "wrong": "INA226 kartındaki R100'ü bırakmak",
+     "fix": "Akım yaklaşık 200 kat küçük okunur. Direnci sökün."
+    },
+    {
+     "wrong": "Servoları ayarlanmamış dönüştürücüye bağlamak",
+     "fix": "Kartın fabrika çıkışı bilinmez, 8,4 V'un üstü DS5160'ı, 6 V'un üstü MG90S'i bozar."
+    },
+    {
+     "wrong": "İki 5 V çıkışını birleştirmek",
+     "fix": "Dönüştürücüler birbirini zorlar. Bilgisayar ve sensör hatları ayrı kalmalı."
+    }
+   ],
+   "safety": [
+    {
+     "level": "critical",
+     "text": "LiPo batarya delinir, ezilir ya da kısa devre olursa alev alır. Şişmiş bataryayı kullanmayın ve şarj etmeyin."
+    },
+    {
+     "level": "critical",
+     "text": "Bataryayı yalnız dengeli şarj aletiyle, LiPo çantasında, başında durarak ve en çok 1C (10 A) akımla şarj edin. Saklama gerilimi hücre başına 3,8 V'tur."
+    },
+    {
+     "level": "warning",
+     "text": "Enerji varken tel sökmeyin. Yüzük ve bileklik takmayın, 30 A'lik hat metali kızartır."
+    }
+   ]
+  },
+  {
+   "id": "kamera",
+   "no": 7,
+   "group": "algilama",
+   "title": "Kamera montajı",
+   "goal": "Üç kamerası ve iki farı çalışan rover, dik ve titremeyen direk",
+   "summary": "Ön kamera tekerlerin önündeki alanı, direk kamerası 950 mm yükseklikten uzağı, kol kamerası numuneyi görür. Direk karbon borudur, kablo borunun içinden iner.",
+   "view": {
+    "camera": [
+     1.35,
+     -0.9,
+     0.95
+    ],
+    "target": [
+     0.12,
+     -0.02,
+     0.62
+    ],
+    "ghost": [
+     "govde"
+    ],
+    "focus": [
+     "direk",
+     "kamera_kafasi",
+     "on_kamera",
+     "aydinlatma"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "kamera_on",
+     "part": "on_kamera",
+     "where": "Ön panelin ortası, yerden 400 mm, 8° aşağı bakar",
+     "fix": "Baskı yuva panele iki M3 cıvatayla",
+     "at": [
+      0.3,
+      0,
+      0.405
+     ]
+    },
+    {
+     "item": "led_far",
+     "part": "aydinlatma",
+     "where": "Ön panel, kameranın iki yanı",
+     "fix": "Modülün kendi deliklerinden M3",
+     "at": [
+      0.295,
+      0.105,
+      0.3765
+     ]
+    },
+    {
+     "item": "karbon_boru",
+     "part": "direk",
+     "where": "Biri direk, öteki kolun ön parçası (9. adım)",
+     "fix": "Flanşa ve başlığa geçer, M3 sıkma vidası",
+     "at": [
+      0.19,
+      -0.105,
+      0.64
+     ]
+    },
+    {
+     "item": "kamera_stereo",
+     "part": "kamera_kafasi",
+     "where": "Direğin ucundaki iki eksenli çatal, yerden 950 mm",
+     "fix": "Baskı başlığın içinde. Dönüş ve eğim servoları 9. adımda ortalanır",
+     "at": [
+      0.215,
+      -0.105,
+      0.95
+     ]
+    },
+    {
+     "item": "kamera_kol",
+     "part": "kol_kamera",
+     "where": "Bilek takım plakasının üstü (9. adımdan sonra)",
+     "fix": "Baskı yuva takım plakasına iki M3 cıvatayla"
+    },
+    {
+     "item": "kamera_kablosu",
+     "part": "on_kamera",
+     "where": "Yalnız CSI ön kamerada: kamera ile bilgisayar arası",
+     "fix": "Şeridin iletken yüzü kartın pinlerine bakar"
+    }
+   ],
+   "tools": [
+    "alyan",
+    "matkap",
+    "testere",
+    "su_terazisi",
+    "dizustu",
+    "yazici",
+    "maske",
+    "gozluk"
+   ],
+   "prints": [
+    {
+     "id": "direk_flansi",
+     "name": "Direk flanşı",
+     "qty": 1,
+     "material": "PETG",
+     "note": "Ø74 mm taban, 30 mm boru yuvası, dört payanda."
+    },
+    {
+     "id": "kamera_basligi",
+     "name": "Kamera başlığı ve çatalı",
+     "qty": 1,
+     "material": "PETG",
+     "note": "İki MG90S yuvası, dönüşte 1:2 dişli."
+    },
+    {
+     "id": "on_kamera_yuvasi",
+     "name": "Ön kamera yuvası",
+     "qty": 1,
+     "material": "PETG",
+     "note": "8° aşağı eğimli."
+    }
+   ],
+   "actions": [
+    {
+     "id": "on",
+     "title": "Ön kamerayı ve farları takın",
+     "text": "Kamerayı panelin ortasına, farları iki yanına bağlayın. Farın yönü kameranın görüş alanının ortasına gelsin."
+    },
+    {
+     "id": "flans",
+     "title": "Direk flanşını bağlayın",
+     "text": "Flanş güvertenin sağ ön köşesine altı M4 cıvatayla oturur, somunlar güvertenin altındadır."
+    },
+    {
+     "id": "kablo",
+     "title": "USB kabloyu borudan geçirin",
+     "text": "Kameranın kablosu ve 1,5 m uzatma borunun içinden iner. Başlığın altında ±170° dönüşe yetecek kadar pay bırakın."
+    },
+    {
+     "id": "direk",
+     "title": "Direği dikin",
+     "text": "Boruyu flanşa geçirin, su terazisiyle iki yönden dikleyin, sıkma vidalarını sıkın."
+    },
+    {
+     "id": "baslik",
+     "title": "Başlığı takın",
+     "text": "Çatalı ve kamerayı takın. Servo kollarını şimdilik mile takmayın, 9. adımda servo ortalandıktan sonra takılır."
+    },
+    {
+     "id": "far",
+     "title": "Farları anahtara bağlayın",
+     "text": "İki farın artısı MOSFET modülünün OUT+, eksisi OUT- ucuna gider. Tetik ucu servo kartının 10. kanalıdır."
+    }
+   ],
+   "electrical": "",
+   "circuits": [
+    "sig_sen.2"
+   ],
+   "sheets": [
+    "veri",
+    "yuk"
+   ],
+   "polarity": [
+    "Kameralar USB'den beslenir, ayrı besleme teli yoktur.",
+    "Farın kırmızı teli OUT+, siyah teli OUT- ucuna gider. LED ters bağlanırsa yanmaz.",
+    "Farlar 12 V'luk ürün olarak satılır, üst sınırını yazan belge yoktur. Dolu bataryada 12,6 V alırlar."
+   ],
+   "cables": false,
+   "software": [
+    {
+     "title": "Kameraları listeleyin",
+     "text": "Bilgisayar kurulduktan sonra (12. adım) her kamera ayrı aygıt olarak görünür.",
+     "code": "sudo apt install v4l-utils\nv4l2-ctl --list-devices"
+    },
+    {
+     "title": "Platformda deneyin",
+     "text": "Kamerayı bu sayfayı açtığınız bilgisayara takın, Kamera merkezinde kaynağı USB yapın. Görüntü tarayıcıdan çıkmaz."
+    }
+   ],
+   "softwareNote": "",
+   "docs": [
+    {
+     "label": "RealSense D435i ölçüleri, gelişmiş liste",
+     "url": "https://www.intel.com/content/www/us/en/products/sku/190004/intel-realsense-depth-camera-d435i/specifications.html"
+    }
+   ],
+   "tests": [
+    {
+     "id": "goruntu",
+     "do": "Üç kamerayı da sırayla dizüstüne takıp Kamera merkezinde açın.",
+     "expect": "Görüntü net ve düz. Stereo kamerada iki görüntü yan yana gelir."
+    },
+    {
+     "id": "donus",
+     "do": "Başlığı elle iki yana 170° çevirin.",
+     "expect": "Kablo gerilmez, boruya sürtmez."
+    },
+    {
+     "id": "far",
+     "do": "Farları ayarlı kaynakla 12,6 V'ta 10 dakika çalıştırın.",
+     "expect": "Arkasına parmakla dokunulabilir, ışık azalmaz."
+    },
+    {
+     "id": "titresim",
+     "do": "Direğin ucunu 10 mm çekip bırakın.",
+     "expect": "Salınım 1 saniyede söner."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Direği diktikten sonra kablo geçirmeye çalışmak",
+     "fix": "Fiş borudan ters yönde geçmez. Önce kablo, sonra başlık."
+    },
+    {
+     "wrong": "Ön kamerayı yatay bırakmak",
+     "fix": "Tekerin hemen önü görüntüye girmez. 8° aşağı bakmalı."
+    },
+    {
+     "wrong": "USB uzatmayı uç uca eklemek",
+     "fix": "Uzun ve ekli kabloda kamera düşer. Tek parça 1,5 m kullanın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "Karbon boruyu keserken ve delerken maske ile gözlük takın. Tozu iletkendir, ıslak bezle alın."
+    },
+    {
+     "level": "info",
+     "text": "Farlara yakından bakmayın."
+    }
+   ]
+  },
+  {
+   "id": "lidar",
+   "no": 8,
+   "group": "algilama",
+   "title": "LiDAR ve sensör montajı",
+   "goal": "Önü açık, yönü ve adresleri doğrulanmış sensörler",
+   "summary": "LiDAR yerden 600 mm yükseklikte tarar, bütün donanım bu düzlemin altında kalır. Dört ultrasonik alçak engeli, IMU eğimi, GNSS açık alandaki konumu ölçer.",
+   "view": {
+    "camera": [
+     -1.0,
+     0.95,
+     1.0
+    ],
+    "target": [
+     -0.05,
+     0,
+     0.42
+    ],
+    "ghost": [
+     "govde",
+     "guverte"
+    ],
+    "focus": [
+     "lidar",
+     "imu",
+     "gnss",
+     "ultrasonik"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "lidar",
+     "part": "lidar",
+     "where": "Güverte ortası, dört ayaklı kaide. Tarama düzlemi yerden 600 mm",
+     "fix": "Alttaki dört vida deliği. Vida boyu üretici çizimindeki derinliği aşmaz",
+     "at": [
+      -0.12,
+      0,
+      0.62
+     ]
+    },
+    {
+     "item": "imu",
+     "part": "imu",
+     "where": "Taban plakası, rocker mil ekseninin yanı",
+     "fix": "Aralayıcı üstünde, X oku öne ve Y oku sola",
+     "at": [
+      0,
+      0.018,
+      0.308
+     ]
+    },
+    {
+     "item": "gnss",
+     "part": "gnss",
+     "where": "Güverte sağ arka, üstü açık",
+     "fix": "Seramik anten yukarı bakar, altında 72 mm metal disk",
+     "at": [
+      -0.2,
+      -0.12,
+      0.485
+     ]
+    },
+    {
+     "item": "ultrasonik",
+     "part": "ultrasonik",
+     "where": "Ön panelde iki, arka panelde iki adet, yerden 320 mm",
+     "fix": "Sensör başı panel deliğine geçer, elektronik kartı gövde içinde",
+     "at": [
+      0.296,
+      0.08,
+      0.326
+     ]
+    }
+   ],
+   "tools": [
+    "alyan",
+    "tornavida",
+    "metre",
+    "su_terazisi",
+    "aciolcer",
+    "olcu_aleti"
+   ],
+   "prints": [
+    {
+     "id": "lidar_ayagi",
+     "name": "LiDAR kaidesi",
+     "qty": 1,
+     "material": "PETG",
+     "note": "74 x 74 mm üst plaka, 116 mm ayak."
+    },
+    {
+     "id": "gnss_kaidesi",
+     "name": "GNSS kaidesi",
+     "qty": 1,
+     "material": "PETG",
+     "note": "Metal disk ve anten yuvası."
+    }
+   ],
+   "actions": [
+    {
+     "id": "kaide",
+     "title": "LiDAR kaidesini takın",
+     "text": "Dört ayak güverteye M4 cıvatayla bağlanır. Üst yüz su terazisinde olmalı: 1° eğim 5 m ötede 9 cm yükseklik farkı yapar."
+    },
+    {
+     "id": "yon",
+     "title": "LiDAR'ın sıfır yönünü öne çevirin",
+     "text": "Sıfır açısını üretici çiziminden bulun. Kalan küçük açı farkı 13. adımda ölçülüp ayar dosyasına yazılır."
+    },
+    {
+     "id": "imu",
+     "title": "IMU'yu düz bağlayın",
+     "text": "Kart plakaya paralel, X oku öne bakmalı. Batarya kablosu ve motor sürücülerden 10 cm uzak tutun, pusula yüksek akımdan etkilenir."
+    },
+    {
+     "id": "gnss",
+     "title": "GNSS'i açık yere koyun",
+     "text": "Anteni güvertenin altına ya da kolun gölgesine koymayın."
+    },
+    {
+     "id": "ultra",
+     "title": "Ultrasonikleri takın",
+     "text": "Sensörlerin yüzü dik olmalı. Kör bölge 20-25 cm'dir, tekerin önünde kalan boşluğu LiDAR ve ön kamera kapatır."
+    }
+   ],
+   "electrical": "",
+   "circuits": [
+    "sig_5v.2"
+   ],
+   "sheets": [
+    "radyo",
+    "sensor",
+    "ultra"
+   ],
+   "polarity": [
+    "IMU, akım ölçer ve GNSS 3,3 V'tan beslenir. GNSS'e 5 V vermeyin, seri çıkışı 5 V'a dayanıklı değildir.",
+    "JSN-SR04T 5 V ile çalışır. ECHO çıkışı da 5 V'tur, ESP32'ye seviye çeviriciden geçerek girer.",
+    "LiDAR kendi USB çeviricisiyle bilgisayara bağlanır, ayrı besleme teli yoktur."
+   ],
+   "cables": false,
+   "software": [
+    {
+     "title": "Sensörleri okuyun",
+     "text": "Kartlar her sensörün son ölçümünü bildirir.",
+     "code": "python3 scripts/robot/bench.py durum\npython3 scripts/robot/bench.py olc"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [
+    {
+     "label": "RPLIDAR C1 veri sayfası",
+     "url": "https://files.waveshare.com/wiki/RPLIDAR-C1/SLAMTEC_rplidar_datasheet_C1_v1.0_en.pdf"
+    },
+    {
+     "label": "BNO055 kalibrasyonu",
+     "url": "https://ch.mathworks.com/help/matlab/supportpkg/calibrate-sensors.html"
+    },
+    {
+     "label": "NEO-6M bağlantısı",
+     "url": "https://raw.org/electronics/gps/neo-6m-gps-module-with-arduino/"
+    }
+   ],
+   "tests": [
+    {
+     "id": "adres",
+     "do": "Durum çıktısındaki I²C adreslerine bakın.",
+     "expect": "Sağ kartta 0x28 (IMU) ve 0x40 (akım ölçer), sol kartta 0x40 (servo sürücüsü) görünür."
+    },
+    {
+     "id": "egim",
+     "do": "Rover'ın önünü 10° kaldırın.",
+     "expect": "Yunuslama +10° dolayında okunur. Burun yukarı artıdır."
+    },
+    {
+     "id": "mesafe",
+     "do": "Ön sensörün karşısına 50 cm'ye düz bir levha tutun.",
+     "expect": "0,47-0,53 m okunur."
+    },
+    {
+     "id": "konum",
+     "do": "GNSS'i açık havada 5 dakika bekletin.",
+     "expect": "En az dört uyduyla konum gelir."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "IMU'yu ters ya da dik takmak",
+     "fix": "Eğim yanlış eksende okunur, devrilme uyarısı çalışmaz. Okların yönüne bakın."
+    },
+    {
+     "wrong": "ECHO ucunu doğrudan ESP32'ye bağlamak",
+     "fix": "5 V'luk sinyal pini bozar. Seviye çeviriciden geçirin."
+    },
+    {
+     "wrong": "Tarama düzlemine kablo ya da anten sokmak",
+     "fix": "Haritada rover'la birlikte gezen sahte engel çıkar. 600 mm düzlemini boş bırakın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "info",
+     "text": "RPLIDAR C1 üretici belgesine göre 1. sınıf lazerdir, normal kullanımda göze zarar vermez. Kapağını açmayın."
+    }
+   ]
+  },
+  {
+   "id": "kol",
+   "no": 9,
+   "group": "algilama",
+   "title": "Robotik kol",
+   "goal": "Beş eklemi ortalanmış, sınırları denenmiş, 150 g taşıyan kol",
+   "summary": "Kol omuzdan uca 710 mm uzanır. Taban, bilek ve tutucuda DS3225, omuzda karşılıklı iki, dirsekte bir DS5160 servo vardır. Gövdeler baskıdır, yük metal servo kollarından geçer.",
+   "view": {
+    "camera": [
+     1.0,
+     1.15,
+     0.95
+    ],
+    "target": [
+     0.16,
+     0.1,
+     0.55
+    ],
+    "ghost": [
+     "govde"
+    ],
+    "focus": [
+     "kol_omuz",
+     "kol_ust",
+     "kol_on",
+     "kol_tutucu",
+     "kol_kamera"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "servo_buyuk",
+     "part": "kol_omuz",
+     "where": "Omuz milinin iki yanında birer, dirsekte bir adet",
+     "fix": "Kulaklarından dörder M4. Kol diski mile, plaka diske dört vidayla",
+     "at": [
+      0.205,
+      0.17,
+      0.525
+     ]
+    },
+    {
+     "item": "servo_orta",
+     "part": "kol_omuz",
+     "where": "Taban dönüşü, bilek eğimi, tutucu",
+     "fix": "Kulaklarından dörder M4",
+     "at": [
+      0.215,
+      0.11,
+      0.465
+     ]
+    },
+    {
+     "item": "servo_kucuk",
+     "part": "kol_tutucu",
+     "where": "Bilek dönüşü, direk dönüşü ve eğimi, numune karuseli",
+     "fix": "Kendi vidaları",
+     "at": [
+      0.19,
+      -0.165,
+      0.95
+     ]
+    },
+    {
+     "item": "servo_surucu",
+     "part": "kol_omuz",
+     "where": "Gövde içi, kol tabanının altı",
+     "fix": "Dört M2,5 aralayıcı",
+     "at": [
+      0.19,
+      0.03,
+      0.31
+     ]
+    },
+    {
+     "item": "servo_braketi",
+     "part": "kol_ust",
+     "where": "Bütün eklemler ve U braket",
+     "fix": "Servo diskine dörder vida, plastiğe pul altından"
+    },
+    {
+     "item": "tutucu",
+     "part": "kol_tutucu",
+     "where": "Bilek takım plakası",
+     "fix": "Dört M3 vida. Parmakların içine TPU ped geçer"
+    }
+   ],
+   "tools": [
+    "alyan",
+    "tornavida",
+    "olcu_aleti",
+    "aciolcer",
+    "terazi",
+    "dizustu",
+    "yazici"
+   ],
+   "prints": [
+    {
+     "id": "kol_tabani",
+     "name": "Kol tabanı ve omuz beşiği",
+     "qty": 1,
+     "material": "PETG",
+     "note": "İki 608ZZ yuvası. Flanş 86 x 86 mm."
+    },
+    {
+     "id": "kol_plakalari",
+     "name": "Üst kol plakaları",
+     "qty": 2,
+     "material": "PETG",
+     "note": "300 mm boydadır, tablaya köşegen yerleştirin."
+    },
+    {
+     "id": "dirsek_catali",
+     "name": "Dirsek çatalı ve bilek gövdesi",
+     "qty": 1,
+     "material": "PETG",
+     "note": "30 mm karbon boruya geçer."
+    },
+    {
+     "id": "parmak_pedi",
+     "name": "Parmak pedi",
+     "qty": 2,
+     "material": "TPU 95A",
+     "note": ""
+    }
+   ],
+   "actions": [
+    {
+     "id": "orta",
+     "title": "Servoları ortalayın",
+     "text": "Servo kolunu mile takmadan önce her servoyu orta konuma götürün, sonra kolu eklemin ortasına denk gelecek biçimde takın."
+    },
+    {
+     "id": "taban",
+     "title": "Tabanı kurun",
+     "text": "Flanş güverteye dört cıvatayla bağlanır. Taban mili iki 608ZZ rulmanda döner, kolun ağırlığını servo değil rulman taşır."
+    },
+    {
+     "id": "omuz",
+     "title": "Omuzu kurun",
+     "text": "İki DS5160 karşılıklıdır ve ters yönde döner. İkisi de ortadayken plakayı takın: biri 1° kaçıksa servolar birbirini zorlar ve ısınır."
+    },
+    {
+     "id": "on",
+     "title": "Dirseği ve ön kolu takın",
+     "text": "Dirsek servosu iki plakanın arasındadır. Karbon boruyu çatala geçirip sıkma vidalarını sıkın."
+    },
+    {
+     "id": "bilek",
+     "title": "Bileği, tutucuyu ve kol kamerasını takın",
+     "text": "Tutucunun sıfırını parmaklar kapalıyken alın. Kamera tutucunun ucunu görmeli."
+    },
+    {
+     "id": "kablo",
+     "title": "Kabloları kılıfla geçirin",
+     "text": "Her eklemi iki sınırına götürerek pay bırakın. Kablo eklemin dış yüzünden değil, eksenine yakın geçmeli."
+    },
+    {
+     "id": "diger",
+     "title": "Direk ve karusel servolarını ortalayın",
+     "text": "Dönüş, eğim ve karusel servolarını da ortalayıp kollarını takın."
+    }
+   ],
+   "electrical": "",
+   "circuits": [
+    "kutu.F4",
+    "kutu.F5",
+    "dc6a.OUT+",
+    "dc6b.OUT+"
+   ],
+   "sheets": [
+    "servo"
+   ],
+   "polarity": [
+    "Üç DS5160 7,0 V, öteki servolar 6,0 V hattındadır. MG90S en çok 6,0 V alır, klemensleri karıştırmayın.",
+    "Servo tellerinde kahverengi ya da siyah eksi, kırmızı artı, turuncu ya da beyaz sinyaldir. Renkler üretici belgesinde yazmaz, etiketten doğrulayın.",
+    "Servo kartının V+ girişi 6,0 V, VCC girişi 3,3 V alır. İki besleme birbirine değmemeli."
+   ],
+   "cables": false,
+   "software": [
+    {
+     "title": "Servoları ortalayın",
+     "text": "Komut yalnız adı verilen kanalı sürer, 2 saniye sonra bırakır.",
+     "code": "python3 scripts/robot/bench.py servo taban orta\npython3 scripts/robot/bench.py servo omuz orta\npython3 scripts/robot/bench.py servo dirsek orta"
+    },
+    {
+     "title": "Eklemi derece ile sürün",
+     "text": "Değerler eklem açısıdır. Sınırın dışı reddedilir.",
+     "code": "python3 scripts/robot/bench.py servo dirsek -90"
+    },
+    {
+     "title": "Sıfırı düzeltin",
+     "text": "Eklem birkaç derece kaçıksa servo kolunu sökmeden düzeltin. Değer karta kaydedilir.",
+     "code": "python3 scripts/robot/bench.py sifir omuz +3"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [
+    {
+     "label": "PCA9685 kartının uçları",
+     "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts"
+    }
+   ],
+   "tests": [
+    {
+     "id": "sinir",
+     "do": "Her eklemi iki sınırına götürün.",
+     "expect": "Kablo gerilmez, parça gövdeye çarpmaz, servo sınırda vızlamaz."
+    },
+    {
+     "id": "yuk",
+     "do": "Kolu yatay uzatıp tutucuya 150 g asın, 30 saniye bekleyin.",
+     "expect": "Uç 10 mm'den az iner, servolara dokunulabilir."
+    },
+    {
+     "id": "omuz",
+     "do": "Kol yatayken iki omuz servosunun sıcaklığını karşılaştırın.",
+     "expect": "Aralarında belirgin fark yoktur. Fark varsa ortalama kaçıktır."
+    },
+    {
+     "id": "acil",
+     "do": "Kolun altını boşaltın, kol havadayken acil durdurmaya basın.",
+     "expect": "Servolar bırakır, kol yavaşça iner."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Servo kolunu ortalamadan takmak",
+     "fix": "Eklem bir yönde sınıra erken gelir, servo dayanır ve yanar."
+    },
+    {
+     "wrong": "MG90S'i 7 V klemensine bağlamak",
+     "fix": "Servo bozulur. 7 V klemensine kırmızı bant çekin, yalnız üç DS5160 bağlansın."
+    },
+    {
+     "wrong": "Tutucuyu tam kapanmaya zorlamak",
+     "fix": "Servo sürekli yüklenir. Kapalı konumu parmaklar değdiği anda alın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "critical",
+     "text": "Acil durdurma servo gücünü de keser. Kol kendi ağırlığıyla düşer, altında el ya da numune bırakmayın."
+    },
+    {
+     "level": "warning",
+     "text": "DS5160 yaklaşık 60 kg·cm tork verir. Enerji varken eklemlerin arasına parmak sokmayın."
+    }
+   ]
+  },
+  {
+   "id": "numune",
+   "no": 10,
+   "group": "algilama",
+   "title": "Numune toplama mekanizması",
+   "goal": "Altı tüpe ayrı ayrı numune koyan karusel ve matkap",
+   "summary": "Tutucu gevşek numuneyi alır, küçük matkap yaklaşık 30 mm deler. Karusel 60° adımlarla dönüp boş tüpü kolun bırakma noktasına getirir.",
+   "view": {
+    "camera": [
+     0.85,
+     0.75,
+     0.95
+    ],
+    "target": [
+     0.13,
+     0.03,
+     0.52
+    ],
+    "ghost": [
+     "govde"
+    ],
+    "focus": [
+     "matkap",
+     "karusel"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "matkap_motoru",
+     "part": "matkap",
+     "where": "Bilek takım plakasının altı, tutucunun yanı",
+     "fix": "Baskı kelepçe, iki M2 vida. Ø6-7 mm helis uç baskı kaplinle mile bağlanır"
+    },
+    {
+     "item": "numune_tupu",
+     "part": "karusel",
+     "where": "Güverte ortasındaki karusel, altı yuva",
+     "fix": "Yuvaya oturur, bastırmalı kapak",
+     "at": [
+      0.085,
+      0.045,
+      0.49
+     ]
+    }
+   ],
+   "tools": [
+    "yazici",
+    "alyan",
+    "olcu_aleti",
+    "guc_kaynagi",
+    "havya",
+    "kum",
+    "gozluk"
+   ],
+   "prints": [
+    {
+     "id": "numune_tupu",
+     "name": "Numune tüpü ve kapağı",
+     "qty": 6,
+     "material": "PETG",
+     "note": "Ø20 mm, 44 mm. Kapakta O-ring oluğu vardır."
+    },
+    {
+     "id": "karusel",
+     "name": "Karusel diskleri ve dişlisi",
+     "qty": 1,
+     "material": "PETG",
+     "note": "1:2 dişli, servonun 180°'sini 360°'ye çıkarır."
+    },
+    {
+     "id": "matkap_kaplini",
+     "name": "Matkap kaplini",
+     "qty": 1,
+     "material": "PETG",
+     "note": "3 mm D mil, Ø6-7 mm uç. Setuskur için M3 somun yuvası."
+    }
+   ],
+   "actions": [
+    {
+     "id": "tup",
+     "title": "Tüpleri numaralandırın",
+     "text": "Tüplere ve yuvalara 1-6 yazın. Kayıttaki numune numarası bu sıradır."
+    },
+    {
+     "id": "karusel",
+     "title": "Karuseli takın",
+     "text": "Kaide güverteye altı cıvatayla bağlanır. Servo ortalandıktan sonra 1 numaralı tüp kolun bırakma noktasına gelecek biçimde dişliyi geçirin."
+    },
+    {
+     "id": "yon",
+     "title": "Matkabın yönünü bulun",
+     "text": "Motorun uçlarında işaret yoktur. Güç kaynağını 6 V ve 0,3 A'e ayarlayın, helis talaşı yukarı çıkaracak yönde dönerken hangi ucun artı olduğunu işaretleyin."
+    },
+    {
+     "id": "diyot",
+     "title": "Diyodu lehimleyin",
+     "text": "1N5822'nin çizgili ucu, bu yönde artı olan uca gelir. MOSFET modülünde diyot yoktur, bu parça olmadan modül bozulur."
+    },
+    {
+     "id": "matkap",
+     "title": "Matkabı takın",
+     "text": "Uç, tutucunun parmak uçlarıyla aynı hizada bitsin. Kabloyu kolun kılıfına katın."
+    },
+    {
+     "id": "kuru",
+     "title": "Sırayı boşta deneyin",
+     "text": "Alma, taşıma ve bırakma duruşlarını numunesiz deneyin. Tutucu tüpün 20-30 mm üstünde açılmalı."
+    }
+   ],
+   "electrical": "Ekonomik listede matkap yoktur, numune yalnız tutucuyla alınır. Bu durumda F6 hattı boş kalır.",
+   "circuits": [
+    "kutu.F6",
+    "dc6b.OUT+"
+   ],
+   "sheets": [
+    "yuk"
+   ],
+   "polarity": [
+    "Matkap motorunun kutbu dönme yönüdür. Yönü bulmadan diyodu lehimlemeyin.",
+    "Diyodun çizgili ucu motorun artı ucunda, MOSFET modülünün OUT+ tarafındadır."
+   ],
+   "cables": false,
+   "software": [
+    {
+     "title": "Matkabı ve karuseli deneyin",
+     "text": "Matkap en çok %40 güçle ve 3 saniye başlar. Karusel verilen tüpü öne getirir.",
+     "code": "python3 scripts/robot/bench.py matkap 40 --sure 3\npython3 scripts/robot/bench.py karusel 2"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [],
+   "tests": [
+    {
+     "id": "kum",
+     "do": "Kum kovasında 30 mm derinliğe delin, akımı izleyin.",
+     "expect": "Akım 1,6 A'in altında kalır. Aşarsa sigortayı değil motoru değiştirin."
+    },
+    {
+     "id": "adim",
+     "do": "Karuseli altı adım çevirip başa dönün.",
+     "expect": "Her tüp aynı noktada durur, sapma 2 mm'yi geçmez."
+    },
+    {
+     "id": "birak",
+     "do": "Tutucuyla aldığınız numuneyi 1 numaralı tüpe bırakın.",
+     "expect": "Dışarı dökülmez, kapak tam oturur."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Sert kayada delmeyi denemek",
+     "fix": "Bu motor sınıfı sert kayayı delmez, uç kırılır. Toprak, kum ve alçı benzeri malzemede kullanın."
+    },
+    {
+     "wrong": "Delerken rover'ı serbest bırakmak",
+     "fix": "Tepki kuvveti rover'ı iter, uç eğilir. Delme boyunca teker hızı sıfırda tutulur."
+    },
+    {
+     "wrong": "Tüpleri kapaksız taşımak",
+     "fix": "Titreşim numuneleri karıştırır."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "Dönen uca dokunmayın, gözlük takın, bol giysiyi uzak tutun."
+    },
+    {
+     "level": "info",
+     "text": "Numune alacağınız yerin izinli olduğundan emin olun."
+    }
+   ]
+  },
+  {
+   "id": "kablo",
+   "no": 11,
+   "group": "kablo",
+   "title": "Kablo yönetimi",
+   "goal": "Her teli etiketli, ölçülmüş ve hareket payı bırakılmış rover",
+   "summary": "Kesim listesi tel tel hesaplandı: boy, kesit, renk ve iki ucu bellidir. Güç ve sinyal telleri ayrı yoldan gider, oynayan eklemlerde pay bırakılır.",
+   "view": {
+    "camera": [
+     -0.95,
+     1.15,
+     0.85
+    ],
+    "target": [
+     0,
+     0,
+     0.36
+    ],
+    "ghost": [
+     "govde",
+     "guverte"
+    ],
+    "focus": [
+     "kablo_demeti"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "kablo_ana",
+     "part": "batarya",
+     "where": "Batarya, ana sigorta, şönt, röle ve sigorta kutusu arası",
+     "fix": "Sarı 4-6 mm² pabuç, sıkma",
+     "at": [
+      -0.2,
+      0.03,
+      0.33
+     ]
+    },
+    {
+     "item": "kablo_silikon",
+     "part": "motor_suruculer",
+     "where": "Sigorta kutusundan motor sürücülere ve servo dönüştürücülerine",
+     "fix": "Mavi 1,5-2,5 mm² pabuç ya da klemens",
+     "at": [
+      0.03,
+      -0.05,
+      0.338
+     ]
+    },
+    {
+     "item": "kablo_motor",
+     "part": "motor",
+     "where": "Sürücülerden altı motora. Ayrıca büyük servolar, farlar ve 5 V dönüştürücüler",
+     "fix": "Kolun iç yüzünden, her 100 mm'de bir bağ",
+     "at": [
+      0.15,
+      0.194,
+      0.33
+     ]
+    },
+    {
+     "item": "kablo_sinyal",
+     "part": "motor_kontrol",
+     "where": "Enkoder, ultrasonik, I²C ve PWM hatları",
+     "fix": "Güç tellerinden 20 mm uzakta",
+     "at": [
+      0.03,
+      0.02,
+      0.335
+     ]
+    },
+    {
+     "item": "usb_kablo",
+     "part": "motor_kontrol",
+     "where": "Çoklayıcı ile iki ESP32 arası",
+     "fix": "UART yazılı girişe",
+     "at": [
+      0.075,
+      0.095,
+      0.325
+     ]
+    },
+    {
+     "item": "usb_mikro",
+     "part": "ana_bilgisayar",
+     "where": "Çoklayıcının ek beslemesi",
+     "fix": "USB-A ucu kesilir, kırmızı ve siyah tel 5 V klemensine"
+    },
+    {
+     "item": "usb_uzatma",
+     "part": "direk",
+     "where": "Direk ve kol kamerası",
+     "fix": "Borunun ve kılıfın içinden tek parça",
+     "at": [
+      0.17,
+      -0.105,
+      0.6
+     ]
+    },
+    {
+     "item": "usb3_kablo",
+     "part": "direk",
+     "where": "Yalnız derinlik kamerası: direğin içinden bilgisayara",
+     "fix": "Vidalı uç varsa sıkılır"
+    },
+    {
+     "item": "konnektor_guc",
+     "part": "batarya",
+     "where": "Batarya çıkışı",
+     "fix": "XT60, lehim ve makaron",
+     "at": [
+      -0.052,
+      0.067,
+      0.322
+     ]
+    },
+    {
+     "item": "konnektor_sinyal",
+     "part": null,
+     "where": "Enkoder, sensör ve servo telleri",
+     "fix": "JST-XH, sıkma pensesiyle"
+    },
+    {
+     "item": "pabuc",
+     "part": "guc_dagitim",
+     "where": "Şönt, sigorta kutusunun artı girişi, eksi bara",
+     "fix": "Şönt cıvatasının çapını ölçüp uygun deliği seçin",
+     "at": [
+      -0.21,
+      0.09,
+      0.32
+     ]
+    },
+    {
+     "item": "makaron",
+     "part": null,
+     "where": "Bütün lehimli ekler ve pabuç boyunları",
+     "fix": "Sıcak hava, 2:1 daralma"
+    },
+    {
+     "item": "kablo_bagi",
+     "part": "rocker",
+     "where": "Rocker kolları, direk ve gövde içi demetler",
+     "fix": "Ucu düz kesilir",
+     "at": [
+      -0.09,
+      0.194,
+      0.29
+     ]
+    },
+    {
+     "item": "kablo_rakoru",
+     "part": "kablo_demeti",
+     "where": "Güverte, LiDAR ayağının arkası",
+     "fix": "PG21, 28-29 mm delik, somun altta",
+     "at": [
+      -0.172,
+      0.014,
+      0.46
+     ]
+    },
+    {
+     "item": "kablo_kilifi",
+     "part": "kablo_demeti",
+     "where": "Kol boyunca ve gövdeden rocker kollarına geçişte",
+     "fix": "İki ucu makaronla kapatılır",
+     "at": [
+      0.06,
+      0.1,
+      0.446
+     ]
+    }
+   ],
+   "tools": [
+    "soyma",
+    "pabuc_pensesi",
+    "jst_pensesi",
+    "havya",
+    "sicak_hava",
+    "olcu_aleti",
+    "metre",
+    "matkap"
+   ],
+   "prints": [
+    {
+     "id": "kelepce",
+     "name": "Kablo kelepçesi",
+     "qty": 12,
+     "material": "PETG",
+     "note": "20 mm profile geçer, içinden iki motor teli ve dört enkoder teli geçer."
+    }
+   ],
+   "actions": [
+    {
+     "id": "olc",
+     "title": "Yerinde ölçüp kesin",
+     "text": "Listedeki boylar 3B modelden alındı, uçlar için 5 cm pay eklendi. Kesmeden önce teli yolunda deneyin."
+    },
+    {
+     "id": "etiket",
+     "title": "İki ucu da etiketleyin",
+     "text": "Şemadaki kodu iki uca da yazın. Arızada aradığınız teli kod bulur."
+    },
+    {
+     "id": "pabuc",
+     "title": "Pabuçları sıkın",
+     "text": "12 AWG tele sarı, 14 AWG tele mavi pabuç gelir. Sıktıktan sonra pabucu elle çekin, tel çıkmamalı."
+    },
+    {
+     "id": "pay",
+     "title": "Eklemlerde pay bırakın",
+     "text": "Rocker ve bogie pivotlarında, direk başlığında ve kolun her ekleminde tel iki sınırda da gevşek kalmalı."
+    },
+    {
+     "id": "ayir",
+     "title": "Gücü sinyalden ayırın",
+     "text": "Motor telleri sağdan, enkoder ve I²C telleri soldan gider. Kesişecekse dik kessinler."
+    },
+    {
+     "id": "rakor",
+     "title": "Güverte geçişini kapatın",
+     "text": "Direk, kol, LiDAR ve GNSS kabloları tek rakordan iner. Rakoru kablo kayana kadar değil, tutana kadar sıkın."
+    },
+    {
+     "id": "motor",
+     "title": "Motorları ve sensörleri bağlayın",
+     "text": "Şemadaki kodlarla tek tek bağlayın, bağladığınızı burada işaretleyin. Güverteyi son testten sonra kapatın."
+    }
+   ],
+   "electrical": "Bütün teller aşağıdadır. Her satırın kodu şemalardaki kodla aynıdır.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [
+    "Kırmızı her zaman artı, siyah her zaman eksidir. Enkoderde renkler motorun kendi telidir: mavi 5 V, yeşil GND, sarı A, beyaz B."
+   ],
+   "cables": true,
+   "software": [],
+   "softwareNote": "Yazılım kurulumu yok. Teller bittikten sonra 5. adımdaki `bench.py durum` komutu eksik aygıtı gösterir.",
+   "docs": [],
+   "tests": [
+    {
+     "id": "uctan",
+     "do": "Batarya ayrıyken her teli ölçü aletiyle uçtan uca deneyin.",
+     "expect": "Kendi ucunda süreklilik vardır, komşu uçta yoktur."
+    },
+    {
+     "id": "artieksi",
+     "do": "XT60'ın artı ve eksi ucu arasındaki direnci ölçün.",
+     "expect": "Kısa devre yoktur. Değer kondansatörler doldukça yükselir."
+    },
+    {
+     "id": "hareket",
+     "do": "Süspansiyonu, direği ve kolu iki sınırına götürün.",
+     "expect": "Hiçbir tel gerilmez, tekere ya da dişliye değmez."
+    },
+    {
+     "id": "cek",
+     "do": "Her fişi hafifçe çekin.",
+     "expect": "Yerinden çıkmaz."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Lehimlenmiş ucu vidalı klemense sıkmak",
+     "fix": "Lehim basınç altında akar, bağlantı gevşer ve ısınır. Klemense çıplak örgülü tel ya da yüksük takın."
+    },
+    {
+     "wrong": "Mavi pabucu 12 AWG tele sıkmak",
+     "fix": "Tel pabuca sığmaz, birkaç damarı dışarıda kalır. 4-6 mm² sarı pabuç kullanın."
+    },
+    {
+     "wrong": "Bağları sonuna kadar sıkmak",
+     "fix": "Silikon kılıfı keser. Demet elle hafifçe kayabilmeli."
+    }
+   ],
+   "safety": [
+    {
+     "level": "critical",
+     "text": "Kablo işi bitene kadar XT60 ayrı dursun. Ölçümlerin tamamı enerjisiz yapılır."
+    }
+   ]
+  },
+  {
+   "id": "yazilim",
+   "no": 12,
+   "group": "kablo",
+   "title": "Yazılım yükleme",
+   "goal": "Kendi kendine açılan, platforma bağlanan rover",
+   "summary": "Bilgisayarda Ubuntu Server 24.04 ve ROS 2 Jazzy çalışır. Kurulum betiği paketleri kurar, çalışma alanını derler ve açılış hizmetini ekler. Platform rover'a rosbridge ile bağlanır.",
+   "view": {
+    "camera": [
+     0.85,
+     0.7,
+     0.85
+    ],
+    "target": [
+     0.12,
+     0.05,
+     0.32
+    ],
+    "ghost": [
+     "govde",
+     "guverte"
+    ],
+    "focus": [
+     "ana_bilgisayar",
+     "motor_kontrol"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [
+    {
+     "item": "depolama",
+     "part": "ana_bilgisayar",
+     "where": "Bilgisayarın microSD yuvası",
+     "fix": "Yazılı yüzü dışarı bakar, enerji kapalıyken",
+     "at": [
+      0.12,
+      0.085,
+      0.306
+     ]
+    },
+    {
+     "item": "guc_adaptoru",
+     "part": null,
+     "where": "Masada kurulum sırasında, bilgisayarın USB-C girişi",
+     "fix": "Rover üstünde kullanılmaz. Bataryadan beslenirken bu fiş takılı olmamalı"
+    }
+   ],
+   "tools": [
+    "dizustu"
+   ],
+   "prints": [],
+   "actions": [
+    {
+     "id": "yaz",
+     "title": "İşletim sistemini yazın",
+     "text": "Raspberry Pi Imager'da aygıtı seçin, sistem olarak Ubuntu Server 24.04 LTS 64 bit alın. Kullanıcı adı, Wi-Fi ve SSH ayarını aynı ekranda yapın."
+    },
+    {
+     "id": "kopya",
+     "title": "Projeyi rover'a kopyalayın",
+     "text": "Kurulum betiği ROS 2'yi, sürücüleri ve çalışma alanını kurar. İnternet gerekir."
+    },
+    {
+     "id": "guc",
+     "title": "5 A beslemeyi tanıtın",
+     "text": "Raspberry Pi 5, header'dan beslenince adaptörü tanıyamaz ve USB akımını kısar. Açılış ayarına 5 A değerini yazın."
+    },
+    {
+     "id": "baslat",
+     "title": "Rover düğümlerini başlatın",
+     "text": "Önce elle başlatıp çıktıyı okuyun. Sorunsuzsa hizmeti açın, sonraki açılışlarda kendisi başlar."
+    },
+    {
+     "id": "platform",
+     "title": "Platformu bağlayın",
+     "text": "Platformun çalıştığı bilgisayarda `.env` dosyasına rover'ın adresini yazıp sunucuyu yeniden başlatın."
+    }
+   ],
+   "electrical": "Bu adımda elektrik bağlantısı yapılmaz. Kurulum masada, bilgisayarın kendi adaptörüyle yapılır. Batarya bağlıyken adaptörü takmayın, iki 5 V kaynağı birbirine karışır.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [],
+   "cables": false,
+   "software": [
+    {
+     "title": "Projeyi alın ve kurun",
+     "text": "Betik neyi kuracağını önce listeler, onaydan sonra başlar.",
+     "code": "git clone https://github.com/waxvalla09-wq/Kamerar-ta.git\ncd Kamerar-ta/igdir-explorer-x\n./scripts/robot/setup.sh"
+    },
+    {
+     "title": "Güç ayarı (Raspberry Pi 5)",
+     "text": "Açılan dosyaya `PSU_MAX_CURRENT=5000` satırını ekleyin. Sonra yeniden başlatın.",
+     "code": "sudo rpi-eeprom-config --edit"
+    },
+    {
+     "title": "Elle başlatın",
+     "text": "Bütün donanım düğümleri tek dosyadan açılır.",
+     "code": "source ~/Kamerar-ta/igdir-explorer-x/ros2_ws/install/setup.bash\nros2 launch igdir_bringup rover.launch.py"
+    },
+    {
+     "title": "Açılışa ekleyin",
+     "text": "",
+     "code": "sudo systemctl enable --now igdir-rover"
+    },
+    {
+     "title": "Platform ayarı",
+     "text": "`.env` dosyasında rover'ın ağ adresi. Platform bağlanınca Canlı operasyon sayfası gerçek veriyi gösterir.",
+     "code": "IGDIR_ROSBRIDGE_URL=ws://192.168.1.50:9090"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [
+    {
+     "label": "ROS 2 Jazzy kurulumu, Ubuntu",
+     "url": "https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html"
+    },
+    {
+     "label": "Raspberry Pi 5 için Ubuntu",
+     "url": "https://ubuntu.com/hardware/docs/boards/how-to/ubuntu_supported/raspberry-pi/"
+    },
+    {
+     "label": "Raspberry Pi 5 USB güç notu",
+     "url": "https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf"
+    },
+    {
+     "label": "rplidar_ros paketi",
+     "url": "https://docs.ros.org/en/jazzy/p/rplidar_ros/"
+    }
+   ],
+   "tests": [
+    {
+     "id": "konu",
+     "do": "`ros2 topic list` komutunu çalıştırın.",
+     "expect": "/scan, /odometry/filtered, /battery_state, /joint_states ve /imu/data görünür."
+    },
+    {
+     "id": "hiz",
+     "do": "`ros2 topic hz /scan` komutunu çalıştırın.",
+     "expect": "Yaklaşık 10 Hz."
+    },
+    {
+     "id": "besleme",
+     "do": "Bataryadan beslenirken `dmesg | grep -i voltage` çıktısına bakın.",
+     "expect": "Düşük gerilim (undervoltage) satırı yoktur."
+    },
+    {
+     "id": "canli",
+     "do": "Platformda Canlı operasyon sayfasını açın.",
+     "expect": "Bağlantı kurulmuş görünür. Gelmeyen ölçüm yerine \"veri yok\" yazar."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Başka bir Ubuntu sürümü kurmak",
+     "fix": "ROS 2 Jazzy'nin hazır paketleri Ubuntu 24.04 içindir. Başka sürümde kurulum yarıda kalır."
+    },
+    {
+     "wrong": "Rover'ı misafir ağına bağlamak",
+     "fix": "Bu ağlarda aygıtlar birbirini göremez. Kendi yönlendiricinizi kullanın."
+    },
+    {
+     "wrong": "Batarya bağlıyken adaptörü takmak",
+     "fix": "İki besleme birbirini zorlar. Aynı anda yalnız biri bağlı olmalı."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "rosbridge'de parola yoktur, ağdaki herkes rover'a komut verebilir. Rover'ı yalnız kendi kapalı ağınızda çalıştırın, 9090 portunu internete açmayın."
+    }
+   ]
+  },
+  {
+   "id": "kalibrasyon",
+   "no": 13,
+   "group": "kablo",
+   "title": "Kalibrasyon",
+   "goal": "Metre, derece ve volt olarak doğru ölçen rover",
+   "summary": "Her ölçüm bir referansla karşılaştırılıp düzeltilir. Sıra önemlidir: önce gerilim, sonra teker sayımı, en son kamera. Sonuçlar rover'daki ayar dosyasına yazılır.",
+   "view": {
+    "camera": [
+     1.55,
+     1.25,
+     1.1
+    ],
+    "target": [
+     0,
+     0,
+     0.42
+    ],
+    "focus": [
+     "imu",
+     "lidar",
+     "kamera_kafasi"
+    ],
+    "ghost": [
+     "govde"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [],
+   "tools": [
+    "olcu_aleti",
+    "metre",
+    "aciolcer",
+    "sehpa",
+    "dizustu"
+   ],
+   "prints": [],
+   "actions": [
+    {
+     "id": "gerilim",
+     "title": "Batarya gerilimini ayarlayın",
+     "text": "XT60 uçlarını ölçü aletiyle ölçüp değeri komuta yazın."
+    },
+    {
+     "id": "akim",
+     "title": "Akımı ayarlayın",
+     "text": "Güç kaynağının gösterdiği akımı komuta yazın. Bilgisayar açık, motorlar kapalı olsun."
+    },
+    {
+     "id": "sayim",
+     "title": "Enkoderleri doğrulayın",
+     "text": "Her tekeri elle tam bir tur çevirin. Sayım 6533 dolayında değişmeli."
+    },
+    {
+     "id": "duz",
+     "title": "Düz gidişi ölçün",
+     "text": "Düz zeminde 2 m sürün, gerçek yolu şerit metreyle ölçüp komuta yazın. Teker yarıçapı düzeltilir."
+    },
+    {
+     "id": "donus",
+     "title": "Dönüşü ölçün",
+     "text": "Rover yerinde beş tur döner, teker sayımı IMU ile karşılaştırılır. Kayarak dönüşte etkin iz genişliği gerçek 620 mm'den büyük çıkar, bu beklenen sonuçtur."
+    },
+    {
+     "id": "imu",
+     "title": "IMU'yu kalibre edin",
+     "text": "Jiroskop için hareketsiz bekletin, ivmeölçer için altı yüzüne kısa süre yatırın, pusula için havada sekiz çizin. Pusula ayarı yer değişince geçersizleşir."
+    },
+    {
+     "id": "servo",
+     "title": "Eklem sıfırlarını düzeltin",
+     "text": "Her eklemi 0°'ye götürün, açı ölçerle ölçün, farkı yazın."
+    },
+    {
+     "id": "lidar",
+     "title": "LiDAR açısını bulun",
+     "text": "Rover'ı düz bir duvara dik koyun. En kısa ölçümün açısı 0° olmalı, fark varsa `rover.yaml` dosyasındaki `lidar_yaw` değerine yazın."
+    },
+    {
+     "id": "stereo",
+     "title": "Stereo kamerayı kalibre edin",
+     "text": "8 x 6 iç köşeli dama desenini sert bir levhaya yapıştırın, görüntünün her köşesinde gösterin. Mercek aralığı da bu işlemde ölçülür."
+    }
+   ],
+   "electrical": "Yeni bağlantı yok. Gerilim ölçerken ölçü aletinin uçlarını birbirine değdirmeyin.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [],
+   "cables": false,
+   "software": [
+    {
+     "title": "Gerilim ve akım",
+     "text": "Sağdaki sayı ölçü aletinin gösterdiği değerdir.",
+     "code": "python3 scripts/robot/bench.py kalibre gerilim 12.34\npython3 scripts/robot/bench.py kalibre akim 0.85"
+    },
+    {
+     "title": "Odometri",
+     "text": "Birinci komut rover'ı 2 m sürer ve durur. Ölçtüğünüz yolu ikinci komuta yazın.",
+     "code": "python3 scripts/robot/bench.py kalibre odometri\npython3 scripts/robot/bench.py kalibre odometri --olculen 1.97\npython3 scripts/robot/bench.py kalibre donus"
+    },
+    {
+     "title": "Stereo kamera",
+     "text": "Kare boyunu metre olarak yazın. Bitince COMMIT düğmesi değerleri rover'a kaydeder.",
+     "code": "ros2 run camera_calibration cameracalibrator --approximate 0.1 --size 8x6 --square 0.025 \\\n  --ros-args -r left:=/stereo/left/image_raw -r right:=/stereo/right/image_raw"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [
+    {
+     "label": "Stereo kalibrasyon, ROS 2",
+     "url": "https://docs.ros.org/en/jazzy/p/camera_calibration/doc/tutorial_stereo.html"
+    },
+    {
+     "label": "BNO055 kalibrasyonu",
+     "url": "https://ch.mathworks.com/help/matlab/supportpkg/calibrate-sensors.html"
+    }
+   ],
+   "tests": [
+    {
+     "id": "volt",
+     "do": "Ekrandaki batarya gerilimini ölçü aletiyle karşılaştırın.",
+     "expect": "Fark 0,05 V'tan azdır."
+    },
+    {
+     "id": "kare",
+     "do": "1 m kenarlı kareyi iki tur sürüp başlangıç işaretine dönün.",
+     "expect": "Gerçek konum ile odometri arasındaki fark 25 cm'den azdır."
+    },
+    {
+     "id": "aci",
+     "do": "Rover'ı 90° döndürün.",
+     "expect": "Yön değeri 88-92° değişir."
+    },
+    {
+     "id": "derinlik",
+     "do": "Stereo kameranın önüne 2 m'ye bir kutu koyun.",
+     "expect": "1,9-2,1 m okunur."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Kalibrasyonu halıda yapıp toprakta sürmek",
+     "fix": "Kayma zemine bağlıdır. Dönüş ayarını görev yapacağınız zemine benzer yerde alın."
+    },
+    {
+     "wrong": "Pusulayı motorlar çalışırken kalibre etmek",
+     "fix": "Yüksek akım ölçümü kaydırır. Motorlar kapalı olsun."
+    }
+   ],
+   "safety": [
+    {
+     "level": "warning",
+     "text": "Dönüş ölçümünde rover kendi çevresinde döner. 1,5 m çapındaki alanı boş bırakın."
+    }
+   ]
+  },
+  {
+   "id": "hareket",
+   "no": 14,
+   "group": "test",
+   "title": "İlk hareket testi",
+   "goal": "Güvenle süren ve her durumda duran rover",
+   "summary": "İlk dönüş tekerler havadayken yapılır. Durdurma yolları (düğme, tuş, bağlantı kopması) çalışmadan rover yere inmez.",
+   "view": {
+    "camera": [
+     1.55,
+     1.25,
+     1.1
+    ],
+    "target": [
+     0,
+     0,
+     0.42
+    ],
+    "focus": [
+     "acil_stop",
+     "motor_sol_on",
+     "motor_sol_orta",
+     "motor_sol_arka",
+     "motor_sag_on",
+     "motor_sag_orta",
+     "motor_sag_arka"
+    ],
+    "ghost": [
+     "govde"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [],
+   "tools": [
+    "sehpa",
+    "dizustu",
+    "metre",
+    "aciolcer",
+    "olcu_aleti"
+   ],
+   "prints": [],
+   "actions": [
+    {
+     "id": "sehpa",
+     "title": "Rover'ı sehpaya alın",
+     "text": "Altı teker de yerden 5 cm yukarıda, gövde kayışla sehpaya bağlı olsun."
+    },
+    {
+     "id": "tek",
+     "title": "Motorları tek tek çalıştırın",
+     "text": "Her teker doğru yöne dönmeli, enkoder sayımı ileri dönüşte artmalı. Ters olan varsa önce kablosuna, sonra yazılım ayarına bakın."
+    },
+    {
+     "id": "izin",
+     "title": "Platformda donanım komutlarına izin verin",
+     "text": "`.env` dosyasında izni açın, sunucuyu yeniden başlatın. Canlı kipte komut göndermek için ONAY yazmanız gerekir, izin oturum kapanınca düşer."
+    },
+    {
+     "id": "durdur",
+     "title": "Üç durdurma yolunu havada deneyin",
+     "text": "Tekerler dönerken sırayla düğmeye basın, tuşu bırakın, ağ kablosunu ya da Wi-Fi'ı kesin. Üçünde de tekerler durmalı."
+    },
+    {
+     "id": "yer",
+     "title": "Yere indirip yavaş sürün",
+     "text": "Boş ve düz alanda 0,1 m/s ile başlayın. İkinci bir kişi acil durdurmanın yanında dursun."
+    },
+    {
+     "id": "hiz",
+     "title": "Hızı artırın",
+     "text": "Her denemede 0,1 m/s ekleyin, 0,5 m/s sınırına kadar çıkın."
+    },
+    {
+     "id": "egim",
+     "title": "Eğimi deneyin",
+     "text": "10° rampada kalkış ve duruş yapın. 12°'nin üstünde motorlar sürekli yük sınırını aşar, yalnız kısa süre çıkın."
+    }
+   ],
+   "electrical": "Bütün motorlar bu adımda ilk kez batarya akımı çeker. Ölçülen akımı tablodaki değerle karşılaştırın.",
+   "circuits": [
+    "sig_ana.2",
+    "kutu.F1",
+    "kutu.F2",
+    "kutu.F3"
+   ],
+   "sheets": [
+    "acil"
+   ],
+   "polarity": [],
+   "cables": false,
+   "software": [
+    {
+     "title": "Tek motor",
+     "text": "`--bosta` olmadan komut çalışmaz: tekerin havada olduğunu onaylarsınız.",
+     "code": "python3 scripts/robot/bench.py motor sol_on 0.1 --sure 3 --bosta"
+    },
+    {
+     "title": "Donanım komutu izni",
+     "text": "Varsayılan kapalıdır. Yalnız testte açın.",
+     "code": "IGDIR_ALLOW_HARDWARE_COMMANDS=true"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [],
+   "tests": [
+    {
+     "id": "dugme",
+     "do": "0,3 m/s ile giderken acil durdurma düğmesine basın.",
+     "expect": "Rover 30 cm içinde durur, bilgisayar açık kalır."
+    },
+    {
+     "id": "birak",
+     "do": "Sürüş tuşunu bırakın.",
+     "expect": "0,5 saniye içinde yavaşlayıp durur."
+    },
+    {
+     "id": "kopma",
+     "do": "Giderken Wi-Fi bağlantısını kesin.",
+     "expect": "Rover 0,5 saniye içinde durur. Komut kesilince kart motorları kendisi durdurur."
+    },
+    {
+     "id": "akim",
+     "do": "Düz zeminde 0,35 m/s ile sürerken toplam akımı okuyun.",
+     "expect": "3-5 A. Hesap yaklaşık 3,1 A verir."
+    },
+    {
+     "id": "tirman",
+     "do": "10 cm'lik basamağa yavaşça yaklaşın.",
+     "expect": "Altı teker sırayla çıkar, gövde devrilmez."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Tekerler yerdeyken ilk komutu vermek",
+     "fix": "Yönü ters bir teker rover'ı fırlatır. Önce sehpada deneyin."
+    },
+    {
+     "wrong": "Acil durdurmayı en sona bırakmak",
+     "fix": "Durdurma yolları sürüşten önce denenir."
+    },
+    {
+     "wrong": "Hızlı ileri geri değiştirmek",
+     "fix": "Dişlilere darbe yükü biner. Yazılım ivmeyi 0,4 m/s² ile sınırlar, bu sınırı kaldırmayın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "critical",
+     "text": "Testte rover'ın yanında hep ikinci bir kişi bulunsun ve acil durdurmaya bir adımda ulaşabilsin."
+    },
+    {
+     "level": "warning",
+     "text": "Çocukları ve hayvanları alandan uzak tutun. Rover 17 kg'dır ve kendi kendine hareket edebilir."
+    }
+   ]
+  },
+  {
+   "id": "navigasyon",
+   "no": 15,
+   "group": "test",
+   "title": "Otonom navigasyon testi",
+   "goal": "Harita çıkaran, hedefe giden ve engelden kaçan rover",
+   "summary": "Rover önce elle gezdirilip haritası çıkarılır, sonra aynı haritada hedefe kendisi gider. Yol planını Nav2, konumu teker, IMU ve LiDAR birlikte verir.",
+   "view": {
+    "camera": [
+     1.55,
+     1.25,
+     1.1
+    ],
+    "target": [
+     0,
+     0,
+     0.42
+    ],
+    "focus": [
+     "lidar",
+     "ultrasonik",
+     "kamera_kafasi",
+     "imu"
+    ],
+    "ghost": [
+     "govde"
+    ]
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [],
+   "tools": [
+    "dizustu",
+    "metre"
+   ],
+   "prints": [],
+   "actions": [
+    {
+     "id": "alan",
+     "title": "Alanı hazırlayın",
+     "text": "En az 8 x 8 m boş alan, 30 cm'den yüksek birkaç kutu ve başlangıç için yerde bant işareti."
+    },
+    {
+     "id": "harita",
+     "title": "Haritayı çıkarın",
+     "text": "SLAM açıkken rover'ı 0,2 m/s ile alanın çevresinde gezdirin, başladığınız yere dönün. Döngü kapanınca harita düzelir."
+    },
+    {
+     "id": "kaydet",
+     "title": "Haritayı kaydedin",
+     "text": "Duvarların çift çizgi olmadığını görün, sonra kaydedin."
+    },
+    {
+     "id": "yakin",
+     "title": "Yakın hedef verin",
+     "text": "Önce 2 m ötede, önü açık bir hedef seçin. Parmağınız acil durdurmada olsun."
+    },
+    {
+     "id": "engel",
+     "title": "Yola engel koyun",
+     "text": "Rover giderken önüne kutu itin. Durmalı, yeni yol çizmeli."
+    },
+    {
+     "id": "uzak",
+     "title": "Uzak ve dolaşık hedef verin",
+     "text": "Kutuların arkasındaki hedefe gönderin, yolu ve süreyi kaydedin."
+    }
+   ],
+   "electrical": "Yeni bağlantı yok. Batarya %40'ın altındayken otonom teste başlamayın.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [],
+   "cables": false,
+   "software": [
+    {
+     "title": "Harita çıkarma",
+     "text": "Kaydetme komutunu ikinci uçbirimde çalıştırın.",
+     "code": "ros2 launch igdir_bringup slam.launch.py\nros2 run nav2_map_server map_saver_cli -f ~/harita"
+    },
+    {
+     "title": "Navigasyon",
+     "text": "Hedefi Canlı operasyon sayfasındaki haritadan ya da RViz'den verin.",
+     "code": "ros2 launch igdir_bringup nav.launch.py map:=$HOME/harita.yaml"
+    },
+    {
+     "title": "Önce simülasyonda deneyin",
+     "text": "Aynı düğümler Gazebo'daki rover'la da çalışır.",
+     "code": "ros2 launch igdir_bringup sim.launch.py"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [
+    {
+     "label": "Nav2 hızlı başlangıç",
+     "url": "https://docs.nav2.org/jazzy/getting_started/quickstart/quickstart/"
+    },
+    {
+     "label": "ROS 2 Jazzy kurulumu, Ubuntu",
+     "url": "https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html"
+    }
+   ],
+   "tests": [
+    {
+     "id": "olcek",
+     "do": "Haritada iki duvarın arasını ölçün, metreyle karşılaştırın.",
+     "expect": "Fark 5 cm'den azdır."
+    },
+    {
+     "id": "hedef",
+     "do": "5 m ötedeki hedefe üç kez gönderin.",
+     "expect": "Üçünde de hedefe 25 cm'den yakın durur."
+    },
+    {
+     "id": "kacis",
+     "do": "Yola kutu koyun.",
+     "expect": "Rover kutuya 30 cm'den fazla yaklaşmaz, çevresinden geçer ya da durur."
+    },
+    {
+     "id": "kopma",
+     "do": "Otonom giderken Wi-Fi'ı kapatın.",
+     "expect": "Rover en çok 10 saniye içinde güvenli biçimde durur ve bekler."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Haritayı hızlı dönüşlerle çıkarmak",
+     "fix": "Taramalar kayar, duvar çift görünür. Yavaş sürün."
+    },
+    {
+     "wrong": "Cam ve ince ayaklı eşya",
+     "fix": "LiDAR camı görmez, masanın yalnız ayağını görür. Deneme alanından kaldırın."
+    },
+    {
+     "wrong": "Teker yarıçapını düzeltmeden harita çıkarmak",
+     "fix": "Harita boyuna uzar. Önce 13. adımı bitirin."
+    }
+   ],
+   "safety": [
+    {
+     "level": "critical",
+     "text": "Otonom sürüşte rover sizi beklemez. Alana girmeden önce durdurun."
+    },
+    {
+     "level": "warning",
+     "text": "Merdiven ve çukur kenarını LiDAR göremez. Bu kenarları tahtayla kapatın."
+    }
+   ]
+  },
+  {
+   "id": "gorev",
+   "no": 16,
+   "group": "test",
+   "title": "Tam görev testi",
+   "goal": "Kayıtlı, raporlu ve üsse dönüşle biten bir keşif görevi",
+   "summary": "MERAK-5 hedefleri puanlar, rover sırayla gidip görüntü ve numune alır, enerji payı bitmeden üsse döner. Aynı görev önce simülasyonda, sonra gerçek alanda koşulur.",
+   "view": {
+    "camera": [
+     1.55,
+     1.25,
+     1.1
+    ],
+    "target": [
+     0,
+     0,
+     0.42
+    ],
+    "focus": []
+   },
+   "cuts": [],
+   "plates": false,
+   "mounts": [],
+   "tools": [
+    "dizustu",
+    "metre",
+    "olcu_aleti"
+   ],
+   "prints": [],
+   "actions": [
+    {
+     "id": "sim",
+     "title": "Görevi önce simülasyonda koşun",
+     "text": "Simülasyon sayfasında aynı enerji bütçesi ve süreyle bir görev çalıştırın. Hedef sırasını ve harcanan enerjiyi not edin."
+    },
+    {
+     "id": "alan",
+     "title": "Alanı kurun",
+     "text": "10 x 10 m alana farklı renkte dört numune taşı ve iki engel koyun. Yerlerini metreyle ölçüp yazın, sonradan karşılaştıracaksınız."
+    },
+    {
+     "id": "kontrol",
+     "title": "Kalkış denetimini yapın",
+     "text": "Batarya %90 üstünde, tüpler boş ve kapaklı, tekerler sıkı, acil durdurma denenmiş, kayıt için diskte 5 GB boş yer."
+    },
+    {
+     "id": "baslat",
+     "title": "Görevi başlatın",
+     "text": "MERAK-5 profilini dengeli bırakın. Karar ekranında hedefin neden seçildiğini izleyin."
+    },
+    {
+     "id": "karisma",
+     "title": "Karışmadan izleyin",
+     "text": "Elle sürüşe geçmek görevi duraklatır. Yalnız güvenlik için karışın, karıştıysanız nedenini nota yazın."
+    },
+    {
+     "id": "rapor",
+     "title": "Raporu alın",
+     "text": "Görev bitince Belge merkezinden görev raporunu PDF olarak indirin. Numune yerlerini kendi ölçümünüzle karşılaştırın."
+    }
+   ],
+   "electrical": "Yeni bağlantı yok. Görev sonunda dinlenmiş batarya gerilimi hücre başına 3,5 V'un altına inmemiş olmalı.",
+   "circuits": [],
+   "sheets": [],
+   "polarity": [],
+   "cables": false,
+   "software": [
+    {
+     "title": "Bütün sistemi başlatın",
+     "text": "Navigasyon, algılama, kol ve MERAK-5 birlikte açılır.",
+     "code": "ros2 launch igdir_bringup mission.launch.py map:=$HOME/harita.yaml"
+    },
+    {
+     "title": "Kaydı alın",
+     "text": "Sonradan aynı veriyle yeniden inceleme için.",
+     "code": "ros2 bag record -o gorev1 /scan /odometry/filtered /merak5/decision /mission/status /battery_state"
+    }
+   ],
+   "softwareNote": "",
+   "docs": [],
+   "tests": [
+    {
+     "id": "donus",
+     "do": "Görev sonunda rover'ın yerini ölçün.",
+     "expect": "Başlangıç noktasına 50 cm'den yakındır."
+    },
+    {
+     "id": "enerji",
+     "do": "Harcanan enerjiyi simülasyonla karşılaştırın.",
+     "expect": "Fark %30'un altındadır. Büyükse zemin direncini simülasyonda düzeltin."
+    },
+    {
+     "id": "numune",
+     "do": "Tüpleri açın.",
+     "expect": "Kayıttaki numune sayısı ve sırası tüplerle aynıdır."
+    },
+    {
+     "id": "olay",
+     "do": "Raporun olay bölümünü okuyun.",
+     "expect": "Çarpma, devrilme ya da elle kurtarma yoktur."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "İlk görevi uzak ve engebeli alanda yapmak",
+     "fix": "Önce düz ve küçük alanda üç başarılı görev, sonra zor zemin."
+    },
+    {
+     "wrong": "Görevi yarım bataryayla başlatmak",
+     "fix": "Üsse dönüş payı hedeflerin çoğunu eler, sonuç karşılaştırılamaz."
+    },
+    {
+     "wrong": "Yalnız başarılı görevi kaydetmek",
+     "fix": "Yarıda kalan görevin kaydı daha öğreticidir. Hepsini saklayın."
+    }
+   ],
+   "safety": [
+    {
+     "level": "critical",
+     "text": "Görev boyunca bir kişi yalnız acil durdurmadan sorumlu olsun."
+    },
+    {
+     "level": "info",
+     "text": "Dış alanda yağmurda çalıştırmayın. Rover'ın su geçirmezliği yoktur."
+    }
+   ]
+  }
+ ]
+}

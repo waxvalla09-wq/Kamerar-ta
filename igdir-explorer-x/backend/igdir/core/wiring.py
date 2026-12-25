@@ -584,6 +584,53 @@ def _pin_faults() -> tuple[str, ...]:
     return tuple(dict.fromkeys(out))
 
 
+def circuits(plan: Plan, of: dict[tuple[str, str], tuple[str, list[float] | None]], flow: dict[str, Any]) -> list[dict[str, Any]]:
+    """Her sigortanın ve dönüştürücü çıkışının gerilimi, en yüksek akımı, koruması, kablosu ve beslediği parçalar."""
+    near: dict[tuple[str, str], list[tuple[tuple[str, str], Wire | None]]] = {}
+    for w in plan.wires:
+        near.setdefault(w.a, []).append((w.b, w))
+        near.setdefault(w.b, []).append((w.a, w))
+    for d in plan.devices.values():
+        for a, b in [*d.raw.get("thru", []), *d.raw.get("feeds", [])]:
+            near.setdefault((d.id, a), []).append(((d.id, b), None))
+
+    def loads(start: tuple[str, str]) -> list[str]:
+        """Hattın ucundaki yükler. Dönüştürücüye gelince durur, onun çıkışı ayrı satırdır.
+
+        Uçta "as" adı varsa yük o adla sayılır: altı motorun 5 V ucu altı motor değil, altı enkoderdir.
+        """
+        seen, todo = {start}, [start]
+        names: dict[str, set[str]] = {}
+        while todo:
+            end = todo.pop(0)
+            d, p = plan.devices[end[0]], plan.pin(end)
+            if end != start and (p["t"] in ("pi", "m") or p.get("load")) and d.id != start[0]:
+                names.setdefault(p.get("as", d.name), set()).add(d.id)
+            for other, _ in near.get(end, []):
+                if other not in seen and plan.pin(other)["t"] != "g":
+                    seen.add(other)
+                    todo.append(other)
+        return [n if len(ids) == 1 else f"{n} ({len(ids)})" for n, ids in names.items()]
+
+    out = []
+    for key, f in flow["fuses"].items():
+        end = (f["dev"], f["pin"])
+        d = plan.devices[end[0]]
+        if not near.get(end):
+            continue  # yuvası boş: bu seçimde hatta bir şey bağlı değil
+        gauge = [w.awg for _, w in near.get(end, []) if w and w.awg]
+        many = len(d.raw.get("fuses", {})) > 1
+        out.append({"id": key, "name": f"{d.name} {end[1]}" if many else re.sub(r" \d+ A$", "", d.name), "type": "sigorta", "volts": of[end][1], "amps": round(f["amps"], 1), "limit": f["fuse"],
+                    "awg": max(gauge, default=None), "loads": ["Bütün hatlar"] if end[0] == "sig_ana" else loads(end), "unknown": sorted(set(f["unknown"]))})
+    for id, f in flow["conv"].items():
+        d = plan.devices[id]
+        end = (id, d.raw["out"])
+        gauge = [w.awg for _, w in near.get(end, []) if w and w.awg]
+        out.append({"id": f"{id}.{end[1]}", "name": f"{d.name} çıkışı", "type": "donusturucu", "volts": of[end][1], "amps": round(f.amps, 1), "limit": d.raw.get("limit", {}).get(d.option["id"]) or plan.pin(end)["a"],
+                    "awg": max(gauge, default=None), "loads": loads(end), "unknown": sorted(set(f.unknown))})
+    return out
+
+
 # ---------------------------------------------------------------- kesim listesi
 
 
@@ -639,7 +686,7 @@ def _build(key: tuple[tuple[str, str, int], ...]) -> dict[str, Any]:
             "wires": [{"id": w.code, "a": list(w.a), "b": list(w.b), "awg": w.awg, "color": w.color, "length": w.length or None, "kind": w.kind, "kart": w.kart, "cable": w.cable, "note": w.note,
                        "amps": round(w.amps, 2) if w.amps else None, "limit": round(w.limit, 2) if w.limit else None} for w in plan.wires],
             "missing": _by_product(plan.missing), "checks": rows, "summary": {k: sum(r["status"] == k for r in rows) for k in ("ok", "warn", "fail", "unknown")},
-            "cables": cables, "ports": plan.ports["usb"], "sheets": sheets(plan),
+            "cables": cables, "ports": plan.ports["usb"], "circuits": circuits(plan, of, flow), "sheets": sheets(plan),
             "pinmap": {"note": data()["pinmap"]["note"], "rows": pin_table()},
             "levels": data()["levels"], "kinds": data()["kinds"], "colors": data()["colors"],
         },

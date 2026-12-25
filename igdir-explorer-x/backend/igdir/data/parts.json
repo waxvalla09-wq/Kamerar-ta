@@ -156,7 +156,7 @@
     {
       "id": "telsiz", "name": "Telemetri anteni", "system": "haberlesme", "step": "elektronik",
       "function": "Wi-Fi koptuğunda temel telemetri ve durdurma komutu için yedek düşük hızlı bağlantı.",
-      "specs": [["Modül", "EBYTE E32-433T20D LoRa"], ["Bağlantı", "UART, sağ ESP32"], ["Boy", "270 mm"], ["Güç ayarı", "10 dBm (433 MHz'te sınır 10 mW)"], ["Kullanım", "Yedek komut ve durum"]],
+      "specs": [["Modül", "EBYTE E32-433T20D LoRa"], ["Bağlantı", "UART, sağ ESP32"], ["Anten", "433 MHz, SMA, 50 mm. Modeldeki uzun çubuk temsilidir"], ["Güç ayarı", "10 dBm (433 MHz'te sınır 10 mW)"], ["Kullanım", "Yedek komut ve durum"]],
       "mount": "Güverte sağ arka köşe."
     },
     {
