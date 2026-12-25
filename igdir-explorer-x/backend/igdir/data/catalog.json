@@ -4014,7 +4014,7 @@
      "offers": [
       {
        "seller": "direnc",
-       "url": "https://direnc.net/dual-vnh5019-motor-driver-shield-for-arduino-pololu",
+       "url": "https://www.direnc.net/dual-vnh5019-motor-driver-shield-for-arduino-pololu",
        "price": 1633.28,
        "stock": "bilinmiyor",
        "id": "vnh5019-shield@direnc"
@@ -4461,7 +4461,7 @@
      "offers": [
       {
        "seller": "motorobit",
-       "url": "https://motorobit.com/urun/kfl08-yatakli-rulman-8mm",
+       "url": "https://www.motorobit.com/urun/kfl08-yatakli-rulman-8mm",
        "price": null,
        "stock": "bilinmiyor",
        "id": "kfl08@motorobit"
@@ -4594,7 +4594,7 @@
       },
       {
        "seller": "n11",
-       "url": "https://n11.com/urun/pos06a-m6-erkek-mafsal-rulman-balik-gozu-359406812-30323922",
+       "url": "https://www.n11.com/urun/pos06a-m6-erkek-mafsal-rulman-balik-gozu-359406812-30323922",
        "price": null,
        "stock": "bilinmiyor",
        "id": "pos06a@n11"
@@ -7512,11 +7512,27 @@
      "note": "Yarışma teknik kontrolü sertifikalı düğme isterse bu seçenek uygundur.",
      "offers": [
       {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/schneideracil-stop-butonu-xb4bs8442-12394457",
+       "price": 1133.23,
+       "stock": "bilinmiyor",
+       "note": "Arama kayıtlarında 1.012 TL de görünüyor.",
+       "id": "xb4bs8442@n11"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/genel-markalar/xb4bs8442-kirmizi-o40-acil-durdurma-butonu-o22-1nk-p-38780112",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Arama kaydındaki fiyat eski olduğu için yazılmadı.",
+       "id": "xb4bs8442@trendyol"
+      },
+      {
        "seller": "tme",
        "url": "https://www.tme.com/us/en-us/details/xb4bs8442/panel-mount-switches-standard-22mm/schneider-electric/",
        "price": null,
        "stock": "bilinmiyor",
-       "note": "TME Türkiye'den sipariş edilir, fiyat için giriş gerekebilir.",
+       "note": "Bağlantı TME'nin uluslararası sayfasını açar. Sipariş için ülke olarak Türkiye'yi seçin, fiyat için giriş gerekebilir.",
        "id": "xb4bs8442@tme"
       }
      ]
@@ -8909,7 +8925,7 @@
      "offers": [
       {
        "seller": "motorobit",
-       "url": "https://motorobit.com/urun/karbon-fiber-boru-3k-18x16x500mm",
+       "url": "https://www.motorobit.com/urun/karbon-fiber-boru-3k-18x16x500mm",
        "price": null,
        "stock": "bilinmiyor",
        "id": "karbon-18@motorobit"
@@ -11197,7 +11213,7 @@
      "offers": [
       {
        "seller": "n11",
-       "url": "https://m.n11.com/urun/gwest-gyu-806-yuvarlak-tip-izoleli-kablo-ucu-4-6mm-m8-20912848",
+       "url": "https://www.n11.com/urun/gwest-gyu-806-yuvarlak-tip-izoleli-kablo-ucu-4-6mm-m8-20912848",
        "price": 752.6,
        "stock": "bilinmiyor",
        "id": "pabuc-gyu806@n11"
@@ -11773,7 +11789,7 @@
      "offers": [
       {
        "seller": "robocombo",
-       "url": "https://robocombo.com/3dr-v5-radio-telemetry-433mhz-1000mw-3985",
+       "url": "https://www.robocombo.com/3dr-v5-radio-telemetry-433mhz-1000mw-3985",
        "price": 6000,
        "stock": "bilinmiyor",
        "note": "1000 mW sürüm",
