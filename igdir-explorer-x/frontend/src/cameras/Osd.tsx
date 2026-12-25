@@ -2,7 +2,7 @@ import { TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cx, fmt } from "@/lib/format";
 import { useTelemetry } from "@/stores/telemetry";
-import { type Detection, type FeedId, useFeedInfo, useFeeds } from "./feeds";
+import { type Detection, type FeedId, ROVER_HFOV, useFeedInfo, useFeeds, useSources } from "./feeds";
 
 const LOOK: Record<Detection["kind"], string> = { kaya: "#a9d8f5", numune: "#3fe0cf", tehlike: "#f5b84b", istasyon: "#e8f1f7" };
 const colorOf = (d: Detection) => (d.threat ? "#ff6b61" : LOOK[d.kind]);
@@ -90,7 +90,8 @@ function PanTilt() {
   const { hfov } = useFeeds();
   const pan = mast?.pan ?? 0;
   const tilt = mast?.tilt ?? 0;
-  const span = hfov.mast;
+  const live = useTelemetry((s) => s.mode === "live");
+  const span = live ? ROVER_HFOV.mast : hfov.mast;
   const marks = useMemo(() => Array.from({ length: 73 }, (_, i) => -180 + i * 5), []);
   return (
     <>
@@ -122,9 +123,9 @@ function PanTilt() {
 }
 
 export function Osd({ feed, boxes }: { feed: FeedId; boxes: Detection[] }) {
-  const { guides, source } = useFeeds();
+  const guides = useFeeds((s) => s.guides);
   const { fps, size } = useFeedInfo();
-  const sim = source[feed] === "sim";
+  const sim = useSources()[feed] === "sim";
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {guides && sim && feed === "front" && <Guides />}

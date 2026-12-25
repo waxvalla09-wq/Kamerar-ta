@@ -2,37 +2,48 @@ import { ArrowRight, Pause, Play, Tags } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { useShallow } from "zustand/shallow";
-import { api } from "@/lib/api";
 import { clock, compass, cx, duration, fmt } from "@/lib/format";
+import { useOrigin } from "@/lib/origin";
 import { useWorld } from "@/lib/world";
+import { useShownTargets } from "@/live/targets";
 import { Attitude, EventLog, HeadingTape, LidarScope } from "@/sim/Instruments";
-import { MISSION_STATUS, PhaseTrack, SuccessBar } from "@/sim/MissionPanel";
+import { MISSION_STATUS, PhaseTrack, SuccessBar, useMissionAct } from "@/sim/MissionPanel";
 import { Motors } from "@/sim/Motors";
 import { ViewMenu } from "@/sim/ViewMenu";
 import { usePrefs } from "@/stores/prefs";
 import { useTelemetry } from "@/stores/telemetry";
 import type { CameraMode } from "@/stores/view";
+import { LiveCanvas } from "@/three/live/LiveCanvas";
 import { RoverCallouts } from "@/three/world/callouts";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { Button, IconButton, Segmented } from "@/ui/controls";
 import { Meter, Row, Stat, Trend } from "@/ui/readouts";
-import { LevelIcon, Plate, Tag, useAction } from "@/ui/surface";
+import { LevelIcon, Plate, Tag } from "@/ui/surface";
 
 const MODE_TEXT: Record<string, string> = { idle: "Beklemede", manual: "Elle sürülüyor", goal: "Hedefe gidiyor", mission: "Otonom görevde", estop: "Acil durdurma etkin", stuck: "Kurtarma manevrası" };
 const CARDINAL = ["Kuzey", "Kuzeydoğu", "Doğu", "Güneydoğu", "Güney", "Güneybatı", "Batı", "Kuzeybatı"];
 
 export default function Command() {
+  const live = useTelemetry((s) => s.mode === "live");
   const world = useWorld();
+  const targets = useShownTargets();
   const [camera, setCamera] = useState<CameraMode>("orbit");
   const { callouts, setCallouts } = usePrefs();
+  const labels = callouts && camera !== "map" && camera !== "front" && camera !== "mast";
   return (
     <div className="relative flex min-h-full flex-col lg:h-full">
       <div className="relative h-[54dvh] shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
-        <WorldCanvas mode={camera} distance={3.5} rise={0.16}>
-          {(_, stage) => callouts && camera !== "map" && camera !== "front" && camera !== "mast" && <RoverCallouts stage={stage} />}
-        </WorldCanvas>
+        {live ? (
+          <LiveCanvas mode={camera} distance={3.5} rise={0.16}>
+            {(_, stage) => labels && <RoverCallouts stage={stage} />}
+          </LiveCanvas>
+        ) : (
+          <WorldCanvas mode={camera} distance={3.5} rise={0.16}>
+            {(_, stage) => labels && <RoverCallouts stage={stage} />}
+          </WorldCanvas>
+        )}
         <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center bg-gradient-to-b from-void/75 to-transparent px-3 pb-8 pt-2.5 lg:px-[320px]">
-          <HeadingTape world={world} />
+          <HeadingTape world={live ? null : world} marks={live ? targets : undefined} />
         </div>
       </div>
 
@@ -55,7 +66,7 @@ export default function Command() {
                 { value: "orbit", label: "Rover" },
                 { value: "chase", label: "Takip" },
                 { value: "map", label: "Harita" },
-                { value: "mast", label: "Direk kamerası" },
+                { value: "mast", label: "Direk bakışı", hint: "3B sahne, direk kamerasının baktığı yönden" },
               ]}
             />
             <IconButton label="Rover üzerindeki etiketler" active={callouts} onClick={() => setCallouts(!callouts)}>
@@ -108,14 +119,15 @@ function StatusPlate() {
 function MissionPlate() {
   const m = useTelemetry((s) => s.rover?.mission ?? null);
   const mode = useTelemetry((s) => s.mode);
-  const [act, busy] = useAction((a: string) => api.post(`/api/missions/current/${a}`));
+  const prepare = mode === "live" ? "/canli" : "/simulasyon";
+  const [act, busy] = useMissionAct();
   const running = m && (m.status === "active" || m.status === "paused");
   return (
     <Plate title={m ? m.name : "Görev"} actions={m && <Tag tone={MISSION_STATUS[m.status].tone}>{MISSION_STATUS[m.status].text}</Tag>}>
       {!m ? (
         <div className="space-y-3">
           <p className="text-[13px] leading-5 text-soft">{mode === "live" ? "Rover bir görev bildirmiyor." : "Rover üste, yeni görev bekliyor."}</p>
-          <Link to="/simulasyon" className="flex h-9 items-center justify-center gap-2 rounded-[4px] bg-cyan text-[13px] font-medium text-void transition-colors hover:bg-[#7cf2e5]">
+          <Link to={prepare} className="flex h-9 items-center justify-center gap-2 rounded-[4px] bg-cyan text-[13px] font-medium text-void transition-colors hover:bg-[#7cf2e5]">
             Görev hazırla
             <ArrowRight className="size-4" />
           </Link>
@@ -139,7 +151,7 @@ function MissionPlate() {
             ) : (
               <span />
             )}
-            <Link to={running ? "/merak5" : "/simulasyon"} className="text-[13px] text-cyan hover:underline">
+            <Link to={running ? "/merak5" : prepare} className="text-[13px] text-cyan hover:underline">
               {running ? "Kararları izle" : "Yeni görev hazırla"}
             </Link>
           </div>
@@ -191,20 +203,21 @@ function ComputerPlate() {
 }
 
 function LinksPlate() {
-  const { devices, comms, gnss, mode, latency } = useTelemetry(useShallow((s) => ({ devices: s.rover?.devices, comms: s.rover?.comms, gnss: s.rover?.gnss, mode: s.mode, latency: s.latency })));
-  const demo = mode === "demo";
+  const { devices, comms, gnss, demo, latency } = useTelemetry(useShallow((s) => ({ devices: s.rover?.devices, comms: s.rover?.comms, gnss: s.rover?.gnss, demo: s.mode === "demo", latency: s.latency })));
+  // Gazebo ve sanal kart da simülasyondur, yeşil "bağlı" yalnız gerçek donanımda yanar
+  const sim = useOrigin().look !== "real";
   const row = (id: keyof NonNullable<typeof devices>, label: string, extra?: string) => {
     const ok = devices?.[id] === "ok";
     return (
       <li key={id} className="flex items-center gap-2 border-t border-line/70 py-[5px] text-[13px] leading-5 first:border-t-0">
-        <span className={cx("size-1.5 rounded-full", ok ? (demo ? "bg-amber" : "bg-good") : "bg-line-strong")} />
+        <span className={cx("size-1.5 rounded-full", ok ? (sim ? "bg-amber" : "bg-good") : "bg-line-strong")} />
         <span className="flex-1 text-soft">{label}</span>
-        <span className={cx("num", ok ? "font-medium text-ink" : "text-faint")}>{!devices ? "—" : ok ? (extra ?? (demo ? "Simüle" : "Bağlı")) : "Yok"}</span>
+        <span className={cx("num", ok ? "font-medium text-ink" : "text-faint")}>{!devices ? "—" : ok ? (extra ?? (sim ? "Simüle" : "Bağlı")) : "Yok"}</span>
       </li>
     );
   };
   return (
-    <Plate title="Bağlantılar" meta={demo ? "simülasyon" : undefined}>
+    <Plate title="Bağlantılar" meta={sim && devices ? "simülasyon" : undefined}>
       <ul>
         {row("camera", "Kameralar")}
         {row("lidar", "LiDAR")}
@@ -215,7 +228,7 @@ function LinksPlate() {
       <div className="mt-2 border-t border-line pt-2">
         <Meter label="Telsiz bağlantısı" value={comms ? comms.quality * 100 : null} low warn={40} crit={20} display={comms ? `${fmt(comms.rssi)} dBm` : undefined} />
         <p className="mt-1.5 text-[12px] leading-4 text-faint">
-          {comms ? `Üsse ${fmt(comms.range_m)} m, gecikme ${fmt(comms.latency_ms)} ms${comms.los ? "" : ", görüş hattı kapalı"}` : "Telsiz verisi yok"}
+          {!demo ? "Rover telsiz gücünü ölçmez" : comms ? `Üsse ${fmt(comms.range_m)} m, gecikme ${fmt(comms.latency_ms)} ms${comms.los ? "" : ", görüş hattı kapalı"}` : "Telsiz verisi yok"}
           {latency !== null && `, sunucu ${fmt(latency)} ms`}
         </p>
       </div>
@@ -225,6 +238,7 @@ function LinksPlate() {
 
 function BottomPlate({ className }: { className?: string }) {
   const history = useTelemetry((s) => s.history);
+  const live = useTelemetry((s) => s.mode === "live");
   const alerts = useTelemetry((s) => s.rover?.alerts);
   return (
     <div className={cx("glass grid gap-x-5 gap-y-4 p-3.5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]", className)}>
@@ -232,7 +246,7 @@ function BottomPlate({ className }: { className?: string }) {
         <h2 className="text-[13px] font-semibold leading-5 text-ink">{alerts?.length ? `Uyarılar (${alerts.length})` : "Olay kaydı"}</h2>
         <div className="mt-1.5 min-h-0 flex-1 overflow-y-auto pr-1">
           {alerts?.map((a) => (
-            <p key={a.code} className={cx("mb-1 flex items-start gap-2 rounded-[3px] px-2 py-1 text-[13px] leading-5", a.level === "critical" ? "bg-alert/15 text-ink" : "bg-amber/10 text-ink")}>
+            <p key={a.code + a.text} className={cx("mb-1 flex items-start gap-2 rounded-[3px] px-2 py-1 text-[13px] leading-5", a.level === "critical" ? "bg-alert/15 text-ink" : "bg-amber/10 text-ink")}>
               <LevelIcon level={a.level} className="mt-0.5" />
               {a.text}
             </p>
@@ -243,7 +257,11 @@ function BottomPlate({ className }: { className?: string }) {
       <section className="grid min-w-0 grid-cols-3 gap-4">
         <Trend title="Hız" unit="m/s" digits={2} color="var(--color-s1)" ceil={0.5} height={126} points={history.map((h) => ({ t: h.t, v: h.speed === null ? null : Math.abs(h.speed) }))} />
         <Trend title="Güç" unit="W" color="var(--color-s2)" ceil={50} height={126} points={history.map((h) => ({ t: h.t, v: h.power }))} />
-        <Trend title="Motor" unit="°C" color="var(--color-s3)" ceil={50} height={126} points={history.map((h) => ({ t: h.t, v: h.motor }))} />
+        {live ? (
+          <Trend title="Batarya" unit="V" color="var(--color-s3)" floor={9} ceil={13} height={126} points={history.map((h) => ({ t: h.t, v: h.voltage }))} />
+        ) : (
+          <Trend title="Motor" unit="°C" color="var(--color-s3)" ceil={50} height={126} points={history.map((h) => ({ t: h.t, v: h.motor }))} />
+        )}
       </section>
     </div>
   );

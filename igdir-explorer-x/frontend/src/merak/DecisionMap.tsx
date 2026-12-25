@@ -1,7 +1,8 @@
 import { Check, LocateFixed, Minus, Plus } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { clamp, cx, fmt } from "@/lib/format";
-import type { Decision } from "@/lib/types";
+import { gridBounds, gridCanvas } from "@/lib/gridmap";
+import type { Decision, GridMap } from "@/lib/types";
 import type { WorldModel } from "@/lib/world";
 import { IconButton } from "@/ui/controls";
 import { relief } from "./relief";
@@ -16,7 +17,7 @@ interface View {
 const path = (pts: P2[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${-y}`).join("");
 
 /** Kararın üstten haritası: adaylar, seçilen rota, alternatifler ve dönüş yolu. Tekerlekle yakınlaşır, sürükleyerek kayar. */
-export function DecisionMap({ world, decision, track, sampled = [], pose, home, selected, onSelect, className, children }: { world: WorldModel | null; decision: Decision | null; track?: P2[]; sampled?: string[]; pose?: { x: number; y: number; yaw: number } | null; home?: P2; selected?: string | null; onSelect?: (id: string) => void; className?: string; children?: ReactNode }) {
+export function DecisionMap({ world, grid, decision, track, sampled = [], pose, home, selected, onSelect, className, children }: { world: WorldModel | null; /** Canlı kipte arazi yerine rover'ın haritası çizilir */ grid?: GridMap | null; decision: Decision | null; track?: P2[]; sampled?: { id: string; name: string; x: number; y: number }[]; pose?: { x: number; y: number; yaw: number } | null; home?: P2; selected?: string | null; onSelect?: (id: string) => void; className?: string; children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState<[number, number]>([600, 500]);
@@ -27,15 +28,17 @@ export function DecisionMap({ world, decision, track, sampled = [], pose, home, 
   // Kararla ilgili her şey kadraja sığar
   const fit = useMemo<View>(() => {
     const pts: P2[] = [...(decision?.candidates.map((c): P2 => [c.x, c.y]) ?? []), ...(decision ? [decision.position] : []), ...(home ? [home] : []), ...(track ?? []), ...(decision?.route ?? []), ...(decision?.return_route?.points ?? [])];
-    if (!pts.length) return { x: 0, y: 0, span: half * 2 };
+    const known = grid && gridBounds(grid);
+    if (known) pts.push([known[0], known[1]], [known[2], known[3]]);
+    if (!pts.length) return { x: 0, y: 0, span: grid === undefined ? half * 2 : 12 };
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     // Kenar payları piksel: üstte kaynak etiketi, sağda düğmeler, altta lejant durur
     const [l, r, t, b] = [44, 64, 46, 74];
-    const px = Math.max((x1 - x0) / Math.max(size[0] - l - r, 60), (y1 - y0) / Math.max(size[1] - t - b, 60), 14 / size[0]);
+    const px = Math.max((x1 - x0) / Math.max(size[0] - l - r, 60), (y1 - y0) / Math.max(size[1] - t - b, 60), (known ? 5 : 14) / size[0]);
     return { x: (x0 + x1) / 2 + ((r - l) / 2) * px, y: (y0 + y1) / 2 - ((b - t) / 2) * px, span: px * size[0] };
-  }, [decision, track, home, half, size]);
+  }, [decision, track, home, half, size, grid]);
   const v = view ?? fit;
   const k = size[0] / v.span;
   const at = ([x, y]: P2) => ({ left: size[0] / 2 + (x - v.x) * k, top: size[1] / 2 - (y - v.y) * k });
@@ -84,6 +87,12 @@ export function DecisionMap({ world, decision, track, sampled = [], pose, home, 
       x.globalAlpha = 0.86;
       x.drawImage(relief(world), p.left, p.top, half * 2 * k, half * 2 * k);
       x.globalAlpha = 1;
+    }
+    if (grid) {
+      const p = at([grid.x, grid.y + grid.h * grid.res]);
+      x.imageSmoothingEnabled = false;
+      x.drawImage(gridCanvas(grid), p.left, p.top, grid.w * grid.res * k, grid.h * grid.res * k);
+      x.imageSmoothingEnabled = true;
     }
     const step = v.span > 70 ? 20 : v.span > 28 ? 10 : v.span > 12 ? 5 : 1;
     x.strokeStyle = "rgba(220,240,255,.11)";
@@ -149,17 +158,12 @@ export function DecisionMap({ world, decision, track, sampled = [], pose, home, 
         </span>
       )}
       {sampled
-        .filter((id) => !d?.candidates.some((c) => c.id === id))
-        .map((id) => {
-          const s = world?.data.samples.find((q) => q.id === id);
-          return (
-            s && (
-              <span key={id} title={`${s.name}: numune alındı`} className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border border-good/60 bg-void/80 px-1.5 py-0.5 text-[11px] leading-4 text-good" style={at([s.x, s.y])}>
-                <Check className="size-3" /> {id}
-              </span>
-            )
-          );
-        })}
+        .filter((s) => !d?.candidates.some((c) => c.id === s.id))
+        .map((s) => (
+          <span key={s.id} title={`${s.name}: numune alındı`} className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border border-good/60 bg-void/80 px-1.5 py-0.5 text-[11px] leading-4 text-good" style={at([s.x, s.y])}>
+            <Check className="size-3" /> {s.id}
+          </span>
+        ))}
       {d?.candidates.map((c) => {
         const on = c.id === d.selected;
         const out = c.status === "rejected";

@@ -481,6 +481,13 @@ class FieldMission:
 
     # ------------------------------------------------------------------ kayıt
 
+    def status(self) -> dict[str, Any] | None:
+        """Saniyede bir yayınlanan özet: görevin durumu, hedefleri ve başlangıç noktası."""
+        if not self.mission:
+            return None
+        rows = [{"id": t.id, "kind": t.kind, "x": t.x, "y": t.y, "status": t.status} for t in self.targets.values()]
+        return self.mission.summary() | {"home": [round(v, 2) for v in self.home[:2]], "targets": rows, "drill": self.drill}
+
     def record(self) -> dict[str, Any] | None:
         """Görevin tam kaydı: platform bunu saklar ve rapora çevirir."""
         m = self.mission

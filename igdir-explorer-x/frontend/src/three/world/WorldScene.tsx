@@ -1,7 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import type { WorldModel } from "@/lib/world";
+import type { Terrain, WorldModel } from "@/lib/world";
 import { usePrefs } from "@/stores/prefs";
 import { bit, useTelemetry } from "@/stores/telemetry";
 import { useView } from "@/stores/view";
@@ -139,10 +139,10 @@ function Tracks({ world, a }: { world: WorldModel; a: Atmosphere }) {
 }
 
 /** Dijital ikizin ayrıntı düzeyi: laboratuvardaki tam model 444 bin üçgendir */
-const DETAIL = { low: 0.3, medium: 0.6, high: 1 } as const;
+export const DETAIL = { low: 0.3, medium: 0.6, high: 1 } as const;
 
 /** Telemetriyi izleyen rover: gövde, süspansiyon, tekerler, kol ve direk gerçek zamanlı hareket eder */
-function RoverTwin({ world, stage, night, shadows, detail }: { world: WorldModel; stage: Stage; night: boolean; shadows: boolean; detail: number }) {
+export function RoverTwin({ world, stage, night, shadows, detail }: { world: Terrain; stage: Stage; night: boolean; shadows: boolean; detail: number }) {
   const rig = useMemo(() => new RoverRig({ shadows, detail }), [shadows, detail]);
   const lamp = useMemo(() => {
     const l = new THREE.SpotLight("#e8f2ff", 0, 16, 0.62, 0.7, 1.3);
@@ -166,7 +166,7 @@ function RoverTwin({ world, stage, night, shadows, detail }: { world: WorldModel
     lamp.intensity = night ? 34 : 0;
   }, [night, lamp]);
   useFrame((_, dt) => {
-    readTwin(stage.joints, performance.now(), world.data.base);
+    readTwin(stage.joints, performance.now(), world.station);
     rig.update(stage.joints, Math.min(dt, 0.1));
     const p = stage.joints.pose;
     stage.focus.set(p.x, p.z + 0.4, -p.y);

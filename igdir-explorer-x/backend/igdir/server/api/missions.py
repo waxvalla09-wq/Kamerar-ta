@@ -151,9 +151,17 @@ def mission(mission_id: str, db: Db, rt: Rt) -> dict:
             "detail": {"config": asdict(cur.config), "decisions": cur.decisions, "log": cur.log, "track": cur.track, "expected_value": cur.expected_value},
         }
     row = db.one("SELECT * FROM missions WHERE id = ?", (mission_id,))
-    if not row:
-        raise fail(404, "not_found", "Görev kaydı bulunamadı.")
-    return row | {k: json.loads(row[k]) for k in ("world", "summary", "detail")}
+    if row:
+        return row | {k: json.loads(row[k]) for k in ("world", "summary", "detail")}
+    live = rt.ros.mission_status() if rt.mode == "live" else None
+    if live and live["id"] == mission_id:
+        # Rover'daki görevin tam kaydı bitince gelir. O zamana kadar buraya ulaşan kararlar gösterilir
+        return {
+            "id": mission_id, "created_at": time.time(), "name": live["name"], "strategy": live["strategy"], "status": live["status"], "mode": "live",
+            "world": {"source": rt.ros.source}, "summary": live,
+            "detail": {"config": {}, "decisions": [d for d in rt.ros.decisions if d.get("mission") == mission_id], "log": [], "track": [], "expected_value": None, "home": live.get("home")},
+        }
+    raise fail(404, "not_found", "Görev kaydı bulunamadı.")
 
 
 @router.delete("/missions/{mission_id}")

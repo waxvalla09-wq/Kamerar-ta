@@ -4,7 +4,7 @@ import { ApiError, errorText } from "@/lib/api";
 import { G } from "@/lib/spec";
 import { useSession } from "@/stores/session";
 import { useTelemetry } from "@/stores/telemetry";
-import { type Detection, type FeedId, grabFrame, useFeedInfo, useFeeds } from "./feeds";
+import { type Detection, type FeedId, grabFrame, ROVER_HFOV, sourceOf, useFeedInfo, useFeeds } from "./feeds";
 import { lensK } from "./sensor";
 
 export interface VisionResult {
@@ -76,11 +76,12 @@ export function useOpenCv(enabled: boolean, feed: FeedId) {
           const canvas = await grabFrame(feed, 640);
           const { truth } = useFeedInfo.getState();
           const s = useFeeds.getState();
-          const sim = s.source[feed] === "sim";
-          const mast = useTelemetry.getState().rover?.mast;
+          const source = sourceOf(feed);
+          const sim = source === "sim";
+          const { mast, detections } = useTelemetry.getState().rover ?? {};
           const result = await detect(canvas, {
             camera: feed,
-            hfov: s.hfov[feed],
+            hfov: !source.startsWith("ros-") ? s.hfov[feed] : ((feed === "front" && detections?.hfov) || ROVER_HFOV[feed]),
             tilt: feed === "mast" ? (mast?.tilt ?? 0) : sim ? s.mount : G.front_camera.tilt_deg,
             pan: feed === "mast" ? (mast?.pan ?? 0) : 0,
             k: sim ? lensK(s.hfov[feed], s.lens) : 0,

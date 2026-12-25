@@ -1,5 +1,6 @@
 import { Crosshair, Navigation, RotateCcw, ShieldCheck, ShieldOff, Square } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { useShallow } from "zustand/shallow";
 import { api } from "@/lib/api";
 import { cx, fmt } from "@/lib/format";
@@ -17,20 +18,48 @@ import { GroundPicker, Ribbon } from "@/three/world/overlays";
 import { WorldCanvas } from "@/three/world/WorldCanvas";
 import { Button, IconButton, Segmented, Slider } from "@/ui/controls";
 import { Row, Stat } from "@/ui/readouts";
-import { Plate, toast, useAction } from "@/ui/surface";
+import { Empty, Plate, toast, useAction } from "@/ui/surface";
 
 type Tab = "mission" | "world" | "history";
 const TERRAIN = ["Regolit", "Kum", "Ana kaya", "Krater tabanı"];
 
 export default function Simulation() {
+  const live = useTelemetry((s) => s.mode === "live");
+  return live ? <Away /> : <Twin />;
+}
+
+/** Canlı kipte simülasyon durur: gerçek rover'ın verisi demo arazisinin üstünde gösterilmez */
+function Away() {
+  const [demo, busy] = useAction(() => api.post("/api/ops/mode", { mode: "demo" }));
+  return (
+    <div className="grid min-h-full place-items-center p-6">
+      <Empty
+        title="Platform canlı kipte"
+        actions={
+          <>
+            <Link to="/canli" className="inline-flex h-9 items-center rounded-[4px] bg-cyan px-3.5 text-[13px] font-medium text-void transition-colors hover:bg-[#7cf2e5]">
+              Canlı operasyona git
+            </Link>
+            <Button busy={busy} onClick={() => void demo()}>
+              Demo kipine dön
+            </Button>
+          </>
+        }
+      >
+        Simülasyon demo kipinde çalışır. Demo kipine dönünce hareket izni kapanır ve rover'a komut gitmez.
+      </Empty>
+    </div>
+  );
+}
+
+function Twin() {
   const world = useWorld();
   const view = useView();
   const [tab, setTab] = useState<Tab>("mission");
   const [picking, setPicking] = useState(false);
   const [past, setPast] = useState<string | null>(null);
   const [route, setRoute] = useState<{ length: number; energy_wh: number; time_s: number; risk: number } | null>(null);
-  const demo = useTelemetry((s) => s.mode === "demo");
-  useKeyboardDrive(demo);
+  useKeyboardDrive();
 
   const [go] = useAction(async (x: number, y: number) => {
     const r = await api.post<{ route: typeof route }>("/api/rover/goal", { x, y });
@@ -64,7 +93,7 @@ export default function Simulation() {
           {(w) => (
             <>
               {picking && <GroundPicker world={w} onPick={(x, y) => void go(x, y)} />}
-              {history && history.world.seed === w.data.params.seed && <Ribbon world={w} points={history.detail.track} color="#f5b84b" width={0.05} />}
+              {history && "seed" in history.world && history.world.seed === w.data.params.seed && <Ribbon world={w} points={history.detail.track} color="#f5b84b" width={0.05} />}
             </>
           )}
         </WorldCanvas>
@@ -73,7 +102,7 @@ export default function Simulation() {
         </div>
         {picking && <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 w-max max-w-[92%] -translate-x-1/2 rounded-[4px] bg-amber lg:bottom-[152px] px-3 py-1.5 text-[13px] font-medium text-void">Rover'ın gideceği noktaya tıklayın. Vazgeçmek için Escape.</p>}
         <div className="absolute bottom-3 right-3 lg:hidden">
-          <Joystick disabled={!demo} />
+          <Joystick />
         </div>
       </div>
 
@@ -147,7 +176,6 @@ function Telemetry({ route, className }: { route: { length: number; energy_wh: n
 }
 
 function ViewTools({ className }: { className?: string }) {
-  const demo = useTelemetry((s) => s.mode === "demo");
   const safety = useTelemetry((s) => s.rover?.safety ?? true);
   const mission = useTelemetry((s) => s.rover?.mission?.status === "active");
   const [env] = useAction((b: object) => api.post("/api/rover/env", b));
@@ -155,10 +183,10 @@ function ViewTools({ className }: { className?: string }) {
   return (
     <div className={cx("glass flex items-center p-1 lg:mt-14", className)}>
       <ViewMenu side="bottom" />
-      <IconButton label={safety ? "Çarpışma önleme açık" : "Çarpışma önleme kapalı"} disabled={!demo} className={safety ? "text-good" : "text-amber"} onClick={() => void env({ safety: !safety })}>
+      <IconButton label={safety ? "Çarpışma önleme açık" : "Çarpışma önleme kapalı"} className={safety ? "text-good" : "text-amber"} onClick={() => void env({ safety: !safety })}>
         {safety ? <ShieldCheck className="size-4" /> : <ShieldOff className="size-4" />}
       </IconButton>
-      <IconButton label="Rover'ı üsse al" disabled={!demo || mission} onClick={() => void reset()}>
+      <IconButton label="Rover'ı üsse al" disabled={mission} onClick={() => void reset()}>
         <RotateCcw className="size-4" />
       </IconButton>
     </div>
@@ -167,7 +195,7 @@ function ViewTools({ className }: { className?: string }) {
 
 function DriveDock({ className, picking, setPicking, go }: { className?: string; picking: boolean; setPicking: (v: boolean) => void; go: (x: number, y: number) => Promise<boolean> }) {
   const view = useView();
-  const { timescale, demo } = useTelemetry(useShallow((s) => ({ timescale: s.timescale, demo: s.mode === "demo" })));
+  const timescale = useTelemetry((s) => s.timescale);
   const { limit, moving, estop } = useTelemetry(useShallow((s) => ({ limit: s.rover?.velocity?.limit ?? 0.4, moving: s.rover?.mode !== "idle", estop: s.rover?.estop ?? false })));
   const mission = useTelemetry((s) => s.rover?.mission?.status === "active");
   const [env] = useAction((b: object) => api.post("/api/rover/env", b));
@@ -179,7 +207,7 @@ function DriveDock({ className, picking, setPicking, go }: { className?: string;
   return (
     <div className={cx("glass flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-3 px-3 py-2.5 xl:flex-nowrap", className)}>
       <div className="max-lg:hidden">
-        <Joystick size={104} disabled={!demo || estop} />
+        <Joystick size={104} disabled={estop} />
       </div>
       <div className="grid gap-2.5">
         <Segmented<CameraMode>
@@ -202,13 +230,13 @@ function DriveDock({ className, picking, setPicking, go }: { className?: string;
             if (ready) void go(num(xy.x), num(xy.y));
           }}
         >
-          <Button size="sm" variant={picking ? "amber" : "line"} disabled={!demo || mission || estop} icon={<Crosshair className="size-3.5" />} onClick={() => setPicking(!picking)}>
+          <Button size="sm" variant={picking ? "amber" : "line"} disabled={mission || estop} icon={<Crosshair className="size-3.5" />} onClick={() => setPicking(!picking)}>
             Haritadan seç
           </Button>
           {(["x", "y"] as const).map((k) => (
             <input key={k} inputMode="decimal" aria-label={`Hedef ${k} (metre)`} placeholder={k} value={xy[k]} onChange={(e) => setXy({ ...xy, [k]: e.target.value })} className="num h-8 w-12 rounded-[4px] border border-line-strong bg-void/70 px-2 text-[13px] placeholder:text-faint focus:border-cyan focus:outline-none" />
           ))}
-          <Button size="sm" type="submit" disabled={!ready || !demo || mission || estop} icon={<Navigation className="size-3.5" />}>
+          <Button size="sm" type="submit" disabled={!ready || mission || estop} icon={<Navigation className="size-3.5" />}>
             Git
           </Button>
           <Button size="sm" disabled={!moving} onClick={() => void stop()} icon={<Square className="size-3" fill="currentColor" />} title="Boşluk tuşu">
@@ -223,7 +251,6 @@ function DriveDock({ className, picking, setPicking, go }: { className?: string;
           max={SPEC.limits.max_speed}
           step={0.05}
           value={draft ?? limit}
-          disabled={!demo}
           onChange={setDraft}
           onCommit={(v) => {
             void env({ speed_limit: v });
@@ -231,7 +258,7 @@ function DriveDock({ className, picking, setPicking, go }: { className?: string;
           }}
           display={`${fmt(draft ?? limit, 2)} m/s`}
         />
-        <Segmented label="Simülasyon hızı" stretch value={timescale} onChange={(t) => void env({ timescale: t })} options={[1, 2, 4, 8].map((v) => ({ value: v, label: `${v}x`, hint: "Simülasyon hızı", disabled: !demo }))} />
+        <Segmented label="Simülasyon hızı" stretch value={timescale} onChange={(t) => void env({ timescale: t })} options={[1, 2, 4, 8].map((v) => ({ value: v, label: `${v}x`, hint: "Simülasyon hızı" }))} />
       </div>
     </div>
   );

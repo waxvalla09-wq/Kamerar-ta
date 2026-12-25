@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { type FeedId, feedFps, publish, type SourceId, useFeedInfo, useFeeds } from "./feeds";
+import { type FeedId, feedFps, publish, type SourceId, useFeedInfo, useFeeds, useStamp } from "./feeds";
 
 const reason = (e: unknown) => {
   const name = e instanceof DOMException ? e.name : "";
@@ -16,6 +16,9 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
   const [alive, setAlive] = useState(true);
   const report = useRef(onState);
   report.current = onState;
+  const mark = useStamp(source);
+  const burn = useRef<string | null>(null);
+  burn.current = mark.sim ? mark.text : null;
 
   useEffect(() => {
     if (source !== "browser") return;
@@ -50,7 +53,7 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
       const [el, w, h] = v ? ([v, v.videoWidth, v.videoHeight] as const) : ([i, i?.naturalWidth ?? 0, i?.naturalHeight ?? 0] as const);
       if (!el || !w || !h || (v && v.readyState < 2)) return;
       at = now;
-      publish(feed, el, 0, 0, w, h, false);
+      publish(feed, el, 0, 0, w, h, burn.current);
       if (useFeeds.getState().main === feed) {
         const info = useFeedInfo.getState();
         if (info.size[0] !== w || info.size[1] !== h || info.truth.length || info.guide || Math.abs(info.fps - feedFps(feed)) > 1) useFeedInfo.setState({ size: [w, h], truth: [], guide: null, fps: feedFps(feed) });
@@ -72,7 +75,7 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
       className={hidden}
       onLoad={() => report.current(null)}
       onError={() => {
-        report.current("Görüntü akışı kesildi ya da kaynak bağlı değil.");
+        report.current(source.startsWith("ros-") ? "Rover bu kameradan görüntü göndermiyor." : "Görüntü akışı kesildi ya da kaynak bağlı değil.");
         setAlive(false);
         window.setTimeout(() => setAlive(true), 3000);
       }}

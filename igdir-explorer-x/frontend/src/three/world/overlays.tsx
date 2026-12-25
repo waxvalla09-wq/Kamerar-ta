@@ -4,14 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { cx, fmt } from "@/lib/format";
 import { LIDAR_RANGE } from "@/lib/spec";
-import type { WorldModel } from "@/lib/world";
+import type { Terrain } from "@/lib/world";
 import { useTelemetry } from "@/stores/telemetry";
 import type { Stage } from "./WorldScene";
 
 type P2 = [number, number];
 
 /** Araziyi izleyen şerit. Tepe arkasında kalan bölümü soluk görünür. */
-export function Ribbon({ world, points, color, width = 0.07, dash = 0, opacity = 0.95, flow = 0, lift = 0.05 }: { world: WorldModel; points: P2[]; color: string; width?: number; dash?: number; opacity?: number; flow?: number; lift?: number }) {
+export function Ribbon({ world, points, color, width = 0.07, dash = 0, opacity = 0.95, flow = 0, lift = 0.05 }: { world: Terrain; points: P2[]; color: string; width?: number; dash?: number; opacity?: number; flow?: number; lift?: number }) {
   const { geo, front, back } = useMemo(() => {
     const pts: P2[] = [];
     for (let i = 0; i + 1 < points.length; i++) {
@@ -90,7 +90,7 @@ void main(){ float e = 1.-smoothstep(.55,1.,abs(vU.x)); float a = e;
 }
 
 /** Etkin rota. Rover ilerledikçe arkada kalan bölüm silinir. */
-export function RouteLine({ world }: { world: WorldModel }) {
+export function RouteLine({ world }: { world: Terrain }) {
   const points = useTelemetry((s) => s.route.points);
   const pose = useTelemetry((s) => s.rover?.pose);
   const rest = useMemo(() => {
@@ -156,16 +156,23 @@ function Pulse({ color, radius = 0.55 }: { color: string; radius?: number }) {
   );
 }
 
+export interface Pin {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  status: keyof typeof STATUS;
+}
+type PinProps = { selected?: string | null; onSelect?: (id: string) => void; labels?: boolean; scores?: Record<string, number> };
+
 /** Numune hedefleri: durumuna göre renklenen işaret ve etiket */
-export function TargetMarkers({ world, selected, onSelect, labels = true, scores }: { world: WorldModel; selected?: string | null; onSelect?: (id: string) => void; labels?: boolean; scores?: Record<string, number> }) {
-  const targets = useTelemetry((s) => s.map?.targets);
+export function Pins({ world, items, selected, onSelect, labels = true, scores }: { world: Terrain; items: Pin[] } & PinProps) {
   const active = useTelemetry((s) => s.rover?.mission?.target ?? null);
   return (
     <group>
-      {world.data.samples.map((s) => {
-        const st = targets?.[s.id]?.status ?? "open";
+      {items.map((s) => {
         const on = active === s.id;
-        const c = on ? "#f5b84b" : STATUS[st].color;
+        const c = on ? "#f5b84b" : STATUS[s.status].color;
         return (
           <group key={s.id} position={[s.x, world.height(s.x, s.y), -s.y]}>
             <Beam color={c} height={on ? 2.6 : 1.7} active={on} />
@@ -190,6 +197,13 @@ export function TargetMarkers({ world, selected, onSelect, labels = true, scores
       })}
     </group>
   );
+}
+
+/** Arazinin numune noktaları */
+export function TargetMarkers({ world, ...rest }: { world: Terrain } & PinProps) {
+  const targets = useTelemetry((s) => s.map?.targets);
+  const items = useMemo(() => world.data.samples.map((s): Pin => ({ id: s.id, name: s.name, x: s.x, y: s.y, status: targets?.[s.id]?.status ?? "open" })), [world, targets]);
+  return <Pins world={world} items={items} {...rest} />;
 }
 
 /** Uzaktan bakıldığında rover'ın yerini ve yönünü gösteren, ekranda sabit boyutlu ok */
@@ -224,8 +238,9 @@ export function RoverArrow({ stage }: { stage: Stage }) {
   );
 }
 
-export function GoalMarker({ world }: { world: WorldModel }) {
-  const goal = useTelemetry((s) => s.rover?.nav?.goal ?? null);
+export function GoalMarker({ world }: { world: Terrain }) {
+  // Canlı kipte rota gelmeden önce de operatörün verdiği hedef görünür
+  const goal = useTelemetry((s) => s.rover?.nav?.goal ?? (s.mode === "live" ? s.route.goal : null));
   const target = useTelemetry((s) => s.rover?.mission?.target ?? null);
   if (!goal || target) return null;
   return (
@@ -237,7 +252,7 @@ export function GoalMarker({ world }: { world: WorldModel }) {
 }
 
 /** LiDAR'ın son turundaki yansımalar. Yakın olanlar sarı ve kırmızıya döner. */
-export function ScanCloud({ world, stage }: { world: WorldModel; stage: Stage }) {
+export function ScanCloud({ world, stage, lift = 0.16 }: { world: Terrain; stage: Stage; /** Noktaların zeminden yüksekliği */ lift?: number }) {
   const scan = useTelemetry((s) => s.scan);
   const ref = useRef<THREE.Points>(null);
   const { geo, mat } = useMemo(() => {
@@ -268,16 +283,16 @@ export function ScanCloud({ world, stage }: { world: WorldModel; stage: Stage })
       const a = -Math.PI + (i / n) * Math.PI * 2 + yaw;
       const px = x + Math.cos(a) * r;
       const py = y + Math.sin(a) * r;
-      pos.setXYZ(i, px, Math.max(world.height(px, py) + 0.16, z + 0.05), -py);
+      pos.setXYZ(i, px, Math.max(world.height(px, py) + lift, z + 0.05), -py);
       d.setX(i, r);
     }
     pos.needsUpdate = d.needsUpdate = true;
-  }, [scan, geo, stage, world]);
+  }, [scan, geo, stage, world, lift]);
   return <points ref={ref} geometry={geo} material={mat} frustumCulled={false} renderOrder={6} raycast={() => undefined} />;
 }
 
 /** Fareyle arazide nokta seçme: imlecin altındaki koordinatı gösterir, tıklanınca bildirir. */
-export function GroundPicker({ world, onPick }: { world: WorldModel; onPick: (x: number, y: number) => void }) {
+export function GroundPicker({ world, onPick }: { world: Terrain; onPick: (x: number, y: number) => void }) {
   const [at, setAt] = useState<[number, number, number] | null>(null);
   const down = useRef<P2 | null>(null);
   const hit = (e: ThreeEvent<PointerEvent | MouseEvent>) => {

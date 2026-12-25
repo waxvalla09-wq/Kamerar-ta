@@ -1,9 +1,10 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { FlaskConical, Radio } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { api } from "@/lib/api";
 import { clock, cx, dateTime, fmt } from "@/lib/format";
+import { LOOK_TONE, recordOrigin, useOrigin } from "@/lib/origin";
 import type { CriterionId, Decision } from "@/lib/types";
 import { useWorld } from "@/lib/world";
 import { BenchmarkTab } from "@/merak/BenchmarkTab";
@@ -15,7 +16,7 @@ import { useMission, useMissions } from "@/sim/HistoryPanel";
 import { useProfiles } from "@/sim/MissionPanel";
 import { useTelemetry } from "@/stores/telemetry";
 import { Select, Spinner } from "@/ui/controls";
-import { LoadError, Plate, Tag } from "@/ui/surface";
+import { Empty, LoadError, Plate, Tag } from "@/ui/surface";
 
 type Tab = "karar" | "hafiza" | "kiyas";
 const TABS: [Tab, string][] = [
@@ -27,6 +28,7 @@ const TABS: [Tab, string][] = [
 export default function Merak5() {
   const [params, setParams] = useSearchParams();
   const tab = (TABS.find(([t]) => t === params.get("bolum"))?.[0] ?? "karar") as Tab;
+  const origin = useOrigin();
   return (
     <div className={cx("flex min-h-full flex-col gap-3 p-3", tab === "karar" && "lg:h-full")}>
       <header className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 px-1 pt-1">
@@ -41,7 +43,10 @@ export default function Merak5() {
             </button>
           ))}
         </div>
-        <p className="ml-auto max-w-[52ch] text-right text-[12px] leading-4 text-faint max-lg:hidden">Puanlar algoritmanın gerçek çıktısıdır. Arazi, gözlem ve enerji verileri simülasyondan gelir.</p>
+        <p className="ml-auto max-w-[56ch] text-right text-[12px] leading-4 text-faint max-lg:hidden">
+          Puanlar algoritmanın gerçek çıktısıdır.{" "}
+          {origin.id === "demo" ? "Arazi, gözlem ve enerji verileri simülasyondan gelir." : origin.look === "sim" ? "Kararı rover yazılımı verir. Harita, konum ve enerji simülasyondan gelir." : "Kararı rover'daki düğüm verir. Bilimsel değer sizin girdiğiniz tahmindir, rover ölçmez."}
+        </p>
       </header>
       {tab === "karar" && <DecisionTab />}
       {tab === "hafiza" && <MemoryTab />}
@@ -59,6 +64,8 @@ function DecisionTab() {
   const latest = useTelemetry((s) => s.decision);
   const pose = useTelemetry((s) => s.rover?.pose ?? null);
   const live = useTelemetry((s) => s.mode === "live");
+  const grid = useTelemetry((s) => s.grid);
+  const origin = useOrigin();
   const missions = useMissions();
   /** null: süren ya da son görev */
   const [past, setPast] = useState<string | null>(null);
@@ -93,18 +100,28 @@ function DecisionTab() {
     retry: false,
   });
   const d = asked ? (test.data ?? null) : shown;
-  const same = !past || (record.data && world && JSON.stringify(record.data.world) === JSON.stringify(world.data.params));
-  const track = !asked && past ? record.data?.detail.track : undefined;
-  const sampled = (asked || !past ? mission?.samples : record.data?.summary.samples)?.map((s) => s.id) ?? [];
+  // Canlı görevin arkasında rover'ın haritası, demo görevin arkasında kendi arazisi durur. İkisi hiç karışmaz
+  const old = past && !asked ? (record.data ?? null) : null;
+  const terrain = world && (old ? JSON.stringify(old.world) === JSON.stringify(world.data.params) : !live) ? world : null;
+  const map = live && !old ? grid : undefined;
+  const from = old ? recordOrigin(old) : origin;
+  const track = old?.detail.track;
+  const samples = (old ? old.summary : mission)?.samples ?? [];
+  const sampled = useMemo(() => samples.map((s) => ({ ...s, ...terrain?.data.samples.find((q) => q.id === s.id) })), [samples, terrain]);
+  const start0 = old ? old.detail.home : live ? mission?.home : undefined;
+  const home = useMemo<[number, number] | undefined>(() => (terrain ? [terrain.data.base.x, terrain.data.base.y] : start0 && [start0[0], start0[1]]), [terrain, start0?.[0], start0?.[1]]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(400px,0.86fr)] xl:grid-cols-[minmax(0,1fr)_minmax(420px,0.86fr)_264px]">
       <div className="flex min-h-0 flex-col gap-3">
         <Plate flush className="min-h-[380px] flex-1 overflow-hidden" body="relative">
-          <DecisionMap className="absolute inset-0" world={same ? world : null} decision={d} track={track} sampled={sampled} pose={asked || !past ? pose : null} home={same && world ? [world.data.base.x, world.data.base.y] : undefined} selected={picked} onSelect={setPicked}>
+          <DecisionMap className="absolute inset-0" world={terrain} grid={map} decision={d} track={track} sampled={sampled} pose={old ? null : pose} home={home} selected={picked} onSelect={setPicked}>
             <div className="pointer-events-none absolute left-2 top-2 flex items-center gap-2">
-              <Tag tone="amber" className="bg-void/80">SIMULATION</Tag>
-              {!same && <Tag className="bg-void/80">Bu görevin arazisi yüklü değil</Tag>}
+              <Tag tone={LOOK_TONE[from.look]} className="bg-void/80">
+                {from.stamp}
+              </Tag>
+              {old && !terrain && <Tag className="bg-void/80">{old.mode === "live" ? "Bu görevin haritası kayıtta yok" : "Bu görevin arazisi yüklü değil"}</Tag>}
+              {live && !old && !grid && <Tag className="bg-void/80">Rover'dan harita gelmiyor</Tag>}
               {test.isFetching && asked && <Spinner className="text-cyan" />}
             </div>
             <div className="absolute bottom-6 left-2 rounded-[4px] bg-void/75 px-2.5 py-1.5">
@@ -114,6 +131,7 @@ function DecisionTab() {
         </Plate>
         <Timeline
           list={list}
+          empty={live ? "Rover'da görev başladığında her karar burada sıralanır." : "Görev başladığında her karar burada sıralanır. Şimdilik deneme değerlendirmesi gösteriliyor."}
           current={asked ? null : (shown?.seq ?? null)}
           follow={!asked && step === null}
           title={
@@ -151,6 +169,19 @@ function DecisionTab() {
             <Why d={d} trial={!!asked} />
             <Candidates d={d} selected={picked} onSelect={setPicked} />
           </>
+        ) : live && !id ? (
+          <Plate>
+            <Empty
+              title="Rover'da görev yok"
+              actions={
+                <Link to="/canli" className="text-[13px] text-cyan hover:underline">
+                  Canlı operasyonda görev hazırla
+                </Link>
+              }
+            >
+              Görev başlayınca MERAK-5'in kararı ve gerekçesi burada görünür. Eski görevlerin kararlarını listeden açabilirsiniz.
+            </Empty>
+          </Plate>
         ) : (
           !test.error && (
             <Plate>
@@ -227,7 +258,7 @@ function Why({ d, trial }: { d: Decision; trial: boolean }) {
   );
 }
 
-function Timeline({ list, current, follow, title, onPick }: { list: Decision[]; current: number | null; follow: boolean; title: React.ReactNode; onPick: (seq: number | null) => void }) {
+function Timeline({ list, empty, current, follow, title, onPick }: { list: Decision[]; empty: string; current: number | null; follow: boolean; title: React.ReactNode; onPick: (seq: number | null) => void }) {
   const end = useRef<HTMLLIElement>(null);
   const n = list.length;
   useEffect(() => {
@@ -255,7 +286,7 @@ function Timeline({ list, current, follow, title, onPick }: { list: Decision[]; 
           })}
         </ol>
       ) : (
-        <p className="text-[13px] leading-5 text-soft">Görev başladığında her karar burada sıralanır. Şimdilik deneme değerlendirmesi gösteriliyor.</p>
+        <p className="text-[13px] leading-5 text-soft">{empty}</p>
       )}
     </Plate>
   );

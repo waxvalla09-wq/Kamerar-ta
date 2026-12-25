@@ -7,7 +7,6 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
-from websockets import WebSocketException
 
 from ...core.merak5 import HORIZON_WEIGHT
 from ...core.mission import MissionConfig
@@ -84,10 +83,7 @@ async def start(body: LiveMissionBody, rt: Rt, db: Db) -> dict:
     except ValueError as e:
         raise fail(422, "mission", str(e))
     config.pop("targets", None)
-    try:
-        await rt.ros.mission({"cmd": "start", "config": config, "targets": rows, "drill": body.drill})
-    except (ConnectionError, OSError, WebSocketException):
-        raise fail(503, "no_link", "Komut iletilemedi: ROS 2 bağlantısı yok.")
+    await rt.ros.mission({"cmd": "start", "config": config, "targets": rows, "drill": body.drill})
     db.audit("live_mission", body.name)
     return {"ok": True}
 
@@ -99,10 +95,7 @@ async def control(action: Literal["pause", "resume", "abort"], rt: Rt) -> dict:
         raise fail(409, "no_mission", "Rover'da süren görev yok.")
     if action == "resume":
         hardware_ready(rt)
-    try:
-        await rt.ros.mission({"cmd": action})
-    except (ConnectionError, OSError, WebSocketException):
-        raise fail(503, "no_link", "Komut iletilemedi: ROS 2 bağlantısı yok.")
+    await rt.ros.mission({"cmd": action})
     return {"ok": True}
 
 

@@ -27,6 +27,12 @@ export const MISSION_STATUS: Record<MissionSummary["status"], { text: string; to
   failed: { text: "Başarısız", tone: "alert" },
 };
 
+/** Süren görevi duraklatır, sürdürür ya da bitirir. Canlı kipte komut rover'daki düğüme gider. */
+export function useMissionAct() {
+  const live = useTelemetry((s) => s.mode === "live");
+  return useAction((a: "pause" | "resume" | "abort") => api.post(live ? `/api/live/mission/${a}` : `/api/missions/current/${a}`));
+}
+
 const PHASES = ["evaluate", "navigate", "align", "sample", "return"] as const;
 const PHASE_SHORT = { evaluate: "Karar", navigate: "İlerleme", align: "Hiza", sample: "Numune", return: "Dönüş" };
 
@@ -84,7 +90,6 @@ export function SuccessBar({ s, compact }: { s: MissionSummary["success"]; compa
 
 export function MissionPanel({ world }: { world: WorldModel | null }) {
   const m = useTelemetry((s) => s.rover?.mission ?? null);
-  const mode = useTelemetry((s) => s.mode);
   const running = m && (m.status === "active" || m.status === "paused");
   const [again, setAgain] = useState(false);
   const client = useQueryClient();
@@ -97,14 +102,13 @@ export function MissionPanel({ world }: { world: WorldModel | null }) {
     prev.current = status;
   }, [status, client]);
 
-  if (mode === "live") return <p className="text-[13px] leading-5 text-soft">Canlı kipte görev, rover üzerindeki MERAK-5 düğümünden yönetilir. Simülasyon görevi başlatmak için demo kipine geçin.</p>;
   if (running) return <Running m={m} />;
   if (m && !again) return <Finished m={m} onNew={() => setAgain(true)} />;
   return <StartForm world={world} />;
 }
 
-function Running({ m }: { m: MissionSummary }) {
-  const [act, busy] = useAction((a: string) => api.post(`/api/missions/current/${a}`));
+export function Running({ m }: { m: MissionSummary }) {
+  const [act, busy] = useMissionAct();
   return (
     <div className="space-y-4">
       <div>
@@ -154,15 +158,22 @@ export const Samples = ({ list }: { list: MissionSummary["samples"] }) => (
           <span className="mr-1.5 font-semibold text-good">{s.id}</span>
           <span className="text-soft">{s.name}</span>
         </span>
-        <span className="num shrink-0 text-ink" title="Ölçülen bilimsel değer (simülasyon)">
-          {fmt(s.value, 2)}
-        </span>
+        {s.value !== null ? (
+          <span className="num shrink-0 text-ink" title="Ölçülen bilimsel değer (simülasyon)">
+            {fmt(s.value, 2)}
+          </span>
+        ) : (
+          <span className={cx("shrink-0 text-[12px]", s.confirmed ? "text-good" : "text-amber")} title={s.confirmed ? "Rover geri çekilip baktı, taş yerinde yok." : "Kamera taşın alındığını doğrulayamadı. Tüpe bakın."}>
+            {s.tube !== undefined && `Tüp ${s.tube}, `}
+            {s.confirmed ? "alındı" : "doğrulanmadı"}
+          </span>
+        )}
       </li>
     ))}
   </ul>
 );
 
-function Finished({ m, onNew }: { m: MissionSummary; onNew: () => void }) {
+export function Finished({ m, onNew }: { m: MissionSummary; onNew: () => void }) {
   return (
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-2">

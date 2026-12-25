@@ -74,6 +74,9 @@ class WorldBody(BaseModel):
     gravity: Literal["earth", "mars"] = "earth"
 
 
+LOCKED = "Donanım komutları sunucuda kapalı (IGDIR_ALLOW_HARDWARE_COMMANDS=false)."
+
+
 def demo_only(rt: Rt) -> None:
     if rt.mode != "demo":
         raise fail(409, "live_mode", "Bu işlem yalnızca demo kipinde yapılabilir.")
@@ -81,7 +84,7 @@ def demo_only(rt: Rt) -> None:
 
 def hardware_ready(rt: Rt) -> None:
     if not rt.settings.allow_hardware_commands:
-        raise fail(403, "hardware_locked", "Donanım komutları sunucuda kapalı (IGDIR_ALLOW_HARDWARE_COMMANDS=false).")
+        raise fail(403, "hardware_locked", LOCKED)
     if not rt.armed:
         raise fail(409, "not_armed", "Donanım kilitli. Önce hareket iznini onaylayın.")
     if not rt.ros.connected:
@@ -129,7 +132,7 @@ async def arm_hardware(body: ArmBody, rt: Rt, db: Db) -> dict:
         if rt.mode != "live":
             raise fail(409, "demo_mode", "Donanım izni yalnızca canlı kipte verilebilir.")
         if not rt.settings.allow_hardware_commands:
-            raise fail(403, "hardware_locked", "Donanım komutları sunucuda kapalı (IGDIR_ALLOW_HARDWARE_COMMANDS=false).")
+            raise fail(403, "hardware_locked", LOCKED)
         if body.confirm.strip().upper() != "ONAY":
             raise fail(400, "confirm", "Hareket iznini açmak için ONAY yazın.")
         rt.arm()
@@ -176,9 +179,11 @@ async def goal(body: GoalBody, rt: Rt) -> dict:
 
 @router.post("/rover/stop")
 async def stop(rt: Rt) -> dict:
+    """Canlı kipte hareket izni gerekmez: sıfır hız komutu otonom sürüşü de keser."""
     if rt.mode == "live":
-        if rt.ros.connected and rt.settings.allow_hardware_commands:
-            await rt.ros.drive(0.0, 0.0)
+        if not rt.settings.allow_hardware_commands:
+            raise fail(403, "hardware_locked", LOCKED + " Gerekirse acil durdurmayı kullanın.")
+        await rt.ros.drive(0.0, 0.0)
     else:
         rt.sim.stop()
     return {"ok": True}
@@ -205,10 +210,7 @@ async def estop(rt: Rt, db: Db) -> dict:
 async def release(rt: Rt, db: Db) -> dict:
     db.audit("estop_release", rt.mode)
     if rt.mode == "live":
-        try:
-            await rt.ros.request_estop(False)
-        except (ConnectionError, OSError, WebSocketException):
-            raise fail(503, "no_link", "ROS 2 bağlantısı yok.")
+        await rt.ros.request_estop(False)
     else:
         rt.sim.release_estop()
     return {"ok": True}
@@ -271,6 +273,8 @@ async def move_arm(body: JointBody, rt: Rt) -> dict:
 @router.post("/rover/mast")
 async def move_mast(body: MastBody, rt: Rt) -> dict:
     if rt.mode == "live":
+        if body.auto:
+            raise fail(409, "live_mode", "Otomatik tarama yalnızca demo kipinde var.")
         hardware_ready(rt)
         await rt.ros.joints("/mast/command", ["mast_pan", "mast_tilt"], [math.radians(body.pan), math.radians(body.tilt)])
     elif body.auto:

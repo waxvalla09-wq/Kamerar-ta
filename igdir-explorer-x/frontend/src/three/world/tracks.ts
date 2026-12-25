@@ -1,51 +1,8 @@
 import * as THREE from "three";
 import { G, WHEEL_R, WHEEL_W, WHEELS } from "@/lib/spec";
-import type { WorldModel } from "@/lib/world";
-import { frames, useTelemetry } from "@/stores/telemetry";
-
-/**
- * Rover'ın geçtiği yolun izi. Kayıt, 3D sahne açık olmasa da sürer; sayfa değişince iz kaybolmaz.
- * Her örnek: x, y, yaw, kat edilen yol.
- */
-const CAP = 2600;
-const STEP = 0.06;
-const path = new Float32Array(CAP * 4);
-let head = 0;
-let total = 0;
-let epoch = 0;
-let last: { x: number; y: number; yaw: number } | null = null;
-
-export const trackLog = {
-  get total() {
-    return total;
-  },
-  get epoch() {
-    return epoch;
-  },
-  clear() {
-    head = total = 0;
-    last = null;
-    epoch++;
-  },
-  push(x: number, y: number, yaw: number) {
-    if (last) {
-      const d = Math.hypot(x - last.x, y - last.y);
-      if (d > 1.5) this.clear();
-      else if (d < STEP && Math.abs(Math.atan2(Math.sin(yaw - last.yaw), Math.cos(yaw - last.yaw))) < 0.09) return;
-    }
-    const s = last ? path[((head + CAP - 1) % CAP) * 4 + 3] + Math.max(Math.hypot(x - last.x, y - last.y), 0.02) : 0;
-    path.set([x, y, yaw, s], head * 4);
-    head = (head + 1) % CAP;
-    total++;
-    last = { x, y, yaw };
-  },
-};
-
-useTelemetry.subscribe((s, p) => {
-  if (s.worldRev !== p.worldRev || s.mode !== p.mode) trackLog.clear();
-  const pose = frames.next?.pose;
-  if (pose) trackLog.push(pose.x, pose.y, pose.yaw);
-});
+import { CAP, path, trackLog } from "@/lib/trail";
+import type { Terrain } from "@/lib/world";
+import { frames } from "@/stores/telemetry";
 
 /** Altı teker izini tek ağda çizen şerit. Zemini hem koyulaştırır hem aydınlatır (2x çarpımsal karışım). */
 export class TrackRibbons {
@@ -55,7 +12,7 @@ export class TrackRibbons {
   private seen = 0;
   private epoch = -1;
 
-  constructor(private world: WorldModel) {
+  constructor(private world: Terrain) {
     const verts = CAP * 6 * 2;
     this.pos = new THREE.BufferAttribute(new Float32Array(verts * 3), 3).setUsage(THREE.DynamicDrawUsage);
     this.uv = new THREE.BufferAttribute(new Float32Array(verts * 3), 3).setUsage(THREE.DynamicDrawUsage);
@@ -141,6 +98,7 @@ void main(){
   update(sun: THREE.Vector3) {
     const u = this.mesh.material.uniforms.uSun.value as THREE.Vector3;
     const yaw = frames.next?.pose?.yaw ?? 0;
+    const { epoch, total } = trackLog;
     u.set(sun.x, sun.x * Math.cos(yaw) - sun.z * Math.sin(yaw), -sun.x * Math.sin(yaw) - sun.z * Math.cos(yaw));
     if (this.epoch !== epoch) {
       this.epoch = epoch;

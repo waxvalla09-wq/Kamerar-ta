@@ -2,7 +2,7 @@ import { CameraControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import type { WorldModel } from "@/lib/world";
+import type { Terrain } from "@/lib/world";
 import type { CameraMode } from "@/stores/view";
 import type { Stage } from "./WorldScene";
 
@@ -10,7 +10,7 @@ const TAU = Math.PI * 2;
 const diff = (a: number, b: number) => ((((a - b + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
 
 /** Rover'ı izleyen kamera. Takip, serbest, harita ve rover üzerindeki iki kameranın gözünden bakış. */
-export function FollowCamera({ world, stage, mode, distance = 3.4, offset = 0, rise = 0 }: { world: WorldModel; stage: Stage; mode: CameraMode; distance?: number; /** Panellerin arkasında kalmaması için odağın yatay kaydırması (-1..1) */ offset?: number; /** Dikey kaydırma: artı değer görüntüyü yukarı alır */ rise?: number }) {
+export function FollowCamera({ world, stage, mode, distance = 3.4, offset = 0, rise = 0 }: { world: Terrain; stage: Stage; mode: CameraMode; distance?: number; /** Panellerin arkasında kalmaması için odağın yatay kaydırması (-1..1) */ offset?: number; /** Dikey kaydırma: artı değer görüntüyü yukarı alır */ rise?: number }) {
   const ref = useRef<CameraControls>(null);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
@@ -38,7 +38,8 @@ export function FollowCamera({ world, stage, mode, distance = 3.4, offset = 0, r
       c.maxPolarAngle = 1.1;
       c.minDistance = 8;
       c.maxDistance = world.data.size * 2.2;
-      void c.setLookAt(0, world.data.size * (rise ? 1.95 : 1.72), 0.001, 0, 0, 0, true);
+      const [x, y] = world.center;
+      void c.setLookAt(x, world.data.size * (rise ? 1.95 : 1.72), 0.001 - y, x, 0, -y, true);
     } else {
       c.minPolarAngle = 0.12;
       c.maxPolarAngle = 1.54;

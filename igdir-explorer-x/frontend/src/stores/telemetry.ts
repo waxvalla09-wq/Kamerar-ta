@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Decision, LogEvent, MapState, Mode, RoverState } from "@/lib/types";
+import type { Decision, GridMap, LogEvent, MapState, Mode, RoverState } from "@/lib/types";
 import { useSession } from "./session";
 
 export type SocketStatus = "connecting" | "open" | "lost";
@@ -27,6 +27,8 @@ interface TelemetryState {
   rover: RoverState | null;
   scan: number[] | null;
   map: MapState | null;
+  /** Canlı kipte rover'ın haritası */
+  grid: GridMap | null;
   route: { points: [number, number][] | null; goal: [number, number] | null };
   decision: Decision | null;
   events: LogEvent[];
@@ -47,6 +49,7 @@ export const useTelemetry = create<TelemetryState>(() => ({
   rover: null,
   scan: null,
   map: null,
+  grid: null,
   route: { points: null, goal: null },
   decision: null,
   events: [],
@@ -56,7 +59,7 @@ export const useTelemetry = create<TelemetryState>(() => ({
 /** 3D sahneler React'i yeniden çizdirmeden bu ham kareleri okur ve aralarını doldurur. */
 export const frames: { prev: RoverState | null; next: RoverState | null; prevAt: number; nextAt: number } = { prev: null, next: null, prevAt: 0, nextAt: 0 };
 
-function unpack(b64: string): Uint8Array {
+function unpack(b64: string): Uint8Array<ArrayBuffer> {
   const raw = atob(b64);
   const out = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
@@ -65,6 +68,21 @@ function unpack(b64: string): Uint8Array {
 
 /** numpy.packbits biçimindeki maskeden tek bit okur */
 export const bit = (packed: Uint8Array, i: number) => (packed[i >> 3] >> (7 - (i & 7))) & 1;
+
+let gridRev = -1;
+
+/** Harita sıkıştırılmış gelir ve ayrı açılır. Açılırken yenisi geldiyse eskisi atılır. */
+async function openGrid(g: (Omit<GridMap, "cells"> & { data: string }) | null) {
+  gridRev = g?.rev ?? -1;
+  if (!g) return useTelemetry.setState({ grid: null });
+  const { data, ...info } = g;
+  try {
+    const cells = new Int8Array(await new Response(new Blob([unpack(data)]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    if (info.rev === gridRev && cells.length === info.w * info.h) useTelemetry.setState({ grid: { ...info, cells } });
+  } catch {
+    if (info.rev === gridRev) useTelemetry.setState({ grid: null });
+  }
+}
 
 let ws: WebSocket | null = null;
 let retry = 0;
@@ -112,6 +130,9 @@ function onMessage(raw: string) {
         map: { explored: unpack(m.explored), rocks: unpack(m.rocks), hazards: new Set(m.hazards), targets: Object.fromEntries(m.targets.map((t: { id: string }) => [t.id, t])) },
       });
       break;
+    case "grid":
+      void openGrid(m.grid);
+      break;
     case "route":
       useTelemetry.setState({ route: { points: m.points, goal: m.goal } });
       break;
@@ -129,9 +150,12 @@ function onMessage(raw: string) {
       const changed = m.mode !== useTelemetry.getState().mode;
       useTelemetry.setState({
         mode: m.mode, worldRev: m.world_rev, timescale: m.timescale, armed: m.armed, hardwareCommands: m.hardware_commands,
-        ...(changed ? { history: [], events: [], rover: null, scan: null, map: null, decision: null, route: { points: null, goal: null } } : {}),
+        ...(changed ? { history: [], events: [], rover: null, scan: null, map: null, grid: null, decision: null, route: { points: null, goal: null } } : {}),
       });
-      if (changed) frames.prev = frames.next = null;
+      if (changed) {
+        frames.prev = frames.next = null;
+        gridRev = -1;
+      }
       break;
     }
     case "world":
@@ -180,7 +204,8 @@ export function connectTelemetry() {
     ws?.close();
     ws = null;
     frames.prev = frames.next = null;
-    useTelemetry.setState({ rover: null, history: [], events: [], decision: null, map: null, scan: null });
+    gridRev = -1;
+    useTelemetry.setState({ rover: null, history: [], events: [], decision: null, map: null, grid: null, scan: null });
   };
 }
 

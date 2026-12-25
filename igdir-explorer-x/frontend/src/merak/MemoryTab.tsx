@@ -5,7 +5,7 @@ import { api } from "@/lib/api";
 import { fmt } from "@/lib/format";
 import { useTelemetry } from "@/stores/telemetry";
 import { Button } from "@/ui/controls";
-import { Dialog, Empty, Loading, LoadError, Plate, Tag, useAction } from "@/ui/surface";
+import { Dialog, Empty, Loading, LoadError, Note, Plate, Tag, useAction } from "@/ui/surface";
 
 interface MemoryData {
   visits: { target: string; kind: string; x: number; y: number; value: number; outcome: string; t: number }[];
@@ -32,6 +32,11 @@ export function MemoryTab() {
   const name = (k: string) => m.kinds.find((s) => s.kind === k)?.name ?? k;
   return (
     <div className="grid gap-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      {live && (
+        <Note level="info" title="Bu, demo arazisinin hafızasıdır" className="lg:col-span-2">
+          Rover kendi hafızasını kendi bilgisayarında, MERAK-5 düğümü çalıştığı sürece tutar. Oradaki kayıtlar bu tabloya karışmaz.
+        </Note>
+      )}
       <Plate title="Öğrenilen bilimsel değer" meta="tür başına beklenti">
         <p className="mb-4 max-w-[68ch] text-[13px] leading-5 text-soft">Her numune, aynı türden öteki hedeflerin beklentisini de değiştirir. Boş halka başlangıç beklentisini, dolu nokta güncel beklentiyi, çizgi belirsizliği (±1 standart sapma) gösterir.</p>
         <Chart m={m} />

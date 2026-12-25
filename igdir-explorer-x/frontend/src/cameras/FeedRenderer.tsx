@@ -8,7 +8,7 @@ import { useTelemetry } from "@/stores/telemetry";
 import { useView } from "@/stores/view";
 import { Pace, softwareGL } from "@/three/pace";
 import { createStage, type Stage, useEnvironment, WorldScene } from "@/three/world/WorldScene";
-import { FEEDS, type FeedId, feedFps, publish, RESOLUTIONS, useFeedInfo, useFeeds } from "./feeds";
+import { FEEDS, type FeedId, feedFps, publish, RESOLUTIONS, sourceOf, useFeedInfo, useFeeds } from "./feeds";
 import { aim, lensK, SensorPass } from "./sensor";
 import { groundGuide, truthBoxes } from "./truth";
 
@@ -47,8 +47,8 @@ function Loop({ world, stage }: { world: WorldModel; stage: Stage }) {
     const s = useFeeds.getState();
     const { night } = useTelemetry.getState().rover ?? {};
     const now = performance.now();
-    const late = IDS.filter((id) => id !== s.main && s.source[id] === "sim" && now - last.current[id] > (soft ? 2500 : 110)).sort((a, b) => last.current[a] - last.current[b])[0];
-    const due = [...(s.source[s.main] === "sim" ? [s.main] : []), ...(late ? [late] : [])];
+    const late = IDS.filter((id) => id !== s.main && sourceOf(id) === "sim" && now - last.current[id] > (soft ? 2500 : 110)).sort((a, b) => last.current[a] - last.current[b])[0];
+    const due = [...(sourceOf(s.main) === "sim" ? [s.main] : []), ...(late ? [late] : [])];
     if (due.length) gl.shadowMap.needsUpdate = true;
     for (const id of due) {
       last.current[id] = now;
@@ -58,7 +58,7 @@ function Loop({ world, stage }: { world: WorldModel; stage: Stage }) {
       const k = lensK(s.hfov[id], s.lens);
       aim(cams[id], rig.eyes[id], s.hfov[id], ASPECT, id === "front" ? (s.mount - G.front_camera.tilt_deg) * RAD : 0, id === "arm" ? 0.012 : 0.03);
       (main ? big : small).draw(gl, scene, cams[id], w, h, { k, lens: s.lens, exposure: s.exposure, gain: night ? 1.9 : 1, noise: s.noise ? (night ? 0.15 : 0.035) : 0 });
-      publish(id, gl.domElement, 0, gl.domElement.height - h, w, h, true);
+      publish(id, gl.domElement, 0, gl.domElement.height - h, w, h, "SIMULATION");
       if (main && now - measured.current > 180) {
         measured.current = now;
         useFeedInfo.setState({

@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { cx, dateTime, duration, fmt } from "@/lib/format";
+import { recordOrigin } from "@/lib/origin";
 import type { MissionDetail, MissionRecord } from "@/lib/types";
 import { IconButton } from "@/ui/controls";
 import { Row } from "@/ui/readouts";
@@ -38,6 +39,7 @@ export function HistoryPanel({ selected, onSelect }: { selected: string | null; 
                   {dateTime(m.created_at)}, {m.summary.strategy_name}
                 </span>
               </span>
+              {m.mode === "live" && <Tag tone={recordOrigin(m).id === "real" ? "cyan" : "amber"}>{recordOrigin(m).id === "real" ? "Canlı" : recordOrigin(m).id === "gazebo" ? "Gazebo" : "Sanal"}</Tag>}
               <Tag tone={MISSION_STATUS[m.status].tone}>{MISSION_STATUS[m.status].text}</Tag>
             </button>
             {on && (
@@ -53,11 +55,11 @@ export function HistoryPanel({ selected, onSelect }: { selected: string | null; 
                       <Row label="Yol">{fmt(d.summary.distance, 1)} m</Row>
                       <Row label="Enerji">{fmt(d.summary.energy_used, 2)} Wh</Row>
                       <Row label="Karar">{d.detail.decisions.length}</Row>
-                      <Row label="Arazi tohumu">{d.world.seed}</Row>
+                      {"seed" in d.world ? <Row label="Arazi tohumu">{d.world.seed}</Row> : <Row label="Kaynak">{recordOrigin(d).title}</Row>}
                     </div>
                     {d.summary.samples.length > 0 && <Samples list={d.summary.samples} />}
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] text-faint">Rota haritada sarı çizgiyle gösteriliyor.</span>
+                      <span className="text-[12px] text-faint">{"seed" in d.world ? "Rota haritada sarı çizgiyle gösteriliyor." : "Canlı görev: rota bu araziye ait değil."}</span>
                       <IconButton label="Kaydı sil" onClick={() => void remove(m.id)}>
                         <Trash2 className="size-4" />
                       </IconButton>

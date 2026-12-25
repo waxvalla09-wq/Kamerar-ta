@@ -10,13 +10,34 @@ export interface Alert {
   text: string;
 }
 
+/** Canlı kipte verinin kaynağı. Rover bunu kendisi bildirir: gerçek donanım, sanal kart ya da Gazebo. */
+export type LiveSource = "donanim" | "sanal" | "gazebo";
+export type UltrasonicId = "on_sol" | "on_sag" | "arka_sol" | "arka_sag";
+
+/** Rover'daki düğümlerin denetimi. Düzey ROS'taki gibi: 0 iyi, 1 uyarı, 2 hata, 3 ses yok */
+export interface Diagnostic {
+  name: string;
+  level: number;
+  text: string;
+  values: [string, string][];
+}
+
+/** Stereo kameranın yerde gördüğü taş */
+export interface SeenStone {
+  x: number;
+  y: number;
+  size: number;
+  color: string;
+}
+
 export interface RoverState {
   t: number;
   mode: string;
   estop: boolean | null;
   night: boolean | null;
   safety: boolean | null;
-  pose: { x: number; y: number; z: number; yaw: number; pitch: number; roll: number } | null;
+  /** Canlı kipte eğim IMU'dan gelir ve boş kalabilir. frame: haritadaki yer mi, yalnız odometri mi */
+  pose: { x: number; y: number; z: number; yaw: number; pitch: N; roll: N; frame?: "map" | "odom" } | null;
   suspension: { rocker: [number, number]; bogie: [number, number] } | null;
   wheels: { angle: N[]; rate: N[]; temp: N[]; current: N[]; slip: N } | null;
   velocity: { v: N; w: N; limit: N } | null;
@@ -34,6 +55,38 @@ export interface RoverState {
   explored: N;
   mission: MissionSummary | null;
   alerts: Alert[];
+  // Yalnız canlı kipte
+  source?: LiveSource | null;
+  ranges?: Record<UltrasonicId, N>;
+  detections?: { detections: RoverDetection[]; ms: number; method: string; size: [number, number]; t: number; hfov?: number } | null;
+  stones?: { t: number; frame: string; stones: SeenStone[] } | null;
+  diagnostics?: Diagnostic[] | null;
+}
+
+export interface RoverDetection {
+  id: string;
+  kind: "kaya" | "numune";
+  label: string;
+  box: [number, number, number, number];
+  conf: number;
+  distance: N;
+  bearing: N;
+  threat?: boolean;
+}
+
+export interface MissionSample {
+  id: string;
+  kind: string;
+  name: string;
+  /** Simülasyonda ölçülen değer. Gerçek rover değer ölçemez, boş gelir. */
+  value: N;
+  t: number;
+  x: number;
+  y: number;
+  expected?: number;
+  tube?: number;
+  /** Rover geri çekilip baktığında taş yerinde yok muydu? */
+  confirmed?: boolean;
 }
 
 export interface MissionSummary {
@@ -51,12 +104,16 @@ export interface MissionSummary {
   energy_used: number;
   energy_budget: number;
   distance: number;
-  samples: { id: string; kind: string; name: string; value: number; t: number; x: number; y: number }[];
+  samples: MissionSample[];
   incidents: { t: number; text: string; x: number; y: number }[];
   success: { science: number; home: number; safety: number; total: number };
   returned: boolean;
   decision_count: number;
   end_reason: string | null;
+  // Rover'dan gelen canlı görev özetinde
+  home?: [number, number];
+  targets?: { id: string; kind: string; x: number; y: number; status: "open" | "sampled" | "failed" }[];
+  drill?: boolean;
 }
 
 export interface MissionRecord {
@@ -66,12 +123,13 @@ export interface MissionRecord {
   strategy: string;
   status: MissionSummary["status"];
   mode: Mode;
-  world: WorldParams;
+  /** Demo görevde arazinin ayarları, canlı görevde verinin kaynağı */
+  world: WorldParams | { source: LiveSource | null };
   summary: MissionSummary;
 }
 
 export interface MissionDetail extends MissionRecord {
-  detail: { config: Record<string, unknown>; decisions: Decision[]; log: LogEvent[]; track: [number, number][]; expected_value: number | null };
+  detail: { config: Record<string, unknown>; decisions: Decision[]; log: LogEvent[]; track: [number, number][]; expected_value: number | null; home?: [number, number, number]; drill?: boolean };
 }
 
 export interface LogEvent {
@@ -202,4 +260,41 @@ export interface MapState {
   rocks: Uint8Array;
   hazards: Set<string>;
   targets: Record<string, { status: "open" | "sampled" | "failed"; measured: number | null; observed: boolean; failures: number }>;
+}
+
+/** Rover'ın haritası: satırlar başlangıç köşesinden kuzeye doğru; -1 bilinmiyor, 0 boş, 100 dolu */
+export interface GridMap {
+  w: number;
+  h: number;
+  res: number;
+  /** Haritanın sol alt köşesi (m) */
+  x: number;
+  y: number;
+  rev: number;
+  cells: Int8Array;
+}
+
+export interface LiveTarget {
+  id: string;
+  kind: string;
+  x: number;
+  y: number;
+  expected: number;
+}
+
+export interface RosTopic {
+  topic: string;
+  type: string;
+  hz: number;
+  age: N;
+}
+
+export interface LinkStatus {
+  connected: boolean;
+  url: string;
+  error: string | null;
+  topics: RosTopic[];
+  mode: Mode;
+  armed: boolean;
+  hardware_commands: boolean;
 }

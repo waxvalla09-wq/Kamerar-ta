@@ -24,8 +24,8 @@ export function readTwin(out: Joints, now = performance.now(), home?: { x: numbe
     out.pose.y = mix(a.y, b.y, k);
     out.pose.z = mix(a.z, b.z, k);
     out.pose.yaw = turn(a.yaw, b.yaw, k);
-    out.pose.pitch = mix(a.pitch, b.pitch, k);
-    out.pose.roll = mix(a.roll, b.roll, k);
+    if (b.pitch !== null) out.pose.pitch = mix(a.pitch ?? b.pitch, b.pitch, k);
+    if (b.roll !== null) out.pose.roll = mix(a.roll ?? b.roll, b.roll, k);
   }
   if (p.suspension && next.suspension)
     for (const i of [0, 1] as const) {

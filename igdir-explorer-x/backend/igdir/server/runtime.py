@@ -80,7 +80,7 @@ class Runtime:
         self.clients: set[Client] = set()
         self.live_events: deque[dict[str, Any]] = deque(maxlen=200)
         self._live_seq = 0
-        self.ros = RosBridge(settings.rosbridge_url, self._live_event, self._store_live)
+        self.ros = RosBridge(settings.rosbridge_url, self._live_event, self._store_live, self._arrived)
         self._alone_since: float | None = None
         self._sent_live_map = self._sent_live_plan = 0
         self._live_goal: list[float] | None = None
@@ -316,6 +316,14 @@ class Runtime:
     def live_route(self) -> dict[str, Any]:
         plan = self.ros.plan
         return {"type": "route", "points": plan, "goal": plan[-1] if plan else self._live_goal}
+
+    def _arrived(self, result: str) -> None:
+        """Operatörün verdiği hedefin sonucu. Görevin kendi hedeflerini rover'daki düğüm bildirir."""
+        if self._live_goal is None:
+            return
+        self._live_goal = None
+        level, text = {"done": ("success", "Hedefe varıldı."), "failed": ("warning", "Hedefe gidilemedi, navigasyon vazgeçti.")}.get(result, ("info", "Hedefe gidiş kesildi."))
+        self._live_event(level, text, "NAVİGASYON")
 
     async def live_goal(self, x: float, y: float) -> None:
         await self.ros.goal(x, y)

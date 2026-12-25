@@ -41,7 +41,8 @@ class DetectorNode(VisionNode):
             if m is not None:
                 image = cv2.imdecode(np.frombuffer(bytes(m.data), np.uint8), cv2.IMREAD_COLOR)
                 if image is not None:
-                    self.pub.publish(String(data=json.dumps(self.detector.detect(image, self.view) | {"t": m.header.stamp.sec + m.header.stamp.nanosec * 1e-9}, ensure_ascii=False)))
+                    found = self.detector.detect(image, self.view) | {"t": m.header.stamp.sec + m.header.stamp.nanosec * 1e-9, "hfov": self.view.hfov}
+                    self.pub.publish(String(data=json.dumps(found, ensure_ascii=False)))
             time.sleep(max(1 / self.rate - (time.monotonic() - t0), 0.02))
 
 

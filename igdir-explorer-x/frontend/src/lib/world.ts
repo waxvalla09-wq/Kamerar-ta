@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTelemetry } from "@/stores/telemetry";
 import { api } from "./api";
-import type { WorldPayload } from "./types";
+import type { SampleSite, WorldPayload } from "./types";
 
 function bytes(b64: string): Uint8Array<ArrayBuffer> {
   const raw = atob(b64);
@@ -18,8 +18,39 @@ function dequant(q: { min: number; scale: number; data: string }): Float32Array<
   return out;
 }
 
+/** Üzerine rover, rota ve işaret çizilebilen zemin: simülasyonda Mars arazisi, canlı kipte düz zemin */
+export interface Terrain {
+  readonly data: { size: number; base: { x: number; y: number; yaw: number }; samples: SampleSite[] };
+  /** Kuş bakışı görünümün ortası */
+  readonly center: readonly [number, number];
+  /** Rover'ın yüksek kazançlı anteninin baktığı istasyon. Canlı kipte yeri bilinmez. */
+  readonly station?: { x: number; y: number };
+  height(x: number, y: number): number;
+  raycast(o: [number, number, number], d: [number, number, number]): [number, number, number] | null;
+}
+
+/** Canlı kipin zemini: harita düzlemi. Yükseklik ölçülmediği için düz çizilir. */
+export class FlatGround implements Terrain {
+  readonly data: Terrain["data"];
+  constructor(
+    size: number,
+    readonly center: readonly [number, number] = [0, 0],
+  ) {
+    this.data = { size, base: { x: 0, y: 0, yaw: 0 }, samples: [] };
+  }
+  height() {
+    return 0;
+  }
+  raycast(o: [number, number, number], d: [number, number, number]): [number, number, number] | null {
+    if (d[2] > -1e-3) return null;
+    const t = -o[2] / d[2];
+    return [o[0] + d[0] * t, o[1] + d[1] * t, 0];
+  }
+}
+
 /** Sunucudan gelen arazinin çözülmüş hâli. Koordinatlar ROS düzeninde (x doğu, y kuzey, z yukarı) metredir. */
-export class WorldModel {
+export class WorldModel implements Terrain {
+  readonly center = [0, 0] as const;
   readonly half: number;
   readonly n: number;
   readonly res: number;
@@ -28,6 +59,7 @@ export class WorldModel {
   readonly outer: Float32Array<ArrayBuffer>;
   readonly min: number;
   readonly max: number;
+  readonly station: { x: number; y: number };
 
   constructor(readonly data: WorldPayload) {
     this.half = data.size / 2;
@@ -38,6 +70,7 @@ export class WorldModel {
     this.outer = dequant(data.outer.height);
     this.min = data.height.min;
     this.max = data.height.min + data.height.scale * 65535;
+    this.station = data.base;
   }
 
   /** Çizilen üçgen ağın yüksekliği. Üzerine konan nesneler zemine tam oturur. */

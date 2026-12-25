@@ -1,13 +1,12 @@
 import type { CameraControls } from "@react-three/drei";
 import { Box, Boxes, Camera, Crosshair, Download, Eye, EyeOff, Layers, Play, Ruler, Rotate3d, Search, Upload, X } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import * as THREE from "three";
-import { api } from "@/lib/api";
 import { cx, fmt } from "@/lib/format";
 import { PART, PARTS, SYSTEMS } from "@/lib/parts";
 import { SPEC, TOTAL_MASS } from "@/lib/spec";
+import { ArmControl, MastControl, usePoses } from "@/live/ArmControl";
 import { useLab, type ViewId } from "@/stores/lab";
 import { useTelemetry } from "@/stores/telemetry";
 import { armTip } from "@/three/rover/joints";
@@ -257,28 +256,52 @@ function PartDetail({ onFocus }: { onFocus: (id: string) => void }) {
 const JOINTS = SPEC.arm.joints;
 
 function Motion() {
+  const twin = useLab((s) => s.source === "twin");
+  return twin ? <TwinMotion /> : <BenchMotion />;
+}
+
+/** Çalışan simülasyonun ya da canlı kipte rover'ın kendisi */
+function TwinMotion() {
+  const live = useTelemetry((t) => t.mode === "live");
+  return (
+    <div className="space-y-5">
+      <p className="rounded-[4px] border border-line bg-void/40 p-2.5 text-[12.5px] leading-[18px] text-soft">
+        {live ? "Eklemler rover'dan gelen telemetriden okunuyor." : "Eklemler çalışan simülasyondan okunuyor."} Kaydırıcıyı bıraktığınızda komut gider.
+      </p>
+      <section className="space-y-2.5">
+        <h3 className="text-[13px] font-semibold text-ink">Tekerlekler ve süspansiyon</h3>
+        <p className="text-[12.5px] leading-[18px] text-soft">
+          Rover'ı{" "}
+          <Link to={live ? "/canli" : "/simulasyon"} className="text-cyan hover:underline">
+            {live ? "canlı operasyon sayfasından" : "simülasyon sayfasından"}
+          </Link>{" "}
+          sürün. Tekerler ve kollar burada da hareket eder.
+        </p>
+      </section>
+      <section className="space-y-2.5">
+        <h3 className="text-[13px] font-semibold text-ink">Kamera başlığı</h3>
+        <MastControl />
+      </section>
+      <section className="space-y-2.5">
+        <h3 className="text-[13px] font-semibold text-ink">Robotik kol</h3>
+        <ArmControl />
+      </section>
+    </div>
+  );
+}
+
+/** Tezgâhtaki model: yalnız bu ekranda hareket eder */
+function BenchMotion() {
   const s = useLab();
-  const twin = s.source === "twin";
-  const mode = useTelemetry((t) => t.mode);
-  const live = useTelemetry((t) => t.rover);
-  const poses = useQuery({ queryKey: ["poses"], queryFn: () => api.get<{ id: string; name: string; q: number[] }[]>("/api/rover/arm/poses"), staleTime: Infinity });
-  const [send] = useAction((body: unknown) => api.post("/api/rover/arm", body));
-  const [mast] = useAction((pan: number, tilt: number) => api.post("/api/rover/mast", { pan, tilt }));
-  const [draft, setDraft] = useState<number[] | null>(null);
+  const poses = usePoses();
   const [cycling, setCycling] = useState(false);
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
     return () => void (alive.current = false);
   }, []);
-
-  const q = twin ? (draft ?? (live?.arm?.q.map((v) => v ?? 0) || JOINTS.map((j) => j.home))) : s.arm;
+  const q = s.arm;
   const tip = armTip(q);
-  const setJoint = (i: number, v: number) => {
-    const next = q.map((x, k) => (k === i ? v : x));
-    if (twin) setDraft(next);
-    else s.set({ arm: next });
-  };
 
   /** Hazır → numune → depo → katlı: mekanizmanın çalışma sırasını gösterir */
   const cycle = async () => {
@@ -306,77 +329,44 @@ function Motion() {
 
   return (
     <div className="space-y-5">
-      {twin && (
-        <p className="rounded-[4px] border border-line bg-void/40 p-2.5 text-[12.5px] leading-[18px] text-soft">
-          {mode === "live" ? "Eklemler gerçek rover telemetrisinden okunuyor." : "Eklemler çalışan simülasyondan okunuyor. Kaydırıcıyı bıraktığınızda komut sunucuya gider."}
-        </p>
-      )}
       <section className="space-y-2.5">
         <h3 className="text-[13px] font-semibold text-ink">Tekerlekler ve süspansiyon</h3>
-        {twin ? (
-          <p className="text-[12.5px] leading-[18px] text-soft">
-            Rover'ı <Link to="/simulasyon" className="text-cyan hover:underline">simülasyon sayfasından</Link> sürün. Tekerler ve kollar burada da hareket eder.
-          </p>
-        ) : (
-          <>
-            <Slider label="Teker hızı" min={-5} max={5} step={0.1} value={s.wheelSpeed} onChange={(wheelSpeed) => s.set({ wheelSpeed })} display={`${fmt(s.wheelSpeed * SPEC.wheel.radius, 2)} m/s`} />
-            <Slider label="Süspansiyon hareketi" min={-1} max={1} step={0.01} value={s.suspension} onChange={(suspension) => s.set({ suspension })} display={`${fmt(s.suspension * 13.75, 1)}°`} hint="Rocker kolları zıt yönde döner, diferansiyel çubuğu bunu dengeler." />
-            <div className="flex gap-1.5">
-              <Button size="sm" onClick={() => s.set({ wheelSpeed: s.wheelSpeed ? 0 : 3 })}>{s.wheelSpeed ? "Tekerleri durdur" : "Tekerleri döndür"}</Button>
-              <Button size="sm" variant="quiet" onClick={() => s.set({ suspension: 0 })}>Süspansiyonu düzelt</Button>
-            </div>
-          </>
-        )}
+        <Slider label="Teker hızı" min={-5} max={5} step={0.1} value={s.wheelSpeed} onChange={(wheelSpeed) => s.set({ wheelSpeed })} display={`${fmt(s.wheelSpeed * SPEC.wheel.radius, 2)} m/s`} />
+        <Slider label="Süspansiyon hareketi" min={-1} max={1} step={0.01} value={s.suspension} onChange={(suspension) => s.set({ suspension })} display={`${fmt(s.suspension * 13.75, 1)}°`} hint="Rocker kolları zıt yönde döner, diferansiyel çubuğu bunu dengeler." />
+        <div className="flex gap-1.5">
+          <Button size="sm" onClick={() => s.set({ wheelSpeed: s.wheelSpeed ? 0 : 3 })}>
+            {s.wheelSpeed ? "Tekerleri durdur" : "Tekerleri döndür"}
+          </Button>
+          <Button size="sm" variant="quiet" onClick={() => s.set({ suspension: 0 })}>
+            Süspansiyonu düzelt
+          </Button>
+        </div>
       </section>
 
       <section className="space-y-2.5">
         <h3 className="text-[13px] font-semibold text-ink">Kamera başlığı</h3>
-        <Slider label="Dönüş" min={SPEC.mast.pan.min} max={SPEC.mast.pan.max} value={twin ? Math.round(live?.mast?.pan ?? 0) : s.pan} onChange={(pan) => (twin ? void mast(pan, live?.mast?.tilt ?? 0) : s.set({ pan }))} display={`${fmt(twin ? live?.mast?.pan : s.pan)}°`} />
-        <Slider label="Eğim" min={SPEC.mast.tilt.min} max={SPEC.mast.tilt.max} value={twin ? Math.round(live?.mast?.tilt ?? 0) : s.tilt} onChange={(tilt) => (twin ? void mast(live?.mast?.pan ?? 0, tilt) : s.set({ tilt }))} display={`${fmt(twin ? live?.mast?.tilt : s.tilt)}°`} />
+        <Slider label="Dönüş" min={SPEC.mast.pan.min} max={SPEC.mast.pan.max} value={s.pan} onChange={(pan) => s.set({ pan })} display={`${fmt(s.pan)}°`} />
+        <Slider label="Eğim" min={SPEC.mast.tilt.min} max={SPEC.mast.tilt.max} value={s.tilt} onChange={(tilt) => s.set({ tilt })} display={`${fmt(s.tilt)}°`} />
       </section>
 
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
           <h3 className="text-[13px] font-semibold text-ink">Robotik kol</h3>
-          {!twin && (
-            <Button size="sm" variant="quiet" icon={<Play className="size-3.5" />} disabled={cycling || !poses.data} onClick={() => void cycle()}>
-              {cycling ? "Döngü sürüyor" : "Numune döngüsü"}
-            </Button>
-          )}
+          <Button size="sm" variant="quiet" icon={<Play className="size-3.5" />} disabled={cycling || !poses.data} onClick={() => void cycle()}>
+            {cycling ? "Döngü sürüyor" : "Numune döngüsü"}
+          </Button>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {poses.data?.map((p) => (
-            <Button
-              key={p.id}
-              size="sm"
-              onClick={() => {
-                if (twin) {
-                  setDraft(null);
-                  void send({ pose: p.id });
-                } else s.set({ arm: p.q });
-              }}
-            >
+            <Button key={p.id} size="sm" onClick={() => s.set({ arm: p.q })}>
               {p.name}
             </Button>
           ))}
         </div>
         {JOINTS.map((j, i) => (
-          <Slider
-            key={j.id}
-            label={j.name}
-            min={j.min}
-            max={j.max}
-            value={Math.round(q[i])}
-            onChange={(v) => setJoint(i, v)}
-            onCommit={async (v) => {
-              if (!twin) return;
-              await send({ q: q.map((x, k) => (k === i ? v : x)) });
-              setDraft(null);
-            }}
-            display={`${fmt(q[i])}°`}
-          />
+          <Slider key={j.id} label={j.name} min={j.min} max={j.max} value={Math.round(q[i])} onChange={(v) => s.set({ arm: q.map((x, k) => (k === i ? v : x)) })} display={`${fmt(q[i])}°`} />
         ))}
-        <Slider label="Tutucu açıklığı" min={SPEC.arm.gripper.min_mm} max={SPEC.arm.gripper.max_mm} value={Math.round(twin ? (live?.arm?.gripper ?? 0) : s.gripper)} onChange={(g) => (twin ? void send({ gripper: g }) : s.set({ gripper: g }))} display={`${fmt(twin ? live?.arm?.gripper : s.gripper)} mm`} />
+        <Slider label="Tutucu açıklığı" min={SPEC.arm.gripper.min_mm} max={SPEC.arm.gripper.max_mm} value={Math.round(s.gripper)} onChange={(gripper) => s.set({ gripper })} display={`${fmt(s.gripper)} mm`} />
         <div className="grid grid-cols-3 gap-2 rounded-[4px] border border-line bg-void/40 p-2.5">
           {(["Uç x", "Uç y", "Uç z"] as const).map((l, i) => (
             <div key={l}>

@@ -308,14 +308,14 @@ class MissionNode(Node):
         if m and len(m.decisions) != self._decided:
             self._decided = len(m.decisions)
             if self.field.decision:
-                self.pub_decision.publish(String(data=json.dumps(self.field.decision, ensure_ascii=False)))
+                self.pub_decision.publish(String(data=json.dumps({"mission": m.id} | self.field.decision, ensure_ascii=False)))
         if m and (key := (m.id, m.status)) != self._stored and m.status in ("completed", "failed", "aborted"):
             self._stored = key
             self._save()
 
     def _report(self) -> None:
-        if m := self.field.mission:
-            self.pub_status.publish(String(data=json.dumps(m.summary(), ensure_ascii=False)))
+        if status := self.field.status():
+            self.pub_status.publish(String(data=json.dumps(status, ensure_ascii=False)))
 
     def _save(self) -> None:
         record = self.field.record()

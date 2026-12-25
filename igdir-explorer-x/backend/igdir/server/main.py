@@ -11,6 +11,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
+from websockets import WebSocketException
 
 from .api import auth, guide, live, materials, missions, ops, vision, ws
 from .bridge.cameras import CameraHub
@@ -60,6 +61,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if request.url.path.startswith("/api/"):
             h.setdefault("Cache-Control", "no-store")
         return response
+
+    async def link_lost(request: Request, error: Exception) -> JSONResponse:
+        """Rover'a komut gönderilirken bağlantı yoktu ya da o anda koptu."""
+        return JSONResponse({"detail": {"code": "no_link", "message": "Komut iletilemedi: ROS 2 bağlantısı yok."}}, 503)
+
+    app.add_exception_handler(ConnectionError, link_lost)
+    app.add_exception_handler(WebSocketException, link_lost)
 
     for r in (auth.router, ops.router, missions.router, live.router, vision.router, materials.router, guide.router, ws.router):
         app.include_router(r)

@@ -107,11 +107,12 @@ export function LidarScope({ className }: { className?: string }) {
 }
 
 /** Üst şeritteki yön göstergesi. Hedeflerin yönü şerit üzerinde harfle işaretlenir. */
-export function HeadingTape({ world, width = 420 }: { world?: WorldModel | null; width?: number }) {
+export function HeadingTape({ world, marks, width = 420 }: { world?: WorldModel | null; /** Arazi yerine verilen noktalar (canlı kip) */ marks?: { id: string; x: number; y: number; status: string }[]; width?: number }) {
   const pose = useTelemetry((s) => s.rover?.pose);
   const active = useTelemetry((s) => s.rover?.mission?.target);
   const status = useTelemetry((s) => s.map?.targets);
   const h = pose ? compass(pose.yaw) : null;
+  const sites = marks ?? world?.data.samples.map((s) => ({ ...s, status: status?.[s.id]?.status ?? "open" }));
   const span = 110;
   const at = (b: number) => (((((b - (h ?? 0) + 180) % 360) + 360) % 360) - 180) / span + 0.5;
   const names: Record<number, string> = { 0: "K", 45: "KD", 90: "D", 135: "GD", 180: "G", 225: "GB", 270: "B", 315: "KB" };
@@ -130,8 +131,8 @@ export function HeadingTape({ world, width = 420 }: { world?: WorldModel | null;
           );
         })}
       {pose &&
-        world?.data.samples.map((s) => {
-          if (status?.[s.id]?.status === "sampled") return null;
+        sites?.map((s) => {
+          if (s.status === "sampled") return null;
           const x = at(compass(Math.atan2(s.y - pose.y, s.x - pose.x)));
           if (x < 0 || x > 1) return null;
           return (
@@ -174,11 +175,11 @@ export function Attitude({ size = 84 }: { size?: number }) {
       <dl className="num grid gap-0.5 text-[12.5px]">
         <div>
           <dt className="text-[11.5px] text-faint">Yunuslama</dt>
-          <dd className="font-medium text-ink">{pose ? `${fmt(p, 1)}°` : "—"}</dd>
+          <dd className="font-medium text-ink">{fmt(deg(pose?.pitch), 1)}{pose?.pitch != null && "°"}</dd>
         </div>
         <div>
           <dt className="text-[11.5px] text-faint">Yatış</dt>
-          <dd className="font-medium text-ink">{pose ? `${fmt(r, 1)}°` : "—"}</dd>
+          <dd className="font-medium text-ink">{fmt(deg(pose?.roll), 1)}{pose?.roll != null && "°"}</dd>
         </div>
       </dl>
     </div>
@@ -234,17 +235,20 @@ export function Joystick({ size = 104, disabled }: { size?: number; disabled?: b
   );
 }
 
-export const mmss = (t: number) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const time = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+/** Simülasyon olayları başlangıçtan beri geçen süreyi, canlı olaylar saati taşır */
+export const mmss = (t: number) => t > 1e9 ? time.format(t * 1000) : `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
 export function EventLog({ limit = 40, className, events: given }: { limit?: number; className?: string; events?: LogEvent[] }) {
   const live = useTelemetry((s) => s.events);
   const events = given ?? live;
   const list = useMemo(() => events.slice(-limit).reverse(), [events, limit]);
   if (!list.length) return <p className={cx("text-[13px] text-faint", className)}>Henüz kayıt yok.</p>;
+  const wide = list[0].t > 1e9;
   return (
     <ol className={cx("space-y-1.5", className)}>
       {list.map((e, i) => (
-        <li key={e.seq ?? `${e.t}-${i}`} className="grid grid-cols-[42px_16px_1fr] items-start gap-1.5 text-[12.5px] leading-[18px]">
+        <li key={e.seq ?? `${e.t}-${i}`} className={cx("grid items-start gap-1.5 text-[12.5px] leading-[18px]", wide ? "grid-cols-[54px_16px_1fr]" : "grid-cols-[42px_16px_1fr]")}>
           <time className="num text-faint">{mmss(e.t)}</time>
           <LevelIcon level={e.level} className="mt-px size-3.5" />
           <span className="text-soft">

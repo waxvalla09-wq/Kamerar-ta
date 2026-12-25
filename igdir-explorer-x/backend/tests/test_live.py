@@ -135,7 +135,10 @@ def test_map_position_is_carried_forward_with_odometry(live, bridge):
     bridge.send("/odometry/filtered", odom(1.0, 0, yaw=0.1, t=7.0))
     bridge.send("/odometry/filtered", odom(2.0, 0, yaw=0.3, t=7.1))
     bridge.send("/robot/pose", at(10, 5 + 1.5, math.pi / 2 + 0.2, t=7.05))
+    bridge.text("/stones", {"t": 7.05, "frame": "odom", "stones": [{"x": 3.0, "y": 1.0, "size": 0.03, "color": "#aa3322"}]})
     until(lambda: pos().get("frame") == "map")
+    seen = until(lambda: (live.app.state.runtime.ros.snapshot() or {}).get("stones"))
+    assert seen["frame"] == "map" and (seen["stones"][0]["x"], seen["stones"][0]["y"]) == pytest.approx((9, 8), abs=2e-3)
     p = pos()
     assert (p["x"], p["y"], p["yaw"]) == pytest.approx((10, 7, math.pi / 2 + 0.3), abs=2e-3)
     bridge.send("/odometry/filtered", odom(2.0, 1.0, yaw=0.3, t=7.2))
@@ -166,6 +169,14 @@ def test_map_plan_and_events_are_forwarded(live, bridge):
         bridge.send("/plan", {"poses": [at(i / 10, 0) for i in range(900)]})
         r = wait_for(ws, "route", cond=lambda m: m["points"])
         assert r["points"][0] == [0, 0] and r["points"][-1] == r["goal"] == [89.9, 0] and len(r["points"]) < 260
+        # varınca rota silinir, giderken kalan yol bildirilir
+        nav = lambda *states: bridge.send("/navigate_to_pose/_action/status", {"status_list": [{"status": s} for s in states]})  # noqa: E731
+        nav(4, 2)
+        bridge.send("/robot/pose", at(80, 1))
+        n = wait_for(ws, "state", cond=lambda m: m["data"] and m["data"]["nav"])["data"]["nav"]
+        assert n == {"goal": [89.9, 0], "remaining": pytest.approx(10.9, abs=0.3)}
+        nav(4, 4)
+        assert wait_for(ws, "route", cond=lambda m: m["points"] is None)["goal"] is None
         bridge.text("/events", {"level": "warning", "text": "Tekerlek sıkıştı.", "source": "KART"})
         e = wait_for(ws, "events", cond=lambda m: any(e["source"] == "KART" for e in m["events"]))
         assert e["events"][-1]["level"] == "warning"
@@ -174,6 +185,36 @@ def test_map_plan_and_events_are_forwarded(live, bridge):
         bridge.send("/odometry/filtered", {"pose": None})
         bridge.send("/robot/source", {"data": "sanal"})
         assert wait_for(ws, "state", cond=lambda m: m["link"]["connected"])
+
+
+def test_scan_is_measured_from_the_middle_of_the_rover(live, bridge):
+    """LiDAR gövdenin 12 cm gerisinde. Montajda 90° dönük takılmışsa rover'ın modeli bunu bildirir."""
+    rays = [None] * 360
+    rays[180] = 1.12  # açı 0: LiDAR'ın önü
+    msg = {"angle_min": -math.pi, "angle_increment": math.tau / 360, "range_max": 12.0, "ranges": rays}
+    bridge.send("/scan", msg)
+    ros = live.app.state.runtime.ros
+    scan = until(ros.scan)
+    assert {i: r for i, r in enumerate(scan) if r > 0} == {120: 100}  # 240 ışında 120: rover'ın önü
+    until(lambda: (ros.snapshot() or {}).get("obstacle"))
+    assert ros.snapshot()["obstacle"] == {"distance": 1.0, "bearing": 0, "level": "slow"}
+    bridge.send("/tf_static", {"transforms": [{"child_frame_id": "lidar_link", "transform": {"translation": {"x": 0.0, "y": 0.0, "z": 0.2}, "rotation": quat(math.pi / 2)}}]})
+    scan = until(lambda: (s := ros.scan())[120] < 0 and s)
+    assert {i: r for i, r in enumerate(scan) if r > 0} == {180: 112}  # artık solda
+    assert ros.snapshot()["obstacle"] == {"distance": None, "bearing": None, "level": "clear"}
+
+
+def test_commands_report_a_lost_link(live, bridge):
+    arm(live)
+    assert live.post("/api/rover/mast", json={"auto": True}).json()["detail"]["code"] == "live_mode"
+    assert live.post("/api/rover/mast", json={"pan": 90, "tilt": 0}).status_code == 200
+    assert bridge.expect("/mast/command")["msg"]["position"] == pytest.approx([math.pi / 2, 0])
+    bridge.server.shutdown()
+    bridge.sock.close()
+    until(lambda: not live.get("/api/ops/link").json()["connected"])
+    r = live.post("/api/rover/stop")
+    assert r.status_code == 503 and r.json()["detail"]["code"] == "no_link"
+    assert live.post("/api/rover/estop").status_code == 503
 
 
 def test_goal_needs_permission_and_map_position(live, bridge):
@@ -187,6 +228,10 @@ def test_goal_needs_permission_and_map_position(live, bridge):
     m = bridge.expect("/goal_pose")["msg"]
     assert m["header"]["frame_id"] == "map" and m["pose"]["position"]["y"] == 3
     assert (m["pose"]["orientation"]["z"], m["pose"]["orientation"]["w"]) == pytest.approx((quat(math.pi / 2)["z"], quat(math.pi / 2)["w"]))
+    for status in (2, 4):  # sürüyor, vardı
+        bridge.send("/navigate_to_pose/_action/status", {"status_list": [{"status": status}]})
+    until(lambda: any(e["text"] == "Hedefe varıldı." for e in live.app.state.runtime.live_events))
+    assert live.app.state.runtime.live_route()["goal"] is None
     bridge.text("/mission/status", {"status": "active", "phase": "navigate"})
     until(lambda: goal().status_code == 409)
     assert goal().json()["detail"]["code"] == "mission_active"
@@ -246,8 +291,15 @@ def test_mission_on_the_rover(live, bridge):
     cmd = json.loads(bridge.expect("/mission/command")["msg"]["data"])
     assert cmd["cmd"] == "start" and cmd["drill"] is True and [t["id"] for t in cmd["targets"]] == ["A", "B"]
     assert cmd["config"]["name"] == "Bahçe denemesi" and cmd["config"]["strategy"] == "merak5"
-    bridge.text("/mission/status", {"status": "active", "phase": "navigate", "target": "A"})
+    bridge.text("/mission/status", {"id": "canli-7", "name": "Bahçe denemesi", "strategy": "merak5", "status": "active", "phase": "navigate", "target": "A", "home": [0, 0]})
     until(lambda: start().status_code == 409)
+    # Tam kayıt görev bitince gelir, o zamana kadar gelen kararlar gösterilir
+    bridge.text("/merak5/decision", {"mission": "eski", "seq": 4})
+    for seq in (1, 2, 2):
+        bridge.text("/merak5/decision", {"mission": "canli-7", "seq": seq, "selected": "A"})
+    record = until(lambda: (r := live.get("/api/missions/canli-7").json())["detail"]["decisions"][1:] and r)
+    assert record["mode"] == "live" and [d["seq"] for d in record["detail"]["decisions"]] == [1, 2] and record["detail"]["home"] == [0, 0]
+    assert live.get("/api/missions/eski").status_code == 404
     live.post("/api/ops/arm-hardware", json={"armed": False})
     assert live.post("/api/live/mission/pause").status_code == 200  # durdurmak için izin gerekmez
     assert json.loads(bridge.expect("/mission/command", count=2)["msg"]["data"]) == {"cmd": "pause"}

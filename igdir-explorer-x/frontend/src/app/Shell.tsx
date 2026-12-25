@@ -4,6 +4,7 @@ import { NavLink, useLocation } from "react-router";
 import { useShallow } from "zustand/shallow";
 import { api } from "@/lib/api";
 import { clock, cx, fmt } from "@/lib/format";
+import { useOrigin } from "@/lib/origin";
 import { useSession } from "@/stores/session";
 import { connectTelemetry, useTelemetry } from "@/stores/telemetry";
 import { Button, IconButton } from "@/ui/controls";
@@ -67,28 +68,31 @@ function Rail() {
   );
 }
 
+const LOOK = {
+  sim: { text: "text-amber bg-amber/[0.07]", edge: "hatch-amber opacity-70" },
+  real: { text: "text-cyan bg-cyan/[0.09]", edge: "bg-cyan" },
+  mute: { text: "text-soft bg-white/[0.04]", edge: "bg-line-strong" },
+  alert: { text: "text-alert bg-alert/[0.1]", edge: "bg-alert" },
+};
+
+/** Verinin kaynağı her ekranda görünür: simülasyon amber taramalı, gerçek donanım kesintisiz turkuaz */
 function ModeBand() {
-  const { socket, mode, link, armed } = useTelemetry(useShallow((s) => ({ socket: s.socket, mode: s.mode, link: s.link, armed: s.armed })));
-  const kind = socket !== "open" ? "lost" : mode === "demo" ? "demo" : link?.connected ? "live" : "nolink";
-  const view = {
-    demo: { cls: "text-amber bg-amber/[0.07]", title: "DEMO / SIMULATION", text: "Gerçek donanım bağlı değil. Bütün rover değerleri dijital ikizden gelir." },
-    live: { cls: "text-cyan bg-cyan/[0.09]", title: "CANLI DONANIM", text: `ROS 2 köprüsü bağlı: ${link?.url ?? ""}` },
-    nolink: { cls: "text-alert bg-alert/[0.1]", title: "CANLI KİP, BAĞLANTI YOK", text: "Rover verisi alınamıyor. Boş alanlar simülasyonla doldurulmaz." },
-    lost: { cls: "text-alert bg-alert/[0.1]", title: "SUNUCU BAĞLANTISI YOK", text: "Platform sunucusuna yeniden bağlanılıyor." },
-  }[kind];
+  const origin = useOrigin();
+  const armed = useTelemetry((s) => s.armed);
+  const look = LOOK[origin.look];
   return (
-    <div role="status" className={cx("relative col-span-full row-start-2 flex h-6 items-center gap-3 overflow-hidden text-[11.5px] leading-6", view.cls)}>
-      <Edge kind={kind} />
-      <strong className="shrink-0 font-semibold tracking-[0.05em]">{view.title}</strong>
-      <span className="truncate text-soft max-sm:hidden">{view.text}</span>
+    <div role="status" data-origin={origin.id} className={cx("relative col-span-full row-start-2 flex h-6 items-center gap-3 overflow-hidden text-[11.5px] leading-6", look.text)}>
+      <Edge look={look.edge} />
+      <strong className="shrink-0 font-semibold tracking-[0.05em]">{origin.title}</strong>
+      <span className="truncate text-soft max-sm:hidden">{origin.text}</span>
       <span className="ml-auto" />
       {armed && <strong className="shrink-0 bg-alert px-2 font-semibold text-void">HAREKET İZNİ AÇIK</strong>}
-      <Edge kind={kind} />
+      <Edge look={look.edge} />
     </div>
   );
 }
 
-const Edge = ({ kind }: { kind: string }) => <span className={cx("h-full w-[84px] shrink-0 max-lg:w-6", kind === "demo" ? "hatch-amber opacity-70" : kind === "live" ? "bg-cyan" : "bg-alert")} />;
+const Edge = ({ look }: { look: string }) => <span className={cx("h-full w-[84px] shrink-0 max-lg:w-6", look)} />;
 
 function MissionBar() {
   const { rover, mode, latency, socket } = useTelemetry(useShallow((s) => ({ rover: s.rover, mode: s.mode, latency: s.latency, socket: s.socket })));
@@ -161,7 +165,7 @@ const Cell = ({ soc }: { soc: number | null }) => (
 /** Her ekranda görünür. Canlı kipte donanım izni kapalıyken de komut gönderir. */
 function EStop({ active }: { active: boolean }) {
   const [ask, setAsk] = useState(false);
-  const mode = useTelemetry((s) => s.mode);
+  const real = useOrigin().id !== "demo";
   const [stop, stopping] = useAction(() => api.post("/api/rover/estop"));
   const [release, releasing] = useAction(() => api.post("/api/rover/estop/release"), "Acil durdurma kaldırıldı.");
 
@@ -210,7 +214,7 @@ function EStop({ active }: { active: boolean }) {
           </>
         }
       >
-        {mode === "live" ? "Gerçek motorlara yeniden enerji verilebilir. Rover çevresinde kimsenin olmadığından ve fiziksel acil durdurma düğmesinin elinizin altında olduğundan emin olun." : "Dijital ikizdeki rover yeniden hareket komutu kabul edecek."}
+        {real ? "Gerçek motorlara yeniden enerji verilebilir. Rover çevresinde kimsenin olmadığından ve fiziksel acil durdurma düğmesinin elinizin altında olduğundan emin olun." : "Dijital ikizdeki rover yeniden hareket komutu kabul edecek."}
       </Dialog>
     </>
   );

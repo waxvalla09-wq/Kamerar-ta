@@ -1,10 +1,13 @@
+import { useMemo } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { clamp } from "@/lib/format";
+import { LOOK_TONE, useOrigin } from "@/lib/origin";
 import { G } from "@/lib/spec";
+import { useTelemetry } from "@/stores/telemetry";
 
 export type FeedId = "front" | "arm" | "mast";
-export type SourceId = "sim" | "browser" | "ros" | `usb-${string}`;
+export type SourceId = "sim" | "browser" | `ros-${string}` | `usb-${string}`;
 export type Detector = "off" | "sim" | "opencv";
 
 export const FEEDS = [
@@ -12,6 +15,8 @@ export const FEEDS = [
   { id: "arm", name: "Kol kamerası", text: "Numune alınacak noktayı yakından gösterir. Kol ile birlikte hareket eder.", range: [30, 90] },
   { id: "mast", name: "Panoramik kamera", text: "Direğin tepesindedir. Görüntü üzerinde sürükleyerek döndürülür.", range: [16, 110] },
 ] as const;
+
+export const feedOf = (id: FeedId) => FEEDS.find((f) => f.id === id)!;
 
 export const RESOLUTIONS = [
   { h: 360, w: 640 },
@@ -78,6 +83,28 @@ export const useFeeds = create<FeedState>()(
   ),
 );
 
+/** Rover'daki kameraların yatay görüş açısı (derece). Ayrıntı: rover.yaml ve URDF */
+export const ROVER_HFOV: Record<FeedId, number> = { front: 110, arm: 62, mast: 80 };
+
+const ROVER: Record<FeedId, SourceId> = { front: "ros-on", arm: "ros-kol", mast: "ros-direk" };
+const effective = (chosen: SourceId, feed: FeedId, live: boolean): SourceId => (live ? (chosen === "sim" ? ROVER[feed] : chosen) : chosen.startsWith("ros-") ? "sim" : chosen);
+
+/** Görüntünün gerçekten geldiği yer. Canlı kipte simülasyon görüntüsü hiç çizilmez, yerine rover'ın kendi kamerası açılır. */
+export const sourceOf = (feed: FeedId) => effective(useFeeds.getState().source[feed], feed, useTelemetry.getState().mode === "live");
+export function useSources(): Record<FeedId, SourceId> {
+  const chosen = useFeeds((s) => s.source);
+  const live = useTelemetry((s) => s.mode === "live");
+  return useMemo(() => ({ front: effective(chosen.front, "front", live), arm: effective(chosen.arm, "arm", live), mast: effective(chosen.mast, "mast", live) }), [chosen, live]);
+}
+
+/** Görüntünün üstüne yazılan kaynak. Gazebo'dan ve sanal karttan gelen görüntü de simülasyondur. */
+export function useStamp(source: SourceId): { text: string; sim: boolean; tone: "amber" | "cyan" | "mute" | "alert" } {
+  const origin = useOrigin();
+  if (source === "sim") return { text: "SIMULATION", sim: true, tone: "amber" };
+  if (!source.startsWith("ros-")) return { text: "GERÇEK KAMERA", sim: false, tone: "cyan" };
+  return { text: origin.stamp, sim: origin.look === "sim", tone: LOOK_TONE[origin.look] };
+}
+
 /** Çizim döngüsünün saniyede birkaç kez güncellediği sonuçlar */
 export const useFeedInfo = create<{ truth: Detection[]; guide: Guide | null; fps: number; size: [number, number] }>(() => ({ truth: [], guide: null, fps: 0, size: [1280, 720] }));
 
@@ -110,10 +137,10 @@ export const grabFrame = (feed: FeedId, width: number) =>
     }, 6000);
   });
 
-const stamp = new Map<FeedId, number[]>();
+const beats = new Map<FeedId, number[]>();
 
 /** Üretilen kareyi ekrandaki tuvallere dağıtır. Simülasyon karelerine SIMULATION damgası basılır. */
-export function publish(feed: FeedId, src: CanvasImageSource, sx: number, sy: number, sw: number, sh: number, simulated: boolean) {
+export function publish(feed: FeedId, src: CanvasImageSource, sx: number, sy: number, sw: number, sh: number, stamp: string | null) {
   for (const g of grabs.filter((q) => q.feed === feed)) {
     const c = document.createElement("canvas");
     c.width = g.width;
@@ -131,30 +158,29 @@ export function publish(feed: FeedId, src: CanvasImageSource, sx: number, sy: nu
     }
     const x = c.getContext("2d")!;
     x.drawImage(src, sx, sy, sw, sh, 0, 0, w, h);
-    if (simulated) {
+    if (stamp) {
       const f = clamp(h * 0.03, 11, 26);
       x.font = `600 ${f}px "Inter Variable", sans-serif`;
       x.textBaseline = "middle";
-      const t = "SIMULATION";
-      const tw = x.measureText(t).width;
+      const tw = x.measureText(stamp).width;
       x.fillStyle = "rgba(4,7,12,.72)";
       x.fillRect(f * 0.8, f * 0.8, tw + f * 1.1, f * 1.7);
       x.fillStyle = "#f5b84b";
-      x.fillText(t, f * 1.35, f * 1.7);
+      x.fillText(stamp, f * 1.35, f * 1.7);
     }
   }
   const now = performance.now();
-  const s = stamp.get(feed) ?? [];
+  const s = beats.get(feed) ?? [];
   s.push(now);
   while (s.length > 2 && now - s[0] > 2000) s.shift();
-  stamp.set(feed, s);
+  beats.set(feed, s);
 }
 
 /** Son saniyelerde kare geldi mi? */
-export const feedAlive = (feed: FeedId) => performance.now() - (stamp.get(feed)?.at(-1) ?? -1e9) < 5000;
+export const feedAlive = (feed: FeedId) => performance.now() - (beats.get(feed)?.at(-1) ?? -1e9) < 5000;
 
 export const feedFps = (feed: FeedId) => {
-  const s = stamp.get(feed);
+  const s = beats.get(feed);
   if (!s || s.length < 2 || performance.now() - s[s.length - 1] > 3000) return 0;
   return ((s.length - 1) * 1000) / (s[s.length - 1] - s[0]);
 };

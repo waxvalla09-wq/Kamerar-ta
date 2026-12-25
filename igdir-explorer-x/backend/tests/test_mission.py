@@ -97,11 +97,11 @@ class Fake:
     def event(self, level, text, source):
         self.events.append((level, text))
 
-    def step(self):
-        self.used += self.burn * DT
-        self.left -= self.burn * DT
+    def step(self, dt=DT):
+        self.used += self.burn * dt
+        self.left -= self.burn * dt
         if self.state == "active":
-            go = 0.3 * DT
+            go = 0.3 * dt
             while go > 0 and self.path:
                 d = math.dist((self.x, self.y), self.path[0])
                 if d <= go:
@@ -115,11 +115,11 @@ class Fake:
                 self.yaw = self.goal_yaw + 0.2  # Nav2 yönü tam tutturmaz
                 self.state = "active" if self.dither else "done"
         v, w = self.cmd
-        self.yaw += w * DT
-        self.x += v * math.cos(self.yaw) * DT
-        self.y += v * math.sin(self.yaw) * DT
+        self.yaw += w * dt
+        self.x += v * math.cos(self.yaw) * dt
+        self.y += v * math.sin(self.yaw) * dt
         if self.arm[0] == "active":
-            self.arm_left -= DT
+            self.arm_left -= dt
             if self.arm_left <= 0:
                 self.arm = ("failed", "Numune kolun erişimi dışında") if self.fail_arm else ("done", "")
                 if not self.fail_arm and not self.slip:
@@ -174,6 +174,10 @@ def test_whole_mission(body):
     assert any("Kamera A numunesini" in t for _, t in body.events)
     rec = m.record()
     assert rec["detail"]["decisions"][0]["selected"] and len(rec["detail"]["track"]) > 10
+    # Canlı haritada görünen özet: eve dönülen yer ve hedeflerin son durumu
+    st = m.status()
+    assert st["status"] == "completed" and st["home"] == [0, 0] and st["drill"] is False
+    assert {t["id"]: t["status"] for t in st["targets"]} == dict.fromkeys("ABC", "sampled")
 
 
 @pytest.mark.parametrize("drill", [False, True])
