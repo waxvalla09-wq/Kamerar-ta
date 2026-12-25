@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { acceleratedRaycast, MeshBVH } from "three-mesh-bvh";
 import { G, LINKS, PIVOT_Z, WHEEL_R, WHEELS } from "@/lib/spec";
-import { geometry, type GeoName, HGA_ELEV, HGA_Z, PAN_Z, TUBE_R, WHEEL_Y } from "./geometry";
+import { CLAW, DRILL, geometry, type GeoName, HGA_ELEV, HGA_Z, PAN_Z, TUBE_R, WHEEL_Y } from "./geometry";
 import { highlight, materials, xray } from "./materials";
 
 export interface Joints {
@@ -186,18 +186,21 @@ export class RoverRig {
     const w = put(j4, "kol_tutucu", "armWrist", [0.06, 0, 0], 0.6);
     const j5 = joint(w, "j5", [0, 0, 0]);
     put(j5, "kol_tutucu", "gripper");
-    for (const s of [1, -1]) {
-      const fj = joint(j5, s > 0 ? "f1" : "f2", [0, 0, 0]);
-      fj.scale.y = s;
-      put(fj, "kol_tutucu", "finger");
+    for (const [k, s] of [["1", 1], ["2", -1]] as const) {
+      const side = new THREE.Group();
+      side.scale.y = s;
+      j5.add(side);
+      put(joint(side, `gear${k}`, [...CLAW.a, 0]), "kol_tutucu", "clawGear");
+      put(joint(side, `link${k}`, [...CLAW.b, 0.0045]), "kol_tutucu", "clawLink");
+      put(joint(side, `finger${k}`, [0, 0, 0]), "kol_tutucu", "finger");
     }
-    const drill = put(j5, "matkap", "drillBody", [0.02, 0, -0.05], 0.7);
-    const bit = joint(drill, "bit", [0, 0, -0.034]);
+    const drill = put(j5, "matkap", "drillBody", [0.02, 0.05, -0.03], 0.7);
+    const bit = joint(drill, "bit", [...DRILL]);
     put(bit, "matkap", "drillBit");
     const ac = put(j5, "kol_kamera", "armCamera", [0.02, 0, 0.05], 0.7);
 
     this.eyes = {
-      mast: eye(tilt, [0.034, 0.012, 0.003]),
+      mast: eye(tilt, [0.034, 0.03, 0.001]),
       front: eye(cam, [G.front_camera.x + 0.016, 0, G.front_camera.z], -G.front_camera.tilt_deg * D),
       arm: eye(ac, [0.068, 0, 0.034]),
       lidar: eye(lh, [0, 0, 0]),
@@ -242,7 +245,7 @@ export class RoverRig {
     j.bogieL.rotation.y = -s.bogie[0];
     j.bogieR.rotation.y = -s.bogie[1];
     // Diferansiyel çubuğu iki rocker'ı zıt yönde birbirine bağlar
-    j.diff.rotation.z = Math.asin(THREE.MathUtils.clamp((Math.sin((s.rocker[0] - s.rocker[1]) / 2) * 0.075) / 0.21, -0.9, 0.9));
+    j.diff.rotation.z = Math.asin(THREE.MathUtils.clamp((Math.sin((s.rocker[0] - s.rocker[1]) / 2) * 0.075) / 0.2, -0.9, 0.9));
     this.wheels.forEach((w, i) => (w.rotation.y = s.wheels[i] ?? 0));
     j.pan.rotation.z = s.pan * D;
     j.tilt.rotation.y = -s.tilt * D;
@@ -251,8 +254,14 @@ export class RoverRig {
     j.j3.rotation.y = -s.arm[2] * D;
     j.j4.rotation.y = -s.arm[3] * D;
     j.j5.rotation.x = s.arm[4] * D;
-    j.f1.position.y = s.gripper / 2000;
-    j.f2.position.y = -s.gripper / 2000;
+    // Paralel kollu pençe: parmak açıklığı kol açısını belirler
+    const open = s.gripper / 2000;
+    const swing = Math.asin(THREE.MathUtils.clamp((open - CLAW.y0) / CLAW.len, -1, 1));
+    const shut = Math.asin(-CLAW.y0 / CLAW.len);
+    for (const k of ["1", "2"]) {
+      j[`gear${k}`].rotation.z = j[`link${k}`].rotation.z = swing;
+      j[`finger${k}`].position.set(CLAW.len * (Math.cos(swing) - Math.cos(shut)), open, 0);
+    }
     j.carousel.rotation.z = s.carousel;
     j.hgaPan.rotation.z = s.hga[0];
     j.hgaTilt.rotation.y = -s.hga[1];

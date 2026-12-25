@@ -10,7 +10,7 @@ import pytest
 from PIL import Image
 
 from igdir.core import sizing
-from igdir.core.spec import DATA_DIR
+from igdir.core.spec import DATA_DIR, SPEC, suspension_cuts
 from igdir.server import prices
 from igdir.server.prices import parse_page, parse_price
 
@@ -60,6 +60,23 @@ def swap(tier: str, **options: tuple[str, int] | None):
     for item, pick in options.items():
         sel[item] = pick and {"option": next(o for o in ITEMS[item]["options"] if o["id"] == pick[0]), "qty": pick[1]}
     return sel
+
+
+def test_cut_list_matches_model_and_fits_bars():
+    cuts = suspension_cuts()
+    item = next(i for i in sizing.catalog()["items"] if i["id"] == "profil_kol")
+    listed = dict(next(o for o in item["options"] if o["id"] == "kutu-20-15")["specs"])["Kesim"]
+    assert listed == ", ".join(f"{c['count']} x {c['length_mm']}" for c in cuts) + " mm"
+    # Üç adet bir metrelik çubuk, 3 mm testere payı, uzundan kısaya yerleştirme
+    bars = [1000.0] * sizing.catalog()["tiers"]["orta"]["picks"]["profil_kol"]["qty"]
+    for length in sorted((c["length_mm"] for c in cuts for _ in range(c["count"])), reverse=True):
+        i = next(i for i, free in enumerate(bars) if free >= length)
+        bars[i] -= length + 3
+
+
+def test_joint_ranges_fit_the_chosen_servos():
+    span = {j["id"]: j["max"] - j["min"] for j in SPEC["arm"]["joints"]}
+    assert span["j1"] <= 270 and all(span[j] <= 180 for j in ("j2", "j3", "j4", "j5"))
 
 
 def test_wheel_torque_matches_hand_calculation():

@@ -2,7 +2,7 @@ import type { CameraControls } from "@react-three/drei";
 import { Box, Boxes, Camera, Crosshair, Download, Eye, EyeOff, Layers, Play, Ruler, Rotate3d, Search, Upload, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import * as THREE from "three";
 import { api } from "@/lib/api";
 import { cx, fmt } from "@/lib/format";
@@ -32,6 +32,14 @@ export default function Lab() {
   const onRig = useCallback((r: RoverRig) => {
     rig.current = r;
   }, []);
+  const [params, setParams] = useSearchParams();
+  const wanted = params.get("parca");
+  useEffect(() => {
+    if (!wanted) return;
+    const p = PARTS.find((p) => p.id === wanted || p.base === wanted);
+    if (p) useLab.setState({ selected: p.id });
+    setParams({}, { replace: true });
+  }, [wanted, setParams]);
   useEffect(() => () => useLab.setState({ hovered: null }), []);
   useEffect(() => {
     if (s.selected) setTab("part");

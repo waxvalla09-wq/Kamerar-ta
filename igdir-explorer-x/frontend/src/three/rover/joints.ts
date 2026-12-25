@@ -49,7 +49,8 @@ export function readTwin(out: Joints, now = performance.now(), home?: { x: numbe
   }
   const n = next.mission?.samples.length ?? 0;
   out.samples = n;
-  out.carousel += (((n % 6) * Math.PI) / 3 - out.carousel) * 0.04;
+  // Sıradaki boş tüp kolun bırakma noktasına gelir
+  out.carousel += ((-(n % 6) * Math.PI) / 3 - out.carousel) * 0.04;
   if (home) out.hga[0] = turn(out.hga[0], Math.atan2(home.y - out.pose.y, home.x - out.pose.x) - out.pose.yaw, 0.05);
   return out;
 }

@@ -67,7 +67,7 @@ export function BenchRover({ onRig }: { onRig: (r: RoverRig) => void }) {
       j.bogie = [j.bogie[0] + (-r * 1.3 - j.bogie[0]) * k, j.bogie[1] + (r * 1.3 - j.bogie[1]) * k];
       j.drilling = s.drilling;
       j.samples = s.samples;
-      j.carousel += ((s.samples * Math.PI) / 3 - j.carousel) * k * 0.4;
+      j.carousel += ((-(s.samples % 6) * Math.PI) / 3 - j.carousel) * k * 0.4;
     }
     rig.update(j, dt);
     explode.current += (s.explode - explode.current) * (1 - Math.exp(-dt * 7));

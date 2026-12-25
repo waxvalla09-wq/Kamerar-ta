@@ -49,7 +49,7 @@ export interface Catalog {
   method: string;
   sellers: Record<string, { name: string; home: string }>;
   categories: { id: string; name: string; summary: string }[];
-  tiers: Record<TierId, { name: string; summary: string }>;
+  tiers: Record<TierId, { name: string; summary: string; picks: Record<string, { option: string; qty: number } | null> }>;
   items: Item[];
 }
 export interface Line {
@@ -141,6 +141,7 @@ export function useEdit(tier: TierId) {
   );
 }
 export type Edit = ReturnType<typeof useEdit>;
+export const TIERS: TierId[] = ["ekonomik", "orta", "gelismis"];
 
 /** Fiyat doğrulama işi. Sürerken saniyede bir izlenir, bitince liste yenilenir. */
 export function useCheckJob() {

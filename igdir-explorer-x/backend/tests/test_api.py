@@ -3,6 +3,8 @@ import time
 
 import pytest
 
+from igdir.core import vision
+
 
 def wait_for(ws, kind, limit=400, cond=lambda m: True):
     for _ in range(limit):
@@ -97,3 +99,33 @@ def test_arm_inverse_kinematics_endpoint(client):
     assert ok.status_code == 200
     assert ok.json()["tip"] == pytest.approx([0.6, 0.11, 0.1], abs=0.002)
     assert client.post("/api/rover/arm", json={"tip": [3, 0, 0]}).json()["detail"]["code"] == "unreachable"
+
+
+# ---------------------------------------------------------------- görüntü işleme
+
+
+def test_detector_reaches_its_measured_level_on_sample_frames():
+    det, total = vision.Detector(), [0, 0, 0]
+    for s in vision.sample_frames():
+        found = det.detect(s["image"], s["view"])["detections"]
+        total = [a + b for a, b in zip(total, vision.compare(found, s["truth"]))]
+        assert all(d["distance"] is None or d["distance"] <= vision.RELIABLE * s["view"].height + 0.01 for d in found)
+    hit, wrong, missed = total
+    assert hit / (hit + wrong) > 0.7 and hit / (hit + missed) > 0.55
+
+
+def test_vision_endpoints(client):
+    m = client.get("/api/vision/model").json()
+    assert m["source"] == "simülasyon" and set(m["classes"]) == {"kaya", "numune"}
+    s = vision.sample_frames()[0]
+    body = (vision.SAMPLES / s["file"]).read_bytes()
+    q = {"camera": s["camera"], "hfov": s["view"].hfov, "tilt": s["view"].tilt, "k": s["view"].k}
+    r = client.post("/api/vision/detect", params=q, content=body, headers={"Content-Type": "image/jpeg"})
+    assert r.status_code == 200 and r.json()["method"] == "OpenCV DNN" and len(r.json()["detections"]) > 5
+    assert client.post("/api/vision/detect", content=b"kare degil").status_code == 422
+    assert client.post("/api/vision/detect", content=b"").status_code == 422
+    assert client.post("/api/vision/detect", content=b"0" * 6_000_001).status_code == 413
+
+
+def test_vision_needs_session(anon):
+    assert anon.post("/api/vision/detect", content=b"x").status_code == 401

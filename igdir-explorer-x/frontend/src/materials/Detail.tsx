@@ -1,5 +1,5 @@
 import { Box, ExternalLink, FileText, Pencil, RotateCcw, Wrench } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import { cx, date, dateTime, fmt } from "@/lib/format";
 import { Button, IconButton, Segmented } from "@/ui/controls";
@@ -146,12 +146,12 @@ function Alternative({ item, p, line, state, catalog, onPick }: { item: Item; p:
 
 function Buying({ item, state, edit }: { item: Item; state: MaterialsState; edit: Edit }) {
   const now = state.purchases[item.id];
-  const [paid, setPaid] = useState("");
-  const [note, setNote] = useState("");
-  useEffect(() => {
-    setPaid(now?.paid ? String(now.paid).replace(".", ",") : "");
-    setNote(now?.note ?? "");
-  }, [now, item.id]);
+  // Yazılanlar ayrı tutulur: bir alan kaydedilirken gelen yanıt öteki alanda yazılmakta olanı silmez
+  const [draft, setDraft] = useState<{ paid?: string; note?: string }>({});
+  const paid = draft.paid ?? (now?.paid ? String(now.paid).replace(".", ",") : "");
+  const note = draft.note ?? now?.note ?? "";
+  const setPaid = (v: string) => setDraft((d) => ({ ...d, paid: v }));
+  const setNote = (v: string) => setDraft((d) => ({ ...d, note: v }));
   const save = (status = now?.status ?? "bekliyor") => edit.purchase(item.id, { status, note, paid: parse(paid) });
   return (
     <div>

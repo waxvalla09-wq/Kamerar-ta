@@ -8,22 +8,26 @@
     "wheel_x": { "front": 0.36, "middle": 0.0, "rear": -0.36 },
     "rocker_pivot": { "x": 0.0, "z": 0.345 },
     "bogie_pivot": { "x": -0.18, "z": 0.235 },
+    "suspension": {
+      "tube": 0.02, "wall": 0.0015, "knee": { "x": 0.262, "z": 0.325 }, "differential": 0.376,
+      "trim": { "pivot": 0.047, "knee": 0.028, "hub": 0.038, "rear": 0.032, "bogie": 0.034 }
+    },
     "body": { "length": 0.56, "width": 0.36, "height": 0.17, "bottom": 0.27 },
     "mast": { "x": 0.19, "y": -0.105, "head_z": 0.95 },
     "lidar": { "x": -0.12, "y": 0.0, "z": 0.6 },
     "front_camera": { "x": 0.29, "y": 0.0, "z": 0.4, "tilt_deg": -8 },
     "gnss": { "x": -0.2, "y": -0.12, "z": 0.47 },
     "arm_base": { "x": 0.215, "y": 0.11, "z": 0.44 },
-    "carousel": { "x": 0.1, "y": 0.02, "z": 0.44 },
+    "carousel": { "x": 0.085, "y": 0.0, "z": 0.44, "tube_radius": 0.045, "drop_deg": 0 },
     "hga": { "x": -0.21, "y": 0.115, "z": 0.44 }
   },
   "arm": {
     "links": { "shoulder_height": 0.085, "upper": 0.3, "fore": 0.28, "wrist": 0.13 },
     "joints": [
-      { "id": "j1", "name": "Taban dönüşü", "min": -150, "max": 150, "home": 0 },
-      { "id": "j2", "name": "Omuz", "min": -30, "max": 160, "home": 140 },
-      { "id": "j3", "name": "Dirsek", "min": -160, "max": 0, "home": -140 },
-      { "id": "j4", "name": "Bilek eğimi", "min": -120, "max": 120, "home": -45 },
+      { "id": "j1", "name": "Taban dönüşü", "min": -135, "max": 135, "home": 0 },
+      { "id": "j2", "name": "Omuz", "min": -30, "max": 150, "home": 140 },
+      { "id": "j3", "name": "Dirsek", "min": -155, "max": 0, "home": -140 },
+      { "id": "j4", "name": "Bilek eğimi", "min": -90, "max": 90, "home": -45 },
       { "id": "j5", "name": "Bilek dönüşü", "min": -90, "max": 90, "home": 0 }
     ],
     "gripper": { "min_mm": 0, "max_mm": 70 },

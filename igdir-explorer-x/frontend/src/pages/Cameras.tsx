@@ -8,7 +8,7 @@ import { capturePanorama } from "@/cameras/panorama";
 import { RealFeed } from "@/cameras/RealFeed";
 import { useOpenCv, useVision } from "@/cameras/vision";
 import { api } from "@/lib/api";
-import { clamp, cx, fmt } from "@/lib/format";
+import { clamp, cx, date, fmt, pct } from "@/lib/format";
 import { G } from "@/lib/spec";
 import { download } from "@/lib/download";
 import { LightControls } from "@/sim/ViewMenu";
@@ -16,9 +16,10 @@ import { useTelemetry } from "@/stores/telemetry";
 import { useView } from "@/stores/view";
 import { softwareGL } from "@/three/pace";
 import { Button, IconButton, Segmented, Select, Slider, Switch } from "@/ui/controls";
-import { Dialog, Note, Plate, Tag, toast, useAction } from "@/ui/surface";
+import { Row } from "@/ui/readouts";
+import { Dialog, LoadError, Loading, Note, Plate, Tag, toast, useAction } from "@/ui/surface";
 
-// Algılayıcı eğitim verisi üreten betik (scripts/dataset.mjs) sayfadaki sahneyi bu kapıdan kullanır
+// Algılayıcı eğitim verisi üreten betik (ml/dataset.mjs) sayfadaki sahneyi bu kapıdan kullanır
 if (import.meta.env.DEV) void import("@/cameras/sample").then((m) => Object.assign(window, { __cams: { ...m, shared, useView } }));
 
 const feedOf = (id: FeedId) => FEEDS.find((f) => f.id === id)!;
@@ -416,6 +417,79 @@ function PicturePlate({ feed }: { feed: FeedId }) {
 
 // ------------------------------------------------------------------ algılama
 
+interface ClassScore {
+  threshold: number;
+  precision: number;
+  recall: number;
+  objects: number;
+  near: { recall: number; objects: number };
+}
+interface RangeError {
+  median: number;
+  p90: number;
+  n: number;
+}
+interface DetectorInfo {
+  classes: Record<"kaya" | "numune", ClassScore>;
+  distance_error: { all: RangeError | null; near: RangeError | null };
+  train_frames: number;
+  test_frames: number;
+  train_worlds: number;
+  test_worlds: number;
+  parameters: number;
+  trained_at: string;
+  size_kb: number;
+}
+
+function DetectorDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const q = useQuery({ queryKey: ["vision-model"], queryFn: () => api.get<DetectorInfo>("/api/vision/model"), enabled: open, staleTime: Infinity });
+  const m = q.data;
+  return (
+    <Dialog open={open} onClose={onClose} title="Algılayıcının başarımı" width={620}>
+      {q.isError && <LoadError error={q.error} retry={() => void q.refetch()} />}
+      {q.isPending && <Loading />}
+      {m && (
+        <div className="space-y-4 text-[13.5px] leading-5 text-soft">
+          <Note level="warning" title="Gerçek kamerada ölçülmedi">
+            Bu küçük sinir ağı yalnızca bu platformun 3B sahnesinden alınan karelerle eğitildi. Gerçek arazi görüntüsünde sonuç farklı olur. Gerçek kareler toplandığında yeniden eğitilmelidir.
+          </Note>
+          <table className="table w-full">
+            <thead>
+              <tr>
+                <th>Nesne</th>
+                <th className="r">Kesinlik</th>
+                <th className="r">Duyarlılık</th>
+                <th className="r">5 m içinde duyarlılık</th>
+                <th className="r">Sınanan nesne</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(["kaya", "numune"] as const).map((k) => (
+                <tr key={k}>
+                  <td>{k === "kaya" ? "Kaya" : "Numune alanı"}</td>
+                  <td className="num r">{pct(m.classes[k].precision)}</td>
+                  <td className="num r">{pct(m.classes[k].recall)}</td>
+                  <td className="num r">{pct(m.classes[k].near.recall)}</td>
+                  <td className="num r">{fmt(m.classes[k].objects)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>Kesinlik, bulunan nesnelerin ne kadarının gerçekten var olduğudur. Duyarlılık, var olan nesnelerin ne kadarının bulunduğudur.</p>
+          <div>
+            <Row label="Eğitim">{`${fmt(m.train_frames)} kare, ${m.train_worlds} arazi`}</Row>
+            <Row label="Sınama">{`${fmt(m.test_frames)} kare, eğitimde kullanılmayan ${m.test_worlds} arazi`}</Row>
+            {m.distance_error.near && <Row label="Uzaklık hatası, 4 m içinde">{`ortanca ${pct(m.distance_error.near.median)}`}</Row>}
+            {m.distance_error.all && <Row label="Uzaklık hatası, bütün ölçümler">{`ortanca ${pct(m.distance_error.all.median)}`}</Row>}
+            <Row label="Ağ">{`${fmt(m.parameters)} parametre, ${fmt(m.size_kb)} KB`}</Row>
+            <Row label="Eğitim tarihi">{date(m.trained_at)}</Row>
+          </div>
+        </div>
+      )}
+    </Dialog>
+  );
+}
+
 const KINDS: { id: BoxKind; label: string }[] = [
   { id: "kaya", label: "Kaya" },
   { id: "numune", label: "Numune" },
@@ -427,6 +501,7 @@ function DetectPlate({ list }: { list: Detection[] }) {
   const s = useFeeds();
   const { result, error, score } = useVision();
   const cv = s.detector === "opencv";
+  const [about, setAbout] = useState(false);
   const sorted = [...list].sort((p, q) => Number(!!q.threat) - Number(!!p.threat) || (p.distance ?? 99) - (q.distance ?? 99));
   const found = score && score.hit + score.wrong;
   const real = score && score.hit + score.missed;
@@ -446,8 +521,14 @@ function DetectPlate({ list }: { list: Detection[] }) {
       <p className="mt-2 text-[12.5px] leading-[18px] text-faint">
         {s.detector === "off" && "Çerçeveler gizli."}
         {s.detector === "sim" && "DEMO: Çerçeveler sahnenin bilinen geometrisinden gelir, görüntü işleme yapılmaz. Güven değeri boyut, uzaklık ve ışığa göre modellenir."}
-        {cv && "Kareler sunucudaki OpenCV algılayıcısında, yalnızca görüntü pikselleriyle işlenir."}
+        {cv && "Kareler sunucudaki OpenCV algılayıcısında, yalnızca görüntü pikselleriyle işlenir. Uzaklık yalnızca güvenilir olduğu yakın bölgede verilir. "}
+        {cv && (
+          <button type="button" onClick={() => setAbout(true)} className="text-cyan underline decoration-cyan/40 underline-offset-2 hover:decoration-cyan">
+            Algılayıcının başarımı
+          </button>
+        )}
       </p>
+      <DetectorDialog open={about} onClose={() => setAbout(false)} />
       {cv && error && <p className="mt-2 text-[12.5px] leading-[18px] text-alert">{error}</p>}
       {cv && result && (
         <div className="num mt-2 grid grid-cols-3 gap-2 text-[12.5px]">

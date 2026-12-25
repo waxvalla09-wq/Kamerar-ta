@@ -6,8 +6,8 @@ import { at, box, cyl, extrusion, hole, lathe, limb, Mesher, type PartMesh, plat
 
 const PI = Math.PI;
 const TOP = G.body.bottom + G.body.height; // güverte üst yüzü
-export const ROCKER_Y = 0.2215;
-export const BOGIE_Y = 0.2395;
+export const ROCKER_Y = 0.2065;
+export const BOGIE_Y = 0.2415;
 export const WHEEL_Y = G.track / 2;
 
 // ------------------------------------------------------------------ gövde
@@ -31,12 +31,11 @@ function chassis(m: Mesher) {
   const base = rrect(0.53, 0.33, 0.018);
   for (let x = -0.2; x <= 0.21; x += 0.1) for (const y of [-0.115, 0.115]) base.holes.push(rrect(0.055, 0.03, 0.01, x, y, new THREE.Path()));
   m.add("aluDark", plate(base, 0.003, { plane: "xy" }), at(0, 0, 0.2725));
-  // Rocker ana mili ve flanşlı rulman yatakları
-  m.add("steel", cyl(0.006, 0.44), at(0, 0, PIVOT_Z));
+  // Rocker ana mili şasiye sabittir, rulmanlar kolun üstündedir
+  m.add("steel", cyl(0.006, 0.48), at(0, 0, PIVOT_Z));
   m.both((s) => {
-    m.add("aluDark", cyl(0.037, 0.009), at(0, s * 0.184, PIVOT_Z)).add("alu", cyl(0.026, 0.02), at(0, s * 0.191, PIVOT_Z)).add("steel", ring(0.0205, 0.0125, 0.004), at(0, s * 0.2015, PIVOT_Z));
-    m.boltCircle(0, s * 0.1885, PIVOT_Z, 0.0312, 6, s > 0 ? "y" : "-y", 0.0028, PI / 6);
-    m.add("aluDark", box(0.07, 0.012, 0.07, 0.004), at(0, s * 0.166, PIVOT_Z));
+    m.add("graphite", box(0.062, 0.02, 0.05, 0.004), at(0, s * 0.158, PIVOT_Z)).add("aluDark", ring(0.0125, 0.006, 0.006), at(0, s * 0.171, PIVOT_Z));
+    m.bolt(-0.021, s * 0.168, PIVOT_Z, s > 0 ? "y" : "-y", 0.0028).bolt(0.021, s * 0.168, PIVOT_Z, s > 0 ? "y" : "-y", 0.0028);
   });
 }
 
@@ -45,7 +44,7 @@ const SIDE: [number, number][] = [[-0.262, 0.271], [0.262, 0.271], [0.2795, 0.29
 function sidePanel(m: Mesher, s: 1 | -1) {
   {
     const shape = poly(SIDE, 0.004);
-    shape.holes.push(rrect(0.176, 0.084, 0.01, -0.147, 0.338, new THREE.Path()), rrect(0.112, 0.07, 0.008, 0.142, 0.338, new THREE.Path()), hole(0.039, 0, PIVOT_Z));
+    shape.holes.push(rrect(0.176, 0.084, 0.01, -0.147, 0.338, new THREE.Path()), rrect(0.112, 0.07, 0.008, 0.142, 0.338, new THREE.Path()), hole(0.0135, 0, PIVOT_Z));
     m.add("white", plate(shape, 0.0036), at(0, s * 0.1782, 0));
     const out = s > 0 ? "y" : "-y";
     // Servis kapağı: menteşe, mandal, cıvatalar
@@ -111,45 +110,102 @@ function deck(m: Mesher) {
 
 // ------------------------------------------------------------------ süspansiyon
 
-function clamp(m: Mesher, x: number, y: number, z: number, len = 0.02) {
-  m.add("alu", ring(0.0275, 0.019, len), at(x, y, z)).add("alu", box(0.012, len, 0.016, 0.002), at(x, y, z + 0.0315)).bolt(x + 0.006, y, z + 0.0325, "x", 0.0026).bolt(x - 0.006, y, z + 0.0325, "-x", 0.0026);
+type P2 = [number, number];
+const { tube: TUBE, trim: TRIM } = G.suspension;
+const KNEE: P2 = [G.suspension.knee.x, G.suspension.knee.z - PIVOT_Z];
+const unit = (a: P2, b: P2): [P2, number] => {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return [[(b[0] - a[0]) / d, (b[1] - a[1]) / d], d];
+};
+const along = (a: P2, u: P2, t: number): P2 => [a[0] + u[0] * t, a[1] + u[1] * t];
+
+/** İki düğüm arasındaki 20 x 20 mm kutu profil. ta, tb: düğüm merkezinden profil ucuna uzaklık */
+function strut(m: Mesher, a: P2, b: P2, ta: number, tb: number, y: number, s: 1 | -1) {
+  const [u, d] = unit(a, b);
+  const c = along(a, u, (ta + d - tb) / 2);
+  m.add("alu", box(d - ta - tb, TUBE, TUBE, 0.0014), at(c[0], y, c[1], 0, -Math.atan2(u[1], u[0])));
+  for (const t of [ta + 0.009, ta + 0.023, d - tb - 0.009, d - tb - 0.023]) m.bolt(a[0] + u[0] * t, y + s * TUBE * 0.5, a[1] + u[1] * t, s > 0 ? "y" : "-y", 0.0026);
+}
+/** 3B baskı düğüm: profilin içine giren geçmenin dışarıda kalan gövdesi */
+const node = (m: Mesher, pts: { p: P2; w: number }[], y: number, bore = 0, at0: P2 = [0, 0]) => {
+  const shape = limb(pts, [], 40);
+  if (bore) shape.holes.push(hole(bore, ...at0));
+  m.add("graphite", plate(shape, TUBE, { bevel: 0.0016 }), at(0, y, 0));
+};
+
+/** KFL001 sınıfı flanşlı rulman. y: oturduğu yüz, s: dışa bakan yön */
+function bearing(m: Mesher, x: number, y: number, z: number, s: 1 | -1, turn = 0) {
+  m.within(at(x, y, z, 0, turn), () => {
+    m.add("aluDark", plate(limb([{ p: [-0.024, 0], w: 0.0075 }, { p: [0, 0], w: 0.0185 }, { p: [0.024, 0], w: 0.0075 }], [], 24), 0.0055), at(0, s * 0.00275, 0)).add("aluDark", cyl(0.0165, 0.0065), at(0, s * 0.008, 0)).add("steel", ring(0.0112, 0.006, 0.0045), at(0, s * 0.0122, 0));
+    m.both((k) => m.bolt(k * 0.024, s * 0.0055, 0, s > 0 ? "y" : "-y", 0.0034));
+  });
+}
+
+/** Kol ucundaki 3B baskı motor yuvası: motoru sarar, redüktör yüzüne altı M3 vidayla bağlanır */
+function pod(m: Mesher, hub: P2, from: P2, y: number, s: 1 | -1) {
+  const [u] = unit(hub, from);
+  node(m, [{ p: along(hub, u, 0.036), w: 0.0102 }, { p: along(hub, u, 0.018), w: 0.0195 }, { p: hub, w: 0.0262 }], y, 0.0192, hub);
+  const face = s * (WHEEL_Y - 0.0262);
+  const y0 = y + s * TUBE * 0.5;
+  const len = Math.abs(face - y0);
+  m.add("graphite", ring(0.0228, 0.0189, len), at(hub[0], (y0 + face) / 2, hub[1])).add("graphite", ring(0.0228, 0.0066, 0.0028), at(hub[0], face - s * 0.0014, hub[1]));
+  for (let i = 0; i < 6; i++) m.add("graphite", box(0.004, len * 0.94, 0.0036, 0.0008), at(hub[0] + 0.0238 * Math.cos((i * PI) / 3), (y0 + face) / 2, hub[1] + 0.0238 * Math.sin((i * PI) / 3), 0, (-i * PI) / 3));
+  m.boltCircle(hub[0], face, hub[1], 0.0155, 6, s > 0 ? "y" : "-y", 0.0016).add("accent", ring(0.0205, 0.0192, 0.0012), at(hub[0], y - s * TUBE * 0.5, hub[1]));
+}
+
+/** Kol boyunca, iç yüze bağlı motor kablosu */
+function motorCable(m: Mesher, path: P2[], y: number, end: number) {
+  const last = path[path.length - 1];
+  m.add("cable", tube([...path.map(([x, z]) => [x, y, z] as [number, number, number]), [last[0], end, last[1] - 0.004]], 0.0027, { seg: 60, tension: 0.25 }));
 }
 
 /** Pivot eksenine göre. s: +1 sol, -1 sağ */
 function rocker(m: Mesher, s: 1 | -1) {
   const y = s * ROCKER_Y;
-  const out = s > 0 ? "y" : "-y";
-  const hub = G.wheel_x.front;
-  const drop = WHEEL_R - PIVOT_Z;
-  const bx = G.bogie_pivot.x;
-  const bz = G.bogie_pivot.z - PIVOT_Z;
-  m.add("panel", plate(limb([{ p: [0, 0], w: 0.028 }, { p: [0.105, 0.012], w: 0.0205 }, { p: [0.222, -0.006], w: 0.018 }, { p: [0.306, -0.064], w: 0.017 }, { p: [0.345, -0.15], w: 0.0165 }, { p: [hub, drop], w: 0.026 }], [[0.13, 0.36, 0.46], [0.43, 0.57, 0.46], [0.64, 0.84, 0.44]], 72), 0.013), at(0, y, 0));
-  m.add("panel", plate(limb([{ p: [0, 0], w: 0.028 }, { p: [-0.075, -0.026], w: 0.021 }, { p: [-0.132, -0.066], w: 0.0185 }, { p: [bx, bz], w: 0.025 }], [[0.3, 0.72, 0.44]], 40), 0.013), at(0, y, 0));
-  m.add("panel", plate(limb([{ p: [0, 0], w: 0.021 }, { p: [0, 0.042], w: 0.012 }, { p: [0, 0.075], w: 0.0095 }]), 0.013), at(0, y, 0));
-  // Ana pivot göbeği
-  m.add("alu", cyl(0.036, 0.0185), at(0, y, 0)).add("graphite", cyl(0.0265, 0.005), at(0, y + s * 0.0105, 0)).add("accent", ring(0.0215, 0.0165, 0.003), at(0, y + s * 0.0138, 0)).add("steel", cyl(0.0095, 0.008, { seg: 6 }), at(0, y + s * 0.0155, 0));
-  m.boltCircle(0, y + s * 0.0092, 0, 0.0312, 8, out, 0.0024);
-  clamp(m, hub, y, drop, 0.018);
-  // Bogie mili
-  m.add("alu", cyl(0.0275, 0.0165), at(bx, y, bz)).add("steel", cyl(0.0085, 0.05), at(bx, y + s * 0.006, bz));
-  // Ön motor kablosu
-  const yi = y - s * 0.0095;
-  m.add("cable", tube([[0.03, yi, 0.012], [0.105, yi, 0.012], [0.222, yi, -0.006], [0.306, yi, -0.064], [0.342, yi, -0.145], [0.352, yi - s * 0.006, -0.2], [0.356, yi - s * 0.022, -0.222]], 0.003, { seg: 60 }));
-  for (const [x, z] of [[0.1, 0.012], [0.21, -0.002], [0.312, -0.072]] as const) m.add("graphite", box(0.008, 0.007, 0.011, 0.0015), at(x, yi, z));
+  const hub: P2 = [G.wheel_x.front, WHEEL_R - PIVOT_Z];
+  const back: P2 = [G.bogie_pivot.x, G.bogie_pivot.z - PIVOT_Z];
+  const O: P2 = [0, 0];
+  const [u1, d1] = unit(O, KNEE);
+  const [u2] = unit(KNEE, hub);
+  const [u3] = unit(O, back);
+  node(m, [{ p: along(O, u1, 0.045), w: 0.0102 }, { p: along(O, u1, 0.024), w: 0.0225 }, { p: O, w: 0.0275 }, { p: along(O, u3, 0.024), w: 0.0225 }, { p: along(O, u3, 0.045), w: 0.0102 }], y);
+  node(m, [{ p: along(KNEE, u1, -0.026), w: 0.0102 }, { p: KNEE, w: 0.0135 }, { p: along(KNEE, u2, 0.026), w: 0.0102 }], y);
+  node(m, [{ p: along(back, u3, -0.03), w: 0.0102 }, { p: along(back, u3, -0.012), w: 0.0205 }, { p: back, w: 0.0225 }], y);
+  strut(m, O, KNEE, TRIM.pivot, TRIM.knee, y, s);
+  strut(m, KNEE, hub, TRIM.knee, TRIM.hub, y, s);
+  strut(m, O, back, TRIM.pivot, TRIM.rear, y, s);
+  pod(m, hub, KNEE, y, s);
+  // Diferansiyel bağlantısının tutunduğu dikme
+  m.add("graphite", plate(limb([{ p: [0, 0.012], w: 0.017 }, { p: [0, 0.046], w: 0.0115 }, { p: [0, 0.074], w: 0.009 }], [[0.42, 0.8, 0.42]]), 0.012), at(0, y, 0)).add("steel", cyl(0.0042, 0.022), at(0, y, 0.074));
+  // Ana pivot: iki yüzde birer rulman ve mil ucu
+  bearing(m, 0, y - s * 0.01, 0, s > 0 ? -1 : 1, -Math.atan2(u1[1], u1[0]));
+  bearing(m, 0, y + s * 0.01, 0, s, -Math.atan2(u1[1], u1[0]));
+  m.add("accent", ring(0.0142, 0.0118, 0.0012), at(0, y + s * 0.0222, 0)).add("steel", cyl(0.0062, 0.004), at(0, s * 0.2385, 0));
+  // Bogie milinin yatakları
+  bearing(m, back[0], y - s * 0.01, back[1], s > 0 ? -1 : 1, PI / 4);
+  bearing(m, back[0], y + s * 0.01, back[1], s, PI / 4);
+  const yi = y - s * 0.0128;
+  motorCable(m, [[0.03, 0.012], along(O, u1, d1 * 0.5), [KNEE[0] - 0.01, KNEE[1] - 0.004], along(KNEE, u2, 0.11), along(hub, u2, -0.034)], yi, s * (WHEEL_Y - 0.121));
+  for (const p of [along(O, u1, d1 * 0.35), along(O, u1, d1 * 0.75), along(KNEE, u2, 0.09)]) m.add("graphite", box(0.007, 0.0065, 0.009, 0.0015), at(p[0], yi, p[1]));
 }
 
 /** Bogie pivotuna göre */
 function bogie(m: Mesher, s: 1 | -1) {
   const y = s * BOGIE_Y;
-  const out = s > 0 ? "y" : "-y";
+  const O: P2 = [0, 0];
   const dz = WHEEL_R - G.bogie_pivot.z;
-  m.add("panel", plate(limb([{ p: [0.18, dz], w: 0.026 }, { p: [0.146, -0.066], w: 0.0165 }, { p: [0.076, -0.014], w: 0.018 }, { p: [0, 0.002], w: 0.0265 }, { p: [-0.076, -0.014], w: 0.018 }, { p: [-0.146, -0.066], w: 0.0165 }, { p: [-0.18, dz], w: 0.026 }], [[0.11, 0.24, 0.42], [0.29, 0.41, 0.46], [0.59, 0.71, 0.46], [0.76, 0.89, 0.42]], 80), 0.0115), at(0, y, 0));
-  m.add("alu", cyl(0.0315, 0.0155), at(0, y, 0)).add("graphite", cyl(0.022, 0.004), at(0, y + s * 0.009, 0)).add("accent", ring(0.0178, 0.0138, 0.002), at(0, y + s * 0.0115, 0)).add("steel", cyl(0.008, 0.005, { seg: 6 }), at(0, y + s * 0.0125, 0));
-  m.boltCircle(0, y + s * 0.0077, 0, 0.0268, 6, out, 0.0022);
-  for (const x of [0.18, -0.18]) {
-    clamp(m, x, y - s * 0.006, dz, 0.022);
-    const yi = y - s * 0.0085;
-    m.add("cable", tube([[Math.sign(x) * 0.025, yi, 0.002], [x * 0.42, yi, -0.013], [x * 0.81, yi, -0.066], [x * 0.95, yi - s * 0.01, -0.105], [x * 0.98, yi - s * 0.034, -0.116]], 0.0028, { seg: 36 }));
+  const [f, r]: [P2, P2] = [[0.18, dz], [-0.18, dz]];
+  const [uf] = unit(O, f);
+  const [ur] = unit(O, r);
+  node(m, [{ p: along(O, uf, 0.032), w: 0.0102 }, { p: along(O, uf, 0.012), w: 0.018 }, { p: O, w: 0.0235 }, { p: along(O, ur, 0.012), w: 0.018 }, { p: along(O, ur, 0.032), w: 0.0102 }], y);
+  // Mil bogie düğümüne sıkılır, rocker üstündeki rulmanlarda döner
+  m.add("steel", cyl(0.006, 0.09), at(0, s * 0.222, 0)).add("alu", cyl(0.0165, 0.005), at(0, y + s * 0.012, 0)).add("accent", ring(0.0142, 0.0118, 0.0012), at(0, y + s * 0.0148, 0)).boltCircle(0, y + s * 0.01, 0, 0.0198, 4, s > 0 ? "y" : "-y", 0.0022, PI / 4);
+  for (const [hub, u] of [[f, uf], [r, ur]] as const) {
+    strut(m, O, hub, TRIM.bogie, TRIM.hub, y, s);
+    pod(m, hub, O, y, s);
+    const yi = y - s * 0.0128;
+    motorCable(m, [along(O, u, 0.03), along(O, u, 0.1), along(hub, u, -0.034)], yi, s * (WHEEL_Y - 0.121));
+    m.add("graphite", box(0.007, 0.0065, 0.009, 0.0015), at(...([along(O, u, 0.085)[0], yi, along(O, u, 0.085)[1]] as const)));
   }
 }
 
@@ -157,7 +213,6 @@ function bogie(m: Mesher, s: 1 | -1) {
 function motor(m: Mesher) {
   m.add("aluDark", cyl(0.0185, 0.03), at(0, -0.044, 0)).add("steel", cyl(0.0182, 0.044), at(0, -0.0815, 0)).add("black", cyl(0.0175, 0.013), at(0, -0.1105, 0));
   m.add("graphite", ring(0.0189, 0.018, 0.003), at(0, -0.0595, 0)).add("steel", cyl(0.006, 0.006), at(0, -0.027, 0)).add("steel", cyl(0.003, 0.02), at(0, -0.018, 0));
-  m.boltCircle(0, -0.029, 0, 0.0155, 6, "y", 0.0015);
   m.add("nylon", box(0.012, 0.006, 0.006, 0.001), at(0, -0.114, 0.0165)).add("status", box(0.004, 0.0006, 0.002, 0.0002), at(0.006, -0.1172, 0.004));
 }
 
@@ -214,12 +269,13 @@ function wheel(m: Mesher) {
 }
 
 function differential(m: Mesher) {
-  // Merkez: güverte üstündeki düşey pivot
-  const bar = limb([{ p: [0, -0.205], w: 0.0085 }, { p: [0, -0.09], w: 0.0115 }, { p: [0, 0], w: 0.02 }, { p: [0, 0.09], w: 0.0115 }, { p: [0, 0.205], w: 0.0085 }], [[0.08, 0.36, 0.5], [0.64, 0.92, 0.5]]);
-  m.add("graphite", plate(bar, 0.009, { plane: "xy" }), at(0, 0, 0.0145));
-  m.add("alu", cyl(0.0195, 0.0145, { axis: "z" }), at(0, 0, 0.0145)).add("accent", ring(0.0155, 0.011, 0.002, { axis: "z" }), at(0, 0, 0.0225)).add("steel", cyl(0.0075, 0.005, { axis: "z", seg: 6 }), at(0, 0, 0.0238));
+  // Merkez: güverte üstündeki düşey pivot. Çubuk süspansiyonla aynı kutu profildendir.
+  const z = 0.0185;
+  m.add("alu", box(TUBE, G.suspension.differential, TUBE, 0.0014), at(0, 0, z));
+  m.add("graphite", cyl(0.0185, 0.0215, { axis: "z" }), at(0, 0, z)).add("steel", ring(0.011, 0.004, 0.003, { axis: "z" }), at(0, 0, z + 0.0112)).add("steel", cyl(0.0065, 0.005, { axis: "z", seg: 6 }), at(0, 0, z + 0.0148));
   m.both((s) => {
-    m.add("steel", sphere(0.0075, 18), at(0, s * 0.2095, 0.0145)).add("steel", cyl(0.0034, 0.036, { axis: "z", seg: 14 }), at(0, s * 0.2125, -0.003, s * 0.17)).add("steel", sphere(0.0072, 18), at(0, s * 0.2165, -0.02));
+    m.add("graphite", plate(limb([{ p: [0, s * 0.182], w: 0.0102 }, { p: [0, s * 0.2], w: 0.0085 }]), 0.012, { plane: "xy" }), at(0, 0, z));
+    m.add("steel", cyl(0.0042, 0.016, { axis: "z", seg: 16 }), at(0, s * 0.2, z - 0.006)).add("steel", sphere(0.0072, 18), at(0, s * 0.2, z - 0.0125)).add("steel", cyl(0.003, 0.03, { axis: "z", seg: 12 }), at(0, s * 0.2035, z - 0.027, s * 0.22)).add("steel", sphere(0.0072, 18), at(0, s * 0.2065, -0.0205));
   });
 }
 
@@ -342,9 +398,9 @@ function mast(m: Mesher) {
   const { x, y } = G.mast;
   m.within(at(x, y, TOP), () => {
     m.add("alu", cyl(0.037, 0.006, { axis: "z" }), at(0, 0, 0.003)).boltCircle(0, 0, 0.006, 0.0305, 6, "z", 0.003);
-    m.add("alu", ring(0.0205, 0.0146, 0.034, { axis: "z" }), at(0, 0, 0.022));
+    m.add("alu", ring(0.0212, 0.0151, 0.034, { axis: "z" }), at(0, 0, 0.022));
     for (let i = 0; i < 4; i++) m.add("alu", plate(poly([[0.0195, 0.005], [0.0345, 0.005], [0.0345, 0.008], [0.0215, 0.036], [0.0195, 0.036]]), 0.0032), at(0, 0, 0, 0, 0, (i * PI) / 2 + PI / 4));
-    m.add("carbon", cyl(0.0145, 0.385, { axis: "z", c: 0.0005 }), at(0, 0, 0.2)).add("alu", ring(0.0195, 0.0145, 0.022, { axis: "z" }), at(0, 0, 0.384));
+    m.add("carbon", cyl(0.015, 0.385, { axis: "z", c: 0.0005 }), at(0, 0, 0.2)).add("alu", ring(0.0202, 0.015, 0.022, { axis: "z" }), at(0, 0, 0.384));
     // Dönüş eksen motoru
     m.add("graphite", cyl(0.0275, 0.034, { axis: "z", c: 0.003 }), at(0, 0, 0.412)).add("accent", ring(0.0282, 0.026, 0.004, { axis: "z" }), at(0, 0, 0.4245)).add("aluDark", cyl(0.0225, 0.006, { axis: "z" }), at(0, 0, 0.432));
     for (let i = 0; i < 16; i++) m.add("graphite", box(0.0022, 0.003, 0.018, 0.0005, 1), at(0.0278 * Math.cos((i * PI) / 8), 0.0278 * Math.sin((i * PI) / 8), 0.407, 0, 0, (i * PI) / 8));
@@ -356,15 +412,14 @@ function mast(m: Mesher) {
 export const PAN_Z = TOP + 0.435;
 const TILT = G.mast.head_z - PAN_Z;
 
-/** Dönüş ekseni üstünde: çatal */
+/** Dönüş ekseni üstünde: çatal. Eğim servosu sol kulağın dışındadır. */
 function mastYoke(m: Mesher) {
+  const Y = 0.0665;
   m.add("aluDark", cyl(0.0215, 0.006, { axis: "z" }), at(0, 0, 0.0035));
-  m.add("graphite", box(0.03, 0.198, 0.007, 0.002), at(0, 0, 0.0105));
-  m.both((s) => {
-    m.add("graphite", plate(limb([{ p: [0, 0.01], w: 0.015 }, { p: [0, TILT * 0.55], w: 0.013 }, { p: [0, TILT], w: 0.0165 }]), 0.006), at(0, s * 0.0955, 0));
-    m.add("alu", cyl(0.0115, 0.005), at(0, s * 0.1, TILT)).add("accent", ring(0.0095, 0.0065, 0.0016), at(0, s * 0.1032, TILT)).boltCircle(0, s * 0.0985, TILT, 0.0138, 4, s > 0 ? "y" : "-y", 0.0014, PI / 4);
-  });
-  m.add("black", box(0.03, 0.02, 0.024, 0.003), at(-0.004, 0.0765, TILT - 0.002));
+  m.add("graphite", box(0.03, 2 * Y + 0.006, 0.007, 0.002), at(0, 0, 0.0105));
+  m.both((s) => m.add("graphite", plate(limb([{ p: [0, 0.01], w: 0.015 }, { p: [0, TILT * 0.55], w: 0.013 }, { p: [0, TILT], w: 0.0155 }]), 0.006), at(0, s * Y, 0)));
+  m.add("alu", cyl(0.0105, 0.005), at(0, -Y - 0.0045, TILT)).add("accent", ring(0.0088, 0.006, 0.0016), at(0, -Y - 0.0077, TILT)).boltCircle(0, -Y - 0.003, TILT, 0.0128, 4, "-y", 0.0013, PI / 4);
+  servo(m, MG90S, at(0, Y + 0.003, TILT, PI, -PI / 2), false);
 }
 
 function lensUnit(m: Mesher, y: number, z: number, r: number, x = 0) {
@@ -372,33 +427,31 @@ function lensUnit(m: Mesher, y: number, z: number, r: number, x = 0) {
   m.add("lens", sphere(r * 1.35, 28, 0, 0.6), at(x + 0.0075 - r * 1.35 * Math.cos(0.6), y, z, 0, 0, -PI / 2)).add("gloss", cyl(r * 0.98, 0.003, { axis: "x" }), at(x + 0.001, y, z));
 }
 
-/** Eğim ekseninde: stereo kamera başlığı */
+/** Eğim ekseninde: stereo kamera başlığı. Mercek aralığı seçilen kameranın 60 mm taban aralığıdır. */
 function head(m: Mesher) {
-  m.add("white", box(0.048, 0.158, 0.047, 0.007, 4), at(-0.004, 0, 0)).add("graphite", box(0.004, 0.15, 0.039, 0.0016), at(0.0205, 0, 0));
-  lensUnit(m, 0.056, 0.001, 0.0125, 0.022);
-  lensUnit(m, -0.056, 0.001, 0.0125, 0.022);
-  lensUnit(m, 0.012, 0.003, 0.0085, 0.021);
-  m.add("gloss", cyl(0.0052, 0.003, { axis: "x" }), at(0.0232, -0.016, 0.005)).add("led", cyl(0.0028, 0.003, { axis: "x", seg: 16 }), at(0.0232, -0.029, 0.005)).add("status", box(0.001, 0.007, 0.0018, 0.0003, 1), at(0.0228, -0.016, -0.0112));
+  m.add("white", box(0.046, 0.112, 0.044, 0.007, 4), at(-0.004, 0, 0)).add("graphite", box(0.004, 0.104, 0.036, 0.0016), at(0.0195, 0, 0));
+  m.both((s) => lensUnit(m, s * 0.03, 0.001, 0.0112, 0.021));
+  m.add("graphite", box(0.0025, 0.017, 0.024, 0.0008), at(0.0214, 0, 0.001)).add("status", box(0.001, 0.007, 0.0018, 0.0003, 1), at(0.0228, 0, -0.0055)).add("gloss", box(0.001, 0.006, 0.006, 0.0003, 1), at(0.0228, 0, 0.005));
   // Güneşlik
-  m.add("graphite", box(0.074, 0.164, 0.0022, 0.0008), at(0.012, 0, 0.0255));
-  m.both((s) => m.add("graphite", plate(poly([[0.018, 0.0255], [0.049, 0.0255], [0.03, 0.0], [0.018, -0.006]]), 0.002), at(0, s * 0.081, 0)));
-  for (let i = 0; i < 12; i++) m.add("aluDark", box(0.009, 0.0022, 0.034, 0.0005, 1), at(-0.0315, -0.0495 + i * 0.009, 0));
-  m.add("cable", tube([[-0.03, 0.061, -0.008], [-0.046, 0.05, -0.016], [-0.05, 0.02, -0.036], [-0.036, 0.004, -0.052]], 0.0034));
-  m.both((s) => m.add("alu", cyl(0.009, 0.014), at(0, s * 0.085, 0)));
+  m.add("graphite", box(0.072, 0.118, 0.0022, 0.0008), at(0.011, 0, 0.024));
+  m.both((s) => m.add("graphite", plate(poly([[0.017, 0.024], [0.047, 0.024], [0.028, 0.0], [0.017, -0.006]]), 0.002), at(0, s * 0.058, 0)));
+  for (let i = 0; i < 9; i++) m.add("aluDark", box(0.009, 0.0022, 0.032, 0.0005, 1), at(-0.0305, -0.036 + i * 0.009, 0));
+  m.add("cable", tube([[-0.03, 0.044, -0.008], [-0.046, 0.036, -0.016], [-0.05, 0.016, -0.036], [-0.036, 0.004, -0.052]], 0.0034));
+  m.both((s) => m.add("alu", cyl(0.0075, 0.01), at(0, s * 0.0595, 0)));
 }
 
 function lidarBase(m: Mesher) {
   const { x, y } = G.lidar;
   m.within(at(x, y, TOP), () => {
-    m.both((a) => m.both((b) => m.add("alu", cyl(0.0042, 0.116, { axis: "z", seg: 6 }), at(a * 0.032, b * 0.032, 0.058)).add("alu", cyl(0.0085, 0.003, { axis: "z", seg: 20 }), at(a * 0.032, b * 0.032, 0.0015)).bolt(a * 0.032, b * 0.032, 0.12, "z", 0.003)));
-    m.add("graphite", plate(rrect(0.086, 0.086, 0.012), 0.004, { plane: "xy" }), at(0, 0, 0.118)).add("graphite", plate(rrect(0.078, 0.078, 0.01), 0.002, { plane: "xy" }), at(0, 0, 0.056));
-    m.add("black", box(0.075, 0.075, 0.009, 0.004), at(0, 0, 0.1245)).add("black", cyl(0.0365, 0.017, { axis: "z", c: 0.002 }), at(0, 0, 0.1375)).add("accent", ring(0.037, 0.0345, 0.002, { axis: "z" }), at(0, 0, 0.1468));
-    m.add("cable", tube([[-0.038, 0.01, 0.124], [-0.052, 0.012, 0.115], [-0.053, 0.014, 0.05], [-0.05, 0.016, 0.002]], 0.0026));
+    m.both((a) => m.both((b) => m.add("alu", cyl(0.0042, 0.116, { axis: "z", seg: 6 }), at(a * 0.027, b * 0.027, 0.058)).add("alu", cyl(0.0085, 0.003, { axis: "z", seg: 20 }), at(a * 0.027, b * 0.027, 0.0015)).bolt(a * 0.0275, b * 0.0275, 0.12, "z", 0.0026)));
+    m.add("graphite", plate(rrect(0.074, 0.074, 0.01), 0.004, { plane: "xy" }), at(0, 0, 0.118)).add("graphite", plate(rrect(0.066, 0.066, 0.009), 0.002, { plane: "xy" }), at(0, 0, 0.056));
+    m.add("black", box(0.0556, 0.0556, 0.0205, 0.005, 3), at(0, 0, 0.1305)).add("graphite", box(0.057, 0.034, 0.002, 0.0006), at(0, 0, 0.127)).add("accent", ring(0.0272, 0.0252, 0.0016, { axis: "z" }), at(0, 0, 0.1414));
+    m.add("nylon", box(0.004, 0.013, 0.0065, 0.0008), at(-0.0285, 0.006, 0.1285)).add("cable", tube([[-0.03, 0.006, 0.1285], [-0.046, 0.009, 0.118], [-0.049, 0.014, 0.05], [-0.048, 0.016, 0.002]], 0.0026));
   });
 }
 function lidarHead(m: Mesher) {
-  m.add("gloss", cyl(0.0345, 0.0205, { axis: "z", c: 0.001 })).add("black", cyl(0.0352, 0.0045, { axis: "z", c: 0.0015 }), at(0, 0, 0.0122)).add("black", cyl(0.0352, 0.003, { axis: "z" }), at(0, 0, -0.0112));
-  m.add("graphite", box(0.03, 0.006, 0.001, 0.0003, 1), at(0, 0, 0.015)).add("lens", cyl(0.0062, 0.002, { axis: "x" }), at(0.0342, 0.012, 0)).add("lens", cyl(0.0062, 0.002, { axis: "x" }), at(0.0342, -0.012, 0));
+  m.add("gloss", cyl(0.0258, 0.0185, { axis: "z", c: 0.001 }), at(0, 0, -0.001)).add("black", cyl(0.0264, 0.0045, { axis: "z", c: 0.0015 }), at(0, 0, 0.0104)).add("black", cyl(0.0264, 0.0028, { axis: "z" }), at(0, 0, -0.0112));
+  m.add("graphite", box(0.022, 0.005, 0.001, 0.0003, 1), at(0, 0, 0.0131)).both((s) => m.add("lens", cyl(0.0052, 0.002, { axis: "x" }), at(0.0254, s * 0.0095, 0)));
 }
 
 function gnss(m: Mesher) {
@@ -475,25 +528,40 @@ function lights(m: Mesher) {
 }
 
 function ultrasonic(m: Mesher) {
-  const unit = (x: number, y: number, z: number, rz: number) =>
+  const pair = (x: number, y: number, z: number, rz: number) =>
     m.within(at(x, y, z, 0, 0, rz), () => {
       m.add("graphite", box(0.009, 0.05, 0.026, 0.0035, 3), at(-0.001, 0, 0));
       m.both((s) => m.add("alu", ring(0.0083, 0.0072, 0.011, { axis: "x" }), at(0.006, s * 0.0128, 0)).add("black", cyl(0.0074, 0.002, { axis: "x" }), at(0.0095, s * 0.0128, 0)).add("aluDark", cyl(0.003, 0.001, { axis: "x", seg: 16 }), at(0.011, s * 0.0128, 0)));
     });
   m.both((s) => {
-    unit(0.284, s * 0.08, 0.326, s * 0.0);
-    unit(-0.284, s * 0.028 - 0.0, 0.312, PI);
+    pair(0.284, s * 0.08, 0.326, s * 0.0);
+    pair(-0.284, s * 0.028 - 0.0, 0.312, PI);
   });
 }
 
 // ------------------------------------------------------------------ robotik kol
 
-const actuator = (m: Mesher, r: number, len: number, mt: THREE.Matrix4) =>
+interface ServoSize { l: number; w: number; h: number; shaft: number; ear: number; horn: number }
+/** Listedeki servoların gövde ölçüleri (metre). shaft: mil ekseninin yakın uca uzaklığı */
+const DS5160: ServoSize = { l: 0.065, w: 0.03, h: 0.048, shaft: 0.0175, ear: 0.011, horn: 0.0125 };
+const DS3225: ServoSize = { l: 0.04, w: 0.02, h: 0.0385, shaft: 0.01, ear: 0.007, horn: 0.01 };
+const MG90S: ServoSize = { l: 0.0228, w: 0.0122, h: 0.0225, shaft: 0.006, ear: 0.0045, horn: 0.0068 };
+
+/** Servo: mil +y yönünde ve başlangıç noktasında, gövdenin çıkış yüzü y = 0, uzun kenarı −x yönünde */
+function servo(m: Mesher, { l, w, h, shaft, ear, horn }: ServoSize, mt: THREE.Matrix4, disc = true) {
   m.within(mt, () => {
-    m.add("graphite", cyl(r, len, { c: 0.0025 }));
-    m.both((s) => m.add("accent", ring(r * 0.86, r * 0.66, 0.0022), at(0, s * (len / 2 + 0.0008), 0)).add("aluDark", cyl(r * 0.62, 0.003), at(0, s * (len / 2 + 0.0008), 0)));
-    for (let i = 0; i < 14; i++) m.add("graphite", box(0.0024, len * 0.46, 0.0026, 0.0005, 1), at(r * Math.cos((i * PI) / 7), 0, r * Math.sin((i * PI) / 7), 0, (-i * PI) / 7));
+    const cx = shaft - l / 2;
+    m.add("black", box(l, h * 0.27, w, w * 0.05), at(cx, -h * 0.135, 0)).add("aluDark", box(l * 0.998, h * 0.42, w * 0.998, w * 0.04), at(cx, -h * 0.48, 0)).add("black", box(l, h * 0.31, w, w * 0.05), at(cx, -h * 0.845, 0));
+    m.both((s) => {
+      const ex = cx + s * (l / 2 + ear / 2 - 0.0005);
+      m.add("black", box(ear + 0.001, h * 0.055, w * 0.96, w * 0.03), at(ex, -h * 0.24, 0));
+      m.both((k) => m.bolt(ex + s * ear * 0.08, -h * 0.212, k * w * 0.26, "y", w * 0.075).bolt(cx + s * (l / 2 - w * 0.12), -h * 0.001, k * w * 0.38, "y", w * 0.055, "aluDark"));
+    });
+    m.add("black", cyl(w * 0.44, h * 0.05), at(0, h * 0.02, 0)).add("gold", cyl(w * 0.2, h * 0.1), at(0, h * 0.08, 0));
+    if (disc) m.add("alu", cyl(horn, h * 0.09), at(0, h * 0.165, 0)).boltCircle(0, h * 0.21, 0, horn * 0.68, 4, "y", horn * 0.13, PI / 4).bolt(0, h * 0.21, 0, "y", horn * 0.24);
+    m.add("cable", tube([[cx - l / 2 + 0.001, -h * 0.9, 0], [cx - l / 2 - w * 0.22, -h * 0.92, 0], [cx - l / 2 - w * 0.4, -h * 0.98, w * 0.1]], w * 0.07, { seg: 14 }));
   });
+}
 
 function armBase(m: Mesher) {
   const b = G.arm_base;
@@ -506,68 +574,97 @@ function armBase(m: Mesher) {
   });
 }
 const SH = LINKS.shoulder_height;
+/** Döner taban: karşılıklı iki DS5160 omuz milini iki uçtan sürer */
 function armShoulder(m: Mesher) {
-  m.add("aluDark", cyl(0.034, 0.007, { axis: "z" }), at(0, 0, 0.0395)).boltCircle(0, 0, 0.043, 0.028, 8, "z", 0.0022);
+  m.add("aluDark", cyl(0.034, 0.006, { axis: "z" }), at(0, 0, 0.0392)).add("alu", plate(rrect(0.082, 0.178, 0.012, -0.012), 0.004, { plane: "xy" }), at(0, 0, 0.0442)).boltCircle(0, 0, 0.0462, 0.026, 6, "z", 0.0022);
   m.both((s) => {
-    m.add("panel", plate(limb([{ p: [0, 0.042], w: 0.024 }, { p: [0, SH * 0.78], w: 0.022 }, { p: [0, SH], w: 0.025 }]), 0.0055), at(0, s * 0.0355, 0));
-    m.add("alu", cyl(0.0155, 0.004), at(0, s * 0.04, SH)).add("accent", ring(0.013, 0.0095, 0.0016), at(0, s * 0.0426, SH)).boltCircle(0, s * 0.0384, SH, 0.0198, 6, s > 0 ? "y" : "-y", 0.0018);
+    servo(m, DS5160, at(0, s * 0.0405, SH, s > 0 ? PI : 0));
+    // Servo kulaklarını taşıyan dikmeler ve altındaki beşik
+    for (const x of [0.0238, -0.0538]) m.add("panel", plate(limb([{ p: [x, 0.05], w: 0.0095 }, { p: [x, SH + 0.006], w: 0.0072 }]), 0.005), at(0, s * 0.0563, 0)).add("panel", box(0.014, 0.03, 0.004, 0.0012), at(x, s * 0.066, 0.0482)).bolt(x, s * 0.074, 0.05, "z", 0.0022);
+    m.add("graphite", box(0.052, 0.034, 0.0215, 0.003), at(-0.0152, s * 0.0655, 0.0578));
+    for (const x of [-0.0335, -0.0152, 0.0031]) m.add("black", box(0.0105, 0.0345, 0.013, 0.002), at(x, s * 0.0655, 0.0566));
   });
-  m.add("panel", box(0.012, 0.066, 0.016, 0.002), at(-0.02, 0, 0.052));
 }
 function armUpper(m: Mesher) {
   const L = LINKS.upper;
-  actuator(m, 0.0235, 0.05, at());
   m.both((s) => {
-    m.add("white", plate(limb([{ p: [0, 0], w: 0.0245 }, { p: [L * 0.3, 0.003], w: 0.0195 }, { p: [L * 0.68, 0.003], w: 0.0175 }, { p: [L, 0], w: 0.0215 }], [[0.14, 0.36, 0.5], [0.42, 0.62, 0.5], [0.68, 0.87, 0.5]]), 0.0045), at(0, s * 0.0285, 0));
-    m.add("alu", cyl(0.013, 0.003), at(L, s * 0.0318, 0)).add("accent", ring(0.011, 0.008, 0.0014), at(L, s * 0.0336, 0)).boltCircle(L, s * 0.0308, 0, 0.0168, 6, s > 0 ? "y" : "-y", 0.0016);
+    m.add("white", plate(limb([{ p: [0, 0], w: 0.0225 }, { p: [L * 0.3, 0.002], w: 0.0195 }, { p: [L * 0.7, 0.002], w: 0.0185 }, { p: [L, 0], w: 0.021 }], [[0.13, 0.33, 0.5], [0.39, 0.57, 0.5], [0.62, 0.74, 0.46]]), 0.0045), at(0, s * 0.0285, 0));
+    m.boltCircle(0, s * 0.0262, 0, 0.0088, 4, s > 0 ? "-y" : "y", 0.0014);
   });
-  for (const x of [0.055, 0.12, 0.185, 0.245]) m.add("alu", cyl(0.0042, 0.053, { seg: 14 }), at(x, 0, 0.004));
-  m.add("carbon", box(0.21, 0.03, 0.013, 0.004), at(0.15, 0, 0.004));
-  m.add("sleeve", tube([[0.02, 0.014, 0.02], [0.07, 0.012, 0.021], [0.15, 0.01, 0.018], [0.24, 0.01, 0.02], [0.3, 0.006, 0.03]], 0.0034, { seg: 50 }));
+  m.add("graphite", cyl(0.0125, 0.052), at(0, 0, 0));
+  for (const x of [0.05, 0.105, 0.17, 0.222]) m.add("alu", cyl(0.0042, 0.053, { seg: 14 }), at(x, 0, x > 0.2 ? 0.0125 : 0.002));
+  // Dirsek servosu iki plakanın arasında durur, mili sol plakadan çıkar
+  servo(m, DS5160, at(L, 0.0222, 0));
+  m.both((s) => m.add("graphite", box(0.006, 0.0525, 0.007, 0.001), at(L - 0.052, 0, s * 0.0115)));
+  m.add("steel", cyl(0.004, 0.014, { seg: 18 }), at(L, -0.0345, 0)).add("alu", cyl(0.0095, 0.0025), at(L, -0.0318, 0));
+  m.add("sleeve", tube([[0.02, 0.014, 0.018], [0.07, 0.012, 0.0215], [0.15, 0.01, 0.02], [0.215, 0.01, 0.021], [0.27, 0.004, 0.026], [0.3, 0, 0.03]], 0.0034, { seg: 50 }));
 }
 function armFore(m: Mesher) {
   const L = LINKS.fore;
-  actuator(m, 0.0205, 0.05, at());
-  m.add("alu", cyl(0.0172, 0.032, { axis: "x" }), at(0.034, 0, 0)).add("carbon", cyl(0.0135, L - 0.085, { axis: "x", c: 0.0004 }), at(L / 2 + 0.004, 0, 0)).add("alu", cyl(0.0168, 0.026, { axis: "x" }), at(L - 0.044, 0, 0));
+  // Dirsek çatalı: sol kulak servo diskine, sağ kulak yataklı pime bağlanır
   m.both((s) => {
-    m.add("panel", plate(limb([{ p: [L - 0.052, 0], w: 0.0125 }, { p: [L - 0.02, 0], w: 0.0135 }, { p: [L, 0], w: 0.0165 }]), 0.004), at(0, s * 0.0205, 0));
-    m.add("alu", cyl(0.0095, 0.003), at(L, s * 0.0235, 0)).add("accent", ring(0.0082, 0.0056, 0.0012), at(L, s * 0.0252, 0));
+    m.add("panel", plate(limb([{ p: [0, 0], w: 0.0155 }, { p: [0.045, 0], w: 0.0118 }, { p: [0.09, 0], w: 0.0118 }], [[0.3, 0.72, 0.42]]), 0.004), at(0, s * 0.0356, 0));
+    m.bolt(0.084, s * 0.0376, 0.0055, s > 0 ? "y" : "-y", 0.0022).bolt(0.084, s * 0.0376, -0.0055, s > 0 ? "y" : "-y", 0.0022);
   });
-  m.add("white", box(0.09, 0.034, 0.03, 0.006, 3), at(0.112, 0, 0)).add("graphite", box(0.06, 0.0352, 0.012, 0.002), at(0.112, 0, 0)).add("status", box(0.012, 0.0358, 0.002, 0.0005, 1), at(0.145, 0, 0.0085));
-  m.add("sleeve", tube([[0.0, 0.006, 0.03], [0.05, 0.004, 0.021], [0.1, 0, 0.0185], [0.18, 0, 0.0165], [0.24, 0.004, 0.021], [0.275, 0.004, 0.026]], 0.003, { seg: 46 }));
+  m.boltCircle(0, 0.0376, 0, 0.0085, 4, "y", 0.0017, PI / 4).bolt(0, 0.0376, 0, "y", 0.003).add("steel", cyl(0.0062, 0.005, { seg: 6 }), at(0, -0.0398, 0));
+  m.add("graphite", box(0.021, 0.067, 0.0235, 0.003), at(0.0865, 0, 0)).add("graphite", ring(0.0195, 0.015, 0.032, { axis: "x" }), at(0.1, 0, 0));
+  m.add("carbon", cyl(0.015, L - 0.128, { axis: "x", c: 0.0004 }), at((L + 0.03) / 2, 0, 0)).add("graphite", ring(0.0195, 0.015, 0.026, { axis: "x" }), at(L - 0.052, 0, 0));
+  m.bolt(0.108, 0, 0.0195, "z", 0.0022).bolt(L - 0.052, 0, 0.0195, "z", 0.0022);
+  m.both((s) => m.add("panel", plate(limb([{ p: [L - 0.06, 0], w: 0.0105 }, { p: [L - 0.028, 0], w: 0.0118 }, { p: [L, 0], w: 0.0128 }]), 0.004), at(0, s * 0.0236, 0)).add("graphite", box(0.01, 0.007, 0.017, 0.001), at(L - 0.054, s * 0.0205, 0)));
+  // Bilek servosu
+  servo(m, DS3225, at(L, 0.0185, 0));
+  m.add("steel", cyl(0.003, 0.012, { seg: 16 }), at(L, -0.0275, 0));
+  m.add("sleeve", tube([[0, 0.002, 0.03], [0.05, 0.002, 0.0185], [0.085, 0, 0.0165], [0.14, 0, 0.0185], [0.2, 0, 0.0205], [0.226, 0.003, 0.0205], [0.243, 0.004, 0.0165], [0.25, 0.004, 0.006]], 0.003, { seg: 46 }));
 }
-/** Bilek eğim ekseninde */
+/** Bilek eğim ekseninde: U braket ve dönüş servosu */
 function armWrist(m: Mesher) {
-  actuator(m, 0.0165, 0.034, at());
-  m.add("alu", box(0.018, 0.026, 0.024, 0.003), at(0.016, 0, 0)).add("graphite", cyl(0.0185, 0.022, { axis: "x", c: 0.002 }), at(0.034, 0, 0)).add("accent", ring(0.0192, 0.0172, 0.003, { axis: "x" }), at(0.0425, 0, 0));
+  m.both((s) => m.add("alu", plate(limb([{ p: [0, 0], w: 0.0115 }, { p: [0.024, 0], w: 0.0108 }, { p: [0.0305, 0], w: 0.0108 }]), 0.0025), at(0, s * 0.0288, 0)));
+  m.add("alu", box(0.0025, 0.0601, 0.0216, 0.0008), at(0.0402, 0, 0)).boltCircle(0, 0.03, 0, 0.0068, 4, "y", 0.0013, PI / 4).bolt(0, 0.03, 0, "y", 0.0024).add("steel", cyl(0.005, 0.004, { seg: 6 }), at(0, -0.0318, 0));
+  servo(m, MG90S, at(0.0385, 0, 0, 0, 0, -PI / 2));
 }
-/** Bilek dönüş ekseninde: takım plakası ve tutucu gövdesi. Uç nokta x = 0,13 */
+
+/** Pençe: servo sol dişliyi çevirir, sağ dişli karşı yönde döner. Paralel kollar parmakları birbirine koşut tutar. */
+export const CLAW = { a: [0.066, 0.0188], b: [0.0735, 0.03], len: 0.036, y0: 0.0108 } as const;
 function gripper(m: Mesher) {
-  m.add("alu", cyl(0.027, 0.004, { axis: "x" }), at(0.048, 0, 0)).boltCircle(0.05, 0, 0, 0.0225, 6, "x", 0.0018);
-  m.add("graphite", box(0.022, 0.092, 0.024, 0.003, 3), at(0.061, 0, 0)).add("aluDark", box(0.004, 0.088, 0.008, 0.001), at(0.0732, 0, 0.0055)).add("aluDark", box(0.004, 0.088, 0.008, 0.001), at(0.0732, 0, -0.0055));
+  m.add("alu", cyl(0.0125, 0.003, { axis: "x" }), at(0.0445, 0, 0)).add("graphite", box(0.006, 0.05, 0.026, 0.002), at(0.049, 0, 0)).boltCircle(0.052, 0, 0, 0.0085, 4, "x", 0.0014, PI / 4);
+  const base = poly([[0.05, -0.024], [0.06, -0.037], [0.079, -0.037], [0.0815, -0.022], [0.076, 0], [0.0815, 0.022], [0.079, 0.037], [0.06, 0.037], [0.05, 0.024]], 0.004);
+  m.both((s) => m.add("aluDark", plate(base, 0.002, { plane: "xy", bevel: 0.0004 }), at(0, 0, s * 0.0068)));
+  m.both((s) => {
+    for (const [x, y] of [CLAW.a, CLAW.b]) m.add("steel", cyl(0.0024, 0.0175, { axis: "z", seg: 14 }), at(x, s * y, 0)).bolt(x, s * y, 0.0078, "z", 0.0032);
+  });
+  servo(m, DS3225, at(CLAW.a[0], CLAW.a[1] - 0.009, -0.0142, PI / 2, 0, PI), false);
 }
+/** Dişli dilimi ve ana kol: uzunluk +x yönünde */
+function clawGear(m: Mesher) {
+  m.add("alu", plate(limb([{ p: [0, 0], w: 0.0085 }, { p: [CLAW.len, 0], w: 0.0052 }], [[0.36, 0.78, 0.4]]), 0.005, { plane: "xy", bevel: 0.0005 }));
+  m.add("alu", cyl(0.0168, 0.005, { axis: "z", c: 0.0004 }));
+  for (let i = 0; i < 22; i++) m.add("alu", box(0.0036, 0.0021, 0.0048, 0.0003, 1), at(0.0178 * Math.cos((i * PI) / 11), 0.0178 * Math.sin((i * PI) / 11), 0, 0, 0, (i * PI) / 11));
+}
+const clawLink = (m: Mesher) => m.add("aluDark", plate(limb([{ p: [0, 0], w: 0.0045 }, { p: [CLAW.len, 0], w: 0.0045 }]), 0.003, { plane: "xy", bevel: 0.0004 }));
+/** Kapalı konumda çizilir: iç yüz y = 0, uç x = 0,13 */
 function finger(m: Mesher) {
-  m.add("alu", box(0.012, 0.012, 0.02, 0.0015), at(0.0775, 0.006, 0));
-  m.add("alu", plate(poly([[0.072, 0.002], [0.084, 0.012], [0.106, 0.013], [0.1295, 0.0058], [0.13, 0.0022], [0.1, 0.0022]], 0.003), 0.015, { plane: "xy" }), at(0, 0.0005, 0));
-  m.add("rubber", box(0.034, 0.0024, 0.0155, 0.0006), at(0.1125, 0.0013, 0));
-  for (let i = 0; i < 6; i++) m.add("rubber", box(0.0022, 0.0014, 0.0155, 0.0003, 1), at(0.099 + i * 0.0054, 0.0004, 0));
+  m.add("alu", plate(poly([[0.0955, 0.0024], [0.13, 0.0024], [0.1298, 0.0058], [0.119, 0.0128], [0.1135, 0.0245], [0.1035, 0.0245], [0.094, 0.0128], [0.0925, 0.006]], 0.0025), 0.0125, { plane: "xy" }));
+  m.add("rubber", box(0.032, 0.0024, 0.0155, 0.0006), at(0.1125, 0.0013, 0));
+  for (let i = 0; i < 6; i++) m.add("rubber", box(0.0022, 0.0014, 0.0155, 0.0003, 1), at(0.0995 + i * 0.0053, 0.0004, 0));
 }
+/** Matkap ekseni: pençenin yanında, ucu tutucuyla aynı hizada */
+export const DRILL = [0, 0.032, -0.022] as const;
 function drillBody(m: Mesher) {
-  m.within(at(0, 0, -0.034), () => {
-    m.add("graphite", box(0.012, 0.02, 0.014, 0.002), at(0.049, 0, 0.0115)).add("aluDark", cyl(0.0125, 0.042, { axis: "x", c: 0.0015 }), at(0.054, 0, 0)).add("orange", ring(0.0129, 0.0115, 0.0035, { axis: "x" }), at(0.066, 0, 0)).add("steel", cyl(0.0075, 0.012, { axis: "x", r2: 0.0055 }), at(0.081, 0, 0));
-    m.add("cable", tube([[0.034, 0, 0.002], [0.022, 0.003, 0.008], [0.014, 0.006, 0.018]], 0.0024));
+  m.within(at(...DRILL), () => {
+    m.add("graphite", box(0.026, 0.017, 0.017, 0.0025), at(0.064, 0, 0)).add("graphite", box(0.012, 0.008, 0.02, 0.0015), at(0.056, -0.002, 0.012));
+    m.add("steel", cyl(0.006, 0.0155, { axis: "x" }), at(0.0445, 0, 0)).add("gold", box(0.009, 0.0098, 0.0118, 0.0006), at(0.081, 0, 0)).add("steel", cyl(0.0015, 0.008, { axis: "x", seg: 12 }), at(0.089, 0, 0));
+    m.add("cable", tube([[0.037, 0, 0.001], [0.029, -0.004, 0.008], [0.022, -0.012, 0.016]], 0.0018));
   });
 }
 function drillBit(m: Mesher) {
-  m.add("steel", cyl(0.0024, 0.04, { axis: "x", seg: 12 }), at(0.104, 0, 0)).add("titan", new THREE.ConeGeometry(0.0036, 0.007, 12).applyMatrix4(at(0, 0, 0, 0, 0, -PI / 2)), at(0.1265, 0, 0));
-  const helix = Array.from({ length: 34 }, (_, i) => [0.088 + i * 0.00105, 0.0031 * Math.cos(i * 0.95), 0.0031 * Math.sin(i * 0.95)] as [number, number, number]);
-  m.add("steel", tube(helix, 0.0009, { seg: 120, radial: 5 }));
+  m.add("aluDark", cyl(0.0042, 0.011, { axis: "x" }), at(0.0935, 0, 0)).add("steel", cyl(0.0024, 0.032, { axis: "x", seg: 12 }), at(0.109, 0, 0)).add("titan", new THREE.ConeGeometry(0.0036, 0.007, 12).applyMatrix4(at(0, 0, 0, 0, 0, -PI / 2)), at(0.1265, 0, 0));
+  const helix = Array.from({ length: 25 }, (_, i) => [0.0985 + i * 0.00105, 0.0031 * Math.cos(i * 0.95), 0.0031 * Math.sin(i * 0.95)] as [number, number, number]);
+  m.add("steel", tube(helix, 0.0009, { seg: 100, radial: 5 }));
 }
 function armCamera(m: Mesher) {
   m.within(at(0.052, 0, 0.034), () => {
     m.add("graphite", box(0.022, 0.034, 0.024, 0.0035, 3)).add("alu", box(0.012, 0.02, 0.012, 0.001), at(-0.002, 0, -0.0165));
     lensUnit(m, 0, 0, 0.0072, 0.0095);
-    m.add("led", ring(0.0116, 0.0098, 0.0014, { axis: "x" }), at(0.0118, 0, 0));
     m.add("cable", tube([[-0.01, 0, 0.004], [-0.022, 0, 0.006], [-0.03, 0.002, -0.006]], 0.0018));
   });
 }
@@ -575,9 +672,8 @@ function armCamera(m: Mesher) {
 const carouselBase = (m: Mesher) =>
   m.within(at(G.carousel.x, G.carousel.y, TOP), () => {
     m.add("graphite", cyl(0.034, 0.016, { axis: "z", c: 0.002 }), at(0, 0, 0.008)).add("alu", cyl(0.041, 0.004, { axis: "z" }), at(0, 0, 0.002)).boltCircle(0, 0, 0.004, 0.0375, 6, "z", 0.0022);
-    m.add("panel", plate(limb([{ p: [0.058, 0], w: 0.01 }, { p: [0.079, 0], w: 0.008 }]), 0.004, { plane: "xy" }), at(0, 0, 0.002)).add("graphite", box(0.006, 0.012, 0.062, 0.0015), at(0.0775, 0, 0.033)).add("status", box(0.0022, 0.005, 0.005, 0.0005, 1), at(0.074, 0, 0.056));
   });
-export const TUBE_R = 0.045;
+export const TUBE_R = G.carousel.tube_radius;
 function carousel(m: Mesher) {
   const disc = new THREE.Shape().absarc(0, 0, 0.064, 0, PI * 2, false) as THREE.Shape;
   const low = new THREE.Shape().absarc(0, 0, 0.064, 0, PI * 2, false) as THREE.Shape;
@@ -611,7 +707,7 @@ const make = (fn: (m: Mesher) => unknown): PartMesh => {
 
 const BUILD = {
   chassis, frontPanel, rearPanel, deck, differential, differentialBase, motor, wheel, battery, computer, controllers, drivers, power, imu, mast, mastYoke, head, lidarBase, lidarHead, gnss, hgaBase, hgaYoke, hgaDish,
-  whip, estop, frontCamera, lights, ultrasonic, armBase, armShoulder, armUpper, armFore, armWrist, gripper, finger, drillBody, drillBit, armCamera, carouselBase, carousel, tubeEmpty, tubeFill, harness,
+  whip, estop, frontCamera, lights, ultrasonic, armBase, armShoulder, armUpper, armFore, armWrist, gripper, clawGear, clawLink, finger, drillBody, drillBit, armCamera, carouselBase, carousel, tubeEmpty, tubeFill, harness,
   panelL: (m: Mesher) => sidePanel(m, 1), panelR: (m: Mesher) => sidePanel(m, -1),
   rockerL: (m: Mesher) => rocker(m, 1), rockerR: (m: Mesher) => rocker(m, -1), bogieL: (m: Mesher) => bogie(m, 1), bogieR: (m: Mesher) => bogie(m, -1),
 };

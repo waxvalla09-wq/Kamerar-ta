@@ -31,6 +31,9 @@ MEAN = np.array([0.40, 0.48, 0.60], np.float32)  # BGR
 STD = 0.22
 #: Bu olasılığın üstündeki bitişik hücreler tek bir numune alanı sayılır
 PATCH = 0.4
+#: Tek kamera uzaklığı düz zemin varsayar. 1° eğim farkı, kamera yüksekliğinin 15 katı uzakta yaklaşık %25 hata yapar; ötesi verilmez.
+RELIABLE = 15
+SAMPLES = DATA / "vision_samples"
 
 
 @dataclass(frozen=True)
@@ -181,6 +184,36 @@ class Detector:
         if rock:  # kutunun altı kayanın ön yüzüdür, merkez yarıçap kadar arkadadır
             dist += width / 2
         bearing = math.degrees(math.atan2(p[1], p[0]))
-        d["distance"], d["bearing"] = round(dist, 2), round(bearing, 1)
+        d["bearing"] = round(bearing, 1)
+        if dist <= RELIABLE * view.height:
+            d["distance"] = round(dist, 2)
         tall = width * (h / aspect) / max(w, 1e-6)
         d["threat"] = bool(rock and tall > 0.1 and dist < 3.5 and abs(bearing) < 80 and abs(p[1]) < 0.45 + width / 2)
+
+
+def sample_frames() -> list[dict[str, Any]]:
+    """Eğitimde kullanılmayan arazilerden etiketli örnek kareler."""
+    out = []
+    for d in json.loads((SAMPLES / "labels.json").read_text("utf-8")):
+        out.append(d | {"image": cv2.imread(str(SAMPLES / d["file"])), "view": CameraView(**d["view"])})
+    return out
+
+
+def compare(found: list[dict[str, Any]], truth: list[dict[str, Any]], min_conf: float = 0.5) -> tuple[int, int, int]:
+    """Doğru, yanlış ve kaçırılan sayısı. Güveni düşük (küçük, puslu) gerçek nesneler ne ödül ne ceza getirir."""
+
+    def iou(a: list[float], b: list[float]) -> float:
+        w, h = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]), min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+        return w * h / (a[2] * a[3] + b[2] * b[3] - w * h) if w > 0 and h > 0 else 0.0
+
+    used: set[int] = set()
+    hit = wrong = 0
+    for d in sorted(found, key=lambda q: -q["conf"]):
+        scores = [(iou(d["box"], t["box"]), i) for i, t in enumerate(truth) if t["kind"] == d["kind"] and i not in used]
+        best = max(scores, default=(0.0, -1))
+        if best[0] > 0.25:
+            used.add(best[1])
+            hit += truth[best[1]]["conf"] >= min_conf
+        else:
+            wrong += 1
+    return hit, wrong, sum(t["conf"] >= min_conf and i not in used for i, t in enumerate(truth))

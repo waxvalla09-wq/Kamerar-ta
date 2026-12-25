@@ -237,7 +237,7 @@ def evaluate(items: list[dict], found: list[list[tuple[int, float, np.ndarray]]]
         limit = {1: pick((0,)), 0: pick((1,))}
         sel = [r for r in rows if r[0] == c and r[1] >= limit[r[2]]]
         hit = [r for r in sel if r[3] > 0]
-        n, near = sum(o[0] == c for o in objects), sum(o[0] == c and o[2] <= 5 for o in objects)
+        n, near = (int(sum(o[0] == c and o[2] <= far for o in objects)) for far in (np.inf, 5))
         out["classes"][name] = {
             "threshold": pick((0, 1)),
             "precision": round(len(hit) / max(len(sel), 1), 4),
@@ -257,8 +257,10 @@ def evaluate(items: list[dict], found: list[list[tuple[int, float, np.ndarray]]]
         v = it["view"]
         V.Detector._range(d, V.CameraView(v.hfov, v.tilt, v.height, 0, v.k, 0.306 if v.height < 0.5 else 0.19), 640 / 360)
         if d["distance"]:
-            err.append(abs(d["distance"] - dist) / dist)
-    out["distance_error"] = {"median": round(float(np.median(err)), 3), "p90": round(float(np.quantile(err, 0.9)), 3), "n": len(err)} if err else None
+            err.append((dist, abs(d["distance"] - dist) / dist))
+    # Tek kameralı uzaklık düz zemin varsayar. Engebeli arazide hata uzaklıkla büyür.
+    stats = lambda e: {"median": round(float(np.median(e)), 3), "p90": round(float(np.quantile(e, 0.9)), 3), "n": len(e)} if len(e) else None  # noqa: E731
+    out["distance_error"] = {"all": stats([e for _, e in err]), "near": stats([e for d, e in err if d <= 4])}
     return out
 
 
@@ -281,6 +283,7 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=12)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--bf16", action="store_true", help="AVX512/AMX destekli işlemcide hızlandırır")
+    ap.add_argument("--resume", type=Path, help="Eğitim yapmadan bu ağırlıkları dışa aktarır ve ölçer (.pt)")
     ap.add_argument("--out", type=Path, default=V.MODEL)
     a = ap.parse_args()
     torch.manual_seed(5)
@@ -289,6 +292,15 @@ def main() -> None:
     net = Net().to(memory_format=torch.channels_last)
     params = sum(p.numel() for p in net.parameters())
     print(f"eğitim {len(train)} kare, sınama {len(test)} kare, {params} parametre", flush=True)
+    if a.resume:
+        net.load_state_dict(torch.load(a.resume, weights_only=True))
+    else:
+        fit(net, train, test, a)
+    export(net, train, test, params, a.out)
+
+
+def fit(net: Net, train: list[dict], test: list[dict], a: argparse.Namespace) -> None:
+    """Ağırlıkların üstel ortalaması son model olur."""
     dl = torch.utils.data.DataLoader(Frames(train), a.batch, shuffle=True, drop_last=True, num_workers=a.workers, persistent_workers=a.workers > 0)
     opt = torch.optim.AdamW(net.parameters(), 2.5e-3, weight_decay=1e-3)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, 4e-3, total_steps=len(dl) * a.epochs, pct_start=0.15)
@@ -322,13 +334,14 @@ def main() -> None:
                 net.load_state_dict(raw)
         print(line, flush=True)
 
+
+def export(net: Net, train: list[dict], test: list[dict], params: int, out: Path) -> None:
     net.eval()
-    torch.onnx.export(net, (torch.zeros(1, 4, V.HEIGHT, V.WIDTH),), str(a.out), input_names=["image"], output_names=["heat", "size"], opset_version=17, dynamo=False)
+    torch.onnx.export(net, (torch.zeros(1, 4, V.HEIGHT, V.WIDTH),), str(out), input_names=["image"], output_names=["heat", "size"], opset_version=17, dynamo=False)
     m = evaluate(test, predict(net, test))
     m |= {"train_frames": len(train), "test_frames": len(test), "train_worlds": len({i["name"].split("-")[0] for i in train}), "test_worlds": len({i["name"].split("-")[0] for i in test}), "parameters": params, "trained_at": date.today().isoformat(), "source": "simülasyon"}
-    a.out.with_name("vision_metrics.json").write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    out.with_name("vision_metrics.json").write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(json.dumps(m, ensure_ascii=False))
-    a.out.with_suffix(".pt").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

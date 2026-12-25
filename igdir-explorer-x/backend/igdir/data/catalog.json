@@ -406,8 +406,8 @@
      "qty": 6
     },
     "motor_braketi": {
-     "option": "pololu-37d-braket",
-     "qty": 3
+     "option": "braket-3b",
+     "qty": 6
     },
     "motor_surucu": {
      "option": "vnh5019-shield",
@@ -643,8 +643,8 @@
      "qty": 6
     },
     "motor_braketi": {
-     "option": "pololu-37d-braket",
-     "qty": 3
+     "option": "braket-3b",
+     "qty": 6
     },
     "motor_surucu": {
      "option": "vnh5019-shield",
@@ -3105,7 +3105,7 @@
    "id": "motor",
    "category": "D",
    "name": "Redüktörlü motor, enkoderli",
-   "where": "Her tekerleğin içinde, süspansiyon ucundaki kelepçede.",
+   "where": "Her tekerleğin içinde, süspansiyon ucundaki yuvada.",
    "why": "Her teker ayrı sürülür. Enkoder hız döngüsünün ve odometrinin tek ölçümüdür.",
    "unit": "adet",
    "step": "motor",
@@ -3341,6 +3341,7 @@
       "label": "Pololu",
       "url": "https://www.pololu.com/product/1084"
      },
+     "caution": "Motor tekerin içinde durduğu için braketin yüzü kola ulaşmaz. Kullanılırsa kol ucuna ara parça gerekir.",
      "offers": [
       {
        "seller": "direnc",
@@ -3371,7 +3372,7 @@
     },
     {
      "id": "braket-3b",
-     "name": "3B baskı sıkma kelepçesi",
+     "name": "3B baskı motor yuvası",
      "brand": "Kendi üretiminiz",
      "model": "PETG, %60 doluluk",
      "specs": [
@@ -3380,11 +3381,15 @@
        "PETG, yaklaşık 45 g"
       ],
       [
-       "Bağlantı",
-       "2 x M4, T-somun"
+       "Motor bağlantısı",
+       "6 x M3, redüktör yüzünden"
+      ],
+      [
+       "Kol bağlantısı",
+       "Kutu profile 40 mm geçme, 2 x M4"
       ]
      ],
-     "note": "Motor yan yükünü kelepçe taşır. Katman yönü mile dik olmalı.",
+     "note": "Ölçüler 3B modelden alınır. Yuva redüktörü hem gövdesinden hem yüzünden destekler. Katman yönü mile dik olmalı.",
      "make": "Filament kaleminden karşılanır.",
      "offers": []
     }
@@ -4112,6 +4117,10 @@
       [
        "Boy",
        "1 m"
+      ],
+      [
+       "Kesim",
+       "2 x 188, 2 x 179, 2 x 132, 4 x 153, 1 x 376 mm"
       ]
      ],
      "offers": [
@@ -4281,7 +4290,7 @@
       "label": "Üretici mağazası",
       "url": "https://aifitlab.com/collections/dsservo-motor/products/dsservo-rds5160-servo-motor"
      },
-     "note": "Omuz 190° hareket istediği için tam aralık gerekiyorsa 270° sürüm seçilir.",
+     "note": "Omuz sınırları (-30° / +150°) 180° sürüme göre seçildi. 270° sürüm montajda açı payı bırakır.",
      "offers": [
       {
        "seller": "motorobit",
@@ -4356,6 +4365,10 @@
       [
        "Sinyal",
        "500-2500 µs"
+      ],
+      [
+       "Açı",
+       "180° ya da 270° sürüm"
       ]
      ],
      "props": {
@@ -4367,6 +4380,7 @@
       "label": "DSServo belgesi",
       "url": "https://cdn.shopify.com/s/files/1/0331/9994/7908/files/DS3225datasheet.pdf"
      },
+     "note": "Kol tabanı ±135° döner, bu eksen için 270° sürüm istenmeli. Bilek ve tutucuda 180° yeterlidir.",
      "offers": [
       {
        "seller": "robocombo",
@@ -4916,6 +4930,7 @@
        "12 mm"
       ]
      ],
+     "note": "Uç olarak Ø6-7 mm helis matkap ucu hırdavatçıdan alınır, mile 3B baskı kaplinle bağlanır.",
      "caution": "Sert kayayı delmez. Gevşek toprak ve alçı benzeri malzemede denenmelidir.",
      "offers": [
       {

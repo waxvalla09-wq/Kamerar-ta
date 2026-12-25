@@ -16,6 +16,9 @@ H, L2, L3, L4 = (_A["links"][k] for k in ("shoulder_height", "upper", "fore", "w
 LO = np.array([j["min"] for j in _A["joints"]], dtype=float)
 HI = np.array([j["max"] for j in _A["joints"]], dtype=float)
 HOME = np.array([j["home"] for j in _A["joints"]], dtype=float)
+#: Karuselde dolduruma açık tüpün ağzı
+_D = math.radians(_C["drop_deg"])
+DROP = (_C["x"] + _C["tube_radius"] * math.cos(_D), _C["y"] + _C["tube_radius"] * math.sin(_D), _C["z"] + 0.075)
 MAX_SPEED = np.array([55.0, 45.0, 60.0, 90.0, 120.0])  # derece/s
 
 
@@ -64,7 +67,7 @@ POSES: dict[str, dict] = {
     "ready": {"name": "Hazır", "q": inverse(0.6, 0.11, 0.26)},
     "sample": {"name": "Numune", "q": inverse(0.6, 0.11, 0.03)},
     "inspect": {"name": "İnceleme", "q": inverse(0.58, 0.05, 0.34, -60)},
-    "deposit": {"name": "Depoya bırak", "q": inverse(_C["x"], _C["y"], _C["z"] + 0.075)},
+    "deposit": {"name": "Depoya bırak", "q": inverse(*DROP)},
 }
 
 

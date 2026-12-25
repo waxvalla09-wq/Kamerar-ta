@@ -16,5 +16,5 @@
     "types": ["vite/client", "node"],
     "paths": { "@/*": ["./src/*"], "@data/*": ["../backend/igdir/data/*"] }
   },
-  "include": ["src", "vite.config.ts", "../backend/igdir/data/*.json"]
+  "include": ["src", "e2e", "vite.config.ts", "playwright.config.ts", "../backend/igdir/data/*.json"]
 }

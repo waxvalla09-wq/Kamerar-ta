@@ -29,8 +29,7 @@ def model() -> dict:
     """Ağın eğitim ve sınama bilgileri."""
     if not vision.MODEL.exists():
         raise fail(503, "no_model", "Algılayıcı dosyası bulunamadı.")
-    m = detector().metrics
-    return {k: v for k, v in m.items() if k != "curve"} | {"curve": m.get("curve", []), "size_kb": round(vision.MODEL.stat().st_size / 1024)}
+    return detector().metrics | {"size_kb": round(vision.MODEL.stat().st_size / 1024)}
 
 
 @router.post("/detect")
