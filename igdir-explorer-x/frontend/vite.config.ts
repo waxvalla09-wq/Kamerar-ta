@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
 const backend = process.env.IGDIR_BACKEND ?? "http://127.0.0.1:8000";
 
@@ -14,6 +14,7 @@ export default defineConfig({
       "@data": fileURLToPath(new URL("../backend/igdir/data", import.meta.url)),
     },
   },
+  test: { include: ["test/**/*.test.{ts,tsx}"] },
   server: {
     port: 5173,
     fs: { allow: [".."] },
@@ -24,7 +25,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 1400,
     rollupOptions: {
       output: {
-        advancedChunks: {
+        codeSplitting: {
           groups: [
             { name: "three", test: /node_modules[\\/](three|postprocessing|@react-three|camera-controls|maath|three-stdlib|troika)/ },
             { name: "charts", test: /node_modules[\\/](recharts|d3-|victory-vendor)/ },

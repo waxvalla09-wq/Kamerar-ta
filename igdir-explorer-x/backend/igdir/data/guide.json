@@ -3015,7 +3015,7 @@
     {
      "id": "platform",
      "title": "Platformu bağlayın",
-     "text": "Platformun çalıştığı bilgisayarda `.env` dosyasına rover'ın adresini yazıp sunucuyu yeniden başlatın."
+     "text": "Platformda Sistem sayfasını açın. Rover bağlantısı bölümüne rover'ın adresini yazın, bağlantıyı deneyin, sonra kaydedin."
     }
    ],
    "electrical": "Bu adımda elektrik bağlantısı yapılmaz. Kurulum masada, bilgisayarın kendi adaptörüyle yapılır. Batarya bağlıyken adaptörü takmayın, iki 5 V kaynağı birbirine karışır.",
@@ -3045,9 +3045,9 @@
      "code": "sudo systemctl enable --now igdir-rover"
     },
     {
-     "title": "Platform ayarı",
-     "text": "`.env` dosyasında rover'ın ağ adresi. Platform bağlanınca Canlı operasyon sayfası gerçek veriyi gösterir.",
-     "code": "IGDIR_ROSBRIDGE_URL=ws://192.168.1.50:9090"
+     "title": "Rover'ın adresini öğrenin",
+     "text": "Rover'da çalıştırın. Yazan ilk adresi Sistem sayfasına girin. Platform bağlanınca Canlı operasyon sayfası gerçek veriyi gösterir.",
+     "code": "hostname -I"
     }
    ],
    "softwareNote": "",

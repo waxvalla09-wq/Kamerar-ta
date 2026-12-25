@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "igdir-explorer"
 version = "1.0.0"
 description = "İĞDIR-EXPLORER X otonom gezegen keşif platformu"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 # Çekirdek (MERAK-5, planlayıcı, kinematik) rover bilgisayarında da çalışır, bu yüzden bağımlılığı azdır.
 dependencies = ["numpy>=1.26", "scipy>=1.11"]
 

@@ -49,7 +49,7 @@ export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { serve
       const [port, bridge, password] = [await freePort(), await freePort(), randomBytes(9).toString("hex")];
       const url = `http://127.0.0.1:${port}`;
       const env = { ...process.env, IGDIR_DATA_DIR: dir, IGDIR_ADMIN_PASSWORD: password, IGDIR_ADMIN_PASSWORD_HASH: "", IGDIR_PRICE_CHECK_ENABLED: "false", IGDIR_USB_CAMERA_ENABLED: "false", IGDIR_ROSBRIDGE_URL: `ws://127.0.0.1:${bridge}`, IGDIR_ALLOW_HARDWARE_COMMANDS: "true", OMP_NUM_THREADS: "1" };
-      const run = spawn(PYTHON, ["-m", "uvicorn", "igdir.server.main:app", "--port", String(port), "--log-level", "warning"], { cwd: BACKEND, env, stdio: ["ignore", "inherit", "inherit"] });
+      const run = spawn(PYTHON, ["-m", "igdir.server", "--kapi", String(port)], { cwd: BACKEND, env, stdio: ["ignore", "ignore", "inherit"] });
       for (let i = 0; ; i++) {
         if (await fetch(`${url}/api/auth/session`).then((r) => r.ok, () => false)) break;
         if (i > 150 || run.exitCode !== null) throw new Error("Test sunucusu başlamadı.");

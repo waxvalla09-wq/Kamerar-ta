@@ -36,7 +36,7 @@ def state(rt: Rt, conf: Conf, db: Db) -> dict[str, Any]:
 def security(request: Request, conf: Conf, db: Db, auth: Auth) -> dict[str, Any]:
     proto = request.headers.get("x-forwarded-proto") if conf.trust_proxy else None
     found = system.checks(
-        conf, db, auth, https=(proto or request.url.scheme) == "https", host=request.url.hostname or "", ip=client_ip(request), forwarded="x-forwarded-for" in request.headers,
+        conf, db, auth, https=(proto or request.url.scheme) == "https", host=request.url.hostname or "", forwarded="x-forwarded-for" in request.headers,
     )
     return {"checks": found, "options": system.options(conf), "password_locked": conf.admin_password_hash is not None}
 

@@ -133,7 +133,7 @@ def build(s: Source) -> list[Block | None]:
         h("Platform sunucusu"),
         p("FastAPI sunucusu simülasyonu 20 Hz ile yürütür ya da rosbridge üzerinden gelen konuları okur. Durum WebSocket ile, komutlar REST ile gider. Kayıtlar SQLite dosyasındadır: görevler, keşif hafızası, malzeme seçimi, kılavuz işaretleri, denetim kaydı."),
         h("Arayüz"),
-        p("Arayüz React ve TypeScript ile yazıldı. 3B sahneler Three.js ile çizilir, rover modeli koddan üretilir ve GLB ya da STL olarak indirilebilir. Kamera merkezi aynı sahneyi üç kameranın gözünden çizer."),
+        p("Arayüz React ve TypeScript ile yazıldı. 3B sahneler Three.js ile çizilir, rover modeli koddan üretilir ve GLB olarak indirilebilir. Kamera merkezi aynı sahneyi üç kameranın gözünden çizer."),
         h("Klasörler"),
     ]
     rows = code_rows()
@@ -143,7 +143,7 @@ def build(s: Source) -> list[Block | None]:
         table(["Paket", "Ne için", "Nerede", "Bu kurulumdaki sürüm"], deps(s), widths=[31, 33, 14, 22]),
         h("Denemek"),
         p("Modüllerin sanal denemesi Yazılım merkezi sayfasından ya da uçbirimden çalışır. Birim testleri ayrıdır."),
-        code("cd backend\nuv run python -m igdir.software.run        # bütün modüller\nuv run python -m igdir.software.run nav2   # tek modül\nuv run pytest                              # birim testleri"),
+        code("cd igdir-explorer-x\npython3 yonet.py dene         # bütün modüller\npython3 yonet.py dene nav2    # tek modül\npython3 yonet.py test         # birim testleri"),
         note("Betik çalıştırıcı kazayla dosya silmeyi, ağa çıkmayı ve sonsuz döngüyü önler. Kötü niyetli koda karşı bir koruma değildir, yalnız kendi betiklerinizi çalıştırın.", "warning", "Betikler"),
     ]
     return out

@@ -20,7 +20,7 @@ export function PasswordForm({ locked }: { locked: boolean }) {
   if (locked)
     return (
       <Note title="Parola dosyadan yönetiliyor" className="max-w-[720px]">
-        Sunucunun bilgisayarında <code className="font-mono text-[12.5px] text-ice">python -m igdir.cli hash-password</code> komutuyla yeni bir özet üretin ve <code className="font-mono text-[12.5px] text-ice">IGDIR_ADMIN_PASSWORD_HASH</code> değerini değiştirin.
+        Sunucunun bilgisayarında <code className="font-mono text-[12.5px] text-ice">python3 yonet.py parola-ozeti</code> komutuyla yeni bir özet üretin ve <code className="font-mono text-[12.5px] text-ice">IGDIR_ADMIN_PASSWORD_HASH</code> değerini değiştirin.
       </Note>
     );
   const long = q.next.length >= MIN;

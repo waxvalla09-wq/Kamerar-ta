@@ -1,0 +1,20 @@
+# Gizli bilgiler imaja girmez, ayarlar çalıştırırken verilir
+.env
+.env.*
+
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.egg-info
+**/*.tsbuildinfo
+frontend/dist
+frontend/e2e/out
+backend/var
+ros2_ws/build
+ros2_ws/install
+ros2_ws/log
+Dockerfile
+compose.yaml

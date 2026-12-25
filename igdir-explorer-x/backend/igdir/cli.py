@@ -1,4 +1,4 @@
-"""Yönetim komutları.
+"""Yönetim komutları. Kısa yolları: python3 yonet.py parola, parola-ozeti, geri-yukle.
 
     python -m igdir.cli set-password      Parolayı değiştirir, bütün oturumları kapatır
     python -m igdir.cli hash-password     IGDIR_ADMIN_PASSWORD_HASH için Argon2id hash üretir

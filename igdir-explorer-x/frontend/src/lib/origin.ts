@@ -1,6 +1,6 @@
 import { useShallow } from "zustand/shallow";
-import { useTelemetry } from "@/stores/telemetry";
-import type { LiveSource } from "./types";
+import { type SocketStatus, useTelemetry } from "@/stores/telemetry";
+import type { LiveSource, Mode } from "./types";
 
 /** Ekrandaki rover verisinin nereden geldiği. Yalnız `real` olan gerçek donanımdır. */
 export type OriginId = "demo" | "real" | "virtual" | "gazebo" | "unknown" | "nolink" | "lost" | "opening";
@@ -32,14 +32,24 @@ const OTHER: Record<"demo" | "unknown" | "nolink" | "lost" | "opening", Origin> 
   opening: { id: "opening", title: "BAĞLANIYOR", stamp: "BAĞLANIYOR", text: "Platform sunucusuna bağlanılıyor.", look: "mute" },
 };
 
-export function useOrigin(): Origin {
-  const s = useTelemetry(useShallow((s) => ({ ready: s.ready, socket: s.socket, mode: s.mode, connected: s.link?.connected ?? false, source: s.rover?.source ?? null })));
+interface Shown {
+  ready: boolean;
+  socket: SocketStatus;
+  mode: Mode;
+  /** Rover köprüsüne bağlı mı */
+  connected: boolean;
+  source: LiveSource | null;
+}
+
+export function originOf(s: Shown): Origin {
   if (!s.ready) return s.socket === "lost" ? OTHER.lost : OTHER.opening;
   if (s.socket !== "open") return OTHER.lost;
   if (s.mode === "demo") return OTHER.demo;
   if (!s.connected) return OTHER.nolink;
   return (s.source && LIVE[s.source]) || OTHER.unknown;
 }
+
+export const useOrigin = (): Origin => originOf(useTelemetry(useShallow((s) => ({ ready: s.ready, socket: s.socket, mode: s.mode, connected: s.link?.connected ?? false, source: s.rover?.source ?? null }))));
 
 /** Kayıtlı görevin kaynağı */
 export const recordOrigin = (r: { mode: string; world: object }): Origin => (r.mode === "demo" ? OTHER.demo : (LIVE[(r.world as { source?: LiveSource }).source!] ?? OTHER.unknown));

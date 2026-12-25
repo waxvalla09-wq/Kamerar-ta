@@ -1,4 +1,4 @@
-"""FastAPI uygulaması. Çalıştırma: uvicorn igdir.server.main:app"""
+"""FastAPI uygulaması. Çalıştırma: python -m igdir.server"""
 
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         @app.get("/", include_in_schema=False)
         def no_ui() -> JSONResponse:
-            return JSONResponse({"detail": {"code": "no_ui", "message": "Arayüz derlenmemiş. frontend klasöründe 'npm run build' çalıştırın."}}, 503)
+            return JSONResponse({"detail": {"code": "no_ui", "message": "Arayüz derlenmemiş. Önce 'python3 yonet.py kur' çalıştırın."}}, 503)
 
     return app
 

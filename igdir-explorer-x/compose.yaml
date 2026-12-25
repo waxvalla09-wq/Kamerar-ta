@@ -1,0 +1,52 @@
+# Platformu Docker ile çalıştırır:
+#
+#   cp .env.example .env      sonra .env dosyasına ilk parolayı yazın
+#   docker compose up -d      http://127.0.0.1:8000
+#
+# HTTPS ile ağa açmak için README'deki HTTPS bölümüne bakın: docker compose --profile https up -d
+
+name: igdir-explorer-x
+
+services:
+  platform:
+    build: .
+    image: igdir-explorer-x
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      IGDIR_DATA_DIR: /veri
+    ports:
+      # Yalnız bu bilgisayardan açılır. Ağdan erişim HTTPS hizmeti üzerinden verilir
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - veri:/veri
+    extra_hosts:
+      # Bu bilgisayarda çalışan bir rover köprüsünün adresi: ws://host.docker.internal:9090
+      - "host.docker.internal:host-gateway"
+    # USB kamerayı sunucuya vermek için:
+    # devices: ["/dev/video0:/dev/video0"]
+    # group_add: ["video"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  https:
+    profiles: ["https"]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      platform:
+        condition: service_healthy
+    environment:
+      # Alan adı ya da bu bilgisayarın ağdaki adresi, örneğin 192.168.1.20
+      IGDIR_SITE: ${IGDIR_SITE:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - sertifika:/data
+
+volumes:
+  veri:
+  sertifika:

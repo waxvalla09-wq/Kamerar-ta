@@ -200,7 +200,7 @@ function Backup() {
         Yedeği indir
       </Button>
       <p className="mb-2 mt-5">Geri yüklemek için sunucunun bilgisayarında çalıştırın. Önceki veri ayrı bir dosyada saklanır.</p>
-      <Code>{"cd igdir-explorer-x/backend\nuv run python -m igdir.cli restore yedek.db"}</Code>
+      <Code>{"cd igdir-explorer-x\npython3 yonet.py geri-yukle yedek.db"}</Code>
     </div>
   );
 }

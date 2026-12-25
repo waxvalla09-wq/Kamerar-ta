@@ -8,7 +8,7 @@ const WAYS = {
   rover: { label: "Gerçek rover", text: "Rover'daki bilgisayarda çalıştırın. Hizmet kuruluysa rover açılınca kendiliğinden başlar.", code: "ros2 launch igdir_bringup rover.launch.py" },
   sanal: { label: "Kart olmadan", text: "ROS 2 kurulu herhangi bir bilgisayarda. Kartların yazılımı bilgisayarda çalışır, motor ve sensörler sanaldır.", code: "ros2 launch igdir_bringup rover.launch.py kaynak:=sanal" },
   gazebo: { label: "Gazebo", text: "ROS 2 ve Gazebo kurulu bilgisayarda. Rover'ın bütün yazılımı simülasyondaki rover'ı sürer.", code: "ros2 launch igdir_bringup sim.launch.py" },
-  sahte: { label: "ROS 2 olmadan", text: "Bu bilgisayarda, platformun klasöründe. Aynı mesajları gönderen küçük bir program rover'ın yerine geçer. Ekranı tanımak ve denemek içindir.", code: "cd igdir-explorer-x/backend\nuv run python -m igdir.robot.fake" },
+  sahte: { label: "ROS 2 olmadan", text: "Bu bilgisayarda, platformun klasöründe. Aynı mesajları gönderen küçük bir program rover'ın yerine geçer. Ekranı tanımak ve denemek içindir.", code: "cd igdir-explorer-x\npython3 yonet.py sahte-rover" },
 } as const;
 type Way = keyof typeof WAYS;
 

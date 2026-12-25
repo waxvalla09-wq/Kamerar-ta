@@ -1,5 +1,5 @@
 // Web arayüzündeki 3B rover modelinden ROS ağlarını üretir (RViz ve Gazebo).
-// Geliştirme sunucusu açık olmalı:  cd frontend && npm run dev
+// Geliştirme sunucusu açık olmalı:  python3 yonet.py gelistir
 //
 //   node scripts/meshes.mjs
 import { mkdirSync, writeFileSync } from "node:fs";

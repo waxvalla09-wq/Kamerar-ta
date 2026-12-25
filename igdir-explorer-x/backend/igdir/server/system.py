@@ -44,7 +44,7 @@ def measure(settings: Settings, db: Database) -> dict[str, Any]:
 # ---------------------------------------------------------------------- güvenlik denetimi
 
 
-def checks(settings: Settings, db: Database, auth: AuthService, *, https: bool, host: str, ip: str, forwarded: bool) -> list[dict[str, Any]]:
+def checks(settings: Settings, db: Database, auth: AuthService, *, https: bool, host: str, forwarded: bool) -> list[dict[str, Any]]:
     """Çalışan sunucunun güvenlik durumu. `fix` yalnız yapılacak bir şey varsa doludur."""
     out: list[dict[str, Any]] = []
 
@@ -66,7 +66,7 @@ def checks(settings: Settings, db: Database, auth: AuthService, *, https: bool, 
             add("https", "success", "Bağlantı şifreli", "Oturum çerezi yalnız HTTPS üzerinden gönderilir.")
         else:
             add("https", "warning", "Oturum çerezi HTTP ile de gönderilebilir", "Sayfa HTTPS ile açılıyor ama vekil sunucu ile bu sunucu arasında HTTP var.", "`.env` dosyasında `IGDIR_COOKIE_SECURE=true` yapın.")
-    elif host in LOCAL and ip in LOCAL:
+    elif host in LOCAL:
         add("https", "info", "Bağlantı bu bilgisayarın içinde", "Tarayıcı ve sunucu aynı bilgisayarda olduğu için HTTP yeterlidir. Platformu ağdan açarsanız HTTPS gerekir.")
     else:
         add("https", "warning", "Bağlantı şifrelenmiyor", "Parola ve oturum çerezi ağda açık gider. Aynı ağdaki biri okuyabilir.", "README'deki HTTPS bölümünü uygulayın ve `IGDIR_COOKIE_SECURE=true` yapın.")

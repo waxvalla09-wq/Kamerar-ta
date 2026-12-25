@@ -1148,7 +1148,7 @@
     {
      "title": "ROS 2 kurmadan deneyin",
      "where": "Platform bilgisayarı",
-     "code": "cd igdir-explorer-x/backend\nuv run python -m igdir.robot.fake"
+     "code": "cd igdir-explorer-x\npython3 yonet.py sahte-rover"
     }
    ],
    "docs": [
@@ -1225,12 +1225,12 @@
     {
      "title": "Geliştirme ortamı",
      "where": "Platform bilgisayarı",
-     "code": "cd igdir-explorer-x/backend\nuv venv\nuv pip install -e \".[server,dev]\""
+     "code": "cd igdir-explorer-x\npython3 yonet.py kur"
     },
     {
      "title": "Bütün testler",
      "where": "Platform bilgisayarı",
-     "code": "cd igdir-explorer-x/backend\nuv run pytest -n auto"
+     "code": "cd igdir-explorer-x\npython3 yonet.py test"
     }
    ],
    "docs": [],
@@ -1244,7 +1244,7 @@
    ],
    "test": {
     "text": "Kurulu paketler istenen sürümlerle karşılaştırılır, projenin bütün Python dosyaları okunur ve çekirdeğin birim testleri çalıştırılır.",
-    "limits": "Sunucu ve kart testleri bu denemede yoktur, uçbirimden `uv run pytest` ile çalışır.",
+    "limits": "Sunucu ve kart testleri bu denemede yoktur, uçbirimden `python3 yonet.py test` ile çalışır.",
     "seconds": 20
    }
   }

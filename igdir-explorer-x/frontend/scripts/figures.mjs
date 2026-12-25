@@ -1,5 +1,5 @@
 // Belgelerdeki resimleri uygulamanın kendi 3B modelinden ve sayfalarından üretir.
-// Kullanım: geliştirme sunucuları açıkken (scripts/dev.sh)  node scripts/figures.mjs [ad…]
+// Kullanım: geliştirme sunucuları açıkken (python3 yonet.py gelistir)  node scripts/figures.mjs [ad…]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const out = process.env.IGDIR_FIGURES ?? join(root, "backend/igdir/data/figures");
 const base = process.env.BASE ?? "http://localhost:5173";
-const password = process.env.IGDIR_ADMIN_PASSWORD ?? readFileSync(join(root, ".env"), "utf8").match(/^IGDIR_ADMIN_PASSWORD=(.*)$/m)[1];
+const password = process.env.IGDIR_ADMIN_PASSWORD ?? readFileSync(join(root, ".env"), "utf8").match(/^IGDIR_ADMIN_PASSWORD=(.*)$/m)[1].replace(/^(["'])(.*)\1$/, "$2");
 const only = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 

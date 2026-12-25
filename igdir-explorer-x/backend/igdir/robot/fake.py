@@ -2,7 +2,7 @@
 
 Canlı operasyon ekranı bununla ROS kurulmadan da denenebilir; testler ve Yazılım Merkezi de bunu kullanır:
 
-    cd backend && uv run python -m igdir.robot.fake
+    python3 yonet.py sahte-rover
 
 Ardından Canlı operasyon sayfasında canlı kipe geçin. Kendini her zaman simülasyon ("sanal") olarak bildirir. `--kaynak`
 yalnız testlerde, ekranın gerçek donanım görünümünü sınamak içindir.

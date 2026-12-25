@@ -1,0 +1,10 @@
+# HTTPS vekil sunucusu. İnternette görünen bir alan adı için sertifikayı kendisi alır.
+# Yerel adreslerde (localhost, 192.168.1.20) kendi sertifikasını üretir, tarayıcı ilk açılışta uyarır.
+{
+	# IP ile açılan sayfalarda tarayıcı sunucu adını göndermez
+	default_sni {$IGDIR_SITE}
+}
+
+{$IGDIR_SITE} {
+	reverse_proxy platform:8000
+}
