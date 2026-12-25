@@ -87,7 +87,7 @@ export const DRAWINGS: Record<string, (d: Draft) => unknown> = {
     }
   },
   matkap_motoru: (d) => d.tube("x", 0, 0, 0, 6, 15, "steel").box(15, -6, -5, 9, 12, 10, "gold").tube("x", 24, 0, 0, 1.6, 8, "white").tube("x", 32, 0, 0, 3.6, 8, "dark").each(9, (i) => d.tube("x", 40 + i * 4, 0, 0, 2.6 - (i > 7 ? 1.2 : 0), 2.6, "white").tube("x", 42.6 + i * 4, 0, 0, 1.6, 1.4, "steel")),
-  numune_tupu: (d) => d.each(3, (i) => d.tube("z", i * 26, -i * 26, 0, 10, 36, i === 1 ? "copper" : "steel").tube("z", i * 26, -i * 26, 36, 11, 8, i === 1 ? "cyan" : "white")),
+  numune_tupu: (d) => d.each(3, (i) => d.tube("z", i * 42, -i * 42, 0, 17, 40, i === 1 ? "copper" : "steel").tube("z", i * 42, -i * 42, 40, 18.5, 7, i === 1 ? "cyan" : "white")),
   batarya: (d) => d.wire([[0, 20, 24], [-16, 14, 30], [-34, 26, 24], [-46, 22, 10]], "#c0463d", 4).wire([[0, 32, 24], [-18, 30, 28], [-38, 38, 20], [-50, 32, 6]], "#10171f", 4).box(0, 0, 0, 140, 50, 40, "dark").box(14, 0.5, 40, 110, 49, 0.3, "cyan").box(24, 8, 40.4, 60, 10, 0.2, "black").box(24, 24, 40.4, 40, 6, 0.2, "black").box(30, 50, 9, 90, 0.3, 22, "cyan").box(-58, 20, 0, 14, 16, 8, "yellow"),
   bms: (d) => d.board(60, 42, "pcb", 2.4).each(6, (i) => d.box(6 + i * 8.4, 6, 1.6, 6, 7, 1.8, "black")).each(6, (i) => d.box(6 + i * 8.4, 17, 1.6, 6, 7, 1.8, "black")).each(5, (i) => d.box(5 + i * 11, 33, 1.6, 8, 7, 0.3, "gold")).box(22, 27, 1.6, 8, 4, 1, "copper"),
   sarj_aleti: (d) => d.box(0, 0, 0, 130, 88, 34, "blue").box(14, 14, 34, 62, 26, 0.6, "black").box(17, 17, 34.6, 56, 20, 0.2, "cyan").each(4, (i) => d.box(14 + i * 17, 56, 34, 13, 12, 2, i ? "dark" : "red")).box(130, 14, 10, 0.4, 40, 12, "black").tube("x", 130, 64, 16, 3, 2, "red", 1.6).tube("x", 130, 74, 16, 3, 2, "black", 1.6),

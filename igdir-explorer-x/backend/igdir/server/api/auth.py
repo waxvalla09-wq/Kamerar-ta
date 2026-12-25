@@ -3,7 +3,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field, SecretStr
 
-from ..deps import Auth, Conf, CurrentSession, Db, check_csrf, client_ip, fail
+from ..deps import Auth, Conf, CurrentSession, Db, Rt, check_csrf, client_ip, fail
 from ..security import COOKIE, AuthError
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -45,8 +45,9 @@ def login(body: LoginBody, request: Request, response: Response, auth: Auth, con
 
 
 @router.post("/logout", dependencies=[Depends(check_csrf)])
-def logout(request: Request, response: Response, auth: Auth) -> dict:
+async def logout(request: Request, response: Response, auth: Auth, rt: Rt) -> dict:
     auth.logout(request.cookies.get(COOKIE))
+    await rt.disarm("Oturum kapatıldı.")
     response.delete_cookie(COOKIE, path="/", httponly=True, samesite="strict")
     return {"ok": True}
 

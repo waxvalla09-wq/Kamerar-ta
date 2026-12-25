@@ -82,7 +82,7 @@ def test_collect_plan():
     assert ids == ["hover", "spin", "drill", "clear", "touch", "grip", "lift", "carry", "deposit", "home"]
     by = {s.id: s for s in steps}
     q = lambda s: [by[s].joints[i] for i in collect.ARM_IDS]  # noqa: E731
-    assert forward(q("touch"))["tip"] == pytest.approx((0.43, 0.0, 0.02), abs=1e-6)
+    assert forward(q("touch"))["tip"] == pytest.approx((0.43, 0.0, collect.PICK_HEIGHT), abs=1e-6)
     assert forward(q("carry"))["tip"] == pytest.approx(DROP, abs=1e-6)
     assert by["hover"].joints["karusel"] == 120 and [s.id for s in steps if s.drill] == ["drill", "clear"]
     # Matkabın ucu hedefin üstünde, 3 cm derinde
@@ -142,6 +142,18 @@ def test_stereo_sees_low_box():
     side = r[BINS // 2 + 20 : BINS // 2 + 30]
     assert np.isinf(side).mean() > 0.8  # kutunun yanında zemin görünür
     assert np.isnan(r[:90]).all()  # arkaya bakılmıyor
+
+
+def test_rover_does_not_see_itself():
+    """Numuneye yaklaşırken aşağı bakan kamera kolu da görür; kol engel sayılırsa rover kendini durdurur."""
+    rng = np.random.default_rng(1)
+    arm = np.column_stack([rng.uniform(0.2, 0.64, 400), rng.uniform(-0.1, 0.15, 400), rng.uniform(0.2, 0.9, 400)])
+    ground = np.column_stack([rng.uniform(0.7, 1.4, 3000), rng.uniform(-0.3, 0.3, 3000), np.zeros(3000)])
+    ahead = scan(np.vstack([arm, ground]).astype(np.float32))[BINS // 2 - 5 : BINS // 2 + 5]
+    assert np.isinf(ahead).all()
+    box = np.column_stack([np.full(400, 0.8), rng.uniform(-0.2, 0.2, 400), rng.uniform(0, 0.4, 400)])
+    ahead = scan(np.vstack([arm, box]).astype(np.float32))[BINS // 2 - 5 : BINS // 2 + 5]
+    assert np.allclose(ahead, 0.8, atol=0.03)
 
 
 def test_scan_ignores_specks():

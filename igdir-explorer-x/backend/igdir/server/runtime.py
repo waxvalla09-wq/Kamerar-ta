@@ -15,6 +15,7 @@ from typing import Any
 
 import numpy as np
 from fastapi import WebSocket, WebSocketDisconnect
+from websockets import WebSocketException
 
 from ..core.merak5 import Memory, Visit
 from ..core.mission import Mission
@@ -29,6 +30,8 @@ TICK = 0.05
 #: Bu kadar süre komut gelmezse rover durur. Simülasyonda pay geniş: yavaş bilgisayarda sürüş takılmasın
 DEADMAN_S = {"demo": 1.0, "live": 0.5}
 TIMESCALES = (1, 2, 4, 8)
+#: Hareket izni açıkken bu kadar süre hiçbir platform ekranı açık değilse izin düşer
+ALONE_S = 10.0
 
 
 def world_key(p: WorldParams) -> str:
@@ -77,7 +80,10 @@ class Runtime:
         self.clients: set[Client] = set()
         self.live_events: deque[dict[str, Any]] = deque(maxlen=200)
         self._live_seq = 0
-        self.ros = RosBridge(settings.rosbridge_url, self._live_event)
+        self.ros = RosBridge(settings.rosbridge_url, self._live_event, self._store_live)
+        self._alone_since: float | None = None
+        self._sent_live_map = self._sent_live_plan = 0
+        self._live_goal: list[float] | None = None
         self._task: asyncio.Task | None = None
         self._deadline = 0.0
         self._seq = 0
@@ -163,20 +169,45 @@ class Runtime:
             self._live_event("info", f"Canlı kip açıldı. {self.settings.rosbridge_url} aranıyor.", "SİSTEM")
             self.ros.start()
         else:
-            if self.ros.connected and self.armed:
-                await self._safe_drive(0.0, 0.0)
+            await self.disarm("Demo kipine dönüldü.")
             await self.ros.stop()
             self.mode = "demo"
             self.sim.log("info", "Demo kipine dönüldü.", "SİSTEM")
-        self.armed = False
+        self.armed = self.ros.operator = False
+        self._live_goal = None
         self._sent_decision = self._sent_route = None
         self._sent_map = self._sent_cells = -1
         self.broadcast(self.hello())
 
+    def arm(self) -> None:
+        """Hareket izni. Açık kaldığı sürece rover'a operatör sinyali gider."""
+        self.armed = self.ros.operator = True
+        self._live_event("warning", "Donanım hareket izni AÇILDI.", "GÜVENLİK")
+        self.broadcast(self.hello())
+
+    async def disarm(self, reason: str) -> None:
+        """İzin düşerken rover durdurulur. Sıfır hız, otonom sürüşü de keser ve görevi duraklatır."""
+        if not self.armed:
+            return
+        self.armed = self.ros.operator = False
+        self._last_drive = (0.0, 0.0)
+        if self.ros.connected:
+            await self._safe_drive(0.0, 0.0)
+        self._live_event("info", f"Donanım hareket izni kapandı. {reason}", "GÜVENLİK")
+        self.broadcast(self.hello())
+
+    async def _check_alone(self) -> None:
+        if not self.armed or self.clients:
+            self._alone_since = None
+        elif self._alone_since is None:
+            self._alone_since = time.monotonic()
+        elif time.monotonic() - self._alone_since > ALONE_S:
+            await self.disarm("Açık platform ekranı kalmadı.")
+
     async def _safe_drive(self, v: float, w: float) -> None:
         try:
             await self.ros.drive(v, w)
-        except (ConnectionError, OSError) as e:
+        except (ConnectionError, OSError, WebSocketException) as e:
             log.warning("cmd_vel gönderilemedi: %s", e)
 
     # ------------------------------------------------------------------ sürüş (ölü adam anahtarı burada)
@@ -221,6 +252,7 @@ class Runtime:
         while True:
             try:
                 await self._check_deadman()
+                await self._check_alone()
                 if self.mode == "demo":
                     sim = self.sim
                     for _ in range(self.timescale):
@@ -277,6 +309,20 @@ class Runtime:
         s = self.sim
         return {"type": "route", "points": s.route.polyline(2) if s.route and s.follower else None, "goal": list(s.goal) if s.goal else None}
 
+    def grid_state(self) -> dict[str, Any]:
+        """Rover'ın çıkardığı ya da yüklediği harita (doluluk ızgarası)."""
+        return {"type": "grid", "grid": (self.ros.map | {"rev": self.ros.map_rev}) if self.ros.map else None}
+
+    def live_route(self) -> dict[str, Any]:
+        plan = self.ros.plan
+        return {"type": "route", "points": plan, "goal": plan[-1] if plan else self._live_goal}
+
+    async def live_goal(self, x: float, y: float) -> None:
+        await self.ros.goal(x, y)
+        self._live_goal = [x, y]
+        self._live_event("info", f"Navigasyon hedefi gönderildi: {x:.1f}, {y:.1f} m".replace(".", ","), "OPERATÖR")
+        self.broadcast(self.live_route())
+
     def _publish(self, n: int) -> None:
         if not self.clients:
             return
@@ -291,6 +337,12 @@ class Runtime:
             if self.ros.decision_rev != self._sent_live_decision:
                 self._sent_live_decision = self.ros.decision_rev
                 self.broadcast({"type": "decision", "decision": self.ros.decision})
+            if self.ros.map_rev != self._sent_live_map:
+                self._sent_live_map = self.ros.map_rev
+                self.broadcast(self.grid_state())
+            if self.ros.plan_rev != self._sent_live_plan:
+                self._sent_live_plan = self.ros.plan_rev
+                self.broadcast(self.live_route())
             return
         sim = self.sim
         fresh = [e for e in sim.events if e["seq"] > self._sent_event]
@@ -316,7 +368,7 @@ class Runtime:
         if self.mode == "demo":
             msgs += [self.map_state(), self.route_state(), {"type": "decision", "decision": self.sim.decision}, {"type": "events", "events": list(self.sim.events)[-80:], "reset": True}]
         else:
-            msgs += [{"type": "decision", "decision": self.ros.decision}, {"type": "events", "events": list(self.live_events)[-80:], "reset": True}]
+            msgs += [self.grid_state(), self.live_route(), {"type": "decision", "decision": self.ros.decision}, {"type": "events", "events": list(self.live_events)[-80:], "reset": True}]
         for m in msgs:
             client.push(json.dumps(m, ensure_ascii=False, separators=(",", ":")))
 
@@ -332,6 +384,17 @@ class Runtime:
             self.sim.abort_mission("Oturum değişti, görev sonlandırıldı.")
         self._saved_mission = m.id
         self.store_mission(m)
+
+    def _store_live(self, record: dict[str, Any]) -> None:
+        """Rover'ın biten görev kaydı. Köprüye her bağlanışta yeniden gelir, ikinci kez yazılmaz."""
+        id, s, detail = str(record["id"]), record["summary"], record["detail"]
+        if self.db.one("SELECT id FROM missions WHERE id = ?", (id,)):
+            return
+        self.db.run(
+            "INSERT INTO missions (id, created_at, name, strategy, status, mode, world, summary, detail) VALUES (?, ?, ?, ?, ?, 'live', ?, ?, ?)",
+            (id, float(record.get("ended_at") or time.time()), s["name"], s["strategy"], s["status"], json.dumps({"source": record.get("source")}), json.dumps(s, ensure_ascii=False), json.dumps(detail, ensure_ascii=False)),
+        )
+        self._live_event("success", f"Görev kaydı alındı: {s['name']}.", "GÖREV")
 
     def store_mission(self, m: Mission) -> None:
         world = asdict(self.sim.world.params)

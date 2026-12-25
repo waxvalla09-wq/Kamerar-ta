@@ -1,0 +1,10 @@
+# Kol numuneyi alıp verilen tüpe bırakır, sonra katlanır.
+geometry_msgs/PointStamped target  # numunenin yeri. z, zemine göre yüksekliktir
+uint8 tube                         # 1-6
+bool drill                         # önce matkapla gevşetilsin mi
+---
+bool success
+string message                     # başarısızsa nedeni
+---
+string step                        # süren adım
+float32 progress                   # 0-1

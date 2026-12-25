@@ -11,6 +11,7 @@ import psutil
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from websockets import WebSocketException
 
 from ... import __version__
 from ...core.arm import POSES, Unreachable, forward, inverse
@@ -131,12 +132,10 @@ async def arm_hardware(body: ArmBody, rt: Rt, db: Db) -> dict:
             raise fail(403, "hardware_locked", "Donanım komutları sunucuda kapalı (IGDIR_ALLOW_HARDWARE_COMMANDS=false).")
         if body.confirm.strip().upper() != "ONAY":
             raise fail(400, "confirm", "Hareket iznini açmak için ONAY yazın.")
-    elif rt.armed:
-        await rt.drive(0.0, 0.0)
-    rt.armed = body.armed
+        rt.arm()
+    else:
+        await rt.disarm("Operatör kapattı.")
     db.audit("hardware_armed" if body.armed else "hardware_disarmed")
-    rt._live_event("warning" if body.armed else "info", "Donanım hareket izni AÇILDI." if body.armed else "Donanım hareket izni kapatıldı.", "GÜVENLİK")
-    rt.broadcast(rt.hello())
     return rt.hello()
 
 
@@ -161,7 +160,12 @@ async def generate(body: WorldBody, rt: Rt) -> dict:
 async def goal(body: GoalBody, rt: Rt) -> dict:
     if rt.mode == "live":
         hardware_ready(rt)
-        await rt.ros.goal(body.x, body.y)
+        if (rt.ros.mission_status() or {}).get("status") == "active":
+            raise fail(409, "mission_active", "Görev sürerken ayrı hedef verilemez. Önce görevi duraklatın.")
+        try:
+            await rt.live_goal(body.x, body.y)
+        except ValueError as e:
+            raise fail(409, "goal_rejected", str(e))
         return {"ok": True}
     try:
         route = rt.sim.go_to(body.x, body.y)
@@ -185,13 +189,13 @@ async def estop(rt: Rt, db: Db) -> dict:
     """Acil durdurma, donanım izni kapalıyken de gönderilir."""
     db.audit("estop", rt.mode)
     if rt.mode == "live":
-        rt.armed = False
         try:
             await rt.ros.request_estop(True)
             await rt.ros.drive(0.0, 0.0)
-        except (ConnectionError, OSError):
+        except (ConnectionError, OSError, WebSocketException):
             raise fail(503, "no_link", "Komut iletilemedi: ROS 2 bağlantısı yok. Rover üzerindeki fiziksel acil durdurma düğmesini kullanın.")
-        rt.broadcast(rt.hello())
+        finally:
+            await rt.disarm("Acil durdurma.")
     else:
         rt.sim.emergency_stop()
     return {"ok": True}
@@ -203,7 +207,7 @@ async def release(rt: Rt, db: Db) -> dict:
     if rt.mode == "live":
         try:
             await rt.ros.request_estop(False)
-        except (ConnectionError, OSError):
+        except (ConnectionError, OSError, WebSocketException):
             raise fail(503, "no_link", "ROS 2 bağlantısı yok.")
     else:
         rt.sim.release_estop()

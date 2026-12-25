@@ -24,8 +24,12 @@ from .collect import REACH
 
 STANDOFF = 0.95  # Nav2'nin rover'ı bırakacağı uzaklık (m). Kalanını hizalanma tamamlar
 HOME_RADIUS = 0.5
+CLOSE, CLOSE_S = 0.35, 6.0  # Nav2 hedefe bu kadar yaklaşıp bu süre oyalanırsa kalan işi hizalanma üstlenir (m, s)
 EXPECTED_SIGMA = 0.12  # operatörün verdiği beklenen değerin belirsizliği
 ALIGN_LIMIT_S = 60.0
+VIEW_NEAR = 0.72  # direk kamerası bundan yakını göremez (m)
+CONFIRM_S = 4.0  # rover geri çekildikten sonra kameradan yeni görüntü beklenecek süre
+SAME_PLACE = 0.08  # bu kadar yakında görülen taş, alınması gereken taştır (m)
 TUBES = 6
 
 
@@ -48,6 +52,9 @@ class Body(Protocol):
 
     def sighting(self, x: float, y: float) -> tuple[float, float] | None:
         """Kameranın bu noktanın yakınında gördüğü numunenin harita konumu."""
+
+    def looked(self, since: float) -> bool:
+        """Kamera bu andan sonra numune yerine baktı mı?"""
 
     def collect(self, x: float, y: float, tube: int, drill: bool) -> None: ...
 
@@ -103,10 +110,15 @@ class FieldMission:
         self._pose = (0.0, 0.0, 0.0)
         self._silent: dict[str, float] = {}
         self._aim: tuple[float, float] = (0.0, 0.0)
+        self._goal: tuple[float, float] = (0.0, 0.0)
+        self._near: float | None = None
         self._since = 0.0
         self._still = 0.0
         self._guard = 0.0
         self._tries = 0
+        self._folded: float | None = None  # kolun katlandığı an
+        self._backed: float | None = None  # rover'ın geri çekilip durduğu an
+        self._missed = self._told = ""
         self.drill = False
 
     # ------------------------------------------------------------------ operatör
@@ -132,6 +144,7 @@ class FieldMission:
         self.targets, self.home, self._pose = rows, pose, pose
         self._meter, self._left = energy
         self._silent, self.decision, self._tries, self.drill = {}, None, 0, drill
+        self._folded, self._missed, self._told = None, "", ""
         self._last = now
         self.mission = Mission(config, now, energy[0], 0.0)
         self.mission.track.append((round(pose[0], 2), round(pose[1], 2)))
@@ -270,7 +283,8 @@ class FieldMission:
         far = np.flatnonzero(np.hypot(pts[:, 0] - t.x, pts[:, 1] - t.y) > 0.3)
         px, py = pts[far[-1]] if len(far) else (x, y)
         ang = math.atan2(t.y - py, t.x - px)
-        self.body.navigate(t.x - STANDOFF * math.cos(ang), t.y - STANDOFF * math.sin(ang), ang)
+        self._goal, self._near = (t.x - STANDOFF * math.cos(ang), t.y - STANDOFF * math.sin(ang)), None
+        self.body.navigate(*self._goal, ang)
         m.phase = "navigate"
 
     # ------------------------------------------------------------------ evreler
@@ -283,6 +297,11 @@ class FieldMission:
             self._begin_align()
         elif state == "failed":
             self._fail("Nav2 hedefe gidemedi")
+        elif math.dist(self._pose[:2], self._goal) < CLOSE:
+            self._near = self._near or now
+            if now - self._near > CLOSE_S:
+                self.body.halt()
+                self._begin_align()
         elif now - self._guard > 5.0:
             self._guard = now
             if short := self._too_far():
@@ -319,8 +338,9 @@ class FieldMission:
             self._fail("Rover numunenin önüne yerleşemedi")
             return
         if seen := self.body.sighting(t.x, t.y):
-            if math.hypot(seen[0] - self._aim[0], seen[1] - self._aim[1]) > 0.04:
-                off = math.hypot(seen[0] - t.x, seen[1] - t.y)
+            off = math.hypot(seen[0] - t.x, seen[1] - t.y)
+            if off > 0.04 and self._told != t.id:
+                self._told = t.id
                 self._log("info", f"Kamera {t.id} numunesini verilen yerin {off * 100:.0f} cm uzağında gördü. Hedef düzeltildi.", "ALGILAMA")
             self._aim = seen
         x, y, yaw = self._pose
@@ -338,7 +358,7 @@ class FieldMission:
             self.body.drive(0.0, 0.0)
             self._still = self._still or now
             if now - self._still > 1.0:
-                m.phase = "sample"
+                m.phase, self._folded, self._backed = "sample", None, None
                 self.body.collect(*self._aim, min(len(m.samples) + 1, TUBES), self.drill)
                 self._log("info", f"Hedef {t.id} üzerinde numune alma başladı.", "KOL")
 
@@ -349,20 +369,62 @@ class FieldMission:
         if state == "failed":
             self._fail(text or "Numune alınamadı", "KOL")
         elif state == "done":
-            t = self.targets[m.target]
-            mean, _ = belief(t, self.memory)
-            t.status = "sampled"
-            self.memory.visits.append(Visit(t.id, t.kind, t.x, t.y, round(mean, 3), "collected", round(m.elapsed, 1)))
-            m.samples.append({
-                "id": t.id, "kind": t.kind, "name": SAMPLE_KINDS[t.kind]["name"], "value": None, "expected": round(mean, 3), "tube": min(len(m.samples) + 1, TUBES),
-                "t": round(m.elapsed, 1), "x": round(self._aim[0], 2), "y": round(self._aim[1], 2),
-            })
-            self._log("success", f"Numune {t.id} {len(m.samples)} numaralı tüpe bırakıldı: {SAMPLE_KINDS[t.kind]['name']}.", "KOL")
-            m.target = None
-            if len(m.samples) >= TUBES:
-                self._begin_return()
-            else:
-                self._begin_evaluate("Numune tamamlandı")
+            self._folded = self._folded or now
+            seen = self._confirm(now)
+            if seen is not None:
+                self._collected(seen)
+
+    def _confirm(self, now: float) -> bool | None:
+        """Tutucuda algılayıcı yoktur. Taşın alındığını, yerinde olmadığını gören kamera doğrular.
+
+        Kolun altı kameranın görüşü dışındadır, rover önce biraz geri çekilir. Matkapla gevşetilen zeminde iz kalır ve taş
+        sanılabilir, orada bakılmaz. None: henüz belli değil.
+        """
+        m = self.mission
+        assert m and m.target and self._folded is not None
+        if self.drill:
+            return False
+        if self._backed is None:
+            near = math.dist(self._pose[:2], self._aim) < VIEW_NEAR
+            if near and now - self._folded < 5.0:
+                self.body.drive(-0.12, 0.0)
+                return None
+            self.body.drive(0.0, 0.0)
+            self._backed = math.inf if near else now
+        if not self.body.looked(self._backed + 0.5):
+            if now - self._backed < CONFIRM_S and self._backed < math.inf:
+                return None
+            why = "Kamera görüntüsü yok" if self._backed < math.inf else "Rover geri çekilemedi"
+            self._log("warning", f"{why}, numunenin alındığı doğrulanamadı.", "ALGILAMA")
+            return False
+        seen = self.body.sighting(*self._aim)
+        if not seen or math.dist(seen, self._aim) > SAME_PLACE:
+            return True
+        if self._missed == m.target:
+            self._fail("Taş iki denemede de alınamadı", "KOL")
+        else:
+            self._missed = m.target
+            self._log("warning", f"Taş {m.target} yerinde duruyor, tutucu boş kapandı. Yeniden deneniyor.", "ALGILAMA")
+            self._begin_align()
+        return None
+
+    def _collected(self, confirmed: bool) -> None:
+        m = self.mission
+        assert m and m.target
+        t = self.targets[m.target]
+        mean, _ = belief(t, self.memory)
+        t.status = "sampled"
+        self.memory.visits.append(Visit(t.id, t.kind, t.x, t.y, round(mean, 3), "collected", round(m.elapsed, 1)))
+        m.samples.append({
+            "id": t.id, "kind": t.kind, "name": SAMPLE_KINDS[t.kind]["name"], "value": None, "expected": round(mean, 3), "tube": min(len(m.samples) + 1, TUBES), "confirmed": confirmed,
+            "t": round(m.elapsed, 1), "x": round(self._aim[0], 2), "y": round(self._aim[1], 2),
+        })
+        self._log("success", f"Numune {t.id} {len(m.samples)} numaralı tüpe bırakıldı: {SAMPLE_KINDS[t.kind]['name']}.", "KOL")
+        m.target = None
+        if len(m.samples) >= TUBES:
+            self._begin_return()
+        else:
+            self._begin_evaluate("Numune tamamlandı")
 
     def _fail(self, why: str, source: str = "NAVİGASYON") -> None:
         m = self.mission

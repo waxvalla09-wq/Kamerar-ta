@@ -41,8 +41,11 @@ class Fake:
         self.events: list[tuple[str, str]] = []
         self.blind = False
         self.fail_nav = 0
+        self.dither = False  # Nav2 varışta yönünü bir türlü tutturamıyor
         self.fail_arm = 0
         self.tubes: list[int] = []
+        self.slip = 0  # tutucunun boş kapanacağı deneme sayısı
+        self.dark = False  # kamera görüntüsü yok
         self.burn = 0.0012  # Wh/s
 
     def pose(self):
@@ -71,10 +74,13 @@ class Fake:
         self.cmd = (v, w)
 
     def sighting(self, x, y):
-        return next((seen for at, seen in self.stones.items() if math.dist(at, (x, y)) < 0.05 and math.dist(at, (self.x, self.y)) < 1.6), None)
+        return next((s for s in self.stones.values() if math.dist(s, (x, y)) < 0.35 and math.dist(s, (self.x, self.y)) < 1.6), None)
+
+    def looked(self, since):
+        return not self.dark
 
     def collect(self, x, y, tube, drill):
-        self.drilled = drill
+        self.drilled, self.at = drill, (x, y)
         bx = (x - self.x) * math.cos(self.yaw) + (y - self.y) * math.sin(self.yaw)
         by = -(x - self.x) * math.sin(self.yaw) + (y - self.y) * math.cos(self.yaw)
         self.reach = (bx, by)
@@ -106,7 +112,8 @@ class Fake:
                     self.y += (self.path[0][1] - self.y) * go / d
                     go = 0
             if not self.path:
-                self.yaw, self.state = self.goal_yaw + 0.2, "done"  # Nav2 yönü tam tutturmaz
+                self.yaw = self.goal_yaw + 0.2  # Nav2 yönü tam tutturmaz
+                self.state = "active" if self.dither else "done"
         v, w = self.cmd
         self.yaw += w * DT
         self.x += v * math.cos(self.yaw) * DT
@@ -115,7 +122,9 @@ class Fake:
             self.arm_left -= DT
             if self.arm_left <= 0:
                 self.arm = ("failed", "Numune kolun erişimi dışında") if self.fail_arm else ("done", "")
-                self.fail_arm = max(self.fail_arm - 1, 0)
+                if not self.fail_arm and not self.slip:
+                    self.stones = {k: v for k, v in self.stones.items() if math.dist(v, self.at) > 0.05}
+                self.fail_arm, self.slip = max(self.fail_arm - 1, 0), max(self.slip - 1, 0)
 
 
 TARGETS = [
@@ -189,6 +198,31 @@ def test_failed_target_is_dropped(body):
     assert sum(t.failures for t in m.targets.values()) == 2
 
 
+@pytest.mark.parametrize("slip, count", [(1, 1), (3, 0)])
+def test_empty_gripper_is_noticed(body, slip, count):
+    """Tutucu boş kapanınca kamera taşı yerinde görür: yeniden denenir, olmuyorsa hedef bırakılır."""
+    body.stones[(5.0, 1.0)] = (5.0, 1.05)
+    body.slip = slip
+    m = begin(body, TARGETS[:1])
+    run(m, body, 900)
+    s = m.mission.summary()
+    assert len(s["samples"]) == count and body.tubes[:2] == [1, 1]
+    assert any("tutucu boş kapandı" in t for _, t in body.events)
+    if count:
+        assert s["samples"][0]["confirmed"] is True and len(body.tubes) == 2
+    else:
+        assert m.targets["A"].failures == 2 and len(body.tubes) == 3
+
+
+@pytest.mark.parametrize("dark, drill", [(True, False), (False, True)])
+def test_unconfirmed_sample_says_so(body, dark, drill):
+    body.dark = dark
+    m = begin(body, TARGETS[:1], drill=drill)
+    run(m, body, 900)
+    assert [x["confirmed"] for x in m.mission.samples] == [False]
+    assert any("doğrulanamadı" in t for _, t in body.events) is dark
+
+
 def test_energy_guard_turns_back(body):
     body.burn = 0.06  # hesaptan çok daha yüksek tüketim
     m = begin(body, TARGETS[2:], energy_budget_wh=1.6)
@@ -233,6 +267,13 @@ def test_nav_failures(body):
     run(m, body, 200)
     s = m.mission.summary()
     assert not s["samples"] and m.targets["A"].failures == 2 and s["status"] == "completed"  # rover hiç uzaklaşmadı
+
+
+def test_dithering_at_the_goal_is_cut_short(body):
+    body.dither = True
+    m = begin(body, TARGETS[:1])
+    run(m, body, 120, until=lambda: m.mission.phase == "sample")
+    assert m.mission.phase == "sample" and body.state == "failed"
 
 
 def test_return_gives_up(body):

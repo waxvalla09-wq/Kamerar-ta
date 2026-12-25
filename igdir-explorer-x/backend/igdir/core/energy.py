@@ -67,6 +67,12 @@ class Battery:
         return self.soc * self.capacity_wh
 
 
+def charge_from_voltage(voltage: float, current: float) -> float:
+    """Ölçülen gerilim ve çekilen akımdan doluluk kestirimi (0-1). Yük altındaki düşüm geri eklenir."""
+    cell = (voltage + current * _B["internal_resistance"]) / _B["cells"]
+    return float(np.interp(cell, _OCV, _SOC))
+
+
 @dataclass
 class MotorBank:
     """Altı motorun akım ve sıcaklık durumu."""

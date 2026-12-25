@@ -1,0 +1,17 @@
+# setup.sh bu dosyayı kullanıcı adı ve klasörle doldurup /etc/systemd/system altına yazar.
+[Unit]
+Description=İĞDIR-EXPLORER X rover düğümleri
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=@KULLANICI@
+ExecStart=/bin/bash -c 'source "@WS@/install/setup.bash" && exec ros2 launch igdir_bringup rover.launch.py'
+# Düğümler SIGINT ile kapanır: hız önce sıfırlanır, portlar sonra bırakılır
+KillSignal=SIGINT
+TimeoutStopSec=15
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

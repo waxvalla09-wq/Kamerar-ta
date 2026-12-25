@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>igdir_arm</name>
+  <version>1.0.0</version>
+  <description>Robotik kol: numune alma eylemi</description>
+  <maintainer email="noreply@example.com">İĞDIR-EXPLORER X</maintainer>
+  <license>Belirlenmedi</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>igdir_interfaces</depend>
+  <exec_depend>igdir_core</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

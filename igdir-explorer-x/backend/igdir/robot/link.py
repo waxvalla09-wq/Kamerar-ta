@@ -19,6 +19,8 @@ from . import protocol as p
 
 #: Kart açılırken geçen süre dahil, tanıtım mesajı için beklenen en uzun süre (s)
 HELLO_WAIT = 2.0
+#: Kart bu süre boyunca hiç veri almazsa bağlantı kopmuş sayılır (s)
+STUCK_S = 1.0
 
 
 class LinkError(Exception):
@@ -38,10 +40,11 @@ class Link:
         self._seq = 0
         self._cond = threading.Condition()
         self._write = threading.Lock()
+        self._full_since: float | None = None  # gönderme tamponu ne zamandan beri dolu
         self._running = True
         try:
             # DTR ve RTS birlikte açık kalır: kartın kendiliğinden sıfırlama devresi yalnız biri açıkken çalışır
-            self._serial = serial.Serial(port, p.BAUD, timeout=0.05, write_timeout=0.2, exclusive=True)
+            self._serial = serial.Serial(port, p.BAUD, timeout=0.05, exclusive=True)
         except serial.SerialException as e:
             busy = "lock" in str(e).lower() or getattr(e, "errno", None) == 11
             if busy:
@@ -53,17 +56,19 @@ class Link:
         self._thread.start()
 
     def _read(self) -> None:
-        while self._running:
+        while self._running and not self.lost:
             try:
                 data = self._serial.read(self._serial.in_waiting or 1)
             except (serial.SerialException, OSError, TypeError) as e:
                 if self._running:
                     self.lost = f"{self.port} bağlantısı koptu ({e})"
-                    with self._cond:
-                        self._cond.notify_all()
-                return
+                break
             for f in self._decoder.feed(data):
                 self._handle(f)
+        with self._write:  # kopan port hemen bırakılır ki kart yeniden bağlanabilsin
+            self._serial.close()
+        with self._cond:
+            self._cond.notify_all()
 
     def _handle(self, f: p.Frame) -> None:
         with self._cond:
@@ -88,9 +93,29 @@ class Link:
     def close(self) -> None:
         self._running = False
         self._thread.join(timeout=0.5)
-        self._serial.close()
 
     # ---- gönderme
+
+    def _put(self, data: bytes) -> None:
+        """Beklemeden yazar.
+
+        pyserial'in süreli yazması kullanılmaz: bilgisayar meşgulken sağlam bağlantıyı da kopmuş sayabiliyor. Burada
+        yalnız kartın gerçekten veri almadığı, yani çekirdeğin tamponunun dolu kaldığı süreye bakılır.
+        """
+        if self._full_since is not None:
+            data = b"\0" + data  # yarım kalan çerçeve kapanır, bu çerçeve onunla birleşip bozulmaz
+        try:
+            written = os.write(self._serial.fileno(), data)
+        except BlockingIOError:
+            written = 0
+        if written == len(data):
+            self._full_since = None
+            return
+        now = time.monotonic()
+        self._full_since = since = self._full_since or now
+        if now - since > STUCK_S:
+            raise serial.SerialException("kart veri almıyor")
+        raise LinkError(f"{self.port}: kart şu an veri almıyor")
 
     def send(self, name: str, payload: bytes | None = None, **fields: Any) -> int:
         """Komutu yollar ve sıra numarasını döndürür. Yanıt beklemez."""
@@ -100,7 +125,7 @@ class Link:
             self._seq = seq = (self._seq + 1) % 256
             self._acks.pop(seq, None)
             try:
-                self._serial.write(p.encode(name, seq, payload=payload, **fields))
+                self._put(p.encode(name, seq, payload=payload, **fields))
             except (serial.SerialException, OSError) as e:
                 self.lost = f"{self.port} portuna yazılamadı ({e})"
                 raise LinkError(self.lost) from e

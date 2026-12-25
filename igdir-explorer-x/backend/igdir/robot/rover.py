@@ -268,6 +268,10 @@ class Rover:
             "matkap": d["drill"],
         }
 
+    def suspension(self) -> dict[str, float] | None:
+        """Rocker ve bogie açıları. Gerçek rover'da bunları ölçen sensör yoktur."""
+        return None
+
     def gnss(self) -> nmea.Fix | None:
         return self.fix if time.monotonic() - self.fix_at < 3 else None
 

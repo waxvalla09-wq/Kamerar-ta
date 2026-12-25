@@ -13,7 +13,15 @@ import subprocess
 import threading
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parents[3] / "firmware" / "igdir_esp32"
+
+def source() -> Path:
+    """Kart yazılımının klasörü. ROS çalışma alanı kurulunca bu dosya kopyalanır, bu yüzden yukarı doğru aranır."""
+    for d in Path(__file__).resolve().parents:
+        if (d / "firmware" / "igdir_esp32" / "native").is_dir():
+            return d / "firmware" / "igdir_esp32"
+    raise RuntimeError("Kart yazılımının kaynağı (firmware/igdir_esp32) bulunamadı")
+
+
 DIR = Path(os.environ.get("IGDIR_SANAL_DIZIN", "/tmp/igdir-sanal"))
 PORTS = [str(DIR / "sol"), str(DIR / "sag")]
 RADIO = str(DIR / "telsiz")
@@ -22,9 +30,10 @@ RADIO = str(DIR / "telsiz")
 def build(out: Path | None = None) -> Path:
     """Kaynak değiştiyse derler, programın yolunu döndürür."""
     out = out or Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "igdir" / "sanal_kart"
-    core = SOURCE / "components" / "igdir_core"
-    sources = [SOURCE / "native" / "sanal_kart.cpp", *sorted((core / "src").glob("*.cpp"))]
-    newest = max(f.stat().st_mtime for f in [*sources, SOURCE / "native" / "model.h", *(core / "include" / "igdir").glob("*.h")])
+    src = source()
+    core = src / "components" / "igdir_core"
+    sources = [src / "native" / "sanal_kart.cpp", *sorted((core / "src").glob("*.cpp"))]
+    newest = max(f.stat().st_mtime for f in [*sources, src / "native" / "model.h", *(core / "include" / "igdir").glob("*.h")])
     if out.exists() and out.stat().st_mtime > newest:
         return out
     gxx = shutil.which("g++") or shutil.which("clang++")
@@ -32,7 +41,7 @@ def build(out: Path | None = None) -> Path:
         raise RuntimeError("Sanal kart için C++ derleyicisi gerekli: sudo apt install g++")
     out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_name(f"{out.name}.{os.getpid()}")  # aynı anda derleyen iki süreç birbirini bozmasın
-    cmd = [gxx, "-std=c++20", "-O2", f"-I{core / 'include'}", f"-I{SOURCE / 'native'}", *map(str, sources), "-o", str(part), "-pthread"]
+    cmd = [gxx, "-std=c++20", "-O2", f"-I{core / 'include'}", f"-I{src / 'native'}", *map(str, sources), "-o", str(part), "-pthread"]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"Sanal kart derlenemedi:\n{r.stderr[-2000:]}")

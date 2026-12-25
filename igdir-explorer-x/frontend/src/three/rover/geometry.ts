@@ -701,20 +701,22 @@ const carouselBase = (m: Mesher) =>
     m.add("graphite", cyl(0.034, 0.016, { axis: "z", c: 0.002 }), at(0, 0, 0.008)).add("alu", cyl(0.041, 0.004, { axis: "z" }), at(0, 0, 0.002)).boltCircle(0, 0, 0.004, 0.0375, 6, "z", 0.0022);
   });
 export const TUBE_R = G.carousel.tube_radius;
+const { outer: VIAL, inner: VIAL_BORE, height: VIAL_H } = G.carousel.tube;
 function carousel(m: Mesher) {
-  const disc = new THREE.Shape().absarc(0, 0, 0.064, 0, PI * 2, false) as THREE.Shape;
-  const low = new THREE.Shape().absarc(0, 0, 0.064, 0, PI * 2, false) as THREE.Shape;
+  const disc = new THREE.Shape().absarc(0, 0, 0.0665, 0, PI * 2, false) as THREE.Shape;
+  const low = new THREE.Shape().absarc(0, 0, 0.0665, 0, PI * 2, false) as THREE.Shape;
   for (let i = 0; i < 6; i++) {
     const a = (i * PI) / 3;
-    disc.holes.push(hole(0.0108, TUBE_R * Math.cos(a), TUBE_R * Math.sin(a)));
-    disc.holes.push(hole(0.0065, 0.05 * Math.cos(a + PI / 6), 0.05 * Math.sin(a + PI / 6)));
+    disc.holes.push(hole(VIAL / 2 + 0.0004, TUBE_R * Math.cos(a), TUBE_R * Math.sin(a)));
+    disc.holes.push(hole(0.0042, 0.0545 * Math.cos(a + PI / 6), 0.0545 * Math.sin(a + PI / 6)));
     low.holes.push(hole(0.009, 0.042 * Math.cos(a + PI / 6), 0.042 * Math.sin(a + PI / 6)));
   }
   m.add("alu", plate(disc, 0.004, { plane: "xy" }), at(0, 0, 0.049)).add("aluDark", plate(low, 0.004, { plane: "xy" }), at(0, 0, 0.0195));
   m.add("graphite", cyl(0.0125, 0.034, { axis: "z" }), at(0, 0, 0.034)).add("accent", ring(0.0135, 0.0095, 0.003, { axis: "z" }), at(0, 0, 0.0525)).add("steel", cyl(0.006, 0.005, { axis: "z", seg: 6 }), at(0, 0, 0.0545));
 }
-const tubeEmpty = (m: Mesher) => m.add("nylon", ring(0.0102, 0.0086, 0.044, { axis: "z", seg: 26 }), at(0, 0, 0.043)).add("nylon", cyl(0.0096, 0.002, { axis: "z", seg: 26 }), at(0, 0, 0.0225)).add("accent", ring(0.0122, 0.0098, 0.0036, { axis: "z", seg: 26 }), at(0, 0, 0.0645));
-const tubeFill = (m: Mesher) => m.add("sample", cyl(0.0084, 0.034, { axis: "z", seg: 20 }), at(0, 0, 0.041)).add("accent", cyl(0.0118, 0.005, { axis: "z", seg: 26 }), at(0, 0, 0.0675));
+const tubeEmpty = (m: Mesher) =>
+  m.add("nylon", ring(VIAL / 2, VIAL_BORE / 2, VIAL_H, { axis: "z", seg: 34 }), at(0, 0, 0.043)).add("nylon", cyl(VIAL / 2 - 0.0005, 0.002, { axis: "z", seg: 34 }), at(0, 0, 0.0225)).add("accent", ring(VIAL / 2 + 0.0018, VIAL / 2 - 0.0004, 0.0036, { axis: "z", seg: 34 }), at(0, 0, 0.0632));
+const tubeFill = (m: Mesher) => m.add("sample", cyl(VIAL_BORE / 2 - 0.0002, 0.03, { axis: "z", seg: 28 }), at(0, 0, 0.0395)).add("accent", cyl(VIAL / 2 + 0.0014, 0.005, { axis: "z", seg: 34 }), at(0, 0, 0.0675));
 
 function harness(m: Mesher) {
   const z = TOP + 0.0035;

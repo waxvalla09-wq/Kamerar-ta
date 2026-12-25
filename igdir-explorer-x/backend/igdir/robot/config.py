@@ -25,6 +25,7 @@ class Config:
     boards: list[str] = field(default_factory=list)
     lidar_port: str = ""
     camera_front: str = ""
+    camera_front_hfov: float = 110.0
     camera_mast: str = ""
     camera_arm: str = ""
 

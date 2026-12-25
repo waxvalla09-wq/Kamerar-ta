@@ -1,4 +1,4 @@
-"""Gerçek kamera kaynakları: sunucuya bağlı USB kamera (OpenCV) ve ROS 2 görüntü konusu."""
+"""Gerçek kamera kaynakları: sunucuya bağlı USB kamera (OpenCV) ve rover'ın ROS 2 görüntü konuları."""
 
 from __future__ import annotations
 
@@ -10,9 +10,10 @@ from typing import Any, AsyncIterator
 
 import cv2
 
-from .rosbridge import RosBridge
+from .rosbridge import CAMERAS, RosBridge
 
 BOUNDARY = "igdirframe"
+SILENT_S = 6.0  # bu süre kare gelmezse yayın kapanır, arayüz "görüntü gelmiyor" der
 
 
 class UsbCamera:
@@ -77,7 +78,7 @@ class CameraHub:
                 tail = path.removeprefix("/dev/video")
                 if tail.isdigit():
                     out.append({"id": f"usb-{tail}", "kind": "usb", "name": f"USB kamera ({path})", "available": True})
-        out.append({"id": "ros", "kind": "ros2", "name": "ROS 2 /camera/image_raw/compressed", "available": self.ros.connected and time.time() - self.ros.frame_ts < 2})
+        out += [{"id": id, "kind": "ros2", "name": name, "topic": topic, "available": self.ros.connected} for id, (name, topic) in CAMERAS.items()]
         return out
 
     async def stream(self, source: str) -> AsyncIterator[bytes]:
@@ -85,21 +86,27 @@ class CameraHub:
             return b"--" + BOUNDARY.encode() + b"\r\nContent-Type: image/jpeg\r\nContent-Length: " + str(len(jpg)).encode() + b"\r\n\r\n" + jpg + b"\r\n"
 
         last: bytes | None = None
-        if source == "ros":
-            while self.ros.connected:
-                if self.ros.frame is not None and self.ros.frame is not last:
-                    last = self.ros.frame
-                    yield part(last)
-                await asyncio.sleep(0.03)
+        if source in CAMERAS:
+            await self.ros.watch(source)
+            try:
+                deadline = time.time() + SILENT_S
+                while self.ros.connected and time.time() < deadline:
+                    hit = self.ros.frames.get(source)
+                    if hit and hit[1] is not last:
+                        last, deadline = hit[1], time.time() + SILENT_S
+                        yield part(last)
+                    await asyncio.sleep(0.03)
+            finally:
+                await self.ros.unwatch(source)
             return
         cam = self._usb.setdefault(int(source.removeprefix("usb-")), UsbCamera(int(source.removeprefix("usb-"))))
         cam.acquire()
         try:
-            deadline = time.time() + 6
+            deadline = time.time() + SILENT_S
             while cam.error is None:
                 if cam.frame is not None and cam.frame is not last:
                     last = cam.frame
-                    deadline = time.time() + 6
+                    deadline = time.time() + SILENT_S
                     yield part(last)
                 elif time.time() > deadline:
                     return

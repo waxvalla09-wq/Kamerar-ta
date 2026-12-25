@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>igdir_merak5</name>
+  <version>1.0.0</version>
+  <description>MERAK-5 görev düğümü: hedef seçimi, navigasyon, numune ve dönüş</description>
+  <maintainer email="noreply@example.com">İĞDIR-EXPLORER X</maintainer>
+  <license>Belirlenmedi</license>
+
+  <depend>rclpy</depend>
+  <depend>action_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>igdir_interfaces</depend>
+  <exec_depend>igdir_core</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

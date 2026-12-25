@@ -2540,7 +2540,7 @@
      "name": "Numune tüpü ve kapağı",
      "qty": 6,
      "material": "PETG",
-     "note": "Ø20 mm, 44 mm. Kapakta O-ring oluğu vardır."
+     "note": "Dış çap 34 mm, iç çap 31 mm, boy 44 mm. Kapakta O-ring oluğu vardır."
     },
     {
      "id": "karusel",
@@ -3256,7 +3256,7 @@
     },
     {
      "id": "derinlik",
-     "do": "Stereo kameranın önüne 2 m'ye bir kutu koyun.",
+     "do": "Stereo kameranın önüne 2 m'ye bir kutu koyup `ros2 topic echo /stereo/distance` çıktısını okuyun.",
      "expect": "1,9-2,1 m okunur."
     }
    ],
@@ -3404,8 +3404,8 @@
     },
     {
      "id": "tirman",
-     "do": "10 cm'lik basamağa yavaşça yaklaşın.",
-     "expect": "Altı teker sırayla çıkar, gövde devrilmez."
+     "do": "5 cm'lik basamağa yavaşça yaklaşın. Çıkarsa yüksekliği 2 cm artırıp yeniden deneyin.",
+     "expect": "5 cm'de altı teker sırayla çıkar, gövde devrilmez. Gazebo'daki rover 6 cm'yi aştı, 8 cm'yi aşamadı. 12 cm bir tasarım hedefidir, gerçek sınırı bu deneme gösterir."
     }
    ],
    "mistakes": [
@@ -3518,8 +3518,8 @@
     },
     {
      "title": "Önce simülasyonda deneyin",
-     "text": "Aynı düğümler Gazebo'daki rover'la da çalışır.",
-     "code": "ros2 launch igdir_bringup sim.launch.py"
+     "text": "Aynı düğümler Gazebo'daki rover'la da çalışır. Harita, navigasyon ve görev komutlarının sonuna `sim:=true` ekleyin.",
+     "code": "ros2 launch igdir_bringup sim.launch.py\nros2 launch igdir_bringup slam.launch.py sim:=true"
     }
    ],
    "softwareNote": "",
@@ -3619,7 +3619,7 @@
     {
      "id": "alan",
      "title": "Alanı kurun",
-     "text": "10 x 10 m alana farklı renkte dört numune taşı ve iki engel koyun. Yerlerini metreyle ölçüp yazın, sonradan karşılaştıracaksınız."
+     "text": "10 x 10 m alana farklı renkte dört numune taşı ve iki engel koyun. Taşların en büyük ölçüsü 20-25 mm olsun, daha büyüğü tüpe girmez. Yerlerini metreyle ölçüp yazın, sonradan karşılaştıracaksınız."
     },
     {
      "id": "kontrol",
@@ -3675,7 +3675,7 @@
     {
      "id": "numune",
      "do": "Tüpleri açın.",
-     "expect": "Kayıttaki numune sayısı ve sırası tüplerle aynıdır."
+     "expect": "Kayıttaki numune sayısı ve sırası tüplerle aynıdır. Kamera, alınan her taşın yerinden kalktığını ayrıca denetler; göremediği numune kayıtta doğrulanmamış görünür."
     },
     {
      "id": "olay",

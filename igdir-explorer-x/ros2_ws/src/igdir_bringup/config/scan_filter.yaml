@@ -1,0 +1,15 @@
+# LiDAR direği, anteni ve kalkık kolu da görür. Rover'ın kendi hacmine düşen noktalar silinir.
+scan_filter:
+  ros__parameters:
+    filter1:
+      name: govde
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: base_link
+        min_x: -0.48
+        max_x: 0.48
+        min_y: -0.38
+        max_y: 0.38
+        min_z: -1.0
+        max_z: 1.0
+        invert: false

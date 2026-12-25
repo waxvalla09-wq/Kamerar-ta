@@ -10,10 +10,11 @@ from ..core.spec import SPEC
 from .rover import tube_angle
 
 ARM_IDS = [j["id"] for j in SPEC["servos"]["joints"][:5]]
-OPEN, GRIP = 45.0, 12.0  # tutucu açıklığı (mm)
+OPEN, GRIP = 55.0, 12.0  # tutucu açıklığı (mm). 25 mm taşta iki yandan 15 mm sapma payı kalır
+PICK_HEIGHT = 0.01  # parmak uçlarının zeminden yüksekliği (m)
 DRILL_DEPTH = 0.03  # m
 #: Numunenin rover merkezine uzaklığı (m). Delmek için takım zeminin altına iner, omuz sınırı rover'ı daha yakına ister
-REACH = {False: (0.49, 0.60), True: (0.40, 0.46)}
+REACH = {False: (0.49, 0.585), True: (0.40, 0.46)}
 DRILL_POWER = 0.4
 
 
@@ -57,8 +58,8 @@ def plan(x: float, y: float, z: float, tube: int, drill: bool = True) -> list[St
             Step("clear", "Matkap geri çekiliyor", _at(px, py, z + 0.08, tutucu=OPEN), DRILL_POWER),
         ]
     return steps + [
-        Step("touch", "Tutucu iniyor", _at(x, y, z + 0.02, tutucu=OPEN), wait=0.3),
-        Step("grip", "Tutucu kapanıyor", _at(x, y, z + 0.02, tutucu=GRIP), wait=0.6),
+        Step("touch", "Tutucu iniyor", _at(x, y, z + PICK_HEIGHT, tutucu=OPEN), wait=0.3),
+        Step("grip", "Tutucu kapanıyor", _at(x, y, z + PICK_HEIGHT, tutucu=GRIP), wait=0.6),
         Step("lift", "Numune kaldırılıyor", _at(x, y, z + 0.2, tutucu=GRIP), wait=0.2),
         Step("carry", "Numune depoya taşınıyor", dict(zip(ARM_IDS, map(float, POSES["deposit"]["q"]))) | {"tutucu": GRIP}, wait=0.4),
         Step("deposit", "Numune tüpe bırakılıyor", {"tutucu": OPEN}, wait=1.0),

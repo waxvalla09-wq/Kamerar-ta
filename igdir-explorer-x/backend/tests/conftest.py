@@ -29,7 +29,10 @@ def _fast_hash():
 
 
 def make_settings(tmp_path: Path, **kw) -> Settings:
-    base = {"admin_password": PASSWORD, "admin_password_hash": None, "data_dir": tmp_path / "var", "static_dir": tmp_path / "dist", "_env_file": None}
+    base = {
+        "admin_password": PASSWORD, "admin_password_hash": None, "data_dir": tmp_path / "var", "static_dir": tmp_path / "dist", "_env_file": None,
+        "rosbridge_url": "ws://127.0.0.1:9",  # kapalı kapı: testler, bilgisayarda açık duran gerçek köprüye bağlanmasın
+    }
     return Settings(**(base | kw))
 
 

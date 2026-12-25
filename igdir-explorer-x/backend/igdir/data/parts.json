@@ -198,7 +198,7 @@
     {
       "id": "karusel", "name": "Numune karuseli", "system": "kol", "step": "numune",
       "function": "Altı numuneyi birbirine karışmadan saklar. Her tüp doldurulunca kapatılır ve karusel bir konum döner.",
-      "specs": [["Kapasite", "6 tüp"], ["Tüp", "Ø20 mm, 44 mm"], ["Konumlama", "60° adım, MG90S ve 1:2 dişli"], ["Doğrulama", "Kol kamerası görüntüsü"]],
+      "specs": [["Kapasite", "6 tüp"], ["Tüp", "Ø34 mm, 44 mm"], ["Konumlama", "60° adım, MG90S ve 1:2 dişli"], ["Doğrulama", "Kol kamerası görüntüsü"]],
       "mount": "Güverte ortası, kolun ve direğin arası."
     }
   ]

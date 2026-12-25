@@ -1,0 +1,56 @@
+<!--
+  Hedefe gidiş. Nav2'nin standart ağacından farkı: yol her saniye değil, ancak yeni hedef gelince ya da yolun üstüne
+  engel düşünce yeniden hesaplanır. Sürekli yenilenen yol, kayarak dönen rover'ı varışta hedefin çevresinde ileri geri
+  döndürür: dönerken merkezi birkaç santim kayar, yeni yol da onu yeniden yola çevirir.
+-->
+<root BTCPP_format="4" main_tree_to_execute="Hedefe">
+  <BehaviorTree ID="Hedefe">
+    <RecoveryNode number_of_retries="6" name="Git">
+      <PipelineSequence>
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1" name="YolBul">
+            <Fallback>
+              <ReactiveSequence>
+                <Inverter>
+                  <GlobalUpdatedGoal/>
+                </Inverter>
+                <IsPathValid path="{path}"/>
+              </ReactiveSequence>
+              <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased" error_code_id="{compute_path_error_code}"/>
+            </Fallback>
+            <Sequence>
+              <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+              <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="YoluIzle">
+          <FollowPath path="{path}" controller_id="FollowPath" error_code_id="{follow_path_error_code}"/>
+          <Sequence>
+            <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+            <ClearEntireCostmap service_name="local_costmap/clear_entirely_local_costmap"/>
+          </Sequence>
+        </RecoveryNode>
+      </PipelineSequence>
+      <Sequence>
+        <Fallback>
+          <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+          <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+        </Fallback>
+        <ReactiveFallback>
+          <GoalUpdated/>
+          <!-- Yol yoksa sırayla denenir: haritayı temizle, bekle, geri çekil, çevrene bak -->
+          <RoundRobin>
+            <Sequence>
+              <ClearEntireCostmap service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+            <Wait wait_duration="4.0"/>
+            <BackUp backup_dist="0.30" backup_speed="0.15" error_code_id="{backup_error_code}"/>
+            <Spin spin_dist="1.57" error_code_id="{spin_error_code}"/>
+          </RoundRobin>
+        </ReactiveFallback>
+      </Sequence>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

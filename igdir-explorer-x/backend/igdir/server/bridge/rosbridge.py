@@ -2,6 +2,8 @@
 
 Gelen konular, demo simülasyonuyla aynı alan adlarına çevrilir. Fark şudur: gelmeyen ya da bayatlayan
 alanlar None olur. Canlı kipte hiçbir değer tahmin edilmez veya simülasyondan doldurulmaz.
+
+Görüntü konularına yalnız izleyen varken abone olunur, Wi-Fi boşuna dolmasın.
 """
 
 from __future__ import annotations
@@ -12,9 +14,11 @@ import json
 import logging
 import math
 import time
-from collections import deque
+import zlib
+from collections import Counter, deque
 from typing import Any, Callable
 
+import numpy as np
 import websockets
 
 from ...core.spec import SPEC, WHEEL_NAMES
@@ -24,8 +28,12 @@ STALE_S = 2.0
 WHEEL_JOINTS = [f"teker_{n}" for n in WHEEL_NAMES]
 ARM_JOINTS = [f"kol_{j['id']}" for j in SPEC["arm"]["joints"]]
 
+ULTRASONIC = list(SPEC["geometry"]["ultrasonic"])
+CAPACITY_WH = SPEC["battery"]["nominal_v"] * SPEC["battery"]["capacity_ah"]
+#: Konu -> (mesaj tipi, iki mesaj arası en az süre, ms)
 SUBSCRIPTIONS: dict[str, tuple[str, int]] = {
     "/odometry/filtered": ("nav_msgs/msg/Odometry", 50),
+    "/robot/pose": ("geometry_msgs/msg/PoseStamped", 100),
     "/scan": ("sensor_msgs/msg/LaserScan", 200),
     "/battery_state": ("sensor_msgs/msg/BatteryState", 500),
     "/joint_states": ("sensor_msgs/msg/JointState", 50),
@@ -34,17 +42,35 @@ SUBSCRIPTIONS: dict[str, tuple[str, int]] = {
     "/system/stats": ("std_msgs/msg/Float32MultiArray", 1000),
     "/fix": ("sensor_msgs/msg/NavSatFix", 1000),
     "/imu/data": ("sensor_msgs/msg/Imu", 200),
-    "/camera/image_raw/compressed": ("sensor_msgs/msg/CompressedImage", 66),
+    **{f"/ultrasonic/{n}": ("sensor_msgs/msg/Range", 200) for n in ULTRASONIC},
+    "/battery/used_wh": ("std_msgs/msg/Float32", 1000),
     "/estop": ("std_msgs/msg/Bool", 0),
+    "/robot/source": ("std_msgs/msg/String", 0),
+    "/diagnostics": ("diagnostic_msgs/msg/DiagnosticArray", 1000),
+    "/map": ("nav_msgs/msg/OccupancyGrid", 5000),
+    "/plan": ("nav_msgs/msg/Path", 1000),
+    "/detections": ("std_msgs/msg/String", 250),
+    "/stones": ("std_msgs/msg/String", 500),
+    "/events": ("std_msgs/msg/String", 0),
     "/mission/status": ("std_msgs/msg/String", 500),
     "/merak5/decision": ("std_msgs/msg/String", 0),
+    "/mission/record": ("std_msgs/msg/String", 0),
 }
+CAMERAS = {
+    "ros-on": ("Ön kamera", "/camera/image_raw/compressed"),
+    "ros-direk": ("Direk kamerası, sol göz", "/stereo/left/image_raw/compressed"),
+    "ros-kol": ("Kol kamerası", "/arm_camera/image_raw/compressed"),
+}
+IMAGE_TOPIC = {topic: id for id, (_, topic) in CAMERAS.items()}
 ADVERTISEMENTS = {
     "/cmd_vel": "geometry_msgs/msg/Twist",
     "/goal_pose": "geometry_msgs/msg/PoseStamped",
     "/estop_request": "std_msgs/msg/Bool",
     "/arm/command": "sensor_msgs/msg/JointState",
     "/mast/command": "sensor_msgs/msg/JointState",
+    "/light": "std_msgs/msg/Float32",
+    "/mission/command": "std_msgs/msg/String",
+    "/operator/link": "std_msgs/msg/Bool",
 }
 
 
@@ -65,9 +91,23 @@ def _finite(v: Any, digits: int = 3) -> float | None:
     return round(f, digits) if math.isfinite(f) else None
 
 
+def _stamp(m: dict[str, Any]) -> float:
+    s = m["header"]["stamp"]
+    return s["sec"] + s["nanosec"] * 1e-9
+
+
+def _json(text: Any) -> Any:
+    try:
+        return json.loads(text)
+    except (TypeError, ValueError):
+        return None
+
+
 class RosBridge:
-    def __init__(self, url: str, on_event: Callable[[str, str, str], None] | None = None):
+    def __init__(self, url: str, on_event: Callable[[str, str, str], None] | None = None, on_record: Callable[[dict[str, Any]], None] | None = None):
         self.url = url
+        #: Açıkken rover'a "operatör burada" sinyali gider. Sinyal kesilince rover otonom sürüşü durdurur
+        self.operator = False
         self.connected = False
         self.error: str | None = None
         self._ws: Any = None
@@ -75,10 +115,18 @@ class RosBridge:
         self._msgs: dict[str, tuple[float, dict[str, Any]]] = {}
         self._times: dict[str, deque[float]] = {t: deque(maxlen=20) for t in SUBSCRIPTIONS}
         self._event = on_event or (lambda level, text, source: None)
-        self.frame: bytes | None = None
-        self.frame_ts = 0.0
+        self._record = on_record or (lambda record: None)
+        self._viewers: Counter[str] = Counter()
+        self.frames: dict[str, tuple[float, bytes]] = {}
         self.decision: dict[str, Any] | None = None
         self.decision_rev = 0
+        self.map: dict[str, Any] | None = None
+        self.map_rev = 0
+        self.plan: list[list[float]] | None = None
+        self.plan_rev = 0
+        self._travel: tuple[float, float, float] | None = None  # son konum ve bağlantıdan beri gidilen yol
+        self._track: deque[tuple[float, float, float, float]] = deque(maxlen=60)  # odometri: zaman, x, y, yön
+        self._shift: tuple[float, float, float] | None = None  # odometri ekseninin haritadaki yeri
 
     # ------------------------------------------------------------------ bağlantı
 
@@ -95,23 +143,41 @@ class RosBridge:
             except asyncio.CancelledError:
                 pass
         self.connected = False
+        self._forget()
+
+    def _forget(self) -> None:
+        """Bağlantı kapanınca eski ölçümler ekranda kalmaz."""
         self._msgs.clear()
-        self.frame = None
+        self.frames.clear()
+        self.decision, self.map, self.plan, self._travel, self._shift = None, None, None, None, None
+        self._track.clear()
+        self.decision_rev += 1
+        self.map_rev += 1
+        self.plan_rev += 1
 
     async def _run(self) -> None:
         delay = 1.0
         while True:
             try:
-                async with websockets.connect(self.url, max_size=16 * 1024 * 1024, open_timeout=5, ping_interval=10, proxy=None) as ws:
+                async with websockets.connect(self.url, max_size=64 * 1024 * 1024, open_timeout=5, ping_interval=10, proxy=None) as ws:
                     self._ws = ws
                     for topic, (kind, throttle) in SUBSCRIPTIONS.items():
-                        await ws.send(json.dumps({"op": "subscribe", "id": f"igdir:{topic}", "topic": topic, "type": kind, "throttle_rate": throttle, "queue_length": 1}))
+                        await self._subscribe(topic, kind, throttle)
+                    for id in [i for i, n in self._viewers.items() if n > 0]:
+                        await self._subscribe(CAMERAS[id][1], "sensor_msgs/msg/CompressedImage", 66)
                     for topic, kind in ADVERTISEMENTS.items():
                         await ws.send(json.dumps({"op": "advertise", "id": f"igdir:{topic}", "topic": topic, "type": kind}))
                     self.connected, self.error, delay = True, None, 1.0
                     self._event("success", f"ROS 2 köprüsüne bağlanıldı: {self.url}", "ROS 2")
-                    async for raw in ws:
-                        self._receive(raw)
+                    beat = asyncio.create_task(self._heartbeat(), name="rosbridge-heartbeat")
+                    try:
+                        async for raw in ws:
+                            self._receive(raw)
+                    except asyncio.CancelledError:
+                        await ws.close()
+                        raise
+                    finally:
+                        beat.cancel()
             except asyncio.CancelledError:
                 raise
             except Exception as e:  # ağ, protokol veya el sıkışma hatası: yeniden denenir
@@ -119,8 +185,24 @@ class RosBridge:
             if self.connected:
                 self._event("critical", "ROS 2 köprüsü bağlantısı koptu.", "ROS 2")
             self.connected, self._ws = False, None
+            self._forget()
             await asyncio.sleep(delay)
             delay = min(delay * 1.7, 10.0)
+
+    async def _subscribe(self, topic: str, kind: str, throttle: int) -> None:
+        # Olaylar ve kayıtlar sıraya girer, ölçümlerin yalnız en yenisi gelir
+        queue = 20 if topic in ("/events", "/mission/record", "/merak5/decision") else 1
+        await self._ws.send(json.dumps({"op": "subscribe", "id": f"igdir:{topic}", "topic": topic, "type": kind, "throttle_rate": throttle, "queue_length": queue}))
+
+    async def _heartbeat(self) -> None:
+        """Saniyede bir gönderilir. Kesilirse rover en geç 5 saniyede otonom sürüşü bırakıp durur."""
+        while True:
+            if self.operator:
+                try:
+                    await self.publish("/operator/link", {"data": True})
+                except (ConnectionError, OSError, websockets.ConnectionClosed):
+                    return
+            await asyncio.sleep(1.0)
 
     def _receive(self, raw: str | bytes) -> None:
         try:
@@ -131,24 +213,103 @@ class RosBridge:
         if m.get("op") == "status" and m.get("level") in ("error", "warning"):
             log.warning("rosbridge: %s", m.get("msg"))
             return
-        if m.get("op") != "publish" or topic not in SUBSCRIPTIONS or not isinstance(m.get("msg"), dict):
+        msg = m.get("msg")
+        if m.get("op") != "publish" or not isinstance(msg, dict):
             return
         now = time.time()
-        msg = m["msg"]
+        if topic in IMAGE_TOPIC:
+            try:
+                self.frames[IMAGE_TOPIC[topic]] = now, base64.b64decode(msg.get("data", ""))
+            except ValueError:
+                pass
+            return
+        if topic not in SUBSCRIPTIONS:
+            return
         self._times[topic].append(now)
-        if topic == "/camera/image_raw/compressed":
-            try:
-                self.frame, self.frame_ts = base64.b64decode(msg.get("data", "")), now
-            except ValueError:
-                return
-            msg = {"format": msg.get("format")}
-        elif topic == "/merak5/decision":
-            try:
-                self.decision = json.loads(msg.get("data", ""))
-                self.decision_rev += 1
-            except ValueError:
-                return
+        try:
+            msg = getattr(self, "_on" + topic.replace("/", "_"), lambda m: m)(msg)
+        except (KeyError, TypeError, ValueError, IndexError) as e:
+            log.warning("%s mesajı okunamadı: %s: %s", topic, type(e).__name__, e)
+            return
         self._msgs[topic] = (now, msg)
+
+    # Bazı konular geldiği anda işlenir. Yöntem adı konu adından türer.
+
+    def _on_merak5_decision(self, m: dict[str, Any]) -> dict[str, Any]:
+        self.decision = json.loads(m["data"])
+        self.decision_rev += 1
+        return {}
+
+    def _on_map(self, m: dict[str, Any]) -> dict[str, Any]:
+        i = m["info"]
+        cells = np.array(m["data"], np.int16).clip(-1, 100).astype(np.int8)
+        w, h = int(i["width"]), int(i["height"])
+        if len(cells) != w * h:
+            raise ValueError("harita boyutu uyuşmuyor")
+        p = i["origin"]["position"]
+        self.map = {"w": w, "h": h, "res": round(float(i["resolution"]), 4), "x": float(p["x"]), "y": float(p["y"]), "data": base64.b64encode(zlib.compress(cells.tobytes(), 6)).decode()}
+        self.map_rev += 1
+        return {}
+
+    def _on_plan(self, m: dict[str, Any]) -> dict[str, Any]:
+        pts = [[round(float(p["pose"]["position"][k]), 2) for k in "xy"] for p in m["poses"]]
+        self.plan = pts[:: max(len(pts) // 200, 1)] + pts[-1:] if pts else None
+        self.plan_rev += 1
+        return {}
+
+    def _on_events(self, m: dict[str, Any]) -> dict[str, Any]:
+        d = json.loads(m["data"])
+        level = d.get("level")
+        self._event(level if level in ("info", "success", "warning", "critical") else "info", str(d["text"])[:300], str(d.get("source", "ROVER"))[:20])
+        return {}
+
+    def _on_mission_record(self, m: dict[str, Any]) -> dict[str, Any]:
+        self._record(json.loads(m["data"]))
+        return {}
+
+    def _on_odometry_filtered(self, m: dict[str, Any]) -> dict[str, Any]:
+        p = m["pose"]["pose"]["position"]
+        x, y = float(p["x"]), float(p["y"])
+        px, py, total = self._travel or (x, y, 0.0)
+        step = math.hypot(x - px, y - py)
+        self._travel = (x, y, total + step if step < 1.0 else total)  # sıçrama yol sayılmaz
+        self._track.append((_stamp(m), x, y, euler(m["pose"]["pose"]["orientation"])[2]))
+        return m
+
+    def _on_robot_pose(self, m: dict[str, Any]) -> dict[str, Any]:
+        """Haritadaki konum saniyede birkaç kez gelir. Odometrinin o andaki değeriyle eşleştirilip kayma bulunur,
+        aradaki kareler odometriden hesaplanır."""
+        t, p, yaw = _stamp(m), m["pose"]["position"], euler(m["pose"]["orientation"])[2]
+        older = next((o for o in reversed(self._track) if o[0] <= t), None)
+        newer = next((o for o in self._track if o[0] > t), None)
+        if older is None or t - older[0] > 0.3:
+            self._shift = None
+            return m
+        k = (t - older[0]) / (newer[0] - older[0]) if newer else 0.0
+        a = older[3] + (math.remainder(newer[3] - older[3], math.tau) * k if newer else 0.0)
+        x, y = (older[i] + ((newer[i] - older[i]) * k if newer else 0.0) for i in (1, 2))
+        turn = math.remainder(yaw - a, math.tau)
+        c, s = math.cos(turn), math.sin(turn)
+        self._shift = float(p["x"]) - c * x + s * y, float(p["y"]) - s * x - c * y, turn
+        return m
+
+    # ------------------------------------------------------------------ kameralar
+
+    async def watch(self, id: str) -> None:
+        self._viewers[id] += 1
+        if self._viewers[id] == 1 and self.connected:
+            await self._subscribe(CAMERAS[id][1], "sensor_msgs/msg/CompressedImage", 66)
+
+    async def unwatch(self, id: str) -> None:
+        self._viewers[id] = max(self._viewers[id] - 1, 0)
+        if self._viewers[id] == 0:
+            self.frames.pop(id, None)
+            if self.connected and self._ws:
+                topic = CAMERAS[id][1]
+                try:
+                    await self._ws.send(json.dumps({"op": "unsubscribe", "id": f"igdir:{topic}", "topic": topic}))
+                except (OSError, websockets.ConnectionClosed):
+                    pass
 
     # ------------------------------------------------------------------ yayın
 
@@ -161,11 +322,22 @@ class RosBridge:
         await self.publish("/cmd_vel", {"linear": {"x": v, "y": 0.0, "z": 0.0}, "angular": {"x": 0.0, "y": 0.0, "z": w}})
 
     async def goal(self, x: float, y: float) -> None:
-        now = time.time()
+        """Rover hedefe, geldiği yöne bakarak varır. Harita konumu bilinmiyorsa hedef verilemez."""
+        at = self.pose()
+        if at is None or at["frame"] != "map":
+            raise ValueError("Rover'ın haritadaki yeri bilinmiyor. Rover'da navigasyon açık mı?")
+        yaw = math.atan2(y - at["y"], x - at["x"])
         await self.publish("/goal_pose", {
-            "header": {"stamp": {"sec": int(now), "nanosec": int(now % 1 * 1e9)}, "frame_id": "map"},
-            "pose": {"position": {"x": x, "y": y, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}},
+            # Zaman 0: navigasyon en yeni konumu kullanır, iki bilgisayarın saati farklı olabilir
+            "header": {"stamp": {"sec": 0, "nanosec": 0}, "frame_id": "map"},
+            "pose": {"position": {"x": x, "y": y, "z": 0.0}, "orientation": {"x": 0.0, "y": 0.0, "z": math.sin(yaw / 2), "w": math.cos(yaw / 2)}},
         })
+
+    async def light(self, level: float) -> None:
+        await self.publish("/light", {"data": level})
+
+    async def mission(self, command: dict[str, Any]) -> None:
+        await self.publish("/mission/command", {"data": json.dumps(command, ensure_ascii=False)})
 
     async def request_estop(self, active: bool) -> None:
         await self.publish("/estop_request", {"data": active})
@@ -179,6 +351,37 @@ class RosBridge:
         hit = self._msgs.get(topic)
         return hit[1] if hit and time.time() - hit[0] < max_age else None
 
+    @property
+    def alive(self) -> bool:
+        """Rover'ın temel düğümü konuşuyor mu?"""
+        return self.connected and any(self._fresh(t) for t in ("/joint_states", "/odometry/filtered", "/diagnostics"))
+
+    def pose(self) -> dict[str, Any] | None:
+        """Navigasyon açıksa haritadaki yer, değilse odometri. Eğim IMU'dan okunur, füzyon düğümü düzlemde çalışır."""
+        at = self._fresh("/robot/pose")
+        od = self._fresh("/odometry/filtered")
+        if not at and not od:
+            return None
+        p = at["pose"] if at else od["pose"]["pose"]  # type: ignore[index]
+        q, yaw = p["position"], euler(p["orientation"])[2]
+        x, y = float(q["x"]), float(q["y"])
+        if at and od and self._shift:
+            (dx, dy, turn), (_, ox, oy, a) = self._shift, self._track[-1]
+            c, s = math.cos(turn), math.sin(turn)
+            x, y, yaw = dx + c * ox - s * oy, dy + s * ox + c * oy, math.remainder(a + turn, math.tau)
+        pitch = roll = None
+        if imu := self._fresh("/imu/data"):
+            roll, pitch, _ = euler(imu["orientation"])
+        return {
+            "x": _finite(x), "y": _finite(y), "z": _finite(q["z"]), "yaw": _finite(yaw, 4),
+            "pitch": _finite(-pitch, 4) if pitch is not None else None, "roll": _finite(roll, 4), "frame": "map" if at else "odom",
+        }
+
+    def mission_status(self) -> dict[str, Any] | None:
+        hit = self._fresh("/mission/status", 5.0)
+        d = _json(hit.get("data")) if hit else None
+        return d if isinstance(d, dict) else None
+
     def topics(self) -> list[dict[str, Any]]:
         now = time.time()
         out = []
@@ -190,6 +393,11 @@ class RosBridge:
 
     def status(self) -> dict[str, Any]:
         return {"connected": self.connected, "url": self.url, "error": self.error, "topics": self.topics()}
+
+    def _vision(self, topic: str) -> dict[str, Any] | None:
+        hit = self._fresh(topic)
+        d = _json(hit.get("data")) if hit else None
+        return d if isinstance(d, dict) else None
 
     def scan(self) -> list[int] | None:
         """LaserScan mesajını, arayüzün beklediği 240 ışınlık santimetre dizisine çevirir."""
@@ -217,20 +425,20 @@ class RosBridge:
         od, js = self._fresh("/odometry/filtered"), self._fresh("/joint_states")
         bat, fix = self._fresh("/battery_state", 5.0), self._fresh("/fix", 5.0)
         temp, cur = self._fresh("/motors/temperature", 5.0), self._fresh("/motors/current")
-        sysm, stop = self._fresh("/system/stats", 5.0), self._msgs.get("/estop")
-        joints = dict(zip(js.get("name", []), js.get("position", []))) if js else {}
+        sysm, stop = self._fresh("/system/stats", 5.0), self._msgs.get("/estop") if self.alive else None
+        used, source = self._fresh("/battery/used_wh", 5.0), self._msgs.get("/robot/source")
+        # Köprü, sayı olmayan ölçümü (NaN) null gönderir
+        joints = {k: v for k, v in zip(js.get("name", []), js.get("position", [])) if v is not None} if js else {}
         speeds = dict(zip(js.get("name", []), js.get("velocity", []))) if js else {}
 
-        pose = velocity = None
+        velocity = None
         if od:
-            p, tw = od["pose"]["pose"], od["twist"]["twist"]
-            roll, pitch, yaw = euler(p["orientation"])
-            pose = {"x": _finite(p["position"]["x"]), "y": _finite(p["position"]["y"]), "z": _finite(p["position"]["z"]), "yaw": _finite(yaw, 4), "pitch": _finite(-pitch, 4), "roll": _finite(roll, 4)}
+            tw = od["twist"]["twist"]
             velocity = {"v": _finite(tw["linear"]["x"]), "w": _finite(tw["angular"]["z"]), "limit": None}
         battery = None
         if bat:
-            v, a = _finite(bat.get("voltage"), 2), _finite(bat.get("current"), 2)
-            battery = {"soc": _finite(bat.get("percentage"), 4), "voltage": v, "current": abs(a) if a is not None else None, "power": round(abs(v * a), 1) if v is not None and a is not None else None, "temp": _finite(bat.get("temperature"), 1), "used_wh": None, "remaining_wh": None}
+            v, a, soc = _finite(bat.get("voltage"), 2), _finite(bat.get("current"), 2), _finite(bat.get("percentage"), 4)
+            battery = {"soc": soc, "voltage": v, "current": abs(a) if a is not None else None, "power": round(abs(v * a), 1) if v is not None and a is not None else None, "temp": _finite(bat.get("temperature"), 1), "used_wh": _finite(used["data"], 2) if used else None, "remaining_wh": round(soc * CAPACITY_WH, 1) if soc is not None else None}
         wheels = None
         if temp or cur or any(j in joints for j in WHEEL_JOINTS):
             wheels = {
@@ -241,15 +449,12 @@ class RosBridge:
         arm = None
         if any(j in joints for j in ARM_JOINTS):
             arm = {"q": [_finite(math.degrees(joints[j]), 1) if j in joints else None for j in ARM_JOINTS], "gripper": _finite(joints["kol_tutucu"] * 1000, 1) if "kol_tutucu" in joints else None, "tip": None, "busy": None, "drilling": None, "step": None}
-        mast = {"pan": _finite(math.degrees(joints["mast_pan"]), 1), "tilt": _finite(math.degrees(joints["mast_tilt"]), 1), "auto": None} if "mast_pan" in joints and "mast_tilt" in joints else None
+        mast = {k: _finite(math.degrees(joints[f"mast_{k}"]), 1) if f"mast_{k}" in joints else None for k in ("pan", "tilt")} | {"auto": None} if {"mast_pan", "mast_tilt"} & joints.keys() else None
         stats = sysm["data"] if sysm else []
-        mission = None
-        if ms := self._fresh("/mission/status", 5.0):
-            try:
-                mission = json.loads(ms.get("data", ""))
-            except ValueError:
-                mission = None
-        cam_ok = time.time() - self.frame_ts < STALE_S
+        now = time.time()
+        cam_ok = any(now - ts < STALE_S for ts, _ in self.frames.values())
+        ranges = {n: _finite(m["range"], 2) if (m := self._fresh(f"/ultrasonic/{n}")) else None for n in ULTRASONIC}
+        diag = self._fresh("/diagnostics", 5.0)
         scan = self.scan()
         front = None
         if scan:
@@ -266,14 +471,22 @@ class RosBridge:
         for name, ok in (("Odometri", od), ("LiDAR", scan), ("Batarya", bat)):
             if not ok:
                 alerts.append({"level": "warning", "code": "DATA", "text": f"{name} verisi gelmiyor."})
+        checks = []
+        for s in (diag or {}).get("status", []):
+            level = int.from_bytes(base64.b64decode(s["level"])) if isinstance(s.get("level"), str) else int(s.get("level", 0))
+            checks.append({"name": s.get("name", ""), "level": level, "text": s.get("message", ""), "values": [[v.get("key", ""), v.get("value", "")] for v in s.get("values", [])][:12]})
+            if level in (1, 2):
+                alerts.append({"level": "critical" if level == 2 else "warning", "code": "DIAG", "text": f"{s.get('name', '')}: {s.get('message', '')}"})
         return {
-            "t": time.time(), "mode": "live", "estop": bool(stop[1].get("data")) if stop else None, "night": None, "safety": None,
-            "pose": pose, "suspension": None, "wheels": wheels, "velocity": velocity, "odometer": None, "battery": battery,
+            "t": now, "mode": "live", "source": source[1].get("data") if source and self.alive else None,
+            "estop": bool(stop[1].get("data")) if stop else None, "night": None, "safety": None,
+            "pose": self.pose(), "suspension": None, "wheels": wheels, "velocity": velocity, "odometer": round(self._travel[2], 2) if self._travel and od else None, "battery": battery,
             "computer": {"cpu": _finite(stats[0], 1), "ram": _finite(stats[1], 1), "temp": _finite(stats[2], 1)} if len(stats) >= 3 else None,
             "devices": {"camera": "ok" if cam_ok else "none", "lidar": "ok" if scan else "none", "imu": "ok" if self._fresh("/imu/data") else "none", "gnss": "ok" if fix else "none", "arm": "ok" if arm else "none"},
             "comms": None,
             "gnss": {"lat": _finite(fix.get("latitude"), 7), "lon": _finite(fix.get("longitude"), 7), "alt": _finite(fix.get("altitude"), 1), "sats": None} if fix else None,
             "arm": arm, "mast": mast,
             "obstacle": {"distance": round(front, 2) if front else None, "bearing": None, "level": "stop" if front and front < lim["obstacle_stop"] else "slow" if front and front < lim["obstacle_slow"] else "clear"} if scan else None,
-            "terrain": None, "nav": None, "explored": None, "mission": mission, "alerts": alerts,
+            "ranges": ranges, "detections": self._vision("/detections"), "stones": self._vision("/stones"), "diagnostics": checks or None,
+            "terrain": None, "nav": None, "explored": None, "mission": self.mission_status(), "alerts": alerts,
         }

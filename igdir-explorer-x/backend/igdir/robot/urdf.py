@@ -21,7 +21,8 @@ BOGIE = G["bogie_pivot"]
 WHEEL_X = [G["wheel_x"][k] for k in ("front", "middle", "rear")] * 2
 ROCKER_Y, BOGIE_Y = 0.2065, 0.2415
 MESH = "package://igdir_description/meshes"
-ROCKER_SPRING = 60.0
+ROCKER_SPRING = 90.0  # Nm/rad
+ROCKER_LOAD = 1.8  # gövdenin ağırlık merkezi rocker ekseninin önündedir, yaylar bu momenti karşılayacak kadar kurulur (Nm)
 OPTICAL = (-math.pi / 2, 0.0, -math.pi / 2)
 JOINTS = {j["joint"]: j for j in SPEC["servos"]["joints"]}
 #: Halka kütleleri (kg). Gövde, toplam kütleden kalanı alır.
@@ -227,7 +228,8 @@ def gazebo() -> list[str]:
         _sensor("imu_link", "imu", "imu", 100, ""),
         _sensor("gnss_link", "gnss", "navsat", 5, ""),
         _sensor("kamera_on_link", "kamera_on", "camera", 10, _camera(640, 360, 96, "kamera_on_optik")),
-        _sensor("stereo_sol_link", "derinlik", "rgbd_camera", 5, _camera(320, 180, 72, "stereo_sol_optik")),
+        _sensor("kamera_kol_link", "kamera_kol", "camera", 10, _camera(640, 360, 60, "kamera_kol_optik")),
+        _sensor("stereo_sol_link", "derinlik", "rgbd_camera", 5, _camera(480, 270, 80, "stereo_sol_optik")),
     ]
     half = math.radians(15)
     for name in G["ultrasonic"]:
@@ -235,7 +237,7 @@ def gazebo() -> list[str]:
         out.append(_sensor(f"ultrasonik_{name}_link", f"ultrasonik_{name}", "gpu_lidar", 10, cone))
     # DART eklemleri birbirine bağlayamıyor. Eş iki yay aynı işi görür: gövdeye dış moment binmedikçe açılar zıt kalır.
     for name in ("sol", "sag"):
-        out.append(el("gazebo", tags(springStiffness=ROCKER_SPRING, springReference=0.0), reference=f"rocker_{name}"))
+        out.append(el("gazebo", tags(springStiffness=ROCKER_SPRING, springReference=ROCKER_LOAD / ROCKER_SPRING), reference=f"rocker_{name}"))
     for w in WHEEL_NAMES:
         out.append(el("gazebo", tags(mu1=0.7, mu2=1.0, fdir1="0 0 1"), reference=f"teker_{w}_link"))
     plugins = [

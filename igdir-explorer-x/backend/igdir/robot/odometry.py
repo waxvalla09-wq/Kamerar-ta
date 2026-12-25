@@ -20,8 +20,11 @@ class Odometry:
         self.v = self.w = 0.0
         self._last: list[float | None] = [None] * 6
 
-    def update(self, angles: Sequence[float | None], dt: float) -> bool:
-        """Yeni teker açılarını işler. İki yandan birinde ölçüm yoksa False döner ve konum yerinde kalır."""
+    def update(self, angles: Sequence[float | None], dt: float, speeds: Sequence[float | None] | None = None) -> bool:
+        """Yeni teker açılarını işler. İki yandan birinde ölçüm yoksa False döner ve konum yerinde kalır.
+
+        Anlık hız, kartın ölçtüğü teker hızından (`speeds`, rad/s) alınır; verilmezse açı farkından hesaplanır.
+        """
         turn: list[list[float]] = [[], []]
         for i, a in enumerate(angles):
             b, self._last[i] = self._last[i], a
@@ -36,6 +39,9 @@ class Odometry:
         self.y += ds * math.sin(self.yaw + da / 2)
         self.yaw = math.remainder(self.yaw + da, 2 * math.pi)
         self.v, self.w = ds / dt, da / dt
+        if speeds and None not in speeds:
+            left, right = (median(speeds[k : k + 3]) * self.radius for k in (0, 3))  # type: ignore[type-var]
+            self.v, self.w = (left + right) / 2, (right - left) / self.track
         return True
 
 

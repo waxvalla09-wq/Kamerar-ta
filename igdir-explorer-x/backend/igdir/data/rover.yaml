@@ -13,5 +13,6 @@ boards: []               # kontrol kartlarının portları, boşsa /dev/ttyACM* 
 lidar_port: /dev/ttyUSB0
 # Kamera yolları. "ls -l /dev/v4l/by-path" çıktısındaki adlar yeniden başlatınca değişmez.
 camera_front: /dev/video0
+camera_front_hfov: 110   # derece, ön kameranın yatay görüş açısı. 1 m öteden görünen genişlik W ise açı 2·atan(W/2)
 camera_mast: /dev/video2
 camera_arm: /dev/video4

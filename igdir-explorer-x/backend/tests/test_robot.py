@@ -264,6 +264,61 @@ def test_bench_calibration(board, capsys):
     assert "# m," in c.path.read_text(encoding="utf-8")  # açıklamalar yerinde
 
 
+def test_card_is_plugged_back_in(tmp_path):
+    """Kablosu çıkan kart port adı aynı kalsa da yeniden bağlanabilmeli, açı kaldığı yerden sürmelidir."""
+    first = virtual.Virtual(tmp_path)
+    links, _ = link.find(first.ports)
+    r = Rover(links, config.load())
+    try:
+        assert r.missing() == []
+        hold(r, 0.3, 0.0, 1.0)
+        first.close()
+        assert wait(lambda: len(r.missing()) == 2)
+        angle = r.wheels_state[0].angle
+        assert angle > 1.0
+        assert wait(lambda: r.wheels_now() == [None] * 6)  # eski ölçüm güncelmiş gibi kalmaz
+        with virtual.Virtual(tmp_path) as second:
+            again, notes = link.find(second.ports)
+            assert notes == [] and len(again) == 2
+            for x in again:
+                r.attach(x)
+            assert r.missing() == [] and wait(lambda: all(r.wheels_now()))
+            assert r.wheels_now()[0].angle == pytest.approx(angle, abs=0.1)
+            hold(r, 0.3, 0.0, 1.0)
+            assert r.wheels_now()[0].angle > angle + 1.0
+    finally:
+        r.close()
+
+
+def test_full_buffer_is_not_a_lost_link(monkeypatch):
+    """Kart bir an veri almazsa komut atlanır, bağlantı ancak uzun sürerse kopmuş sayılır."""
+    monkeypatch.setattr(link, "STUCK_S", 0.4)
+    ends = pty.openpty()
+    try:
+        x = link.Link(os.ttyname(ends[1]))
+        with pytest.raises(link.LinkError, match="şu an veri almıyor"):
+            for _ in range(5000):
+                x.send("DRIVE", speed=[0, 0, 0], battery_mv=0)
+        assert x.lost is None
+        while os.read(ends[0], 65536) and not (x._full_since is None):
+            try:
+                x.send("DRIVE", speed=[1, 2, 3], battery_mv=0)
+            except link.LinkError:
+                continue
+        assert x.lost is None and x._full_since is None
+        with pytest.raises(link.LinkError):
+            for _ in range(5000):
+                x.send("DRIVE", speed=[0, 0, 0], battery_mv=0)
+        time.sleep(0.5)
+        with pytest.raises(link.LinkError):
+            x.send("DRIVE", speed=[0, 0, 0], battery_mv=0)
+        assert x.lost and "veri almıyor" in x.lost
+        assert wait(lambda: not x._serial.is_open)  # port bırakıldı
+    finally:
+        for f in ends:
+            os.close(f)
+
+
 def test_wrong_side_is_refused(board):
     links, _ = link.find([board.ports[0]])
     try:
