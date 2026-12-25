@@ -16,3 +16,17 @@ export function glName(): string {
 
 /** Ekran kartı yerine işlemciyle mi çiziliyor (donanım hızlandırması kapalı) */
 export const glSoft = () => /swiftshader|llvmpipe|software|basic render/i.test(glName());
+
+let full: boolean | null = null;
+
+/** Çizim hafifletilsin mi: ekran kartı yoksa evet. Belge resimleri gibi tam kalite istenen yerde oturum anahtarı bunu kapatır. */
+export function softwareGL(): boolean {
+  if (full === null) {
+    try {
+      full = !!sessionStorage.getItem("igdir-tam-cizim");
+    } catch {
+      full = false; // depolama kapalı
+    }
+  }
+  return !full && glSoft();
+}

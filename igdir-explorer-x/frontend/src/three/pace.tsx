@@ -1,21 +1,6 @@
 import { useThree } from "@react-three/fiber";
 import { useEffect } from "react";
 import { create } from "zustand";
-import { glSoft } from "@/lib/gl";
-
-let soft: boolean | null = null;
-
-/** Ekran kartı yerine işlemciyle çizim yapan (donanım hızlandırması kapalı) tarayıcıyı tanır. */
-export function softwareGL(): boolean {
-  if (soft !== null) return soft;
-  try {
-    if (sessionStorage.getItem("igdir-tam-cizim")) return (soft = false);
-  } catch {
-    // depolama kapalı
-  }
-  soft = glSoft();
-  return soft;
-}
 
 const useSoft = create<{ scale: number }>(() => ({ scale: 1 }));
 

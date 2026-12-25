@@ -1,12 +1,13 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { softwareGL } from "@/lib/gl";
 import { G } from "@/lib/spec";
 import { useWorld, type WorldModel } from "@/lib/world";
 import { usePrefs } from "@/stores/prefs";
 import { useTelemetry } from "@/stores/telemetry";
 import { useView } from "@/stores/view";
-import { Pace, softwareGL } from "@/three/pace";
+import { Pace } from "@/three/pace";
 import { createStage, type Stage, useEnvironment, WorldScene } from "@/three/world/WorldScene";
 import { FEEDS, type FeedId, feedFps, publish, RESOLUTIONS, sourceOf, useFeedInfo, useFeeds } from "./feeds";
 import { aim, lensK, SensorPass } from "./sensor";

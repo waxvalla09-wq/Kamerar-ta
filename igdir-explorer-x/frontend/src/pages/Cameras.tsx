@@ -19,7 +19,7 @@ import { LightControls } from "@/sim/ViewMenu";
 import { PAN, TILT, useMast } from "@/stores/mast";
 import { useTelemetry } from "@/stores/telemetry";
 import { useView } from "@/stores/view";
-import { softwareGL } from "@/three/pace";
+import { softwareGL } from "@/lib/gl";
 import { Button, IconButton, Segmented, Select, Slider, Switch } from "@/ui/controls";
 import { Row } from "@/ui/readouts";
 import { Dialog, LoadError, Loading, Note, Plate, Tag, toast, useAction } from "@/ui/surface";

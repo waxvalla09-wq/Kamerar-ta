@@ -1,6 +1,8 @@
 /** Giriş ekranındaki gezegen. three.js yüklenmeden, iki geçişli küçük bir WebGL2 çizimi:
  *  önce yüzey dokusu bir kez üretilir, sonra her karede küre üzerine aydınlatılarak yansıtılır. */
 
+import { softwareGL } from "./gl";
+
 const VERT = `#version 300 es
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
 
@@ -112,8 +114,7 @@ export interface PlanetFrame {
 export function mountPlanet(canvas: HTMLCanvasElement, layout: (w: number, h: number) => PlanetFrame, still: boolean): (() => void) | null {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
   if (!gl) return null;
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const soft = /swiftshader|llvmpipe|software/i.test(info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "");
+  const soft = softwareGL();
   const [TW, TH] = soft ? [1024, 512] : [4096, 2048];
   const STRIPS = soft ? 4 : 16;
 

@@ -2,9 +2,10 @@ import { CameraControls, ContactShadows, Environment, Lightformer } from "@react
 import { Canvas, type CanvasProps, useThree } from "@react-three/fiber";
 import { forwardRef, type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
+import { softwareGL } from "@/lib/gl";
 import { usePrefs } from "@/stores/prefs";
 import { LabelContext, LabelLayer, useLabels } from "./labels";
-import { Pace, softwareGL, useSoftDpr } from "./pace";
+import { Pace, useSoftDpr } from "./pace";
 import { FirstFrame, Reveal } from "./reveal";
 
 /** Stüdyo ışığı: üstte geniş yumuşak kutu, solda soğuk, sağda sıcak şerit. Dış HDR dosyası kullanılmaz. */

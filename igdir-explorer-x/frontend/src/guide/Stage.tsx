@@ -6,7 +6,7 @@ import { Link } from "react-router";
 import * as THREE from "three";
 import { cx } from "@/lib/format";
 import { PART, PARTS } from "@/lib/parts";
-import { softwareGL } from "@/three/pace";
+import { softwareGL } from "@/lib/gl";
 import { cloneJoints, REST } from "@/three/rover/joints";
 import { dust, highlight, ledLevel, materials } from "@/three/rover/materials";
 import { RoverRig } from "@/three/rover/rig";
