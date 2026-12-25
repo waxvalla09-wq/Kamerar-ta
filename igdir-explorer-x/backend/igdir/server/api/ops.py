@@ -3,28 +3,23 @@
 from __future__ import annotations
 
 import math
-import platform
-import time
 from typing import Literal
 
-import psutil
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from websockets import WebSocketException
 
-from ... import __version__
 from ...core.arm import POSES, Unreachable, forward, inverse
 from ...core.energy import sizing_report
 from ...core.spec import SPEC, cutting_plan
 from ...core.world import WorldParams
 from ..bridge.cameras import BOUNDARY
 from ..bridge.rosbridge import ARM_JOINTS
-from ..deps import Conf, Db, Rt, fail, require_session
+from ..deps import Db, Rt, client_ip, fail, require_session
 from ..runtime import TIMESCALES
 
 router = APIRouter(prefix="/api", dependencies=[Depends(require_session)], tags=["ops"])
-_started = time.time()
 
 
 class ModeBody(BaseModel):
@@ -91,20 +86,6 @@ def hardware_ready(rt: Rt) -> None:
         raise fail(503, "no_link", "ROS 2 köprüsü bağlı değil.")
 
 
-@router.get("/system")
-def system(rt: Rt, conf: Conf) -> dict:
-    """Platform sunucusunun gerçek ölçümleri. Rover verisi değildir."""
-    vm = psutil.virtual_memory()
-    return {
-        "version": __version__, "python": platform.python_version(), "os": f"{platform.system()} {platform.release()}",
-        "uptime_s": round(time.time() - _started), "cpu": psutil.cpu_percent(interval=None), "cpu_count": psutil.cpu_count(),
-        "ram": vm.percent, "ram_total_gb": round(vm.total / 1e9, 1), "mode": rt.mode, "clients": len(rt.clients),
-        "hardware_commands": conf.allow_hardware_commands, "rosbridge_url": conf.rosbridge_url, "code_runner": conf.code_runner_enabled,
-        "price_check": conf.price_check_enabled, "session_idle_minutes": conf.session_idle_minutes,
-        "password_managed_by_env": conf.admin_password_hash is not None,
-    }
-
-
 @router.get("/engineering")
 def engineering() -> dict:
     return {"sizing": sizing_report(), "spec": SPEC, "cutting": cutting_plan()}
@@ -114,9 +95,10 @@ def engineering() -> dict:
 
 
 @router.post("/ops/mode")
-async def set_mode(body: ModeBody, rt: Rt, db: Db) -> dict:
+async def set_mode(body: ModeBody, request: Request, rt: Rt, db: Db) -> dict:
+    if body.mode != rt.mode:
+        db.audit("mode", body.mode, client_ip(request))
     await rt.set_mode(body.mode)
-    db.audit("mode", body.mode)
     return rt.hello()
 
 
@@ -126,7 +108,7 @@ def link(rt: Rt) -> dict:
 
 
 @router.post("/ops/arm-hardware")
-async def arm_hardware(body: ArmBody, rt: Rt, db: Db) -> dict:
+async def arm_hardware(body: ArmBody, request: Request, rt: Rt, db: Db) -> dict:
     """Gerçek motorlara komut göndermek için operatörün açık onayı gerekir."""
     if body.armed:
         if rt.mode != "live":
@@ -136,9 +118,9 @@ async def arm_hardware(body: ArmBody, rt: Rt, db: Db) -> dict:
         if body.confirm.strip().upper() != "ONAY":
             raise fail(400, "confirm", "Hareket iznini açmak için ONAY yazın.")
         rt.arm()
+        db.audit("hardware_armed", rt.ros.url, client_ip(request))
     else:
         await rt.disarm("Operatör kapattı.")
-    db.audit("hardware_armed" if body.armed else "hardware_disarmed")
     return rt.hello()
 
 
@@ -191,9 +173,9 @@ async def stop(rt: Rt) -> dict:
 
 
 @router.post("/rover/estop")
-async def estop(rt: Rt, db: Db) -> dict:
+async def estop(request: Request, rt: Rt, db: Db) -> dict:
     """Acil durdurma, donanım izni kapalıyken de gönderilir."""
-    db.audit("estop", rt.mode)
+    db.audit("estop", rt.mode, client_ip(request))
     if rt.mode == "live":
         try:
             await rt.ros.request_estop(True)
@@ -208,8 +190,8 @@ async def estop(rt: Rt, db: Db) -> dict:
 
 
 @router.post("/rover/estop/release")
-async def release(rt: Rt, db: Db) -> dict:
-    db.audit("estop_release", rt.mode)
+async def release(request: Request, rt: Rt, db: Db) -> dict:
+    db.audit("estop_release", rt.mode, client_ip(request))
     if rt.mode == "live":
         await rt.ros.request_estop(False)
     else:

@@ -5,14 +5,14 @@ from __future__ import annotations
 from dataclasses import asdict
 from typing import Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 
 from ...core.merak5 import HORIZON_WEIGHT
 from ...core.mission import MissionConfig
 from ...core.world import SAMPLE_KINDS
 from ...robot.mission import read_targets
-from ..deps import Db, Rt, fail, require_session
+from ..deps import Db, Rt, client_ip, fail, require_session
 from .ops import hardware_ready
 
 router = APIRouter(prefix="/api/live", dependencies=[Depends(require_session)], tags=["live"])
@@ -72,7 +72,7 @@ def set_targets(body: TargetsBody, db: Db) -> dict:
 
 
 @router.post("/mission", dependencies=[Depends(live_only)])
-async def start(body: LiveMissionBody, rt: Rt, db: Db) -> dict:
+async def start(body: LiveMissionBody, request: Request, rt: Rt, db: Db) -> dict:
     hardware_ready(rt)
     if (rt.ros.mission_status() or {}).get("status") in ("active", "paused"):
         raise fail(409, "mission", "Rover'da zaten süren bir görev var.")
@@ -85,7 +85,7 @@ async def start(body: LiveMissionBody, rt: Rt, db: Db) -> dict:
     config.pop("targets", None)
     if why := await rt.live_mission({"cmd": "start", "config": config, "targets": rows, "drill": body.drill}):
         raise fail(409, "mission_refused", why)
-    db.audit("live_mission", body.name)
+    db.audit("live_mission", body.name, client_ip(request))
     return {"ok": True}
 
 

@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import errno
 import json
 import logging
 import math
+import socket
 import time
 import zlib
 from collections import Counter, deque
@@ -112,6 +114,45 @@ def _json(text: Any) -> Any:
         return None
 
 
+def explain(e: Exception) -> str:
+    """Bağlantı hatasının operatöre söylenecek nedeni."""
+    if isinstance(e, TimeoutError):
+        return "Adres yanıt vermedi. Rover kapalı ya da başka bir ağda olabilir."
+    if isinstance(e, socket.gaierror):
+        return "Bu ad ağda bulunamadı."
+    if isinstance(e, ConnectionRefusedError):
+        return "Bilgisayar açık ama bu kapıda köprü çalışmıyor."
+    if isinstance(e, websockets.InvalidHandshake):
+        return "Bu kapıdaki program ROS 2 köprüsü değil."
+    if isinstance(e, OSError) and e.errno in (errno.EHOSTUNREACH, errno.ENETUNREACH):
+        return "Bu adrese giden yol yok. Aynı ağda mısınız?"
+    if isinstance(e, OSError) and "Multiple exceptions" in str(e):  # ad birden çok adrese çözüldü, hiçbiri açılmadı
+        return "Bilgisayar açık ama bu kapıda köprü çalışmıyor."
+    return f"{type(e).__name__}: {e}"[:200]
+
+
+async def probe(url: str) -> dict[str, Any]:
+    """Köprüye kısa süre bağlanır ve rover yazılımının yayın yapıp yapmadığına bakar."""
+    began = time.monotonic()
+    try:
+        async with websockets.connect(url, open_timeout=4, close_timeout=1, proxy=None) as ws:
+            ms = round((time.monotonic() - began) * 1000)
+            await ws.send(json.dumps({"op": "subscribe", "id": "igdir:probe", "topic": "/robot/source", "type": "std_msgs/msg/String"}))
+            source = None
+            try:
+                async with asyncio.timeout(2.5):
+                    async for raw in ws:
+                        m = _json(raw)
+                        if isinstance(m, dict) and m.get("topic") == "/robot/source":
+                            source = m["msg"]["data"]
+                            break
+            except (TimeoutError, KeyError, TypeError):
+                pass
+            return {"ok": True, "ms": ms, "source": source, "error": None}
+    except (OSError, websockets.WebSocketException) as e:
+        return {"ok": False, "ms": None, "source": None, "error": explain(e)}
+
+
 class RosBridge:
     def __init__(
         self, url: str, on_event: Callable[[str, str, str], None] | None = None, on_record: Callable[[dict[str, Any]], None] | None = None,
@@ -201,7 +242,7 @@ class RosBridge:
             except asyncio.CancelledError:
                 raise
             except Exception as e:  # ağ, protokol veya el sıkışma hatası: yeniden denenir
-                self.error = f"{type(e).__name__}: {e}"[:200]
+                self.error = explain(e)
             if self.connected:
                 self._event("critical", "ROS 2 köprüsü bağlantısı koptu.", "ROS 2")
             self.connected, self._ws = False, None

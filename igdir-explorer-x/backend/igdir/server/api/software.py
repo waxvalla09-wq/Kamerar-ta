@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field, StringConstraints
 from ...software.checks import CHECKS
 from ...software.sdk import MAX_TIME, reference
 from ..config import PROJECT_ROOT
-from ..deps import Conf, Db, Rt, fail, require_session
+from ..deps import Conf, Db, Rt, client_ip, fail, require_session
 from ..software import MAX_SCRIPTS, SoftwareLab, catalog, editable, modules, sources
 
 router = APIRouter(prefix="/api", dependencies=[Depends(require_session)], tags=["software"])
@@ -168,13 +168,13 @@ def result(id: str, lab: Lab) -> dict[str, Any]:
 
 
 @router.post("/software/{id}/draft", dependencies=[Depends(allowed)])
-def draft(id: str, body: DraftBody, lab: Lab, db: Db) -> StreamingResponse:
+def draft(id: str, body: DraftBody, request: Request, lab: Lab, db: Db) -> StreamingResponse:
     """Taslak dosyalarla deneme. Projenin dosyaları değişmez."""
     _module(id)
     for f in body.files:
         if not editable(f.path):
             raise fail(422, "not_editable", f"{f.path} burada denenemez.")
-    db.audit("draft_test", f"{id}: {', '.join(f.path for f in body.files)}"[:300])
+    db.audit("draft_test", f"{id}: {', '.join(f.path for f in body.files)}"[:300], client_ip(request))
     return stream(lab.draft(id, {f.path: f.code for f in body.files}))
 
 
@@ -206,11 +206,11 @@ def scripts(db: Db, conf: Conf) -> dict[str, Any]:
 
 
 @router.post("/scripts/run", dependencies=[Depends(allowed)])
-def run(body: RunBody, lab: Lab, rt: Rt, db: Db) -> StreamingResponse:
+def run(body: RunBody, request: Request, lab: Lab, rt: Rt, db: Db) -> StreamingResponse:
     """Betiği simülasyondaki arazinin ayrı bir kopyasında çalıştırır. Bağlantı kapanınca betik durur."""
     if lab.scripts >= MAX_SCRIPTS:
         raise fail(409, "busy", f"Aynı anda en çok {MAX_SCRIPTS} betik çalışabilir. Birini durdurun.")
-    db.audit("script_run", f"{len(body.code.splitlines())} satır")
+    db.audit("script_run", f"{len(body.code.splitlines())} satır", client_ip(request))
     return stream(lab.script(body.code, asdict(rt.sim.world.params), body.pace))
 
 

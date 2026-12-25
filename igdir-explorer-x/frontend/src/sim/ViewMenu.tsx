@@ -31,7 +31,7 @@ export function ViewMenu({ side = "top", overlays = true }: { side?: "top" | "bo
       side={side}
       trigger={({ open, toggle }) => (
         <Button size="sm" variant="quiet" aria-expanded={open} onClick={toggle} icon={<SlidersHorizontal className="size-3.5" />}>
-          Görünüm
+          <span className="max-sm:sr-only">Görünüm</span>
         </Button>
       )}
     >

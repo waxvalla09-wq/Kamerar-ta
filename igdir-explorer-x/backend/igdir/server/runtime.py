@@ -82,7 +82,8 @@ class Runtime:
         self.clients: set[Client] = set()
         self.live_events: deque[dict[str, Any]] = deque(maxlen=200)
         self._live_seq = 0
-        self.ros = RosBridge(settings.rosbridge_url, self._live_event, self._store_live, self._arrived)
+        self.load = 0.0  # döngünün bir adımda kullandığı sürenin adım aralığına oranı
+        self.ros = RosBridge(db.get_setting("rosbridge_url") or settings.rosbridge_url, self._live_event, self._store_live, self._arrived)
         self._alone_since: float | None = None
         self._sent_live_map = self._sent_live_plan = 0
         self._live_goal: list[float] | None = None
@@ -168,7 +169,7 @@ class Runtime:
         if mode == "live":
             self.sim.stop()
             self.mode = "live"
-            self._live_event("info", f"Canlı kip açıldı. {self.settings.rosbridge_url} aranıyor.", "SİSTEM")
+            self._live_event("info", f"Canlı kip açıldı. {self.ros.url} aranıyor.", "SİSTEM")
             self.ros.start()
         else:
             await self.disarm("Demo kipine dönüldü.")
@@ -180,6 +181,20 @@ class Runtime:
         self._sent_decision = self._sent_route = None
         self._sent_map = self._sent_cells = -1
         self.broadcast(self.hello())
+
+    async def set_rover(self, url: str | None) -> None:
+        """Rover'daki köprünün adresini değiştirir. None: `.env` dosyasındaki adres. Canlı kipteyse yeni adrese bağlanır."""
+        self.db.set_setting("rosbridge_url", url)
+        url = url or self.settings.rosbridge_url
+        if url == self.ros.url:
+            return
+        await self.disarm("Rover adresi değişti.")
+        if self.mode == "live":
+            await self.ros.stop()
+        self.ros.url, self.ros.error = url, None
+        if self.mode == "live":
+            self._live_event("info", f"Rover adresi değişti. {url} aranıyor.", "SİSTEM")
+            self.ros.start()
 
     def arm(self) -> None:
         """Hareket izni. Açık kaldığı sürece rover'a operatör sinyali gider."""
@@ -196,6 +211,7 @@ class Runtime:
         if self.ros.connected:
             await self._safe_drive(0.0, 0.0)
         self._live_event("info", f"Donanım hareket izni kapandı. {reason}", "GÜVENLİK")
+        self.db.audit("hardware_disarmed", reason)
         self.broadcast(self.hello())
 
     async def _check_alone(self) -> None:
@@ -252,6 +268,7 @@ class Runtime:
         n = 0
         nxt = time.monotonic()
         while True:
+            began = time.monotonic()
             try:
                 await self._check_deadman()
                 await self._check_alone()
@@ -264,6 +281,7 @@ class Runtime:
             except Exception:
                 log.exception("Döngü adımı başarısız")
             n += 1
+            self.load += 0.02 * ((time.monotonic() - began) / TICK - self.load)
             nxt += TICK
             delay = nxt - time.monotonic()
             if delay < -0.5:  # uzun duraklamadan sonra birikmiş adımları kovalamaz

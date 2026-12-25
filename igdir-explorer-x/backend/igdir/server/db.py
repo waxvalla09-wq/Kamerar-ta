@@ -72,6 +72,33 @@ class Database:
     def audit(self, event: str, detail: str = "", ip: str | None = None) -> None:
         self.run("INSERT INTO audit (ts, event, detail, ip) VALUES (?, ?, ?, ?)", (time.time(), event, detail, ip))
 
+    def copy_to(self, file: Path) -> None:
+        """Çalışırken tutarlı kopya alır."""
+        out = sqlite3.connect(file)
+        try:
+            with self._lock:
+                self._db.backup(out)
+        finally:
+            out.close()
+
+    def columns(self) -> dict[str, list[str]]:
+        """Tablolar ve sütunları."""
+        names = [r["name"] for r in self.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")]
+        return {t: [c["name"] for c in self.all(f"PRAGMA table_info({t})")] for t in names}
+
+    def replace(self, rows: dict[str, tuple[list[str], list[Any]]]) -> None:
+        """Verilen tabloların içini değiştirir. Biri olmazsa hiçbiri değişmez."""
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                for table, (columns, data) in rows.items():
+                    self._db.execute(f"DELETE FROM {table}")
+                    self._db.executemany(f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})", data)
+                self._db.execute("COMMIT")
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
+
     def close(self) -> None:
         with self._lock:
             self._db.close()

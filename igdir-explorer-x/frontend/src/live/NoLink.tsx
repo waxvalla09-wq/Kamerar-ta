@@ -34,9 +34,12 @@ export function NoLink() {
           <li>
             <p className="font-medium text-ink">2. Adresi denetleyin</p>
             <p className="mt-1">
-              Rover başka bir bilgisayardaysa <code className="font-mono text-[12.5px]">.env</code> dosyasına onun adresini yazıp sunucuyu yeniden başlatın:
+              Rover başka bir bilgisayardaysa adresini{" "}
+              <Link to="/sistem?bolum=rover" className="text-cyan hover:underline">
+                Sistem sayfasına
+              </Link>{" "}
+              yazın. Bağlantıyı kaydetmeden önce orada deneyebilirsiniz.
             </p>
-            <Code className="mt-2">IGDIR_ROSBRIDGE_URL=ws://192.168.1.50:9090</Code>
           </li>
         </ol>
         <p className="mt-3">

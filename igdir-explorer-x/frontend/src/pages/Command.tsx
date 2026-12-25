@@ -48,7 +48,7 @@ export default function Command() {
         </div>
       </div>
 
-      <div className="pointer-events-none z-10 grid gap-3 p-3 max-lg:sm:grid-cols-2 lg:absolute lg:inset-0 lg:grid-cols-[292px_minmax(0,1fr)_292px] lg:grid-rows-[minmax(0,1fr)_auto] 2xl:grid-cols-[320px_minmax(0,1fr)_320px]">
+      <div className="pointer-events-none z-10 grid gap-3 p-3 max-sm:grid-cols-1 max-lg:sm:grid-cols-2 lg:absolute lg:inset-0 lg:grid-cols-[292px_minmax(0,1fr)_292px] lg:grid-rows-[minmax(0,1fr)_auto] 2xl:grid-cols-[320px_minmax(0,1fr)_320px]">
         <div className="pointer-events-auto flex min-h-0 flex-col gap-3 overflow-y-auto lg:row-span-2 [&>*]:shrink-0">
           <StatusPlate />
           <MissionPlate />
@@ -56,8 +56,8 @@ export default function Command() {
           <ComputerPlate />
         </div>
 
-        <div className="pointer-events-auto mt-12 flex items-center gap-1 self-start justify-self-center max-lg:order-first max-lg:col-span-full max-lg:mt-0 lg:col-start-2 lg:row-start-1">
-          <div className="glass flex items-center gap-1 p-1">
+        <div className="pointer-events-auto mt-12 flex items-center gap-1 max-w-full self-start justify-self-center max-lg:order-first max-lg:col-span-full max-lg:mt-0 lg:col-start-2 lg:row-start-1">
+          <div className="glass flex min-w-0 items-center gap-1 p-1">
             <Segmented<CameraMode>
               label="Kamera"
               className="border-0 bg-transparent p-0"

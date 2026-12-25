@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from websockets import WebSocketException
 
-from .api import auth, documents, guide, live, materials, missions, ops, software, vision, ws
+from .api import auth, documents, guide, live, materials, missions, ops, software, system, vision, ws
 from .bridge.cameras import CameraHub
 from .config import Settings, get_settings
 from .db import Database
@@ -72,7 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(ConnectionError, link_lost)
     app.add_exception_handler(WebSocketException, link_lost)
 
-    for r in (auth.router, ops.router, missions.router, live.router, vision.router, materials.router, guide.router, software.router, documents.router, ws.router):
+    for r in (auth.router, ops.router, missions.router, live.router, vision.router, materials.router, guide.router, software.router, documents.router, system.router, ws.router):
         app.include_router(r)
 
     @app.get("/api/{path:path}", include_in_schema=False)

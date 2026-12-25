@@ -1,6 +1,7 @@
 import { useThree } from "@react-three/fiber";
 import { useEffect } from "react";
 import { create } from "zustand";
+import { glSoft } from "@/lib/gl";
 
 let soft: boolean | null = null;
 
@@ -9,14 +10,10 @@ export function softwareGL(): boolean {
   if (soft !== null) return soft;
   try {
     if (sessionStorage.getItem("igdir-tam-cizim")) return (soft = false);
-    const gl = document.createElement("canvas").getContext("webgl2");
-    const info = gl?.getExtension("WEBGL_debug_renderer_info");
-    const name = String(gl?.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    soft = /swiftshader|llvmpipe|software|basic render/i.test(name);
   } catch {
-    soft = false;
+    // depolama kapalı
   }
+  soft = glSoft();
   return soft;
 }
 

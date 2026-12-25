@@ -11,6 +11,7 @@ import logging
 import secrets
 import time
 from dataclasses import dataclass
+from typing import Any, Literal
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
@@ -52,6 +53,7 @@ class AuthService:
     def __init__(self, db: Database, settings: Settings, hasher: PasswordHasher | None = None):
         self.db, self.settings = db, settings
         self.hasher = hasher or PasswordHasher(time_cost=3, memory_cost=64 * 1024, parallelism=2)
+        self._initial: tuple[str, bool] | None = None
         self._bootstrap()
 
     # ------------------------------------------------------------------ parola
@@ -100,6 +102,15 @@ class AuthService:
         except (VerifyMismatchError, VerificationError, InvalidHashError):
             return False
 
+    def initial_password(self) -> Literal["absent", "active", "unused"]:
+        """`.env` dosyasındaki kurulum parolası hâlâ geçerli mi? Argon2 yavaş olduğu için sonuç, parola değişene dek saklanır."""
+        initial, stored = self.settings.admin_password, self._hash()
+        if not initial or not stored:
+            return "absent"
+        if self._initial is None or self._initial[0] != stored:
+            self._initial = stored, self._matches(initial.get_secret_value())
+        return "active" if self._initial[1] else "unused"
+
     def _wait(self, ip: str) -> int:
         """Beş hatalı denemeden sonra bekleme süresi her hatada ikiye katlanır (en çok 15 dk)."""
         now = time.time()
@@ -132,7 +143,7 @@ class AuthService:
             self._store(password)
         return self._new_session(ip, agent)
 
-    def change_password(self, current: str, new: str, keep_token: str | None = None) -> None:
+    def change_password(self, current: str, new: str, keep_token: str | None = None, ip: str | None = None) -> None:
         if self.settings.admin_password_hash:
             raise AuthError(409, "managed_by_env", "Parola IGDIR_ADMIN_PASSWORD_HASH ile yönetiliyor. Buradan değiştirilemez.")
         if not self._matches(current):
@@ -143,7 +154,7 @@ class AuthService:
             raise AuthError(400, "same_password", "Yeni parola eskisiyle aynı olamaz.")
         self._store(new)
         self.db.run("DELETE FROM sessions WHERE token_hash != ?", (_digest(keep_token) if keep_token else "",))
-        self.db.audit("password_changed")
+        self.db.audit("password_changed", "", ip)
 
     def reset_password(self, new: str) -> None:
         """Komut satırından sıfırlama. Bütün oturumları kapatır."""
@@ -189,7 +200,23 @@ class AuthService:
             s = self._session(row)
         return s
 
-    def logout(self, token: str | None) -> None:
-        if token:
-            self.db.run("DELETE FROM sessions WHERE token_hash = ?", (_digest(token),))
-            self.db.audit("logout")
+    def logout(self, token: str | None, ip: str | None = None) -> None:
+        if token and self.db.run("DELETE FROM sessions WHERE token_hash = ?", (_digest(token),)):
+            self.db.audit("logout", "", ip)
+
+    def sessions(self, current: Session) -> list[dict[str, Any]]:
+        """Açık oturumlar, en son kullanılan başta. `id` belirteçten türetilir, belirtecin yerine kullanılamaz."""
+        rows = [(r, self._session(r)) for r in self.db.all("SELECT * FROM sessions ORDER BY last_seen DESC")]
+        return [
+            {"id": _digest(s.token_hash)[:16], "created_at": s.created_at, "last_seen": s.last_seen, "ip": r["ip"], "agent": r["agent"], "current": s.token_hash == current.token_hash}
+            for r, s in rows if time.time() < min(s.idle_expires, s.expires)
+        ]
+
+    def close_sessions(self, current: Session, id: str | None = None, ip: str | None = None) -> int:
+        """Bu oturum dışındakileri ya da yalnız `id` ile verileni kapatır. Kapananların ekranı en geç 3 saniyede girişe döner."""
+        hashes = [r["token_hash"] for r in self.db.all("SELECT token_hash FROM sessions") if r["token_hash"] != current.token_hash and (id is None or _digest(r["token_hash"])[:16] == id)]
+        for h in hashes:
+            self.db.run("DELETE FROM sessions WHERE token_hash = ?", (h,))
+        if hashes:
+            self.db.audit("session_closed", f"{len(hashes)} oturum", ip)
+        return len(hashes)
