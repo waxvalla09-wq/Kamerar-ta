@@ -47,8 +47,7 @@ export function BenchRover({ onRig }: { onRig: (r: RoverRig) => void }) {
     for (const [id, o] of Object.entries(views)) o.visible = sensors.has(id as SensorId);
   }, [views, sensors]);
 
-  useFrame((_, raw) => {
-    const dt = Math.min(raw, 0.1);
+  useFrame((_, dt) => {
     const s = useLab.getState();
     const j = joints.current;
     if (s.source === "twin") {

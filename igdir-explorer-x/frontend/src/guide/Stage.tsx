@@ -60,7 +60,8 @@ function Assembly({ step, order, markers, points, apart, hovered, onHover, onPic
   useEffect(() => rig.show({ hovered }), [rig, hovered]);
 
   useFrame((_, raw) => {
-    const dt = Math.min(raw, 0.1);
+    // Açılış hareketi uzun süren ilk karede atlanmasın diye adım kısılır. Yazılımsal çizimde açılış yoktur, kareler ise seyrektir
+    const dt = Math.min(raw, calm() ? 1 : 0.1);
     const j = joints.current;
     const arm = step.view.arm ?? REST.arm;
     const k = calm() ? 1 : 1 - Math.exp(-dt * 4);

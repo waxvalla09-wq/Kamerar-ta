@@ -52,8 +52,8 @@ export function FollowCamera({ world, stage, mode, distance = 3.4, offset = 0, r
     if (import.meta.env.DEV) Object.assign(window, { __controls: c, __stage: stage });
   }, [mode, world]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useFrame((_, raw) => {
-    const dt = Math.min(raw, 0.1);
+  // Süre kısılmaz: kareler seyrekken de kamera rover'ın gerisinde kalmaz, üstel izleme uzun adımda da kararlıdır
+  useFrame((_, dt) => {
     const c = ref.current;
     if (eye) {
       const o = stage.rig?.eyes[mode === "front" ? "front" : "mast"];
