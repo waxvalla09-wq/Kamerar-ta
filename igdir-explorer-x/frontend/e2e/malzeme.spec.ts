@@ -94,17 +94,18 @@ test("bütçe, dolar kuru ve satın alma durumu kaydedilir", async ({ page, serv
   await expect(page.getByLabel("Bütçe, TL")).toHaveValue("50.000");
 });
 
-test("arama, süzgeçler ve parça bağlantısı", async ({ page }) => {
+test("arama, süzgeçler ve parça bağlantısı", async ({ page, server }) => {
+  const { items } = (await (await server.api.get("/api/materials/catalog")).json()) as { items: { category: string }[] };
   const rows = page.getByRole("checkbox", { name: / listede$/ });
   await page.getByLabel("Katalogda ara").fill("vnh5019");
   await expect(rows).toHaveCount(1);
   await page.getByLabel("Katalogda ara").fill("böyle bir ürün yok");
   await expect(page.getByText("Eşleşen kalem yok")).toBeVisible();
   await page.getByRole("button", { name: "Bütün kataloğu göster" }).click();
-  await expect(rows).toHaveCount(93);
+  await expect(rows).toHaveCount(items.length);
   await page.getByRole("button", { name: /Robotik kol/ }).click();
   await expect(page).toHaveURL(/kategori=E/);
-  await expect(rows).toHaveCount(8);
+  await expect(rows).toHaveCount(items.filter((i) => i.category === "E").length);
   await page.goto("/malzeme?parca=lidar");
   await expect(rows).toHaveCount(1);
   await page.getByRole("button", { name: "Parça süzgecini kaldır" }).click();

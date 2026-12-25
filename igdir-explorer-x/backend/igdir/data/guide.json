@@ -133,6 +133,7 @@
    "no": 1,
    "group": "mekanik",
    "title": "Şasi tasarımı",
+   "short": "Şasi",
    "goal": "Köşegenleri eşit, plakaları takılı 500 x 336 x 162 mm iskelet",
    "summary": "İskelet on iki parça 20 x 20 sigma profilden kurulur ve bütün yükü taşır. Rocker mili iki iç plakaya, elektronik taban plakasına, kol ile direk güverteye bağlanır.",
    "view": {
@@ -367,6 +368,7 @@
    "no": 2,
    "group": "mekanik",
    "title": "Altı tekerlekli hareket sistemi",
+   "short": "Tekerler",
    "goal": "Göbeği takılmış, salgısı ölçülmüş altı teker",
    "summary": "Her teker 200 mm çapında ve 105 mm genişliğindedir. PETG jantın üstündeki TPU lastik tutuşu sağlar, çelik göbek motorun D kesitli milini janta bağlar. Altı teker birbirinin aynıdır.",
    "view": {
@@ -382,7 +384,11 @@
     ],
     "ghost": [
      "govde",
-     "guverte"
+     "guverte",
+     "rocker_sol",
+     "rocker_sag",
+     "bogie_sol",
+     "bogie_sag"
     ],
     "focus": [
      "tekerlek_sol_on",
@@ -520,6 +526,7 @@
    "no": 3,
    "group": "mekanik",
    "title": "Rocker-bogie",
+   "short": "Süspansiyon",
    "goal": "Altı ucu da yere basan, gövdesi yatay süspansiyon",
    "summary": "Her yanda rocker kolu ana milin çevresinde, bogie kolu rocker'ın arka ucunda döner. Güvertedeki çubuk iki rocker'ı bağlar: biri kalkınca öteki aynı açıyla iner, gövde iki açının ortalamasında kalır.",
    "view": {
@@ -827,6 +834,7 @@
    "no": 4,
    "group": "mekanik",
    "title": "Motor montajı",
+   "short": "Motorlar",
    "goal": "Altı motoru denenmiş, tekerleri takılı süspansiyon",
    "summary": "Her teker kendi motoruyla döner. Motor kolun ucundaki baskı yuvaya girer, redüktör yüzünden altı M3 vidayla bağlanır. İki güç ve dört enkoder teli kolun iç yüzünden gövdeye çıkar.",
    "view": {
@@ -1020,6 +1028,7 @@
    "no": 5,
    "group": "elektrik",
    "title": "Elektronik kontrol kutusu",
+   "short": "Elektronik",
    "goal": "Taban plakasında sabit, programlanmış ve kısa devresi olmayan kartlar",
    "summary": "Gövdenin önünde elektronik, arkasında güç bölmesi bulunur. Bilgisayar sol önde, motor sürücüler sağda, iki ESP32 taşıyıcısı soldadır. Yüksek akım sağdan, sinyaller soldan gider.",
    "view": {
@@ -1034,16 +1043,16 @@
      0.31
     ],
     "hide": [
-     "govde",
-     "guverte",
      "diferansiyel"
+    ],
+    "ghost": [
+     "govde",
+     "guverte"
     ],
     "focus": [
      "ana_bilgisayar",
      "motor_kontrol",
-     "motor_suruculer"
-    ],
-    "external": [
+     "motor_suruculer",
      "hga",
      "telsiz"
     ]
@@ -1359,6 +1368,7 @@
    "no": 6,
    "group": "elektrik",
    "title": "Güç sistemi",
+   "short": "Güç",
    "goal": "Sigortalı, acil durdurmalı ve ölçülmüş 12, 7, 6 ve 5 V hatları",
    "summary": "Akım bataryadan 30 A ana sigortaya, şönte ve röleye gider. Röle motor ve servo hatlarını besler. Bilgisayar ile sensörler rölenin önünden ayrılır: acil durdurmada motorlar durur, bilgisayar açık kalır.",
    "view": {
@@ -1373,16 +1383,17 @@
      0.32
     ],
     "hide": [
+     "diferansiyel",
+     "hga",
+     "telsiz"
+    ],
+    "ghost": [
      "govde",
-     "guverte",
-     "diferansiyel"
+     "guverte"
     ],
     "focus": [
      "batarya",
      "guc_dagitim",
-     "acil_stop"
-    ],
-    "external": [
      "acil_stop"
     ]
    },
@@ -1757,6 +1768,7 @@
    "no": 7,
    "group": "algilama",
    "title": "Kamera montajı",
+   "short": "Kameralar",
    "goal": "Üç kamerası ve iki farı çalışan rover, dik ve titremeyen direk",
    "summary": "Ön kamera tekerlerin önündeki alanı, direk kamerası 950 mm yükseklikten uzağı, kol kamerası numuneyi görür. Direk karbon borudur, kablo borunun içinden iner.",
    "view": {
@@ -1989,13 +2001,14 @@
    "no": 8,
    "group": "algilama",
    "title": "LiDAR ve sensör montajı",
+   "short": "Sensörler",
    "goal": "Önü açık, yönü ve adresleri doğrulanmış sensörler",
    "summary": "LiDAR yerden 600 mm yükseklikte tarar, bütün donanım bu düzlemin altında kalır. Dört ultrasonik alçak engeli, IMU eğimi, GNSS açık alandaki konumu ölçer.",
    "view": {
     "camera": [
-     -1.0,
      0.95,
-     1.0
+     1.0,
+     1.05
     ],
     "target": [
      -0.05,
@@ -2197,6 +2210,7 @@
    "no": 9,
    "group": "algilama",
    "title": "Robotik kol",
+   "short": "Robotik kol",
    "goal": "Beş eklemi ortalanmış, sınırları denenmiş, 150 g taşıyan kol",
    "summary": "Kol omuzdan uca 710 mm uzanır. Taban, bilek ve tutucuda DS3225, omuzda karşılıklı iki, dirsekte bir DS5160 servo vardır. Gövdeler baskıdır, yük metal servo kollarından geçer.",
    "view": {
@@ -2219,6 +2233,13 @@
      "kol_on",
      "kol_tutucu",
      "kol_kamera"
+    ],
+    "arm": [
+     20,
+     75,
+     -95,
+     -20,
+     0
     ]
    },
    "cuts": [],
@@ -2449,18 +2470,19 @@
    "no": 10,
    "group": "algilama",
    "title": "Numune toplama mekanizması",
+   "short": "Numune",
    "goal": "Altı tüpe ayrı ayrı numune koyan karusel ve matkap",
    "summary": "Tutucu gevşek numuneyi alır, küçük matkap yaklaşık 30 mm deler. Karusel 60° adımlarla dönüp boş tüpü kolun bırakma noktasına getirir.",
    "view": {
     "camera": [
-     0.85,
-     0.75,
+     -0.55,
+     0.95,
      0.95
     ],
     "target": [
-     0.13,
-     0.03,
-     0.52
+     0.1,
+     0.0,
+     0.5
     ],
     "ghost": [
      "govde"
@@ -2468,6 +2490,13 @@
     "focus": [
      "matkap",
      "karusel"
+    ],
+    "arm": [
+     -127.7,
+     106.5,
+     -143.3,
+     -53.2,
+     0
     ]
    },
    "cuts": [],
@@ -2624,6 +2653,7 @@
    "no": 11,
    "group": "kablo",
    "title": "Kablo yönetimi",
+   "short": "Kablolar",
    "goal": "Her teli etiketli, ölçülmüş ve hareket payı bırakılmış rover",
    "summary": "Kesim listesi tel tel hesaplandı: boy, kesit, renk ve iki ucu bellidir. Güç ve sinyal telleri ayrı yoldan gider, oynayan eklemlerde pay bırakılır.",
    "view": {
@@ -2908,6 +2938,7 @@
    "no": 12,
    "group": "kablo",
    "title": "Yazılım yükleme",
+   "short": "Yazılım",
    "goal": "Kendi kendine açılan, platforma bağlanan rover",
    "summary": "Bilgisayarda Ubuntu Server 24.04 ve ROS 2 Jazzy çalışır. Kurulum betiği paketleri kurar, çalışma alanını derler ve açılış hizmetini ekler. Platform rover'a rosbridge ile bağlanır.",
    "view": {
@@ -3081,6 +3112,7 @@
    "no": 13,
    "group": "kablo",
    "title": "Kalibrasyon",
+   "short": "Kalibrasyon",
    "goal": "Metre, derece ve volt olarak doğru ölçen rover",
    "summary": "Her ölçüm bir referansla karşılaştırılıp düzeltilir. Sıra önemlidir: önce gerilim, sonra teker sayımı, en son kamera. Sonuçlar rover'daki ayar dosyasına yazılır.",
    "view": {
@@ -3100,8 +3132,10 @@
      "kamera_kafasi"
     ],
     "ghost": [
-     "govde"
-    ]
+     "govde",
+     "guverte"
+    ],
+    "whole": true
    },
    "cuts": [],
    "plates": false,
@@ -3238,6 +3272,7 @@
    "no": 14,
    "group": "test",
    "title": "İlk hareket testi",
+   "short": "İlk hareket",
    "goal": "Güvenle süren ve her durumda duran rover",
    "summary": "İlk dönüş tekerler havadayken yapılır. Durdurma yolları (düğme, tuş, bağlantı kopması) çalışmadan rover yere inmez.",
    "view": {
@@ -3260,9 +3295,7 @@
      "motor_sag_orta",
      "motor_sag_arka"
     ],
-    "ghost": [
-     "govde"
-    ]
+    "whole": true
    },
    "cuts": [],
    "plates": false,
@@ -3395,6 +3428,7 @@
    "no": 15,
    "group": "test",
    "title": "Otonom navigasyon testi",
+   "short": "Navigasyon",
    "goal": "Harita çıkaran, hedefe giden ve engelden kaçan rover",
    "summary": "Rover önce elle gezdirilip haritası çıkarılır, sonra aynı haritada hedefe kendisi gider. Yol planını Nav2, konumu teker, IMU ve LiDAR birlikte verir.",
    "view": {
@@ -3414,9 +3448,7 @@
      "kamera_kafasi",
      "imu"
     ],
-    "ghost": [
-     "govde"
-    ]
+    "whole": true
    },
    "cuts": [],
    "plates": false,
@@ -3543,6 +3575,7 @@
    "no": 16,
    "group": "test",
    "title": "Tam görev testi",
+   "short": "Tam görev",
    "goal": "Kayıtlı, raporlu ve üsse dönüşle biten bir keşif görevi",
    "summary": "MERAK-5 hedefleri puanlar, rover sırayla gidip görüntü ve numune alır, enerji payı bitmeden üsse döner. Aynı görev önce simülasyonda, sonra gerçek alanda koşulur.",
    "view": {

@@ -20,6 +20,7 @@ const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   "/malzeme": lazy(() => import("@/pages/Materials")),
   "/merak5": lazy(() => import("@/pages/Merak5")),
   "/simulasyon": lazy(() => import("@/pages/Simulation")),
+  "/uretim": lazy(() => import("@/pages/Guide")),
 };
 
 class Guard extends Component<{ children: ReactNode }, { error: Error | null }> {

@@ -137,5 +137,7 @@ float f = pow(1. - abs(dot(normalize(vN), normalize(vV))), uPower); gl_FragColor
 export const highlight = {
   hover: fresnel("#a9d8f5", 0.1, 0.55, 1.6, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
   select: fresnel("#3fe0cf", 0.2, 0.75, 1.5, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+  /** Kılavuzda o adımda takılan parçalar: yalnız kenar ışığı, parçanın kendi rengi görünür kalır */
+  focus: fresnel("#3fe0cf", 0.03, 0.5, 2.1, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
 };
 export const xray = fresnel("#7fb4d6", 0.025, 0.3, 2.2);

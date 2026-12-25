@@ -40,6 +40,7 @@ const D = Math.PI / 180;
 type V = [number, number, number];
 
 interface Slot {
+  part: string;
   group: THREE.Group;
   offset: THREE.Vector3;
   /** Patlatılmış görünümde açılma sırası (0-1): dıştaki parça önce açılır */
@@ -61,7 +62,7 @@ export class RoverRig {
   private fills: THREE.Object3D[] = [];
   private spin = 0;
   private euler = new THREE.Euler(0, 0, 0, "ZYX");
-  private view = { hidden: new Set<string>(), selected: null as string | null, hovered: null as string | null, ghost: new Set<string>() };
+  private view = { hidden: new Set<string>(), selected: null as string | null, hovered: null as string | null, ghost: new Set<string>(), focus: new Set<string>() };
 
   constructor({ shadows = true, pickable = false, detail = 1 } = {}) {
     this.root.rotation.x = -Math.PI / 2; // ROS (z yukarı) → three.js (y yukarı)
@@ -76,7 +77,7 @@ export class RoverRig {
       if (offset.some(Boolean)) {
         const inner = new THREE.Group();
         g.add(inner);
-        this.slots.push({ group: inner, offset: new THREE.Vector3(...offset), order });
+        this.slots.push({ part, group: inner, offset: new THREE.Vector3(...offset), order });
         this.fill(inner, part, geo, shadows, pickable, detail);
         return inner;
       }
@@ -282,20 +283,21 @@ export class RoverRig {
     this.fills.forEach((f, i) => (f.visible = i < s.samples));
   }
 
-  /** 0 toplu, 1 tamamen açık. Parçalar dıştan içe sırayla ayrılır. */
-  explode(t: number) {
-    for (const { group, offset, order } of this.slots) {
-      const k = THREE.MathUtils.clamp((t * 1.6 - order * 0.6) / 1, 0, 1);
+  /** 0 toplu, 1 tamamen açık. Parçalar dıştan içe sırayla ayrılır. "only" verilirse yalnız o parçalar oynar. */
+  explode(t: number, only?: ReadonlySet<string>) {
+    for (const { part, group, offset, order } of this.slots) {
+      const k = only && !only.has(part) ? 0 : THREE.MathUtils.clamp((t * 1.6 - order * 0.6) / 1, 0, 1);
       group.position.copy(offset).multiplyScalar(k * k * (3 - 2 * k));
     }
   }
 
-  show({ hidden, selected, hovered, ghost }: Partial<RoverRig["view"]>) {
+  show({ hidden, selected, hovered, ghost, focus }: Partial<RoverRig["view"]>) {
     const v = this.view;
     if (hidden) v.hidden = hidden;
     if (selected !== undefined) v.selected = selected;
     if (hovered !== undefined) v.hovered = hovered;
     if (ghost) v.ghost = ghost;
+    if (focus) v.focus = focus;
     for (const [id, meshes] of this.parts) {
       const off = v.hidden.has(id);
       const ghosted = v.ghost.has(id);
@@ -306,7 +308,7 @@ export class RoverRig {
       }
     }
     for (const [id, meshes] of this.overlays) {
-      const mode = v.hidden.has(id) ? null : id === v.selected ? "select" : id === v.hovered ? "hover" : null;
+      const mode = v.hidden.has(id) ? null : id === v.selected ? "select" : id === v.hovered ? "hover" : v.focus.has(id) && !v.ghost.has(id) ? "focus" : null;
       for (const m of meshes) {
         m.visible = mode !== null;
         if (mode) m.material = highlight[mode];
