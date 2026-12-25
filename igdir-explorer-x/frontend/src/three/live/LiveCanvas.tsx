@@ -33,7 +33,7 @@ export function LiveCanvas({ className, mode, distance, offset, rise, children, 
   const known = grid !== null;
   const ground = useMemo(() => groundOf(latest.current), [mode, known]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <SceneCanvas className={className} exposure={1.25} wait={!pose && <span className="mt-40 rounded-[4px] bg-void/80 px-3 py-1.5">{origin.id === "nolink" || origin.id === "lost" ? "Rover bağlı değil" : "Rover konum bildirmiyor"}</span>}>
+    <SceneCanvas className={className} exposure={1.25} wait={!pose && <span className="mt-40 rounded-[4px] bg-void/80 px-3 py-1.5 text-[13px] text-soft">{origin.id === "nolink" || origin.id === "lost" ? "Rover bağlı değil" : "Rover konum bildirmiyor"}</span>}>
       <LiveScene ground={ground} stage={stage}>
         {view.route && <RouteLine world={ground} />}
         {view.targets && <Pins world={ground} items={targets} selected={selected} onSelect={onSelect} />}
