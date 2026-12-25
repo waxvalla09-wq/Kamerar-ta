@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .spec import SPEC
+from .spec import LIMITS, SPEC
 from .world import CELL, World
 
 _LD = SPEC["sensors"]["lidar"]
@@ -18,26 +18,31 @@ _ANGLES = np.linspace(-math.pi, math.pi, LIDAR_RAYS, endpoint=False)
 _STEPS = np.linspace(0.6, LIDAR_RANGE, 40)
 
 
-def lidar_scan(world: World, x: float, y: float, yaw: float, rng: np.random.Generator | None) -> np.ndarray:
-    """360 derecelik tarama (m). Açılar rover eksenine göredir; menzil dışı değer LIDAR_RANGE olur."""
+def lidar_scan(world: World, x: float, y: float, yaw: float, rng: np.random.Generator | None, pitch: float = 0.0, roll: float = 0.0) -> np.ndarray:
+    """360 derecelik engel taraması (m). Açılar rover eksenine göredir; menzil dışı değer LIDAR_RANGE olur.
+
+    LiDAR tarama düzlemi gövdeyle birlikte eğilir ve 60 cm yüksekte kalır. Alçak kayaları gerçek araçta
+    stereo derinlik görüntüsü yakalar; burada ikisi tek taramada birleştirilir. Zeminden, rover'ın
+    aşabileceğinden yüksek her kaya engel sayılır.
+    """
     ang = _ANGLES + yaw
     ca, sa = np.cos(ang), np.sin(ang)
     out = np.full(LIDAR_RAYS, LIDAR_RANGE)
     z0 = float(world.height(x, y)) + LIDAR_Z
+    rise = math.sin(pitch) * np.cos(_ANGLES) + math.sin(roll) * np.sin(_ANGLES)
 
     # Arazi: ışın boyunca yükseklik örneklemesi (krater duvarı, tepe)
     px = x + ca[:, None] * _STEPS
     py = y + sa[:, None] * _STEPS
-    hit = world.height(px, py) > z0
+    hit = world.height(px, py) > z0 + rise[:, None] * _STEPS
     any_hit = hit.any(axis=1)
     out[any_hit] = _STEPS[hit.argmax(axis=1)[any_hit]]
 
-    # Kayalar: ışın-daire kesişimi, yalnızca tarama düzlemine ulaşan kayalar
+    # Kayalar: ışın-daire kesişimi
     near = world.rocks_near(x, y, LIDAR_RANGE)
     if len(near):
         rk = world.rocks[near]
-        top = world.height(rk["x"], rk["y"]) + rk["h"]
-        rk = rk[top > z0 - 0.42]  # LiDAR aşağı eğimli kabul edilir: 15 cm üzeri engelleri görür
+        rk = rk[rk["h"] > LIMITS["max_step"]]
         if len(rk):
             dx, dy = rk["x"] - x, rk["y"] - y
             along = ca[:, None] * dx + sa[:, None] * dy
@@ -51,9 +56,9 @@ def lidar_scan(world: World, x: float, y: float, yaw: float, rng: np.random.Gene
     return out
 
 
-def corridor_clearance(scan: np.ndarray, half_width: float = 0.42) -> tuple[float, float]:
-    """Önündeki sürüş koridorunda en yakın engel: (uzaklık, açı). Engel yoksa (LIDAR_RANGE, 0)."""
-    fx, fy = scan * np.cos(_ANGLES), scan * np.sin(_ANGLES)
+def corridor_clearance(scan: np.ndarray, half_width: float = 0.42, back: bool = False) -> tuple[float, float]:
+    """Öndeki (back: arkadaki) sürüş koridorunda en yakın engel: (uzaklık, açı). Engel yoksa (LIDAR_RANGE, 0)."""
+    fx, fy = scan * np.cos(_ANGLES) * (-1 if back else 1), scan * np.sin(_ANGLES)
     ok = (fx > 0.05) & (np.abs(fy) < half_width) & (scan < LIDAR_RANGE - 1e-6)
     if not ok.any():
         return LIDAR_RANGE, 0.0
@@ -69,7 +74,8 @@ class Knowledge:
     explored: np.ndarray = field(init=False)
     rocks: np.ndarray = field(init=False)
     hazards: set[str] = field(init=False)
-    learned: np.ndarray = field(init=False)  # deneyimle geçilmez olduğu öğrenilen hücreler
+    learned: np.ndarray = field(init=False)  # fazla dik çıktığı deneyimle öğrenilen hücreler; kurtarma kipinde geçilebilir
+    closed: np.ndarray = field(init=False)  # hiçbir kipte geçilemeyen hücreler
     slope_margin: float = 0.0  # deneyimle artan eğim payı (derece): planlayıcı bu kadar daha düz yol arar
     revision: int = 0
 
@@ -82,6 +88,7 @@ class Knowledge:
         self.rocks = w.rocks["r"] > 0.7  # yörünge görüntüsünde yalnızca büyük kayalar seçilir
         self.hazards = {z.id for z in w.hazards if z.known_from_orbit}
         self.learned = np.zeros((w.m, w.m), dtype=bool)
+        self.closed = np.zeros((w.m, w.m), dtype=bool)
         self.slope_margin = 0.0
         self.revision += 1
 
@@ -122,11 +129,17 @@ class Knowledge:
             self.revision += 1
         return news
 
-    def mark_impassable(self, x: float, y: float, radius: float = 0.7, steep: bool = False) -> None:
+    def mark_steep(self, x: float, y: float, radius: float = 0.7) -> None:
+        """Eğim sınırı burada aşıldı. Planlayıcı bundan sonra genel olarak da biraz daha düz yol arar."""
         ax = self.world.cell_axis
         self.learned |= np.hypot(ax[None, :] - x, ax[:, None] - y) < radius
-        if steep:
-            self.slope_margin = min(self.slope_margin + 2.0, 6.0)
+        self.slope_margin = min(self.slope_margin + 2.0, 6.0)
+        self.revision += 1
+
+    def mark_closed(self, x: float, y: float, radius: float) -> None:
+        """Rover burayı denedi ve geçemedi."""
+        ax = self.world.cell_axis
+        self.closed |= np.hypot(ax[None, :] - x, ax[:, None] - y) < radius
         self.revision += 1
 
     def snapshot(self) -> "Knowledge":
@@ -137,6 +150,7 @@ class Knowledge:
         copy.rocks = self.rocks.copy()
         copy.hazards = set(self.hazards)
         copy.learned = self.learned.copy()
+        copy.closed = self.closed.copy()
         copy.slope_margin = self.slope_margin
         copy.revision = self.revision
         return copy

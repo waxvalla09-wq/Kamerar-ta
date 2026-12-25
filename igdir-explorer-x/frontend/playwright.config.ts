@@ -13,7 +13,8 @@ export default defineConfig({
     locale: "tr-TR",
     viewport: { width: 1440, height: 900 },
     trace: "off",
-    // Ekran kartı olmayan makinelerde WebGL yazılımla çizilir
-    launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] },
+    actionTimeout: 15_000,
+    // Ekran kartı olmayan makinelerde WebGL yazılımla çizilir. Tarayıcı kamerası yerine deneme görüntüsü verilir.
+    launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] },
   },
 });

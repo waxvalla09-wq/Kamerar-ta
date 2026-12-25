@@ -91,6 +91,39 @@ uniform vec4 uHaz[${MAX_HAZARDS}]; uniform int uHazKind[${MAX_HAZARDS}]; uniform
 uniform vec4 uSite[${MAX_SITES}]; uniform vec3 uSiteA[${MAX_SITES}]; uniform vec3 uSiteB[${MAX_SITES}]; uniform int uSiteN;
 const mat2 ROT = mat2(.8,-.6,.6,.8);
 vec2 gN; float gRough; float gAo;
+#ifdef HAFIF
+/* Hafif sürüm: 15 yerine 5 doku okuması */
+vec3 groundColor(vec2 P, float up, float dist){
+  vec4 d1 = texture2D(uDetail, ROT*P*.093), d2 = texture2D(uDetail, P*.61);
+  vec4 w = texture2D(uTypes, (P + (d1.rg-.5)*vec2(2.4,1.2))/uHalf*.5+.5);
+  float edge = smoothstep(uHalf-3., uHalf+3., max(abs(P.x),abs(P.y)));
+  float sandy = smoothstep(.5,.66,d1.a);
+  w = mix(w, vec4(1.-sandy, sandy, 0., 0.), edge);
+  float rift = 0.;
+  for (int i = 0; i < uHazN; i++) {
+    float k = 1. - smoothstep(uHaz[i].z*.72, uHaz[i].z*1.05, distance(P, uHaz[i].xy));
+    if (uHazKind[i] == 1) w = mix(w, vec4(0.,1.,0.,0.), k); else if (uHazKind[i] == 3) rift = max(rift, k);
+  }
+  w = mix(w, vec4(.35,0.,.65,0.), smoothstep(.055, .16, 1.-up)*.75);
+  w /= max(dot(w, vec4(1.)), .001);
+  float crk = texture2D(uDetail, P*.29).b, crack = smoothstep(.015, .13, crk);
+  vec3 col = mix(${lin("#85604a")}, ${lin("#b98c69")}, smoothstep(.34,.66,d1.r))*(.74+.52*d2.r)*w.x
+    + mix(${lin("#b08a66")}, ${lin("#cfab82")}, smoothstep(.32,.68,d1.r))*w.y
+    + mix(${lin("#6f594b")}, ${lin("#a58a74")}, d2.r)*mix(.4, 1., crack)*w.z
+    + mix(${lin("#634b3f")}, ${lin("#8c6b55")}, d1.r)*(.76+.48*d2.r)*w.w;
+  col = mix(col, ${lin("#1b110c")}, (1.-crack)*rift*.8);
+  for (int i = 0; i < uSiteN; i++) {
+    float dd = distance(P, uSite[i].xy);
+    if (dd < 1.7) {
+      col = mix(col, mix(uSiteA[i], uSiteB[i], 1.-crack)*(.75+.5*d2.r), (1.-smoothstep(uSite[i].z*.55, uSite[i].z, dd+(d2.r-.5)*.9))*.93);
+      col = mix(col, vec3(.012,.008,.006), (1.-smoothstep(.022,.032,dd))*uSite[i].w);
+    }
+  }
+  gN = (texture2D(uDetailN, P*.47).rg*2.-1.)*.5;
+  gAo = 1.; gRough = .96;
+  return col;
+}
+#else
 vec3 groundColor(vec2 P, float up, float dist){
   float nearF = 1. - smoothstep(14., 48., dist);
   vec4 d0 = texture2D(uDetail, P*.0173);
@@ -175,6 +208,7 @@ vec3 groundColor(vec2 P, float up, float dist){
   gRough = .97 - .06*w.z - .05*stone;
   return col*gAo;
 }
+#endif
 vec3 overlay(vec3 lit, vec2 P, float hgt){
   if (uMap > .001) {
     float inside = 1.-smoothstep(uHalf-.2, uHalf, max(abs(P.x),abs(P.y)));
@@ -206,8 +240,10 @@ vec3 overlay(vec3 lit, vec2 P, float hgt){
   return lit;
 }`;
 
-export function terrainMaterial(uniforms: TerrainUniforms) {
+/** light: zayıf ekran kartları ve yazılımsal çizim için sade yüzey */
+export function terrainMaterial(uniforms: TerrainUniforms, light = false) {
   const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
+  if (light) m.defines = { ...m.defines, HAFIF: "" };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader
@@ -225,7 +261,7 @@ export function terrainMaterial(uniforms: TerrainUniforms) {
       )
       .replace("#include <opaque_fragment>", "if (uOverlay > .5) outgoingLight = overlay(outgoingLight, gP, vW.y);\n#include <opaque_fragment>");
   };
-  m.customProgramCacheKey = () => "igdir-terrain";
+  m.customProgramCacheKey = () => (light ? "igdir-terrain-hafif" : "igdir-terrain");
   return m;
 }
 

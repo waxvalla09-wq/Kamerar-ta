@@ -87,7 +87,7 @@ export function FeedRenderer() {
     <div aria-hidden className="pointer-events-none fixed left-0 top-0 -z-10 opacity-0" style={{ width: w, height: h }}>
       <Canvas
         dpr={1}
-        frameloop={soft ? "demand" : "always"}
+        frameloop={soft ? "never" : "always"}
         shadows={quality === "low" ? false : "percentage"}
         gl={{ antialias: false, powerPreference: "high-performance", alpha: false }}
         onCreated={({ gl }) => {

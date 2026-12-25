@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { WorldModel } from "@/lib/world";
+import type { Quality } from "@/stores/prefs";
 import { detailTextures } from "./detail";
 import { SITE_COLORS, type TerrainUniforms } from "./terrain";
 
@@ -129,12 +130,15 @@ const ROCK_A = new THREE.Color("#5d4a40");
 const ROCK_B = new THREE.Color("#94806f");
 const ROCK_C = new THREE.Color("#4a4644");
 
+/** [büyük, orta, küçük] kayanın ağ ayrıntısı */
+const MESH: Record<Quality, [number, number, number]> = { low: [4, 2, 1], medium: [9, 5, 3], high: [14, 8, 4] };
+
 /** Arazideki bütün kayalar. Büyükler ayrıntılı, küçükler sade ağ kullanır. */
-export function buildRocks(world: WorldModel, material: THREE.Material, fine: boolean) {
+export function buildRocks(world: WorldModel, material: THREE.Material, quality: Quality) {
   const group = new THREE.Group();
   const bins = new Map<string, number[]>();
   world.data.rocks.forEach(([, , r, , , v], i) => {
-    const d = r > 0.42 ? (fine ? 14 : 9) : r > 0.17 ? (fine ? 8 : 5) : fine ? 4 : 3;
+    const d = MESH[quality][r > 0.42 ? 0 : r > 0.17 ? 1 : 2];
     const k = `${v}:${d}`;
     (bins.get(k) ?? bins.set(k, []).get(k)!).push(i);
   });
@@ -154,7 +158,7 @@ export function buildRocks(world: WorldModel, material: THREE.Material, fine: bo
       mesh.setMatrixAt(n, o.matrix);
       mesh.setColorAt(n, tint > 0.86 ? ROCK_C : col.copy(ROCK_A).lerp(ROCK_B, tint));
     });
-    mesh.castShadow = d > 3 || fine;
+    mesh.castShadow = d > 3 || quality === "high";
     mesh.receiveShadow = true;
     mesh.raycast = () => undefined;
     mesh.computeBoundingSphere();

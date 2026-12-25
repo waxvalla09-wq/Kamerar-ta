@@ -113,8 +113,7 @@ class CostMap:
         ax = w.cell_axis
 
         lethal = self.slope > LIMITS["max_slope_deg"] + (5 if rescue else 2 - know.slope_margin)
-        if not rescue:
-            lethal |= know.learned
+        lethal |= know.closed if rescue else know.closed | know.learned
         edge = 3
         lethal[:edge] = lethal[-edge:] = True
         lethal[:, :edge] = lethal[:, -edge:] = True

@@ -153,6 +153,28 @@ export function focusPart(c: CameraControls | null, rig: RoverRig | null, id: st
   void c.setLookAt(p.x, p.y, p.z, center.x, center.y, center.z, true);
 }
 
+/** GLB yazıcısı veri dokularını birleştiremiyor. Bu dokular tuvale kopyalanır, malzemenin kendisi değişmez. */
+function exportable(m: THREE.Material, done: Map<THREE.Texture, THREE.Texture>) {
+  const out = m.clone();
+  for (const [k, t] of Object.entries(m)) {
+    if (!(t instanceof THREE.DataTexture)) continue;
+    let c = done.get(t);
+    if (!c) {
+      const { data, width, height } = t.image as { data: Uint8Array; width: number; height: number };
+      const el = document.createElement("canvas");
+      [el.width, el.height] = [width, height];
+      el.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
+      c = new THREE.CanvasTexture(el);
+      Object.assign(c, { flipY: t.flipY, wrapS: t.wrapS, wrapT: t.wrapT, colorSpace: t.colorSpace, channel: t.channel });
+      c.repeat.copy(t.repeat);
+      c.offset.copy(t.offset);
+      done.set(t, c);
+    }
+    Object.assign(out, { [k]: c });
+  }
+  return out;
+}
+
 export function useRigExport(rig: RefObject<RoverRig | null>) {
   return async () => {
     if (!rig.current) return;
@@ -160,8 +182,15 @@ export function useRigExport(rig: RefObject<RoverRig | null>) {
     const out = new RoverRig({ shadows: false });
     out.root.name = "IGDIR-EXPLORER-X";
     const shared = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
+    const mats = new Map<THREE.Material, THREE.Material>();
+    const textures = new Map<THREE.Texture, THREE.Texture>();
     out.root.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
+      const own = o.material as THREE.Material;
+      if (!mats.has(own)) mats.set(own, exportable(own, textures));
+      o.material = mats.get(own)!;
+      // Ekte yalnız parça kimliği kalır: malzeme başvurusu dosyaya bütün dokularıyla yeniden yazılıyordu
+      o.userData = { part: o.userData.part };
       let g = shared.get(o.geometry);
       if (!g) {
         const src = o.geometry.clone();

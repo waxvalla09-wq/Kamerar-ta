@@ -63,7 +63,7 @@ export class RoverRig {
   private euler = new THREE.Euler(0, 0, 0, "ZYX");
   private view = { hidden: new Set<string>(), selected: null as string | null, hovered: null as string | null, ghost: new Set<string>() };
 
-  constructor({ shadows = true, pickable = false } = {}) {
+  constructor({ shadows = true, pickable = false, detail = 1 } = {}) {
     this.root.rotation.x = -Math.PI / 2; // ROS (z yukarı) → three.js (y yukarı)
     this.root.add(this.pose);
     this.body.position.z = -PIVOT_Z;
@@ -77,10 +77,10 @@ export class RoverRig {
         const inner = new THREE.Group();
         g.add(inner);
         this.slots.push({ group: inner, offset: new THREE.Vector3(...offset), order });
-        this.fill(inner, part, geo, shadows, pickable);
+        this.fill(inner, part, geo, shadows, pickable, detail);
         return inner;
       }
-      this.fill(g, part, geo, shadows, pickable);
+      this.fill(g, part, geo, shadows, pickable, detail);
       return g;
     };
     const joint = (parent: THREE.Object3D, name: string, pos: V) => {
@@ -209,10 +209,10 @@ export class RoverRig {
     this.explode(0);
   }
 
-  private fill(g: THREE.Group, part: string, geo: GeoName | GeoName[], shadows: boolean, pickable: boolean) {
+  private fill(g: THREE.Group, part: string, geo: GeoName | GeoName[], shadows: boolean, pickable: boolean, detail: number) {
     const mats = materials();
     for (const name of Array.isArray(geo) ? geo : [geo])
-      for (const { mat, geo: geom } of geometry(name)) {
+      for (const { mat, geo: geom } of geometry(name, detail)) {
         const mesh = new THREE.Mesh(geom, mats[mat]);
         mesh.castShadow = shadows && mat !== "decal";
         mesh.receiveShadow = shadows;

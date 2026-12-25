@@ -7,7 +7,7 @@ import { usePrefs } from "@/stores/prefs";
 import { useTelemetry } from "@/stores/telemetry";
 import { type CameraMode, useView } from "@/stores/view";
 import { Spinner } from "@/ui/controls";
-import { Pace, softwareGL } from "@/three/pace";
+import { Pace, softwareGL, useSoftDpr } from "@/three/pace";
 import { FollowCamera } from "./FollowCamera";
 import { GoalMarker, ObstacleMarker, RoverArrow, RouteLine, ScanCloud, TargetMarkers } from "./overlays";
 import { createStage, type Stage, useEnvironment, WorldScene } from "./WorldScene";
@@ -21,17 +21,19 @@ export function WorldCanvas({ className, mode, distance, offset, rise, children,
   const view = useView();
   const live = useTelemetry((s) => s.rover !== null);
   const soft = softwareGL();
+  const softDpr = useSoftDpr(0.6);
   return (
     <div className={cx("absolute inset-0 bg-void", className)}>
       <Canvas
-        dpr={soft ? 0.6 : quality === "low" ? 1 : quality === "medium" ? [1, 1.5] : [1, 2]}
-        frameloop={soft ? "demand" : "always"}
+        dpr={soft ? softDpr : quality === "low" ? 1 : quality === "medium" ? [1, 1.5] : [1, 2]}
+        frameloop={soft ? "never" : "always"}
         shadows={quality === "low" ? false : "percentage"}
         camera={{ fov: 38, near: 0.05, far: 1800, position: [0, 40, 40] }}
-        gl={{ antialias: true, powerPreference: "high-performance", logarithmicDepthBuffer: false }}
-        onCreated={({ gl }) => {
+        gl={{ antialias: !soft, powerPreference: "high-performance", logarithmicDepthBuffer: false }}
+        onCreated={({ gl, scene, camera }) => {
           gl.toneMapping = THREE.AgXToneMapping;
           gl.toneMappingExposure = 1.5;
+          if (import.meta.env.DEV) Object.assign(window, { __dunya: { gl, scene, camera } });
         }}
       >
         <Pace />

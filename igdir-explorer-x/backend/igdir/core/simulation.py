@@ -177,6 +177,7 @@ class Simulation:
         self.decision: dict[str, Any] | None = None
         self.scan = np.full(SPEC["sensors"]["lidar"]["rays"], LIDAR_RANGE)
         self.clearance = (LIDAR_RANGE, 0.0)
+        self.behind = LIDAR_RANGE
         self.obstacle_level = "clear"
         self.wheel_angle = np.zeros(6)
         self.wheel_rate = np.zeros(6)
@@ -198,6 +199,9 @@ class Simulation:
         self._dwell = 0.0
         self._stuck_until = 0.0
         self._backoff_until = 0.0
+        #: Yolun son tıkandığı yer ve aynı yerde kaçıncı kez tıkandığı
+        self._jam: tuple[float, float] | None = None
+        self._jams = 0
         #: Dönüş yolu kalmadığında açılır: eğim sınırı gevşer, hız düşer
         self.rescue = False
         self._risk_len = 0.0
@@ -531,7 +535,10 @@ class Simulation:
         if math.degrees(max(abs(self.susp.pitch), abs(self.susp.roll))) < LIMITS["max_slope_deg"] + (8 if self.rescue else 3):
             return False
         ahead = 0.55
-        self.know.mark_impassable(self.x + ahead * math.cos(self.yaw), self.y + ahead * math.sin(self.yaw), steep=True)
+        spot = self.x + ahead * math.cos(self.yaw), self.y + ahead * math.sin(self.yaw)
+        self.know.mark_steep(*spot)
+        if self.rescue:
+            self.know.mark_closed(*spot, 0.5)
         self._backoff_until = self.t + 5.0
         self._seen_rev = -1
         self.log("warning", "Eğim sınırı aşıldı. Rover geri çekiliyor, bölge geçilmez olarak işaretlendi.", "GÜVENLİK")
@@ -566,6 +573,8 @@ class Simulation:
             return False
         why = "Yol tıkandı" if stuck else "Rota üzerinde yeni engel" if blocked else "Rota riski yükseldi"
         self._blocked_since = None
+        if stuck and self._unjam():
+            return True
         if self.mode == "goal" and self.goal:
             route = cm.tree(self.x, self.y, STYLE_BY_ID["dengeli"]).route(*self.goal)
             if route is None:
@@ -582,6 +591,30 @@ class Simulation:
             if stuck and m.target:
                 self.targets[m.target].failures += 1
             self._request_decision(why)
+        return True
+
+    def _unjam(self) -> bool:
+        """Yeni rota aynı yerde yine tıkandıysa geri çekilir ve engelin çevresini kapatır. Olmuyorsa operatör çağırır."""
+        again = self._jam is not None and math.hypot(self.x - self._jam[0], self.y - self._jam[1]) < 0.9
+        self._jams = self._jams + 1 if again else 0
+        self._jam = (self.x, self.y)
+        if self._jams == 0:
+            return False
+        if self._jams > 8:
+            self._jams, self._jam = 0, None
+            self.log("critical", "Rover bu noktadan kendi başına çıkamıyor. Operatör desteği gerekiyor.", "NAVİGASYON")
+            if self.mode == "mission":
+                self.pause_mission("Rover sıkıştı.")
+            else:
+                self.mode, self.follower, self.goal, self.route = "idle", None, None, None
+            return True
+        d, bearing = self.clearance
+        ang = self.yaw + (bearing if d < 1.2 else 0.0)
+        reach = min(d, 0.8) / max(math.cos(bearing), 0.5) if d < 1.2 else 0.6
+        self.know.mark_closed(self.x + reach * math.cos(ang), self.y + reach * math.sin(ang), 0.5)
+        self._backoff_until = self.t + 4.0
+        self._seen_rev = -1
+        self.log("warning", "Rota aynı yerde yine tıkandı. Rover geri çekiliyor, engelin çevresi kapatıldı.", "NAVİGASYON")
         return True
 
     def _align(self) -> tuple[float, float]:
@@ -663,6 +696,8 @@ class Simulation:
         if not self.safety or v <= 0:
             if v <= 0:
                 self._blocked_since = None if self.obstacle_level != "stop" else self._blocked_since
+                if v < 0 and self.safety and self.behind < stop:
+                    return 0.0, w
             return v, w
         if d < stop:
             if self._blocked_since is None:
@@ -803,8 +838,9 @@ class Simulation:
             self.pan_target, self.tilt_target = 0.0, -5.0
 
     def _scan_now(self) -> None:
-        self.scan = lidar_scan(self.world, self.x, self.y, self.yaw, self.rng)
+        self.scan = lidar_scan(self.world, self.x, self.y, self.yaw, self.rng, self.susp.pitch, self.susp.roll)
         self.clearance = corridor_clearance(self.scan, 0.37)
+        self.behind = corridor_clearance(self.scan, 0.37, back=True)[0]
         for kind, val in self.know.observe(self.x, self.y, self.yaw, self.scan):
             if kind == "hazard":
                 z = next(h for h in self.world.hazards if h.id == val)

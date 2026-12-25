@@ -84,12 +84,12 @@ function Ground({ world, overlay, density }: { world: WorldModel; overlay: boole
   const quality = usePrefs((s) => s.quality);
   const u = useMemo(() => terrainUniforms(world), [world]);
   const built = useMemo(() => {
-    const ground = terrainMaterial(u);
+    const ground = terrainMaterial(u, quality === "low");
     const stone = rockMaterial();
     const g = new THREE.Group();
-    g.add(buildTerrain(world, ground, quality === "low" ? 0.6 : quality === "medium" ? 1 : 1.6));
+    g.add(buildTerrain(world, ground, quality === "low" ? 0.35 : quality === "medium" ? 1 : 1.6));
     g.add(buildHorizon(world, ground));
-    g.add(buildRocks(world, stone, quality === "high"));
+    g.add(buildRocks(world, stone, quality));
     g.add(buildSiteStones(world, stone));
     if (quality !== "low") g.add(buildPebbles(u, quality === "high" ? 9000 : 3600));
     g.add(buildStation(world));
@@ -138,9 +138,12 @@ function Tracks({ world, a }: { world: WorldModel; a: Atmosphere }) {
   return <primitive object={r.mesh} />;
 }
 
+/** Dijital ikizin ayrıntı düzeyi: laboratuvardaki tam model 444 bin üçgendir */
+const DETAIL = { low: 0.3, medium: 0.6, high: 1 } as const;
+
 /** Telemetriyi izleyen rover: gövde, süspansiyon, tekerler, kol ve direk gerçek zamanlı hareket eder */
-function RoverTwin({ world, stage, night, shadows }: { world: WorldModel; stage: Stage; night: boolean; shadows: boolean }) {
-  const rig = useMemo(() => new RoverRig({ shadows }), [shadows]);
+function RoverTwin({ world, stage, night, shadows, detail }: { world: WorldModel; stage: Stage; night: boolean; shadows: boolean; detail: number }) {
+  const rig = useMemo(() => new RoverRig({ shadows, detail }), [shadows, detail]);
   const lamp = useMemo(() => {
     const l = new THREE.SpotLight("#e8f2ff", 0, 16, 0.62, 0.7, 1.3);
     l.position.set(0.31, 0, 0.37);
@@ -186,7 +189,7 @@ export function WorldScene({ world, stage, overlay = true, env, children }: { wo
       <Atmosphere3D a={a} stage={stage} shadows={quality === "low" ? 0 : quality === "medium" ? 2048 : 4096} />
       <Ground world={world} overlay={overlay} density={a.fogDensity} />
       {tracks && <Tracks world={world} a={a} />}
-      <RoverTwin world={world} stage={stage} night={env.night} shadows={quality !== "low"} />
+      <RoverTwin world={world} stage={stage} night={env.night} shadows={quality !== "low"} detail={DETAIL[quality]} />
       {children}
     </>
   );

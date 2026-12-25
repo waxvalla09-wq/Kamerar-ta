@@ -25,7 +25,8 @@ from .db import Database
 
 log = logging.getLogger("igdir.runtime")
 TICK = 0.05
-DEADMAN_S = 0.5
+#: Bu kadar süre komut gelmezse rover durur. Simülasyonda pay geniş: yavaş bilgisayarda sürüş takılmasın
+DEADMAN_S = {"demo": 1.0, "live": 0.5}
 TIMESCALES = (1, 2, 4, 8)
 
 
@@ -180,7 +181,7 @@ class Runtime:
     # ------------------------------------------------------------------ sürüş (ölü adam anahtarı burada)
 
     async def drive(self, v: float, w: float) -> None:
-        self._deadline = time.monotonic() + DEADMAN_S
+        self._deadline = time.monotonic() + DEADMAN_S[self.mode]
         if self.mode == "demo":
             self.sim.manual(v, w)
         elif self.armed and self.settings.allow_hardware_commands:

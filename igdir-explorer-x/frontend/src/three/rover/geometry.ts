@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { G, LINKS, PIVOT_Z, WHEEL_R, WHEEL_W } from "@/lib/spec";
-import { at, box, cyl, extrusion, hole, lathe, limb, Mesher, type PartMesh, plate, poly, ring, rrect, sphere, tube } from "./mesher";
+import { at, box, cyl, extrusion, hole, lathe, limb, Mesher, type PartMesh, plate, poly, ring, rrect, sphere, tube, withDetail } from "./mesher";
 
 /** Rover'ın bütün parçaları. Her işlev, parçanın bağlı olduğu eklem ekseninde (metre) ağ üretir. */
 
@@ -713,10 +713,11 @@ const BUILD = {
 };
 export type GeoName = keyof typeof BUILD;
 
-const cache = new Map<GeoName, PartMesh>();
-/** Geometri ilk kullanımda bir kez üretilir, bütün sahneler aynı veriyi paylaşır */
-export function geometry(name: GeoName): PartMesh {
-  let g = cache.get(name);
-  if (!g) cache.set(name, (g = make(BUILD[name])));
+const cache = new Map<string, PartMesh>();
+/** Geometri ilk kullanımda bir kez üretilir, aynı ayrıntı düzeyindeki bütün sahneler aynı veriyi paylaşır */
+export function geometry(name: GeoName, detail = 1): PartMesh {
+  const key = `${name}@${detail}`;
+  let g = cache.get(key);
+  if (!g) cache.set(key, (g = withDetail(detail, () => make(BUILD[name]))));
   return g;
 }

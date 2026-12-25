@@ -3,11 +3,11 @@ import math
 import numpy as np
 import pytest
 
-from igdir.core import arm, kinematics as kin
+from igdir.core import arm, benchmark, kinematics as kin
 from igdir.core.energy import Battery, sizing_report
 from igdir.core.merak5 import CRITERIA, Context, Memory, Merak5, Target, Visit, belief, targets_from_world
 from igdir.core.planner import STYLE_BY_ID, CostMap, Follower
-from igdir.core.sensors import LIDAR_RANGE, Knowledge, lidar_scan
+from igdir.core.sensors import LIDAR_RANGE, Knowledge, corridor_clearance, lidar_scan
 from igdir.core.simulation import MissionConfig, Simulation, run_headless
 from igdir.core.world import World, WorldParams
 
@@ -297,3 +297,34 @@ def test_collision_guard_stops_before_rock():
     gap = math.hypot(r["x"] - sim.x, r["y"] - sim.y) - r["r"]
     assert gap > 0.4
     assert sim.obstacle_level == "stop"
+
+
+def test_reverse_stops_before_rock_behind():
+    sim = Simulation(WorldParams(seed=2026, rock_density=1.0), seed=1)
+    w = sim.world
+    r = w.rocks[np.argmax(np.where(np.hypot(w.rocks["x"], w.rocks["y"]) < 25, w.rocks["h"], 0))]
+    ang = 0.3
+    sim.x, sim.y = float(r["x"] + (r["r"] + 1.6) * math.cos(ang)), float(r["y"] + (r["r"] + 1.6) * math.sin(ang))
+    sim.yaw = ang
+    for _ in range(400):
+        sim.manual(-0.3, 0)
+        sim.step(0.05)
+    assert math.hypot(r["x"] - sim.x, r["y"] - sim.y) - r["r"] > 0.4
+
+
+def test_scan_plane_tilts_with_the_body():
+    """Yokuşun dibinde burnu kalkan rover, tırmanabileceği yamacı duvar sanmamalı."""
+    w = World(WorldParams(seed=3, rock_density=0.0, craters=0, hazards=0))
+    slope = math.radians(14)
+    w.height = lambda x, y: np.maximum(np.asarray(x, dtype=float), 0.0) * math.tan(slope)
+    level, _ = corridor_clearance(lidar_scan(w, 0.0, 0.0, 0.0, None))
+    tilted, _ = corridor_clearance(lidar_scan(w, 0.0, 0.0, 0.0, None, pitch=slope))
+    assert level < 4
+    assert tilted == LIDAR_RANGE
+
+
+@pytest.mark.parametrize("seed", [1006, 1014])
+def test_rover_returns_from_terrain_that_once_trapped_it(seed):
+    """Bu iki arazide rover eskiden aynı engelin önünde görev süresi bitene kadar gidip geliyordu."""
+    r = benchmark.run_one(benchmark.jobs([seed], strategies=("merak5",))[0])
+    assert r["returned"] and r["status"] == "completed"

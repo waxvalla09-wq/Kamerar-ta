@@ -23,40 +23,57 @@ function clean(g: THREE.BufferGeometry): THREE.BufferGeometry {
   return n;
 }
 
+// ------------------------------------------------------------------ ayrıntı düzeyi
+
+let detail = 1;
+/** İçeride üretilen eğri yüzeylerin bölüm sayısını azaltır. Yarının altında pahlar ve cıvatalar da çizilmez: uzaktan görünen dijital ikiz için. */
+export function withDetail<T>(k: number, fn: () => T): T {
+  const old = detail;
+  detail = k;
+  try {
+    return fn();
+  } finally {
+    detail = old;
+  }
+}
+const q = (n: number, min: number) => (detail === 1 ? n : Math.max(Math.min(n, min), Math.round(n * detail)));
+const coarse = () => detail < 0.5;
+
 // ------------------------------------------------------------------ temel biçimler
 
-export const box = (x: number, y: number, z: number, r = 0.0015, seg = 1) => new RoundedBoxGeometry(x, y, z, seg, Math.min(r, x / 2 - 1e-5, y / 2 - 1e-5, z / 2 - 1e-5));
+export const box = (x: number, y: number, z: number, r = 0.0015, seg = 1) =>
+  coarse() ? new THREE.BoxGeometry(x, y, z) : new RoundedBoxGeometry(x, y, z, seg, Math.min(r, x / 2 - 1e-5, y / 2 - 1e-5, z / 2 - 1e-5));
 
 /** Pahlı silindir. r2 verilirse konikleşir. */
 export function cyl(r: number, len: number, { r2 = r, seg = 36, c = Math.min(0.0012, r * 0.2, len * 0.2), axis = "y" as Axis } = {}) {
   const h = len / 2;
-  const g = lathe([[0, -h], [r - c, -h], [r, -h + c], [r2, h - c], [r2 - c, h], [0, h]], seg);
+  const g = lathe(coarse() ? [[0, -h], [r, -h], [r2, h], [0, h]] : [[0, -h], [r - c, -h], [r, -h + c], [r2, h - c], [r2 - c, h], [0, h]], seg);
   return g.applyMatrix4(AXIS[axis]);
 }
 
 /** Boru: iç yüzeyi de görünür */
 export function ring(ro: number, ri: number, len: number, { seg = 40, c = 0.0008, axis = "y" as Axis } = {}) {
   const h = len / 2;
-  const g = lathe([[ri, h - c], [ri, -h + c], [ri + c, -h], [ro - c, -h], [ro, -h + c], [ro, h - c], [ro - c, h], [ri + c, h], [ri, h - c]], seg);
+  const g = lathe(coarse() ? [[ri, h], [ri, -h], [ro, -h], [ro, h], [ri, h]] : [[ri, h - c], [ri, -h + c], [ri + c, -h], [ro - c, -h], [ro, -h + c], [ro, h - c], [ro - c, h], [ri + c, h], [ri, h - c]], seg);
   return g.applyMatrix4(AXIS[axis]);
 }
 
 /** y ekseni etrafında döndürülen kesit. Keskin köşeler korunur. */
 export function lathe(profile: [number, number][], seg = 36, crease = 0.55) {
-  return toCreasedNormals(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(Math.max(r, 0), y)), seg), crease);
+  return toCreasedNormals(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(Math.max(r, 0), y)), q(seg, 8)), crease);
 }
 
-export const sphere = (r: number, seg = 24, from = 0, len = Math.PI) => new THREE.SphereGeometry(r, seg, Math.ceil(seg / 2), 0, Math.PI * 2, from, len);
+export const sphere = (r: number, seg = 24, from = 0, len = Math.PI) => new THREE.SphereGeometry(r, q(seg, 8), Math.ceil(q(seg, 8) / 2), 0, Math.PI * 2, from, len);
 
 export function tube(points: V3[], r: number, { seg = 40, radial = 8, tension = 0.5, closed = false } = {}) {
   const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), closed, "catmullrom", tension);
-  return new THREE.TubeGeometry(curve, seg, r, radial, closed);
+  return new THREE.TubeGeometry(curve, q(seg, 6), r, q(radial, 4), closed);
 }
 
 /** 2B şekli kalınlaştırır. plane: şeklin yattığı düzlem; kalınlık düzlemin dikine ortalanır. */
 export function plate(shape: THREE.Shape, t: number, { bevel = 0.0012, plane = "xz" as "xz" | "xy" | "yz", curve = 10 } = {}) {
-  const b = Math.min(bevel, t / 2 - 1e-5);
-  const g = new THREE.ExtrudeGeometry(shape, { depth: t - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2, curveSegments: curve });
+  const b = coarse() ? 0 : Math.min(bevel, t / 2 - 1e-5);
+  const g = new THREE.ExtrudeGeometry(shape, { depth: t - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: detail < 1 ? 1 : 2, curveSegments: q(curve, 3) });
   g.translate(0, 0, -(t - 2 * b) / 2);
   if (plane === "xz") g.rotateX(Math.PI / 2);
   if (plane === "yz") g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)));
@@ -130,8 +147,8 @@ export function limb(nodes: { p: [number, number]; w: number }[], slots: [number
     path.absarc(start![0].x, start![0].y, start![2], start![1] + Math.PI / 2, start![1] + Math.PI * 1.5, false);
     return path;
   };
-  const shape = outline(0, 1, 1, samples, new THREE.Shape()) as THREE.Shape;
-  for (const [a, b, k] of slots) shape.holes.push(outline(a, b, k, 14, new THREE.Path()));
+  const shape = outline(0, 1, 1, q(samples, 10), new THREE.Shape()) as THREE.Shape;
+  for (const [a, b, k] of slots) shape.holes.push(outline(a, b, k, q(14, 5), new THREE.Path()));
   return shape;
 }
 
@@ -151,8 +168,7 @@ export function tslot(size = 0.02) {
 }
 
 export function extrusion(len: number, axis: Axis, size = 0.02) {
-  const g = new THREE.ExtrudeGeometry(tslot(size), { depth: len, bevelEnabled: false, curveSegments: 4 });
-  g.translate(0, 0, -len / 2);
+  const g = coarse() ? new THREE.BoxGeometry(size, size, len) : new THREE.ExtrudeGeometry(tslot(size), { depth: len, bevelEnabled: false, curveSegments: 4 }).translate(0, 0, -len / 2);
   if (axis === "x") g.rotateY(Math.PI / 2);
   if (axis === "y") g.rotateX(Math.PI / 2);
   return g;
@@ -191,12 +207,13 @@ export class Mesher {
 
   /** Silindir başlı cıvata; başı verilen eksenin artı yönüne bakar */
   bolt(x: number, y: number, z: number, axis: Axis | "-x" | "-y" | "-z" = "z", r = 0.0028, mat: MatName = "steel") {
+    if (coarse()) return this;
     const neg = axis.startsWith("-");
     const a = axis.replace("-", "") as Axis;
     const len = r * 0.9;
     const off = ((neg ? -1 : 1) * len) / 2;
     const m = at(x + (a === "x" ? off : 0), y + (a === "y" ? off : 0), z + (a === "z" ? off : 0));
-    this.add(mat, new THREE.CylinderGeometry(r, r, len, 10).applyMatrix4(AXIS[a]), m);
+    this.add(mat, new THREE.CylinderGeometry(r, r, len, q(10, 6)).applyMatrix4(AXIS[a]), m);
     this.add("rubber", new THREE.CylinderGeometry(r * 0.5, r * 0.5, len * 0.2, 6).applyMatrix4(AXIS[a]), at(x + (a === "x" ? off * 2 : 0), y + (a === "y" ? off * 2 : 0), z + (a === "z" ? off * 2 : 0)));
     return this;
   }

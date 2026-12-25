@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { type APIRequestContext, test as base, expect, request } from "playwright/test";
+import type { RoverState } from "../src/lib/types";
 
 const BACKEND = resolve(import.meta.dirname, "../../backend");
 const PYTHON = process.env.IGDIR_PYTHON ?? join(BACKEND, process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python");
@@ -24,7 +25,10 @@ const freePort = () =>
     });
   });
 
-export const test = base.extend<{ ignore: RegExp | null }, { server: Server }>({
+/** Sunucudan gelen son telemetri. Tarayıcıdan bağımsız kendi bağlantısını kullanır */
+type Rover = () => RoverState;
+
+export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { server: Server }>({
   /** Tarayıcı konsolunda beklenen hatalar */
   ignore: [null, { option: true }],
   server: [
@@ -41,13 +45,28 @@ export const test = base.extend<{ ignore: RegExp | null }, { server: Server }>({
       }
       const api = await request.newContext({ baseURL: url, extraHTTPHeaders: { "X-Requested-With": "igdir", Origin: url } });
       expect((await api.post("/api/auth/login", { data: { password } })).ok()).toBe(true);
-      await use({ url, password, api, state: await api.storageState() });
+      // Yazılımla çizilen 3B sahne testleri yavaşlatmasın diye en hafif çizim ayarı seçilir
+      const prefs = { name: "igdir-tercihler", value: JSON.stringify({ state: { quality: "low", callouts: true }, version: 0 }) };
+      await use({ url, password, api, state: { ...(await api.storageState()), origins: [{ origin: url, localStorage: [prefs] }] } });
       await api.dispose();
       run.kill();
       rmSync(dir, { recursive: true, force: true });
     },
     { scope: "worker" },
   ],
+  rover: async ({ server }, use) => {
+    const cookie = server.state.cookies.map((c) => `${c.name}=${c.value}`).join("; ");
+    // Node'un WebSocket'i başlık kabul eder, tarayıcı tipi bunu bilmez
+    const ws = new WebSocket(`${server.url.replace("http", "ws")}/ws/telemetry`, { headers: { cookie, origin: server.url } } as unknown as string[]);
+    let last: RoverState | null = null;
+    ws.onmessage = (e) => {
+      const m = JSON.parse(String(e.data));
+      if (m.type === "state") last = m.data;
+    };
+    await expect.poll(() => last !== null, { message: "Telemetri gelmedi" }).toBe(true);
+    await use(() => last!);
+    ws.close();
+  },
   baseURL: ({ server }, use) => use(server.url),
   storageState: ({ server }, use) => use(server.state),
   page: async ({ page, ignore }, use) => {
@@ -59,5 +78,15 @@ export const test = base.extend<{ ignore: RegExp | null }, { server: Server }>({
     expect(errors, "Tarayıcı konsolunda hata").toEqual([]);
   },
 });
+
+/** Görevi bitirir, rover'ı küçük ve hafif bir arazinin üssüne alır, ayarları başlangıca döndürür */
+export async function fresh(api: APIRequestContext, seed = 7) {
+  await api.post("/api/missions/current/abort");
+  await api.post("/api/rover/estop/release");
+  await api.post("/api/rover/stop");
+  expect((await api.post("/api/world", { data: { seed, size: 64, relief: 0.35, craters: 3, rock_density: 0.3, sand: 0.3, samples: 5, hazards: 1, gravity: "earth" } })).ok()).toBe(true);
+  await api.delete("/api/merak5/memory");
+  await api.post("/api/rover/env", { data: { timescale: 1, speed_limit: 0.4, safety: true, night: false } });
+}
 
 export { expect };
