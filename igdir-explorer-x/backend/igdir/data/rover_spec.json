@@ -26,7 +26,9 @@
       { "id": "j4", "name": "Bilek eğimi", "min": -120, "max": 120, "home": -45 },
       { "id": "j5", "name": "Bilek dönüşü", "min": -90, "max": 90, "home": 0 }
     ],
-    "gripper": { "min_mm": 0, "max_mm": 70 }
+    "gripper": { "min_mm": 0, "max_mm": 70 },
+    "mass_kg": { "upper": 0.22, "elbow": 0.2, "fore": 0.1, "wrist": 0.14, "tool": 0.32, "payload": 0.15 },
+    "work_tilt_deg": 15
   },
   "mast": { "pan": { "min": -170, "max": 170 }, "tilt": { "min": -45, "max": 40 } },
   "mass_budget": [

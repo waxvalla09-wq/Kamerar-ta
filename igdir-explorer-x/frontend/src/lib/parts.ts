@@ -10,7 +10,6 @@ export interface PartInfo {
   function: string;
   specs: [string, string][];
   mount: string;
-  slots: string[];
   step: string;
 }
 

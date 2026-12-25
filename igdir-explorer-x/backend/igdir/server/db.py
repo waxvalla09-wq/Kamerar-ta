@@ -21,11 +21,13 @@ CREATE TABLE IF NOT EXISTS missions (id TEXT PRIMARY KEY, created_at REAL NOT NU
 CREATE TABLE IF NOT EXISTS memory (id INTEGER PRIMARY KEY AUTOINCREMENT, world_key TEXT NOT NULL, mission_id TEXT, target TEXT NOT NULL, kind TEXT NOT NULL,
   x REAL NOT NULL, y REAL NOT NULL, value REAL NOT NULL, outcome TEXT NOT NULL, t REAL NOT NULL, created_at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS benchmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at REAL NOT NULL, params TEXT NOT NULL, result TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS bom (tier TEXT NOT NULL, product_id TEXT NOT NULL, qty INTEGER NOT NULL, included INTEGER NOT NULL, PRIMARY KEY (tier, product_id));
-CREATE TABLE IF NOT EXISTS purchase (product_id TEXT PRIMARY KEY, status TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', updated_at REAL NOT NULL);
-CREATE TABLE IF NOT EXISTS price_checks (id INTEGER PRIMARY KEY AUTOINCREMENT, offer_id TEXT NOT NULL, ts REAL NOT NULL, ok INTEGER NOT NULL, price REAL, currency TEXT,
-  availability TEXT, method TEXT, error TEXT, url TEXT);
-CREATE INDEX IF NOT EXISTS ix_price_checks ON price_checks (offer_id, ts);
+CREATE TABLE IF NOT EXISTS bom_lines (tier TEXT NOT NULL, item_id TEXT NOT NULL, included INTEGER, option_id TEXT, offer_id TEXT, qty INTEGER, PRIMARY KEY (tier, item_id));
+CREATE TABLE IF NOT EXISTS purchases (item_id TEXT PRIMARY KEY, status TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', paid REAL, updated_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS manual_prices (key TEXT PRIMARY KEY, price REAL NOT NULL, updated_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS offer_checks (id INTEGER PRIMARY KEY AUTOINCREMENT, offer_id TEXT NOT NULL, ts REAL NOT NULL, ok INTEGER NOT NULL, price REAL, currency TEXT,
+  availability TEXT, title TEXT, method TEXT, error TEXT);
+CREATE INDEX IF NOT EXISTS ix_offer_checks ON offer_checks (offer_id, ts);
+CREATE TABLE IF NOT EXISTS photos (option_id TEXT PRIMARY KEY, file TEXT NOT NULL, seller TEXT NOT NULL, source_url TEXT NOT NULL, ts REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS guide_progress (step_id TEXT NOT NULL, item_id TEXT NOT NULL, done INTEGER NOT NULL, updated_at REAL NOT NULL, PRIMARY KEY (step_id, item_id));
 CREATE TABLE IF NOT EXISTS guide_notes (step_id TEXT PRIMARY KEY, note TEXT NOT NULL, updated_at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS scripts (id TEXT PRIMARY KEY, name TEXT NOT NULL, code TEXT NOT NULL, updated_at REAL NOT NULL);

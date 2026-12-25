@@ -95,7 +95,6 @@ export function truthBoxes(world: WorldModel, cam: THREE.PerspectiveCamera, k: n
   // Öndeki kayanın tamamen örttüğü nesneler görünmez
   out.sort((p, q) => (p.distance ?? 0) - (q.distance ?? 0));
   return out.filter((d, i) => {
-    if (d.kind !== "kaya") return true;
     return !out.slice(0, i).some((o) => {
       if (o.kind !== "kaya") return false;
       const ix = Math.min(d.box[0] + d.box[2], o.box[0] + o.box[2]) - Math.max(d.box[0], o.box[0]);

@@ -10,193 +10,193 @@
   ],
   "parts": [
     {
-      "id": "sasi", "name": "Alüminyum şasi", "system": "govde", "step": "sasi", "slots": ["profil_2020", "kose_baglanti", "rulman"],
+      "id": "sasi", "name": "Alüminyum şasi", "system": "govde", "step": "sasi",
       "function": "Bütün alt sistemleri taşıyan iskelet. Rocker ana mili gövdenin içinden geçer, böylece süspansiyon yükü yan panellere değil doğrudan profillere aktarılır.",
       "specs": [["Yapı", "20 x 20 mm T-yuvalı profil, köşe bağlantılı"], ["Dış ölçü", "520 x 336 x 155 mm"], ["Taban plakası", "3 mm alüminyum, hafifletme boşluklu"], ["Rocker mili", "Ø12 mm çelik, iki flanşlı rulman"], ["Pivot yüksekliği", "345 mm"]],
       "mount": "Gövdenin tamamı. Üst güverte dört köşeden ve kenar cıvatalarından bağlanır."
     },
     {
-      "id": "govde", "name": "Gövde panelleri", "system": "govde", "step": "sasi", "slots": ["filament", "vida_seti"],
+      "id": "govde", "name": "Gövde panelleri", "system": "govde", "step": "sasi",
       "function": "Elektroniği toz ve darbeden korur. Sol ve sağ yanda servis kapağı ile panjurlu havalandırma, arka yüzde şarj girişi, ana şalter ve fan bulunur.",
       "specs": [["Dış ölçü", "560 x 360 x 170 mm"], ["Panel kalınlığı", "3,6 mm"], ["Malzeme", "3B baskı PETG ya da kesim kompozit"], ["Havalandırma", "İki yan panjur, arkada 60 mm fan"], ["Zemin açıklığı", "270 mm"]],
       "mount": "Şasi profillerinin dış yüzüne T-somunlarla bağlanır."
     },
     {
-      "id": "guverte", "name": "Üst güverte", "system": "govde", "step": "sasi", "slots": ["vida_seti"],
+      "id": "guverte", "name": "Üst güverte", "system": "govde", "step": "sasi",
       "function": "Direk, LiDAR, kol ve antenlerin montaj yüzeyi. 25 mm aralıklı M4 delik ızgarası sayesinde donanım yeni delik açılmadan taşınabilir.",
       "specs": [["Ölçü", "500 x 356 x 6 mm"], ["Delik ızgarası", "M4, 25 mm aralık"], ["Güverte yüksekliği", "440 mm"], ["Taşıma kolu", "2 adet"]],
       "mount": "Şasinin üst profillerine 14 cıvata ile bağlanır."
     },
     {
-      "id": "kablo_demeti", "name": "Güverte kablo demeti", "system": "govde", "step": "kablo", "slots": ["kablo_silikon", "makaron"],
+      "id": "kablo_demeti", "name": "Güverte kablo demeti", "system": "govde", "step": "kablo",
       "function": "Güverte donanımının veri ve güç kablolarını tek rakordan gövdeye indirir. Kol ve direk hatları ayrı kanallardan gider.",
       "specs": [["Geçiş", "Tek IP68 kablo rakoru"], ["Kol hattı", "Örgülü kılıf, hareket payı bırakılmış"], ["Sabitleme", "Dört kelepçe"]],
       "mount": "Güverte üst yüzü, rakor LiDAR ayağının arkasında."
     },
     {
-      "id": "diferansiyel", "name": "Diferansiyel çubuğu", "system": "hareket", "step": "rocker", "slots": ["rulman", "vida_seti"],
+      "id": "diferansiyel", "name": "Diferansiyel çubuğu", "system": "hareket", "step": "rocker",
       "function": "Sol ve sağ rocker kolunu zıt yönde bağlar. Bir taraf kayaya çıkarken gövde yalnızca iki kolun ortalama açısı kadar eğilir.",
       "specs": [["Açıklık", "420 mm"], ["Pivot", "Güverte merkezinde düşey mil"], ["Bağlantı", "Uçlarda küresel mafsal"], ["Gövde eğimi", "(sol açı + sağ açı) / 2"]],
       "mount": "Güverte merkezi, rocker boynuzlarının tam üstü."
     },
     {
-      "id": "rocker", "name": "Rocker kolu", "system": "hareket", "step": "rocker", "slots": ["profil_kol", "rulman"], "sides": ["sol", "sag"],
+      "id": "rocker", "name": "Rocker kolu", "system": "hareket", "step": "rocker", "sides": ["sol", "sag"],
       "function": "Ön tekeri ve bogie'yi taşıyan ana süspansiyon kolu. Yay kullanmadan altı tekerin yerde kalmasını sağlar.",
       "specs": [["Ön kol", "360 mm yatay, 245 mm düşey"], ["Arka kol", "180 mm yatay, 110 mm düşey"], ["Kesit", "13 mm, hafifletme yarıklı"], ["Pivot", "Çift rulmanlı, Ø12 mm mil"]],
       "mount": "Gövde yanındaki ana pivot, yerden 345 mm."
     },
     {
-      "id": "bogie", "name": "Bogie kolu", "system": "hareket", "step": "rocker", "slots": ["profil_kol", "rulman"], "sides": ["sol", "sag"],
+      "id": "bogie", "name": "Bogie kolu", "system": "hareket", "step": "rocker", "sides": ["sol", "sag"],
       "function": "Orta ve arka tekeri birbirine bağlar. Tekerlerden biri engele çıktığında diğeri zemine bastırılır.",
       "specs": [["Teker aralığı", "360 mm"], ["Pivot yüksekliği", "235 mm"], ["Kesit", "11,5 mm"], ["Aşılabilir basamak", "120 mm (tasarım sınırı)"]],
       "mount": "Rocker kolunun arka ucu."
     },
     {
-      "id": "tekerlek", "name": "Tekerlek", "system": "hareket", "step": "teker", "slots": ["teker", "gobek"], "wheels": true,
+      "id": "tekerlek", "name": "Tekerlek", "system": "hareket", "step": "teker", "wheels": true,
       "function": "Kumda batmayı azaltan geniş yüzey ve 26 dalgalı tırnak. Esnek jant kolları darbeyi motor miline ulaşmadan sönümler.",
       "specs": [["Çap", "200 mm"], ["Genişlik", "105 mm"], ["Tırnak", "26 adet, 7,5 mm"], ["Jant", "6 esnek kol"], ["Temas yükü", "yaklaşık 2,8 kg (düz zeminde)"]],
       "mount": "Redüktörlü motorun çıkış miline göbek ile."
     },
     {
-      "id": "motor", "name": "Redüktörlü motor", "system": "hareket", "step": "motor", "slots": ["motor"], "wheels": true,
+      "id": "motor", "name": "Redüktörlü motor", "system": "hareket", "step": "motor", "wheels": true,
       "function": "Tekerleğin içine giren enkoderli DC motor. Altı motor ayrı ayrı sürülür, dönüş sol ve sağ hız farkıyla yapılır.",
       "specs": [["Gerilim", "12 V sınıfı"], ["Gövde", "Ø37 mm"], ["Tasarım torku", "20° eğimde 1,33 Nm"], ["Durma akımı", "5,5 A (tasarım kabulü)"], ["Geri bildirim", "Manyetik enkoder"]],
       "mount": "Süspansiyon ucundaki sıkma kelepçesi."
     },
     {
-      "id": "batarya", "name": "Batarya", "system": "guc", "step": "guc", "slots": ["batarya", "sarj_aleti", "pil_alarmi"],
+      "id": "batarya", "name": "Batarya", "system": "guc", "step": "guc",
       "function": "Rover'ın bütün enerjisini sağlar. Ağırlık merkezini alçakta tutmak için taban plakasına oturur ve sökülebilir kayışla bağlanır.",
       "specs": [["Kimya", "Li-Po 3S"], ["Gerilim", "11,1 V nominal, 12,6 V dolu"], ["Kapasite", "10 Ah, 111 Wh"], ["Kesim gerilimi", "9,9 V (hücre başına 3,3 V)"], ["Çalışma süresi", "yaklaşık 2,5 saat (hesap)"]],
       "mount": "Gövde içi, arka taban. Bağlantı XT60."
     },
     {
-      "id": "guc_dagitim", "name": "Güç dağıtım bölmesi", "system": "guc", "step": "guc", "slots": ["sigorta", "role", "dcdc_5v", "dcdc_6v", "dagitim"],
+      "id": "guc_dagitim", "name": "Güç dağıtım bölmesi", "system": "guc", "step": "guc",
       "function": "Ana sigorta, acil durdurma rölesi, hat sigortaları ve DC-DC dönüştürücüler. Acil durdurma yalnızca motor hattını keser, bilgisayar çalışmaya devam eder.",
       "specs": [["Ana sigorta", "30 A"], ["Motor hattı", "Röle üzerinden 12 V"], ["Bilgisayar beslemesi", "5 V, 5 A"], ["Servo beslemesi", "6 V, 10 A sınıfı"], ["Hat sigortası", "6 bıçak sigorta"]],
       "mount": "Gövde içi, bataryanın iki yanı."
     },
     {
-      "id": "acil_stop", "name": "Acil durdurma düğmesi", "system": "guc", "step": "guc", "slots": ["acil_stop"],
+      "id": "acil_stop", "name": "Acil durdurma düğmesi", "system": "guc", "step": "guc",
       "function": "Basıldığında normalde kapalı kontağı açar, röle düşer ve motor hattının enerjisi donanım düzeyinde kesilir. Yazılımın çalışmasına bağlı değildir.",
       "specs": [["Tip", "Mantar başlı, kilitlemeli"], ["Kontak", "1 NC"], ["Etkilediği hat", "Motor sürücü beslemesi"], ["Serbest bırakma", "Çevirerek"]],
       "mount": "Güverte arkası, her yönden erişilebilir."
     },
     {
-      "id": "ana_bilgisayar", "name": "Ana bilgisayar", "system": "elektronik", "step": "elektronik", "slots": ["ana_bilgisayar", "sogutucu", "depolama"],
+      "id": "ana_bilgisayar", "name": "Ana bilgisayar", "system": "elektronik", "step": "elektronik",
       "function": "ROS 2, SLAM, Nav2, görüntü işleme ve MERAK-5 burada çalışır. Motor zamanlaması ESP32 kartlarına bırakılır.",
       "specs": [["Sınıf", "Raspberry Pi 5, 8 GB"], ["Besleme", "5 V, 5 A"], ["Soğutma", "Aktif soğutucu"], ["Bağlantılar", "USB: LiDAR, kamera, ESP32"], ["Güç tüketimi", "5 W boşta, 11 W yükte (tasarım kabulü)"]],
       "mount": "Gövde içi, sol ön. Hava panjurunun arkasında."
     },
     {
-      "id": "motor_kontrol", "name": "Motor kontrol kartları", "system": "elektronik", "step": "elektronik", "slots": ["mikrodenetleyici"],
+      "id": "motor_kontrol", "name": "Motor kontrol kartları", "system": "elektronik", "step": "elektronik",
       "function": "İki ESP32 kartı sol ve sağ taraftaki üçer motorun hız döngüsünü yürütür. Bilgisayardan 0,5 saniye komut gelmezse motorları durdurur.",
       "specs": [["Kart", "2 x ESP32"], ["Kontrol frekansı", "100 Hz hız döngüsü"], ["Enkoder", "Donanım sayacı (PCNT)"], ["Haberleşme", "USB seri"], ["Güvenlik", "0,5 s zaman aşımı"]],
       "mount": "Gövde içi, sol orta."
     },
     {
-      "id": "motor_suruculer", "name": "Motor sürücüler", "system": "elektronik", "step": "elektronik", "slots": ["motor_surucu"],
+      "id": "motor_suruculer", "name": "Motor sürücüler", "system": "elektronik", "step": "elektronik",
       "function": "Üç adet çift kanallı sürücü altı motoru besler. Her kart bir aksı sürer, böylece tek kart arızasında dört teker çalışmayı sürdürür.",
       "specs": [["Adet", "3 kart, 6 kanal"], ["Sürekli akım", "Kanal başına 10 A sınıfı"], ["Kontrol", "PWM ve yön"], ["Besleme", "Acil durdurma rölesinin çıkışı"]],
       "mount": "Gövde içi, sağ taraf."
     },
     {
-      "id": "imu", "name": "Ataletsel ölçüm birimi", "system": "elektronik", "step": "elektronik", "slots": ["imu"],
+      "id": "imu", "name": "Ataletsel ölçüm birimi", "system": "elektronik", "step": "elektronik",
       "function": "Gövde eğimini ve dönüş hızını ölçer. Teker odometrisiyle birleştirilerek konum tahminini düzeltir ve devrilme uyarısı üretir.",
       "specs": [["Eksen", "9 eksen, füzyonlu yön çıkışı"], ["Arayüz", "I²C"], ["Konum", "Dönme merkezine yakın"], ["Kullanım", "Eğim, yaw hızı, kayma tespiti"]],
       "mount": "Taban plakası, rocker mil ekseninin yanı."
     },
     {
-      "id": "direk", "name": "Kamera direği", "system": "algilama", "step": "kamera", "slots": ["karbon_boru"],
+      "id": "direk", "name": "Kamera direği", "system": "algilama", "step": "kamera",
       "function": "Kamerayı yerden 95 cm yukarı taşır. Yükseklik arttıkça engellerin arkası görünür ve hedefler daha uzaktan seçilir.",
       "specs": [["Boru", "Ø29 mm karbon fiber"], ["Yükseklik", "Güverteden 510 mm"], ["Taban", "Dört payandalı flanş"], ["Üst motor", "Dönüş ekseni, ±170°"]],
       "mount": "Güverte sağ ön köşesi."
     },
     {
-      "id": "kamera_kafasi", "name": "Kamera başlığı", "system": "algilama", "step": "kamera", "slots": ["kamera_stereo", "servo_kucuk"],
+      "id": "kamera_kafasi", "name": "Kamera başlığı", "system": "algilama", "step": "kamera",
       "function": "Stereo derinlik kamerası ve renkli kamera. Hedef tanıma, panorama ve derinlik ölçümü bu başlıktan yapılır.",
       "specs": [["Dönüş", "±170°"], ["Eğim", "-45° / +40°"], ["Stereo açıklık", "112 mm"], ["Algılama menzili", "9 m (simülasyon kabulü)"], ["Bağlantı", "USB 3"]],
       "mount": "Direğin ucundaki iki eksenli çatal."
     },
     {
-      "id": "on_kamera", "name": "Ön tehlike kamerası", "system": "algilama", "step": "kamera", "slots": ["kamera_on"],
+      "id": "on_kamera", "name": "Ön tehlike kamerası", "system": "algilama", "step": "kamera",
       "function": "Geniş açılı kamera ön tekerlerin hemen önünü görür. Engelden kaçınma ve yakın hedef hizalama için kullanılır.",
       "specs": [["Yükseklik", "400 mm"], ["Bakış açısı", "Aşağı 8°"], ["Görüş alanı", "Geniş açı, 75-120°"], ["Bağlantı", "USB 2"]],
       "mount": "Ön panel, orta."
     },
     {
-      "id": "lidar", "name": "LiDAR", "system": "algilama", "step": "lidar", "slots": ["lidar"],
+      "id": "lidar", "name": "LiDAR", "system": "algilama", "step": "lidar",
       "function": "360° mesafe taraması yapar. SLAM haritası ve çarpışma önleme bu veriyle çalışır.",
       "specs": [["Menzil", "12 m"], ["Işın", "Turda 240 (simülasyon)"], ["Tarama hızı", "10 Hz"], ["Düzlem yüksekliği", "600 mm"], ["Güç", "yaklaşık 2,3 W"]],
       "mount": "Güverte ortası, dört ayaklı kaide. Diğer donanım tarama düzleminin altında kalır."
     },
     {
-      "id": "ultrasonik", "name": "Ultrasonik sensörler", "system": "algilama", "step": "lidar", "slots": ["ultrasonik"],
+      "id": "ultrasonik", "name": "Ultrasonik sensörler", "system": "algilama", "step": "lidar",
       "function": "LiDAR düzleminin altında kalan yakın engelleri yakalar. Dört sensör ön ve arkayı izler.",
       "specs": [["Adet", "4 (2 ön, 2 arka)"], ["Menzil", "3 m (tasarım kabulü)"], ["Yükseklik", "320 mm"], ["Bağlantı", "ESP32 üzerinden"]],
       "mount": "Ön ve arka panel."
     },
     {
-      "id": "aydinlatma", "name": "LED farlar", "system": "algilama", "step": "kamera", "slots": ["led_far"],
+      "id": "aydinlatma", "name": "LED farlar", "system": "algilama", "step": "kamera",
       "function": "Gece görevlerinde ön kameranın görüş alanını aydınlatır.",
       "specs": [["Adet", "2"], ["Güç", "Toplam 6 W"], ["Besleme", "12 V hat"], ["Kontrol", "Yazılımdan açılıp kapatılır"]],
       "mount": "Ön panel, kameranın iki yanı."
     },
     {
-      "id": "gnss", "name": "GNSS anteni", "system": "haberlesme", "step": "lidar", "slots": ["gnss"],
+      "id": "gnss", "name": "GNSS anteni", "system": "haberlesme", "step": "lidar",
       "function": "Açık alanda mutlak konum verir. Teker kayması ve IMU sürüklenmesi bu ölçümle düzeltilir.",
       "specs": [["Sınıf", "Çok bantlı GNSS"], ["Doğruluk", "1,5-2,5 m (RTK olmadan)"], ["Arayüz", "UART / USB"], ["Zemin plakası", "Ø72 mm"]],
       "mount": "Güverte sağ arka, metal parçalardan uzakta."
     },
     {
-      "id": "hga", "name": "Yönlü anten", "system": "haberlesme", "step": "haberlesme", "slots": ["wifi_anten"],
+      "id": "hga", "name": "Yönlü anten", "system": "haberlesme", "step": "elektronik",
       "function": "Görüntü aktarımı için ana bağlantı. İki eksenli kaidesi sayesinde üs istasyonuna dönük kalır.",
       "specs": [["Bant", "5 GHz Wi-Fi"], ["Tip", "Panel anten"], ["Yönlendirme", "İki eksen"], ["Kullanım", "Kamera akışı ve telemetri"]],
       "mount": "Güverte sol arka."
     },
     {
-      "id": "telsiz", "name": "Telemetri anteni", "system": "haberlesme", "step": "haberlesme", "slots": ["telemetri"],
+      "id": "telsiz", "name": "Telemetri anteni", "system": "haberlesme", "step": "elektronik",
       "function": "Wi-Fi koptuğunda temel telemetri ve durdurma komutu için yedek düşük hızlı bağlantı.",
       "specs": [["Tip", "Çubuk anten"], ["Boy", "270 mm"], ["Kullanım", "Yedek komut ve durum"], ["Not", "Yerel frekans düzenlemesine uyulmalı"]],
       "mount": "Güverte sağ arka köşe."
     },
     {
-      "id": "kol_omuz", "name": "Kol tabanı ve omuz", "system": "kol", "step": "kol", "slots": ["servo_buyuk", "servo_orta"],
+      "id": "kol_omuz", "name": "Kol tabanı ve omuz", "system": "kol", "step": "kol",
       "function": "Kolun taban dönüşünü ve omuz hareketini sağlar. En yüksek tork bu eklemde gerekir.",
       "specs": [["Taban dönüşü", "±150°"], ["Omuz", "-30° / +160°"], ["Omuz yüksekliği", "Güverteden 85 mm"], ["Flanş", "86 x 86 mm, 4 cıvata"]],
       "mount": "Güverte sol ön köşesi."
     },
     {
-      "id": "kol_ust", "name": "Üst kol", "system": "kol", "step": "kol", "slots": ["servo_orta", "filament"],
+      "id": "kol_ust", "name": "Üst kol", "system": "kol", "step": "kol",
       "function": "Omuzdan dirseğe uzanan çift plakalı halka. Boşlukları ağırlığı azaltır, kablolar plakaların arasından geçer.",
       "specs": [["Uzunluk", "300 mm"], ["Dirsek", "-160° / 0°"], ["Yapı", "İki plaka, dört ara parça"]],
       "mount": "Omuz ekleminin çıkış mili."
     },
     {
-      "id": "kol_on", "name": "Ön kol", "system": "kol", "step": "kol", "slots": ["karbon_boru", "servo_orta"],
+      "id": "kol_on", "name": "Ön kol", "system": "kol", "step": "kol",
       "function": "Dirsekten bileğe uzanır. Karbon boru, uçtaki takımın titreşimini azaltır.",
       "specs": [["Uzunluk", "280 mm"], ["Boru", "Ø27 mm karbon fiber"], ["Bilek eğimi", "±120°"]],
       "mount": "Dirsek ekleminin çıkış mili."
     },
     {
-      "id": "kol_tutucu", "name": "Bilek ve tutucu", "system": "kol", "step": "kol", "slots": ["servo_kucuk", "tutucu"],
+      "id": "kol_tutucu", "name": "Bilek ve tutucu", "system": "kol", "step": "kol",
       "function": "Takım başlığını döndürür, numuneyi kavrar ve tüpe bırakır. Parmak uçları kauçuk kaplıdır.",
       "specs": [["Açıklık", "0-70 mm"], ["Bilek dönüşü", "±90°"], ["Uç uzaklığı", "Bilekten 130 mm"], ["Erişim", "Omuzdan 710 mm"]],
       "mount": "Ön kolun ucu."
     },
     {
-      "id": "matkap", "name": "Numune matkabı", "system": "kol", "step": "numune", "slots": ["matkap_motoru"],
+      "id": "matkap", "name": "Numune matkabı", "system": "kol", "step": "numune",
       "function": "Yüzeyi birkaç santimetre delerek toz halinde numune çıkarır. Kol, delme sırasında takımı dik tutar.",
       "specs": [["Uç", "Ø7 mm karbür"], ["Motor", "Mini redüktörlü DC"], ["Delme derinliği", "yaklaşık 30 mm"], ["Güç", "Kol etkinken 18 W (toplam)"]],
       "mount": "Bilek takım plakasının altı."
     },
     {
-      "id": "kol_kamera", "name": "Kol kamerası", "system": "kol", "step": "kamera", "slots": ["kamera_kol"],
+      "id": "kol_kamera", "name": "Kol kamerası", "system": "kol", "step": "kamera",
       "function": "Numune alanını yakından gösterir. Halka ışık sayesinde gölgede kalan yüzeyin dokusu seçilir.",
       "specs": [["Tip", "USB modül kamera"], ["Çalışma uzaklığı", "5-30 cm"], ["Işık", "Halka LED"], ["Kullanım", "Numune hizalama, doğrulama"]],
       "mount": "Bilek takım plakasının üstü."
     },
     {
-      "id": "karusel", "name": "Numune karuseli", "system": "kol", "step": "numune", "slots": ["numune_tupu", "servo_kucuk"],
+      "id": "karusel", "name": "Numune karuseli", "system": "kol", "step": "numune",
       "function": "Altı numuneyi birbirine karışmadan saklar. Her tüp doldurulunca kapatılır ve karusel bir konum döner.",
       "specs": [["Kapasite", "6 tüp"], ["Tüp", "Ø20 mm, 44 mm"], ["Konumlama", "60° adım"], ["Doğrulama", "Optik indeks sensörü"]],
       "mount": "Güverte ortası, kolun ve direğin arası."

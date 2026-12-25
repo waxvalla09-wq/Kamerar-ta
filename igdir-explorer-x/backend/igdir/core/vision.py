@@ -29,6 +29,8 @@ KINDS = ("kaya", "numune")
 LABELS = {"kaya": "Kaya", "numune": "Numune alanı"}
 MEAN = np.array([0.40, 0.48, 0.60], np.float32)  # BGR
 STD = 0.22
+#: Bu olasılığın üstündeki bitişik hücreler tek bir numune alanı sayılır
+PATCH = 0.4
 
 
 @dataclass(frozen=True)
@@ -73,17 +75,24 @@ def tensor(bgr: np.ndarray, scale: np.ndarray) -> np.ndarray:
     return np.concatenate([img, s[..., None]], axis=2).transpose(2, 0, 1)
 
 
-def decode(heat: np.ndarray, size: np.ndarray, threshold: float = 0.35, limit: int = 60) -> list[tuple[int, float, np.ndarray]]:
-    """Isı haritasındaki tepeleri (sınıf, güven, x0 y0 x1 y1 piksel) kutularına çevirir."""
+def decode(heat: np.ndarray, size: np.ndarray, thresholds: tuple[float, float] = (0.35, 0.5), limit: int = 60) -> list[tuple[int, float, np.ndarray]]:
+    """Ağın çıktısını (sınıf, güven, x0 y0 x1 y1 piksel) kutularına çevirir.
+
+    Kaya ısı haritasındaki tepedir. Numune alanı ise sınırı belirsiz bir zemin lekesi olduğu için bölge olarak bulunur.
+    """
+    h = heat[0]
+    peak = (h >= cv2.dilate(h, np.ones((3, 3), np.uint8))) & (h > thresholds[0])
     found: list[tuple[int, float, np.ndarray]] = []
-    for c in range(heat.shape[0]):
-        h = heat[c]
-        peak = (h >= cv2.dilate(h, np.ones((3, 3), np.uint8))) & (h > threshold)
-        rows, cols = np.nonzero(peak)
-        for j, i in zip(rows, cols):
-            l, t, r, b = np.exp(size[:, j, i]) * STRIDE
-            cx, cy = (i + 0.5) * STRIDE, (j + 0.5) * STRIDE
-            found.append((c, float(h[j, i]), np.array([cx - l, cy - t, cx + r, cy + b])))
+    for j, i in zip(*np.nonzero(peak)):
+        l, t, r, b = np.exp(size[:, j, i]) * STRIDE
+        cx, cy = (i + 0.5) * STRIDE, (j + 0.5) * STRIDE
+        found.append((0, float(h[j, i]), np.array([cx - l, cy - t, cx + r, cy + b])))
+    n, label, stats, _ = cv2.connectedComponentsWithStats((heat[1] > PATCH).astype(np.uint8), connectivity=8)
+    for q in range(1, n):
+        x, y, w, hh, area = stats[q]
+        conf = float(heat[1][label == q].mean())
+        if area >= 4 and conf > thresholds[1]:
+            found.append((1, conf, np.array([x, y, x + w, y + hh], float) * STRIDE))
     found.sort(key=lambda f: -f[1])
     keep: list[tuple[int, float, np.ndarray]] = []
     for f in found:
@@ -124,14 +133,15 @@ class Detector:
         self.net = cv2.dnn.readNetFromONNX(str(model))
         self.lock = threading.Lock()
         self.metrics: dict[str, Any] = json.loads(METRICS.read_text("utf-8")) if METRICS.exists() else {}
-        self.threshold = float(self.metrics.get("threshold", 0.35))
+        c = self.metrics.get("classes", {})
+        self.thresholds = tuple(float(c.get(k, {}).get("threshold", t)) for k, t in zip(KINDS, (0.35, 0.5)))
 
     def run(self, bgr: np.ndarray, scale: np.ndarray) -> list[tuple[int, float, np.ndarray]]:
         """640x360 kare için piksel kutuları (kesilen üst satırlar geri eklenir)."""
         with self.lock:
             self.net.setInput(tensor(bgr, scale)[None])
             heat, size = self.net.forward(["heat", "size"])
-        out = decode(heat[0], size[0], self.threshold)
+        out = decode(heat[0], size[0], self.thresholds)
         return [(c, p, np.clip(b + [0, TOP, 0, TOP], 0, [WIDTH, FULL, WIDTH, FULL])) for c, p, b in out]
 
     def detect(self, image: np.ndarray, view: CameraView = CameraView(), near: bool = False) -> dict[str, Any]:

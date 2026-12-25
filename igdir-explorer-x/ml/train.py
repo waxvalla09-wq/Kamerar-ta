@@ -27,6 +27,8 @@ sys.path.insert(0, str(ROOT / "backend"))
 from igdir.core import vision as V  # noqa: E402
 
 GRID_H, GRID_W = V.HEIGHT // V.STRIDE, V.WIDTH // V.STRIDE
+#: Ufka yakın, bundan ince görünen numune alanı ne ödül ne ceza alır (piksel)
+MIN_PATCH = 7
 
 
 # ---------------------------------------------------------------- ağ
@@ -46,7 +48,7 @@ class Block(nn.Module):
 
 
 class Net(nn.Module):
-    """Dört ölçekli küçük evrişimli ağ: merkez ısı haritası (2 sınıf) ve kutu kenarları."""
+    """Dört ölçekli küçük evrişimli ağ: kaya merkezleri, numune alanı bölgesi ve kaya kutusunun kenarları."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -112,8 +114,8 @@ def augment(it: dict, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray,
     f = img.astype(np.float32) / 255
     f = np.clip(f, 0, 1) ** rng.uniform(0.7, 1.4)
     f = (f - 0.5) * rng.uniform(0.7, 1.35) + 0.5 + rng.uniform(-0.1, 0.1)
-    f = f * (1 + rng.uniform(-0.12, 0.12, 3).astype(np.float32))
-    if rng.random() < 0.2:
+    f = f * (1 + rng.uniform(-0.08, 0.08, 3).astype(np.float32))
+    if rng.random() < 0.1:
         f = f * 0.4 + f.mean(2, keepdims=True) * 0.6
     if rng.random() < 0.25:
         f = cv2.GaussianBlur(f, (3, 3), rng.uniform(0.3, 1.0))
@@ -130,6 +132,14 @@ def targets(boxes: np.ndarray) -> tuple[np.ndarray, ...]:
         c, y0, y1 = int(c), y0 - V.TOP, y1 - V.TOP
         cx, cy, w, h = (x0 + x1) / 2 / V.STRIDE, (y0 + y1) / 2 / V.STRIDE, (x1 - x0) / V.STRIDE, (y1 - y0) / V.STRIDE
         if cy < 0:
+            continue
+        if c == 1:  # leke: elipsin içi doğru, kenar kuşağı belirsiz
+            q = ((gx + 0.5 - cx) / max(w / 2, 0.6)) ** 2 + ((gy + 0.5 - cy) / max(h / 2, 0.6)) ** 2
+            core = q <= 0.6
+            keep[1][q < 1.45] = 0
+            if conf >= 0.45 and y1 - y0 >= MIN_PATCH and core.any():
+                heat[1][core] = 1
+                keep[1][core] = min(max((60 / core.sum()) ** 0.5, 0.25), 2.0)
             continue
         if conf < 0.45:  # sınırda: ne doğru ne yanlış sayılır
             keep[c, max(int(cy - h / 2), 0) : int(cy + h / 2) + 2, max(int(cx - w / 2), 0) : int(cx + w / 2) + 2] = 0
@@ -159,11 +169,14 @@ class Frames(torch.utils.data.Dataset):
 
 
 def loss_fn(heat, size, t_heat, keep, t_size, weight):  # type: ignore[no-untyped-def]
-    p = heat.clamp(1e-4, 1 - 1e-4)
-    pos = (t_heat > 0.999).float()
+    prob = heat.clamp(1e-4, 1 - 1e-4)
+    p, t = prob[:, 0], t_heat[:, 0]
+    pos = (t > 0.999).float()
     lp = -pos * (1 - p) ** 2 * torch.log(p)
-    ln = -(1 - pos) * (1 - t_heat) ** 4 * p**2 * torch.log(1 - p) * keep
+    ln = -(1 - pos) * (1 - t) ** 4 * p**2 * torch.log(1 - p) * keep[:, 0]
     hm = (lp.sum() + ln.sum()) / pos.sum().clamp(min=1)
+    p, t, k = prob[:, 1], t_heat[:, 1], keep[:, 1]
+    hm = hm - ((t * (1 - p) * torch.log(p) * 1.5 + (1 - t) * p * torch.log(1 - p)) * k).sum() / (t * k).sum().clamp(min=60)
     a, b = torch.exp(size.clamp(-4, 5)), torch.exp(t_size)
     iw, ih = torch.minimum(a[:, 0], b[:, 0]) + torch.minimum(a[:, 2], b[:, 2]), torch.minimum(a[:, 1], b[:, 1]) + torch.minimum(a[:, 3], b[:, 3])
     inter = iw * ih
@@ -183,14 +196,21 @@ def iou(a: np.ndarray, b: np.ndarray) -> float:
     return w * h / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - w * h)
 
 
+def counted(g: np.ndarray) -> bool:
+    return bool(g[5] >= 0.5 and (g[0] == 0 or g[4] - g[2] >= MIN_PATCH))
+
+
 def evaluate(items: list[dict], found: list[list[tuple[int, float, np.ndarray]]]) -> dict:
-    """Eşik taraması. IoU 0,3 ve üstü doğru sayılır; küçük ya da puslu nesneler (güven < 0,5) ne ödül ne ceza alır."""
-    rows, total, pairs = [], [0, 0], []
-    for it, det in zip(items, found):
-        used = set()
-        gt = it["boxes"]
-        for c in (0, 1):
-            total[c] += int(((gt[:, 0] == c) & (gt[:, 5] >= 0.5)).sum())
+    """IoU 0,3 ve üstü doğru sayılır. Küçük ya da puslu nesneler (güven < 0,5) ne ödül ne ceza alır.
+
+    Eşik, sınama arazilerinin yarısında seçilip öteki yarısında ölçülür; iki yarının sonucu birleştirilir.
+    """
+    world = [it["name"].split("-")[0] for it in items]
+    half = {w: i % 2 for i, w in enumerate(sorted(set(world)))}
+    rows, objects = [], []
+    for it, det, w in zip(items, found, world):
+        used, gt = set(), it["boxes"]
+        objects += [(int(g[0]), half[w], g[6]) for g in gt if counted(g)]
         for c, p, b in sorted(det, key=lambda q: -q[1]):
             best, at = 0.3, -1
             for i, g in enumerate(gt):
@@ -198,29 +218,39 @@ def evaluate(items: list[dict], found: list[list[tuple[int, float, np.ndarray]]]
                     best, at = s, i
             if at >= 0:
                 used.add(at)
-                if gt[at][5] >= 0.5:
-                    rows.append((c, p, 1, best))
-                    pairs.append((p, c, gt[at][6], b, it))
+                if counted(gt[at]):
+                    rows.append((c, p, half[w], best, float(gt[at][6]), b, it))
             else:
-                rows.append((c, p, 0, 0.0))
+                rows.append((c, p, half[w], 0.0, 0.0, b, it))
+    grid = np.round(np.arange(0.2, 0.86, 0.05), 2)
+
+    def score(c: int, t: float, halves: tuple[int, ...]) -> tuple[float, float, float]:
+        sel = [r for r in rows if r[0] == c and r[1] >= t and r[2] in halves]
+        tp = sum(r[3] > 0 for r in sel)
+        pr, rc = tp / max(len(sel), 1), tp / max(sum(o[0] == c and o[1] in halves for o in objects), 1)
+        return pr, rc, 2 * pr * rc / max(pr + rc, 1e-6)
+
     out: dict = {"classes": {}}
-    curve = []
-    for t in np.arange(0.2, 0.75, 0.05):
-        sel = [r for r in rows if r[1] >= t]
-        tp = sum(r[2] for r in sel)
-        pr, rc = tp / max(len(sel), 1), tp / max(sum(total), 1)
-        curve.append((round(float(t), 2), round(pr, 4), round(rc, 4), 2 * pr * rc / max(pr + rc, 1e-6)))
-    best = max(curve, key=lambda r: r[3])
-    out["threshold"], out["precision"], out["recall"] = best[:3]
-    out["f1"] = round(best[3], 4)
-    out["curve"] = [r[:3] for r in curve]
+    good = []
     for c, name in enumerate(V.KINDS):
-        sel = [r for r in rows if r[0] == c and r[1] >= best[0]]
-        tp = sum(r[2] for r in sel)
-        out["classes"][name] = {"precision": round(tp / max(len(sel), 1), 4), "recall": round(tp / max(total[c], 1), 4), "objects": total[c], "iou": round(float(np.mean([r[3] for r in sel if r[2]] or [0])), 3)}
+        pick = lambda halves: float(max(grid, key=lambda t: score(c, t, halves)[2]))  # noqa: B023, E731
+        limit = {1: pick((0,)), 0: pick((1,))}
+        sel = [r for r in rows if r[0] == c and r[1] >= limit[r[2]]]
+        hit = [r for r in sel if r[3] > 0]
+        n, near = sum(o[0] == c for o in objects), sum(o[0] == c and o[2] <= 5 for o in objects)
+        out["classes"][name] = {
+            "threshold": pick((0, 1)),
+            "precision": round(len(hit) / max(len(sel), 1), 4),
+            "recall": round(len(hit) / max(n, 1), 4),
+            "objects": n,
+            "near": {"recall": round(sum(r[4] <= 5 for r in hit) / max(near, 1), 4), "objects": near},
+            "iou": round(float(np.mean([r[3] for r in hit] or [0])), 3),
+            "curve": [[float(t), *(round(v, 4) for v in score(c, t, (0, 1))[:2])] for t in grid],
+        }
+        good += hit
     err = []
-    for p, c, dist, b, it in pairs:
-        if p < best[0] or dist > 12:
+    for c, _, _, _, dist, b, it in good:
+        if dist > 12:
             continue
         x0, y0, x1, y1 = b / [640, 360, 640, 360]
         d = {"box": [x0, y0, x1 - x0, y1 - y0], "kind": V.KINDS[c], "threat": False, "distance": None, "bearing": None}
@@ -239,7 +269,7 @@ def predict(net: Net, items: list[dict]) -> list:
         for i in range(0, len(items), 16):
             x = torch.from_numpy(np.stack([V.tensor(it["img"], it["scale"]) for it in items[i : i + 16]]))
             heat, size = net(x)
-            out += [[(c, p, np.clip(b + [0, V.TOP, 0, V.TOP], 0, [640, 360, 640, 360])) for c, p, b in V.decode(h, s, 0.2)] for h, s in zip(heat.numpy(), size.numpy())]
+            out += [[(c, p, np.clip(b + [0, V.TOP, 0, V.TOP], 0, [640, 360, 640, 360])) for c, p, b in V.decode(h, s, (0.2, 0.2))] for h, s in zip(heat.numpy(), size.numpy())]
     return out
 
 
@@ -286,7 +316,7 @@ def main() -> None:
             raw = {k: v.clone() for k, v in net.state_dict().items()}
             net.load_state_dict(ema)
             m = evaluate(test, predict(net, test))
-            line += f" | kesinlik {m['precision']:.3f} duyarlılık {m['recall']:.3f} eşik {m['threshold']} uzaklık {m['distance_error']}"
+            line += " | " + " | ".join(f"{k} kesinlik {v['precision']:.2f} duyarlılık {v['recall']:.2f} yakın {v['near']['recall']:.2f} eşik {v['threshold']:.2f}" for k, v in m["classes"].items())
             torch.save(ema, a.out.with_suffix(".pt"))
             if e + 1 < a.epochs:
                 net.load_state_dict(raw)
@@ -297,7 +327,7 @@ def main() -> None:
     m = evaluate(test, predict(net, test))
     m |= {"train_frames": len(train), "test_frames": len(test), "train_worlds": len({i["name"].split("-")[0] for i in train}), "test_worlds": len({i["name"].split("-")[0] for i in test}), "parameters": params, "trained_at": date.today().isoformat(), "source": "simülasyon"}
     a.out.with_name("vision_metrics.json").write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", "utf-8")
-    print(json.dumps({k: v for k, v in m.items() if k != "curve"}, ensure_ascii=False))
+    print(json.dumps(m, ensure_ascii=False))
     a.out.with_suffix(".pt").unlink(missing_ok=True)
 
 

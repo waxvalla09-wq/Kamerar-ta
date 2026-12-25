@@ -1,0 +1,7997 @@
+{
+ "checked_at": "2026-12-25",
+ "price_basis": "arama",
+ "method": "Ürün, bağlantı ve fiyatlar 25 Aralık 2026'da web aramasıyla toplandı. Fiyatlar arama kaydındaki değerdir, satıcı sayfasında tek tek doğrulanmadı. KDV dahil Türk lirasıdır.",
+ "sellers": {
+  "robotistan": {
+   "name": "Robotistan",
+   "home": "https://www.robotistan.com"
+  },
+  "direnc": {
+   "name": "Direnc.net",
+   "home": "https://www.direnc.net"
+  },
+  "samm": {
+   "name": "SAMM Market",
+   "home": "https://market.samm.com"
+  },
+  "robolink": {
+   "name": "Robolink Market",
+   "home": "https://www.robolinkmarket.com"
+  },
+  "robocombo": {
+   "name": "Robocombo",
+   "home": "https://www.robocombo.com"
+  },
+  "motorobit": {
+   "name": "Motorobit",
+   "home": "https://www.motorobit.com"
+  },
+  "trendyol": {
+   "name": "Trendyol",
+   "home": "https://www.trendyol.com"
+  },
+  "hepsiburada": {
+   "name": "Hepsiburada",
+   "home": "https://www.hepsiburada.com"
+  },
+  "n11": {
+   "name": "n11",
+   "home": "https://www.n11.com"
+  },
+  "amazon": {
+   "name": "Amazon Türkiye",
+   "home": "https://www.amazon.com.tr"
+  },
+  "openzeka": {
+   "name": "OpenZeka",
+   "home": "https://openzeka.com"
+  },
+  "tme": {
+   "name": "TME",
+   "home": "https://www.tme.eu"
+  },
+  "vatan": {
+   "name": "Vatan Bilgisayar",
+   "home": "https://www.vatanbilgisayar.com"
+  }
+ },
+ "categories": [
+  {
+   "id": "A",
+   "name": "Ana bilgisayar",
+   "summary": "Karar veren bilgisayar, motorları süren kartlar ve depolama."
+  },
+  {
+   "id": "B",
+   "name": "Görüntüleme",
+   "summary": "Ön, direk ve kol kameraları, kabloları ve aydınlatma."
+  },
+  {
+   "id": "C",
+   "name": "Sensörler",
+   "summary": "Harita, yön, konum, yakın engel ve akım ölçümü."
+  },
+  {
+   "id": "D",
+   "name": "Hareket sistemi",
+   "summary": "Motor, sürücü, tekerlek, mil ve süspansiyon parçaları."
+  },
+  {
+   "id": "E",
+   "name": "Robotik kol",
+   "summary": "Eklem servoları, tutucu, delme ve numune saklama."
+  },
+  {
+   "id": "F",
+   "name": "Güç sistemi",
+   "summary": "Batarya, koruma, dönüştürücü ve acil durdurma."
+  },
+  {
+   "id": "G",
+   "name": "Üretim malzemeleri",
+   "summary": "Şasi profili, 3B baskı, bağlantı elemanı ve kablo."
+  },
+  {
+   "id": "H",
+   "name": "Haberleşme",
+   "summary": "Görüntü bağlantısı ve yedek telemetri."
+  }
+ ],
+ "tiers": {
+  "ekonomik": {
+   "name": "Ekonomik",
+   "summary": "Hareket, haritalama ve kamera temel düzeyde. Matkap, stereo derinlik ve yedek telsiz yok. Eğimli arazi önerilmez.",
+   "picks": {
+    "ana_bilgisayar": {
+     "option": "rpi5-4",
+     "qty": 1
+    },
+    "sogutucu": {
+     "option": "rpi5-active",
+     "qty": 1
+    },
+    "depolama": {
+     "option": "sandisk-ultra-64",
+     "qty": 1
+    },
+    "mikrodenetleyici": {
+     "option": "esp32-s3-n16r8",
+     "qty": 2
+    },
+    "seviye_cevirici": {
+     "option": "logic-4",
+     "qty": 9
+    },
+    "guc_adaptoru": {
+     "option": "rpi-27w",
+     "qty": 1
+    },
+    "kamera_on": {
+     "option": "imx219-160",
+     "qty": 1
+    },
+    "kamera_stereo": {
+     "option": "rpi-cam3",
+     "qty": 1
+    },
+    "kamera_kol": {
+     "option": "esp32-cam",
+     "qty": 1
+    },
+    "kamera_kablosu": {
+     "option": "fpc-500",
+     "qty": 2
+    },
+    "led_far": {
+     "option": "cob-24w",
+     "qty": 2
+    },
+    "lidar": {
+     "option": "rplidar-c1",
+     "qty": 1
+    },
+    "imu": {
+     "option": "bno055",
+     "qty": 1
+    },
+    "gnss": {
+     "option": "neo-6m",
+     "qty": 1
+    },
+    "ultrasonik": {
+     "option": "jsn-sr04t",
+     "qty": 4
+    },
+    "akim_sensoru": {
+     "option": "ina226",
+     "qty": 1
+    },
+    "motor": {
+     "option": "jgb37-60",
+     "qty": 6
+    },
+    "motor_braketi": {
+     "option": "braket-3b",
+     "qty": 6
+    },
+    "motor_surucu": {
+     "option": "bts7960",
+     "qty": 6
+    },
+    "teker": {
+     "option": "teker-3b",
+     "qty": 6
+    },
+    "gobek": {
+     "option": "hex-6",
+     "qty": 6
+    },
+    "rulman": {
+     "option": "kfl001",
+     "qty": 8
+    },
+    "rulman_608": {
+     "option": "608zz",
+     "qty": 4
+    },
+    "mil": {
+     "option": "mil-12-1000",
+     "qty": 1
+    },
+    "profil_kol": {
+     "option": "kutu-20-15",
+     "qty": 3
+    },
+    "servo_buyuk": {
+     "option": "ds5160-180",
+     "qty": 3
+    },
+    "servo_orta": {
+     "option": "ds3225",
+     "qty": 3
+    },
+    "servo_kucuk": {
+     "option": "mg90s",
+     "qty": 4
+    },
+    "servo_surucu": {
+     "option": "pca9685",
+     "qty": 1
+    },
+    "servo_braketi": {
+     "option": "servo-braket-3b",
+     "qty": 5
+    },
+    "tutucu": {
+     "option": "tutucu-55",
+     "qty": 1
+    },
+    "matkap_motoru": null,
+    "numune_tupu": {
+     "option": "kap-3b",
+     "qty": 6
+    },
+    "batarya": {
+     "option": "lipo-3s-5000",
+     "qty": 1
+    },
+    "bms": null,
+    "sarj_aleti": {
+     "option": "b6ac-80",
+     "qty": 1
+    },
+    "pil_alarmi": {
+     "option": "lipo-alarm",
+     "qty": 1
+    },
+    "sigorta": {
+     "option": "sigorta-30",
+     "qty": 1
+    },
+    "sigorta_seti": {
+     "option": "sigorta-set-120",
+     "qty": 1
+    },
+    "dagitim": {
+     "option": "sigorta-kutusu-aksa",
+     "qty": 1
+    },
+    "role": {
+     "option": "jd2912",
+     "qty": 1
+    },
+    "acil_stop": {
+     "option": "22m-q1",
+     "qty": 1
+    },
+    "dcdc_5v": {
+     "option": "xl4015",
+     "qty": 2
+    },
+    "dcdc_6v": {
+     "option": "xl4016",
+     "qty": 2
+    },
+    "usb_hub": null,
+    "profil_2020": {
+     "option": "sigma-n11",
+     "qty": 4
+    },
+    "kose_baglanti": {
+     "option": "kose-genis",
+     "qty": 16
+    },
+    "t_somun": {
+     "option": "tsomun-robotistan",
+     "qty": 40
+    },
+    "levha": {
+     "option": "levha-yerel",
+     "qty": 1
+    },
+    "filament": {
+     "option": "petg-fibromast",
+     "qty": 3
+    },
+    "filament_tpu": {
+     "option": "tpu-creality",
+     "qty": 1
+    },
+    "karbon_boru": {
+     "option": "karbon-30",
+     "qty": 1
+    },
+    "vida_seti": {
+     "option": "m3-900",
+     "qty": 1
+    },
+    "kablo_ana": {
+     "option": "12awg-set",
+     "qty": 1
+    },
+    "kablo_silikon": {
+     "option": "14awg-set",
+     "qty": 3
+    },
+    "konnektor_guc": {
+     "option": "xt60-kablolu",
+     "qty": 1
+    },
+    "konnektor_sinyal": {
+     "option": "jst-robolink",
+     "qty": 1
+    },
+    "makaron": {
+     "option": "makaron-530",
+     "qty": 1
+    },
+    "wifi_anten": {
+     "option": "archer-t2u-plus",
+     "qty": 1
+    },
+    "telemetri": null
+   }
+  },
+  "orta": {
+   "name": "Orta",
+   "summary": "Tasarım hesaplarının yapıldığı yapılandırma. Belgeli motor ve sürücü, stereo kamera, matkap ve yedek telsiz içerir.",
+   "picks": {
+    "ana_bilgisayar": {
+     "option": "rpi5-8",
+     "qty": 1
+    },
+    "sogutucu": {
+     "option": "rpi5-active",
+     "qty": 1
+    },
+    "depolama": {
+     "option": "sandisk-extreme-64",
+     "qty": 1
+    },
+    "mikrodenetleyici": {
+     "option": "esp32-s3-n16r8",
+     "qty": 2
+    },
+    "seviye_cevirici": {
+     "option": "pololu-4ch",
+     "qty": 4
+    },
+    "guc_adaptoru": {
+     "option": "rpi-27w",
+     "qty": 1
+    },
+    "kamera_on": {
+     "option": "ov5693-usb-120",
+     "qty": 1
+    },
+    "kamera_stereo": {
+     "option": "imx219-83-stereo",
+     "qty": 1
+    },
+    "kamera_kol": {
+     "option": "ov5640-usb-af",
+     "qty": 1
+    },
+    "kamera_kablosu": {
+     "option": "fpc-500",
+     "qty": 2
+    },
+    "led_far": {
+     "option": "cob-24w",
+     "qty": 2
+    },
+    "lidar": {
+     "option": "rplidar-c1",
+     "qty": 1
+    },
+    "imu": {
+     "option": "bno055",
+     "qty": 1
+    },
+    "gnss": {
+     "option": "neo-m8n",
+     "qty": 1
+    },
+    "ultrasonik": {
+     "option": "jsn-sr04t",
+     "qty": 4
+    },
+    "akim_sensoru": {
+     "option": "ina226",
+     "qty": 1
+    },
+    "motor": {
+     "option": "pololu-37d-100",
+     "qty": 6
+    },
+    "motor_braketi": {
+     "option": "pololu-37d-braket",
+     "qty": 3
+    },
+    "motor_surucu": {
+     "option": "vnh5019-shield",
+     "qty": 3
+    },
+    "teker": {
+     "option": "teker-3b",
+     "qty": 6
+    },
+    "gobek": {
+     "option": "hex-6",
+     "qty": 6
+    },
+    "rulman": {
+     "option": "kfl001",
+     "qty": 8
+    },
+    "rulman_608": {
+     "option": "608zz",
+     "qty": 4
+    },
+    "mil": {
+     "option": "mil-12-1000",
+     "qty": 1
+    },
+    "profil_kol": {
+     "option": "kutu-20-15",
+     "qty": 3
+    },
+    "servo_buyuk": {
+     "option": "ds5160-180",
+     "qty": 3
+    },
+    "servo_orta": {
+     "option": "ds3225",
+     "qty": 3
+    },
+    "servo_kucuk": {
+     "option": "mg90s",
+     "qty": 4
+    },
+    "servo_surucu": {
+     "option": "pca9685",
+     "qty": 1
+    },
+    "servo_braketi": {
+     "option": "servo-braket-3b",
+     "qty": 5
+    },
+    "tutucu": {
+     "option": "tutucu-86",
+     "qty": 1
+    },
+    "matkap_motoru": {
+     "option": "mikro-12-100",
+     "qty": 1
+    },
+    "numune_tupu": {
+     "option": "kap-3b",
+     "qty": 6
+    },
+    "batarya": {
+     "option": "lipo-3s-10000",
+     "qty": 1
+    },
+    "bms": null,
+    "sarj_aleti": {
+     "option": "b6ac-80",
+     "qty": 1
+    },
+    "pil_alarmi": {
+     "option": "lipo-alarm",
+     "qty": 1
+    },
+    "sigorta": {
+     "option": "sigorta-30",
+     "qty": 1
+    },
+    "sigorta_seti": {
+     "option": "sigorta-set-120",
+     "qty": 1
+    },
+    "dagitim": {
+     "option": "sigorta-kutusu-6",
+     "qty": 1
+    },
+    "role": {
+     "option": "jd2912",
+     "qty": 1
+    },
+    "acil_stop": {
+     "option": "22m-q1",
+     "qty": 1
+    },
+    "dcdc_5v": {
+     "option": "d24v50f5",
+     "qty": 2
+    },
+    "dcdc_6v": {
+     "option": "xl4016",
+     "qty": 2
+    },
+    "usb_hub": {
+     "option": "uh700",
+     "qty": 1
+    },
+    "profil_2020": {
+     "option": "sigma-k6",
+     "qty": 4
+    },
+    "kose_baglanti": {
+     "option": "kose-genis",
+     "qty": 16
+    },
+    "t_somun": {
+     "option": "tsomun-robotistan",
+     "qty": 40
+    },
+    "levha": {
+     "option": "levha-yerel",
+     "qty": 1
+    },
+    "filament": {
+     "option": "petg-esun",
+     "qty": 3
+    },
+    "filament_tpu": {
+     "option": "tpu-esun",
+     "qty": 1
+    },
+    "karbon_boru": {
+     "option": "karbon-30",
+     "qty": 2
+    },
+    "vida_seti": {
+     "option": "m4-335",
+     "qty": 1
+    },
+    "kablo_ana": {
+     "option": "12awg-set",
+     "qty": 2
+    },
+    "kablo_silikon": {
+     "option": "14awg-set",
+     "qty": 4
+    },
+    "konnektor_guc": {
+     "option": "xt60-kablolu",
+     "qty": 1
+    },
+    "konnektor_sinyal": {
+     "option": "jst-robolink",
+     "qty": 2
+    },
+    "makaron": {
+     "option": "makaron-530",
+     "qty": 1
+    },
+    "wifi_anten": {
+     "option": "archer-t3u-plus",
+     "qty": 1
+    },
+    "telemetri": {
+     "option": "e32-433",
+     "qty": 2
+    }
+   }
+  },
+  "gelismis": {
+   "name": "Gelişmiş",
+   "summary": "Jetson tabanlı görüntü işleme, derinlik kamerası, uzun menzilli LiDAR ve yedek batarya. Bütün algılama rover üstünde çalışır.",
+   "picks": {
+    "ana_bilgisayar": {
+     "option": "jetson-orin-nano",
+     "qty": 1
+    },
+    "sogutucu": null,
+    "depolama": {
+     "option": "sandisk-extreme-64",
+     "qty": 1
+    },
+    "mikrodenetleyici": {
+     "option": "esp32-s3-n16r8",
+     "qty": 2
+    },
+    "seviye_cevirici": {
+     "option": "pololu-4ch",
+     "qty": 4
+    },
+    "guc_adaptoru": null,
+    "kamera_on": {
+     "option": "imx219-160",
+     "qty": 1
+    },
+    "kamera_stereo": {
+     "option": "d435if",
+     "qty": 1
+    },
+    "kamera_kol": {
+     "option": "ov5640-usb-af",
+     "qty": 1
+    },
+    "kamera_kablosu": {
+     "option": "fpc-500",
+     "qty": 1
+    },
+    "led_far": {
+     "option": "cob-24w",
+     "qty": 4
+    },
+    "lidar": {
+     "option": "stl27l",
+     "qty": 1
+    },
+    "imu": {
+     "option": "bno055-adafruit",
+     "qty": 1
+    },
+    "gnss": {
+     "option": "neo-m8n",
+     "qty": 1
+    },
+    "ultrasonik": {
+     "option": "jsn-sr04t",
+     "qty": 4
+    },
+    "akim_sensoru": {
+     "option": "ina226",
+     "qty": 1
+    },
+    "motor": {
+     "option": "pololu-37d-100",
+     "qty": 6
+    },
+    "motor_braketi": {
+     "option": "pololu-37d-braket",
+     "qty": 3
+    },
+    "motor_surucu": {
+     "option": "vnh5019-shield",
+     "qty": 3
+    },
+    "teker": {
+     "option": "teker-3b",
+     "qty": 6
+    },
+    "gobek": {
+     "option": "pololu-hub-6",
+     "qty": 3
+    },
+    "rulman": {
+     "option": "kfl001",
+     "qty": 8
+    },
+    "rulman_608": {
+     "option": "608zz-nsk",
+     "qty": 4
+    },
+    "mil": {
+     "option": "mil-12-1000",
+     "qty": 1
+    },
+    "profil_kol": {
+     "option": "kutu-20-15",
+     "qty": 3
+    },
+    "servo_buyuk": {
+     "option": "ds5160-270",
+     "qty": 3
+    },
+    "servo_orta": {
+     "option": "ds3225",
+     "qty": 3
+    },
+    "servo_kucuk": {
+     "option": "mg90s",
+     "qty": 4
+    },
+    "servo_surucu": {
+     "option": "pca9685",
+     "qty": 1
+    },
+    "servo_braketi": {
+     "option": "servo-braket-3b",
+     "qty": 5
+    },
+    "tutucu": {
+     "option": "tutucu-86",
+     "qty": 1
+    },
+    "matkap_motoru": {
+     "option": "mikro-12-100",
+     "qty": 1
+    },
+    "numune_tupu": {
+     "option": "kap-3b",
+     "qty": 6
+    },
+    "batarya": {
+     "option": "lipo-3s-10000",
+     "qty": 2
+    },
+    "bms": null,
+    "sarj_aleti": {
+     "option": "imax-b6ac-80",
+     "qty": 1
+    },
+    "pil_alarmi": {
+     "option": "lipo-alarm",
+     "qty": 2
+    },
+    "sigorta": {
+     "option": "sigorta-30",
+     "qty": 1
+    },
+    "sigorta_seti": {
+     "option": "sigorta-set-120",
+     "qty": 1
+    },
+    "dagitim": {
+     "option": "sigorta-kutusu-6",
+     "qty": 1
+    },
+    "role": {
+     "option": "jd2912",
+     "qty": 1
+    },
+    "acil_stop": {
+     "option": "xb4bs8442",
+     "qty": 1
+    },
+    "dcdc_5v": {
+     "option": "d24v50f5",
+     "qty": 1
+    },
+    "dcdc_6v": {
+     "option": "xl4016",
+     "qty": 2
+    },
+    "usb_hub": {
+     "option": "uh700",
+     "qty": 1
+    },
+    "profil_2020": {
+     "option": "sigma-k6",
+     "qty": 4
+    },
+    "kose_baglanti": {
+     "option": "kose-genis",
+     "qty": 16
+    },
+    "t_somun": {
+     "option": "tsomun-robotistan",
+     "qty": 40
+    },
+    "levha": {
+     "option": "levha-yerel",
+     "qty": 1
+    },
+    "filament": {
+     "option": "petg-esun",
+     "qty": 4
+    },
+    "filament_tpu": {
+     "option": "tpu-esun",
+     "qty": 1
+    },
+    "karbon_boru": {
+     "option": "karbon-30",
+     "qty": 2
+    },
+    "vida_seti": {
+     "option": "m4-335",
+     "qty": 1
+    },
+    "kablo_ana": {
+     "option": "12awg-set",
+     "qty": 2
+    },
+    "kablo_silikon": {
+     "option": "14awg-set",
+     "qty": 4
+    },
+    "konnektor_guc": {
+     "option": "xt60-kablolu",
+     "qty": 2
+    },
+    "konnektor_sinyal": {
+     "option": "jst-robolink",
+     "qty": 2
+    },
+    "makaron": {
+     "option": "makaron-530",
+     "qty": 1
+    },
+    "wifi_anten": {
+     "option": "archer-t3u-plus",
+     "qty": 1
+    },
+    "telemetri": {
+     "option": "e32-433",
+     "qty": 2
+    }
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ana_bilgisayar",
+   "category": "A",
+   "name": "Ana bilgisayar",
+   "where": "Gövde içi, sol ön. Hava panjurunun arkasında.",
+   "why": "ROS 2, SLAM, Nav2, görüntü işleme ve MERAK-5 bu bilgisayarda çalışır.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "rpi5-8",
+     "name": "Raspberry Pi 5, 8 GB",
+     "brand": "Raspberry Pi",
+     "model": "Raspberry Pi 5 8GB",
+     "specs": [
+      [
+       "Bellek",
+       "8 GB"
+      ],
+      [
+       "Besleme",
+       "5 V, 5 A"
+      ],
+      [
+       "Kamera",
+       "2 x MIPI CSI (22 pin)"
+      ],
+      [
+       "USB",
+       "2 x USB 3.0, 2 x USB 2.0"
+      ],
+      [
+       "USB akım sınırı",
+       "PD 5 A kaynakla toplam 1,6 A, yoksa 0,6 A"
+      ]
+     ],
+     "props": {
+      "v": 5,
+      "w_typ": 8,
+      "w_max": 25,
+      "csi": 2,
+      "usb_a": 1.6
+     },
+     "source": {
+      "label": "Raspberry Pi belgesi",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-5-8-gb",
+       "price": 12374.37,
+       "stock": "yok",
+       "id": "rpi5-8@robotistan"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/raspberry-pi-5-8gb",
+       "price": 12801,
+       "stock": "yok",
+       "id": "rpi5-8@robolink"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/raspberry-pi-5-8gb",
+       "price": 12960.27,
+       "stock": "yok",
+       "id": "rpi5-8@direnc"
+      }
+     ]
+    },
+    {
+     "id": "rpi5-8-set",
+     "name": "Raspberry Pi 5 8 GB Kombo Set",
+     "brand": "Raspberry Pi",
+     "model": "RPi 5 8GB kombo set",
+     "specs": [
+      [
+       "Bellek",
+       "8 GB"
+      ],
+      [
+       "İçerik",
+       "Kart ve aksesuar seti. İçeriği satıcı sayfasından doğrulayın."
+      ],
+      [
+       "Besleme",
+       "5 V, 5 A"
+      ],
+      [
+       "Kamera",
+       "2 x MIPI CSI (22 pin)"
+      ]
+     ],
+     "props": {
+      "v": 5,
+      "w_typ": 8,
+      "w_max": 25,
+      "csi": 2,
+      "usb_a": 1.6
+     },
+     "source": {
+      "label": "Raspberry Pi belgesi",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+     },
+     "note": "Tek kart stokta olmadığında aynı kartı içeren set seçenektir. Soğutucu, adaptör ve hafıza kartı sette varsa listeden çıkarın.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-5-8gb-kombo-set-1",
+       "price": 16342,
+       "stock": "var",
+       "note": "Arama kaydında 20 adet stok görünüyordu.",
+       "id": "rpi5-8-set@samm"
+      }
+     ]
+    },
+    {
+     "id": "rpi5-4",
+     "name": "Raspberry Pi 5, 4 GB",
+     "brand": "Raspberry Pi",
+     "model": "Raspberry Pi 5 4GB",
+     "specs": [
+      [
+       "Bellek",
+       "4 GB"
+      ],
+      [
+       "Besleme",
+       "5 V, 5 A"
+      ],
+      [
+       "Kamera",
+       "2 x MIPI CSI (22 pin)"
+      ],
+      [
+       "USB",
+       "2 x USB 3.0, 2 x USB 2.0"
+      ]
+     ],
+     "props": {
+      "v": 5,
+      "w_typ": 8,
+      "w_max": 25,
+      "csi": 2,
+      "usb_a": 1.6
+     },
+     "source": {
+      "label": "Raspberry Pi belgesi",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+     },
+     "caution": "SLAM ile görüntü işleme aynı anda çalışırken bellek sınırda kalır. RViz ayrı bir bilgisayarda açılmalı.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/raspberry-pi-5-4gb",
+       "price": 6120,
+       "stock": "yok",
+       "id": "rpi5-4@robolink"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-5-4gb",
+       "price": 6983.16,
+       "stock": "yok",
+       "id": "rpi5-4@robotistan"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-5-4-gb",
+       "price": 7698.27,
+       "stock": "yok",
+       "id": "rpi5-4@samm"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/raspberry-pi-5-4gb",
+       "price": 8020.22,
+       "stock": "yok",
+       "id": "rpi5-4@direnc"
+      }
+     ]
+    },
+    {
+     "id": "jetson-orin-nano",
+     "name": "Jetson Orin Nano Super Geliştirme Kiti",
+     "brand": "NVIDIA",
+     "model": "Jetson Orin Nano Super Developer Kit 8GB",
+     "specs": [
+      [
+       "Bellek",
+       "8 GB"
+      ],
+      [
+       "Besleme",
+       "9-20 V DC jak (5,5 x 2,5 mm)"
+      ],
+      [
+       "Kamera",
+       "2 x MIPI CSI (22 pin, 0,5 mm)"
+      ],
+      [
+       "Hızlandırma",
+       "CUDA destekli GPU"
+      ],
+      [
+       "Bataryadan besleme",
+       "3S batarya aralığı (9,9-12,6 V) girişe uygundur"
+      ]
+     ],
+     "props": {
+      "v": 12,
+      "vmin": 9,
+      "vmax": 20,
+      "w_typ": 15,
+      "w_max": 25,
+      "csi": 2,
+      "usb_a": null
+     },
+     "source": {
+      "label": "NVIDIA kullanım kılavuzu",
+      "url": "https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html"
+     },
+     "note": "Derinlik kamerası ve sinir ağı aynı anda çalışacaksa tercih edilir. 5 V dönüştürücüye gerek duymaz.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/nvidia-jetson-orin-nano-superai-gelistirme-kiti-4366",
+       "price": 24652.5,
+       "stock": "bilinmiyor",
+       "id": "jetson-orin-nano@robocombo"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/nvidia-jetson-orin-nano-developer-kit-8gb",
+       "price": 30193.5,
+       "stock": "yok",
+       "id": "jetson-orin-nano@robolink"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/nvidia-jetson-orin-nano-super-developer-kit",
+       "price": 31626.34,
+       "stock": "yok",
+       "id": "jetson-orin-nano@samm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sogutucu",
+   "category": "A",
+   "name": "Aktif soğutucu",
+   "where": "Ana bilgisayarın üstü.",
+   "why": "Raspberry Pi 5 yük altında soğutma olmadan hızını düşürür. Kapalı gövdede aktif soğutma şarttır.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "rpi5-active",
+     "name": "Raspberry Pi 5 Active Cooler",
+     "brand": "Raspberry Pi",
+     "model": "Active Cooler",
+     "specs": [
+      [
+       "Tip",
+       "Alüminyum gövde, PWM fan"
+      ],
+      [
+       "Bağlantı",
+       "Karttaki 4 pin fan konektörü"
+      ],
+      [
+       "Montaj",
+       "İki yaylı pim"
+      ]
+     ],
+     "source": {
+      "label": "Raspberry Pi belgesi",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+     },
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-5-active-cooler",
+       "price": 309.39,
+       "stock": "bilinmiyor",
+       "id": "rpi5-active@samm"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-active-cooler-en",
+       "price": 326.02,
+       "stock": "bilinmiyor",
+       "id": "rpi5-active@robotistan"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/raspberry-pi-5-aktif-sogutucu",
+       "price": 408,
+       "stock": "bilinmiyor",
+       "id": "rpi5-active@robolink"
+      }
+     ]
+    },
+    {
+     "id": "rpi5-fanli",
+     "name": "Raspberry Pi 5 aktif fanlı soğutucu",
+     "brand": "Marka belirtilmemiş",
+     "model": "Fanlı alüminyum soğutucu",
+     "specs": [
+      [
+       "Tip",
+       "Fanlı soğutucu"
+      ],
+      [
+       "Uyumluluk",
+       "Raspberry Pi 5"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/raspberry-pi-5-aktif-fanli-sogutucu",
+       "price": 328.9,
+       "stock": "bilinmiyor",
+       "id": "rpi5-fanli@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "depolama",
+   "category": "A",
+   "name": "Depolama",
+   "where": "Ana bilgisayarın kart yuvası.",
+   "why": "İşletim sistemi, ROS 2 kurulumu, haritalar ve görev kayıtları burada tutulur.",
+   "unit": "adet",
+   "step": "yazilim",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "sandisk-ultra-64",
+     "name": "SanDisk Ultra 64 GB microSDXC",
+     "brand": "SanDisk",
+     "model": "Ultra 64GB UHS-I",
+     "specs": [
+      [
+       "Kapasite",
+       "64 GB"
+      ],
+      [
+       "Okuma",
+       "100 MB/s sınıfı"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/sandisk-ultra-64gb-100mb/s-microsdxc-uhs-i-hafiza-karti",
+       "price": 1377,
+       "stock": "bilinmiyor",
+       "id": "sandisk-ultra-64@direnc"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/sandisk-64gb-microsd-card-class10-98mb/s",
+       "price": 1674.74,
+       "stock": "bilinmiyor",
+       "note": "Satıcı sayfasında 98 MB/s sürüm yazıyor.",
+       "id": "sandisk-ultra-64@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "sandisk-extreme-64",
+     "name": "SanDisk Extreme Pro 64 GB A2 V30",
+     "brand": "SanDisk",
+     "model": "SDSQXCU-064G",
+     "specs": [
+      [
+       "Kapasite",
+       "64 GB"
+      ],
+      [
+       "Sınıf",
+       "A2, V30, UHS-I"
+      ],
+      [
+       "Hız",
+       "200 / 90 MB/s"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/sdsqxcu-064g-gn6ma-sandisk-extreme-pro-64gb-200-90mb-s-microsdxc-uhs-i-a2-v30-memory-card",
+       "price": 1356,
+       "stock": "yok",
+       "id": "sandisk-extreme-64@samm"
+      }
+     ]
+    },
+    {
+     "id": "rpi-64-a2",
+     "name": "Raspberry Pi 64 GB A2 microSD",
+     "brand": "Raspberry Pi",
+     "model": "SD Card 64GB A2",
+     "specs": [
+      [
+       "Kapasite",
+       "64 GB"
+      ],
+      [
+       "Sınıf",
+       "A2"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-64gb-a2-class-hafiza-karti-1",
+       "price": 2192.4,
+       "stock": "var",
+       "note": "Arama kaydında 261 adet stok görünüyordu.",
+       "id": "rpi-64-a2@samm"
+      }
+     ]
+    },
+    {
+     "id": "rpi-ssd-256",
+     "name": "Raspberry Pi SSD Kit 256 GB",
+     "brand": "Raspberry Pi",
+     "model": "SSD Kit 256GB (M.2 HAT+ dahil)",
+     "specs": [
+      [
+       "Kapasite",
+       "256 GB NVMe"
+      ],
+      [
+       "Bağlantı",
+       "Raspberry Pi 5 PCIe, M.2 HAT+"
+      ]
+     ],
+     "note": "Kayıt yoğun görevlerde microSD kartın yıpranmasını önler. Yalnızca Raspberry Pi 5 ile uyumludur.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-ssd-kit-256gb-1",
+       "price": 4482.86,
+       "stock": "yok",
+       "id": "rpi-ssd-256@samm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mikrodenetleyici",
+   "category": "A",
+   "name": "Motor kontrol kartı",
+   "where": "Gövde içi, sol orta. Sol ve sağ taraf için birer kart.",
+   "why": "Motorların hız döngüsünü gerçek zamanlı yürütür. Bilgisayardan 0,5 saniye komut gelmezse motorları durdurur.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "motor_kontrol"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "esp32-s3-n16r8",
+     "name": "ESP32-S3-DevKitC-1 N16R8 sınıfı kart",
+     "brand": "Espressif tasarımı",
+     "model": "ESP32-S3 N16R8",
+     "specs": [
+      [
+       "İşlemci",
+       "Çift çekirdek, 240 MHz"
+      ],
+      [
+       "Bellek",
+       "16 MB flash, 8 MB oktal PSRAM"
+      ],
+      [
+       "Lojik",
+       "3,3 V"
+      ],
+      [
+       "Kullanılamayan pinler",
+       "GPIO35-37 (oktal PSRAM)"
+      ],
+      [
+       "Açılış pinleri",
+       "GPIO0, 3, 45, 46"
+      ]
+     ],
+     "props": {
+      "pins": 23
+     },
+     "source": {
+      "label": "Espressif kart kılavuzu",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+     },
+     "note": "Bu projedeki pin haritası bu kart için hazırlandı.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/esp32-s3-n16r8-wifi-ve-bluetooth-gelistirme-karti",
+       "price": 720,
+       "stock": "bilinmiyor",
+       "id": "esp32-s3-n16r8@robolink"
+      }
+     ]
+    },
+    {
+     "id": "esp32-devkitc-38",
+     "name": "ESP32-DevKitC 38 pin",
+     "brand": "Espressif tasarımı",
+     "model": "ESP32-WROOM-32",
+     "specs": [
+      [
+       "İşlemci",
+       "Çift çekirdek, 240 MHz"
+      ],
+      [
+       "Lojik",
+       "3,3 V"
+      ],
+      [
+       "Yalnız giriş pinleri",
+       "GPIO34, 35, 36, 39"
+      ]
+     ],
+     "props": {
+      "pins": 21
+     },
+     "source": {
+      "label": "Espressif belgesi",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+     },
+     "caution": "Pin sayısı sınırda. Motor akım ölçümü ile ultrasonik sensör aynı karta sığmaz, pin haritasının ESP32 seçeneği kullanılmalı.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/esp32-38-pin-expansion-board",
+       "price": 244.8,
+       "stock": "bilinmiyor",
+       "id": "esp32-devkitc-38@motorobit"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/esp32-wroom-esp32s-wifi-ve-bluetooth-modulu-38-pin",
+       "price": 460.5,
+       "stock": "bilinmiyor",
+       "id": "esp32-devkitc-38@robolink"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/esp32-wroom-wifi-ve-bluetooth-modulu-38-pin-type-c",
+       "price": 574.5,
+       "stock": "bilinmiyor",
+       "note": "Type-C sürüm",
+       "id": "esp32-devkitc-38@robolink2"
+      }
+     ]
+    },
+    {
+     "id": "xiao-esp32s3",
+     "name": "Seeed XIAO ESP32S3",
+     "brand": "Seeed Studio",
+     "model": "XIAO ESP32S3",
+     "specs": [
+      [
+       "Boyut",
+       "21 x 17,5 mm"
+      ],
+      [
+       "Dışa açılan pin",
+       "11"
+      ],
+      [
+       "Lojik",
+       "3,3 V"
+      ]
+     ],
+     "props": {
+      "pins": 11
+     },
+     "caution": "Üç motor ve enkoder için pin sayısı yetersiz. Yalnızca sensör okuma kartı olarak kullanılabilir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/xiao-esp32s3-development-board",
+       "price": 604.62,
+       "stock": "bilinmiyor",
+       "id": "xiao-esp32s3@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seviye_cevirici",
+   "category": "A",
+   "name": "Lojik seviye dönüştürücü",
+   "where": "Enkoder ve ultrasonik sensör hatları ile ESP32 arasında.",
+   "why": "ESP32 girişleri 3,3 V ile çalışır. 5 V ile beslenen enkoder ve ECHO hatları doğrudan bağlanırsa kart zarar görebilir.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "motor_kontrol"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "logic-4",
+     "name": "4 kanal çift yönlü seviye dönüştürücü",
+     "brand": "Marka belirtilmemiş",
+     "model": "3,3 V - 5 V, 4 kanal",
+     "specs": [
+      [
+       "Kanal",
+       "4"
+      ],
+      [
+       "Gerilim",
+       "3,3 V ve 5 V"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/logic-level-converter-4-kanal",
+       "price": 22.5,
+       "stock": "bilinmiyor",
+       "id": "logic-4@robolink"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/logic-level-converter-bi-d-33v-5v",
+       "price": 20.53,
+       "stock": "bilinmiyor",
+       "note": "Kanal sayısını sayfadan doğrulayın.",
+       "id": "logic-4@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "pololu-4ch",
+     "name": "Pololu 4 kanal çift yönlü seviye çevirici",
+     "brand": "Pololu",
+     "model": "Logic Level Shifter 4-Channel",
+     "specs": [
+      [
+       "Kanal",
+       "4"
+      ],
+      [
+       "Gerilim",
+       "1,5 V - 18 V"
+      ]
+     ],
+     "source": {
+      "label": "Pololu",
+      "url": "https://www.pololu.com/product/2595"
+     },
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/pololu-4-kanal-cift-yonlu-lojik-seviye-cevirici",
+       "price": 226.97,
+       "stock": "bilinmiyor",
+       "id": "pololu-4ch@samm"
+      }
+     ]
+    },
+    {
+     "id": "bss138-adafruit",
+     "name": "Adafruit BSS138 4 kanal",
+     "brand": "Adafruit",
+     "model": "BSS138 Level Converter",
+     "specs": [
+      [
+       "Kanal",
+       "4"
+      ],
+      [
+       "Uyum",
+       "I²C ile uyumlu"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/4-kanalli-i2c-uyumlu-cift-yonlu-mantiksal-seviye-donusturucu-bss138",
+       "price": 357.78,
+       "stock": "bilinmiyor",
+       "id": "bss138-adafruit@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guc_adaptoru",
+   "category": "A",
+   "name": "Masaüstü güç adaptörü",
+   "where": "Atölye. Rover üstünde kullanılmaz.",
+   "why": "Yazılım kurulumu ve denemeler bataryayı yormadan masada yapılır.",
+   "unit": "adet",
+   "step": "yazilim",
+   "parts": [],
+   "critical": false,
+   "options": [
+    {
+     "id": "rpi-27w",
+     "name": "Raspberry Pi 27 W USB-C adaptör",
+     "brand": "Raspberry Pi",
+     "model": "27W USB-C PD",
+     "specs": [
+      [
+       "Çıkış",
+       "5,1 V, 5 A"
+      ],
+      [
+       "Bağlantı",
+       "USB-C PD"
+      ]
+     ],
+     "source": {
+      "label": "Raspberry Pi ürün özeti",
+      "url": "https://pip.raspberrypi.com/documents/RP-008245-DS-27w-usb-c-power-supply-product-brief.pdf"
+     },
+     "note": "Jetson kiti kendi 19 V adaptörüyle gelir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-5-27w-usb-c-power-adapter-white",
+       "price": 812.87,
+       "stock": "bilinmiyor",
+       "id": "rpi-27w@robotistan"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/raspberry-pi-5-27w-usb-c-guc-adaptoru-beyaz",
+       "price": 982.18,
+       "stock": "bilinmiyor",
+       "id": "rpi-27w@samm"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/raspberry-pi-5-27w-usb-c-guc-adaptoru-siyah",
+       "price": 1041,
+       "stock": "bilinmiyor",
+       "id": "rpi-27w@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamera_on",
+   "category": "B",
+   "name": "Ön tehlike kamerası",
+   "where": "Ön panel, orta. Yerden 400 mm.",
+   "why": "Tekerlerin önündeki engeli ve yakın hedefi görür.",
+   "unit": "adet",
+   "step": "kamera",
+   "parts": [
+    "on_kamera"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "ov5693-usb-120",
+     "name": "OV5693 USB kamera, 120°",
+     "brand": "Talent",
+     "model": "OV5693 5MP AF",
+     "specs": [
+      [
+       "Çözünürlük",
+       "5 MP"
+      ],
+      [
+       "Açı",
+       "120° (satıcı beyanı)"
+      ],
+      [
+       "Bağlantı",
+       "USB"
+      ],
+      [
+       "Odak",
+       "Otomatik"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "usb"
+     },
+     "note": "Direkte iki CSI hattını kullanan stereo kamera varsa ön kamera USB olmalıdır.",
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/talent-ov5693-usb-kamera-modulu-flas-isigi-ve-mikrofon-ile-120-derece-otomatik-odaklama-win-android-ios-linx-icin-hd-30fps-5mp-yurt-disindan-pm-HBC00005L41GS",
+       "price": 1870.8,
+       "stock": "bilinmiyor",
+       "note": "Yurt dışından gönderim.",
+       "id": "ov5693-usb-120@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "rpi-cam3-wide",
+     "name": "Raspberry Pi Camera Module 3 Wide",
+     "brand": "Raspberry Pi",
+     "model": "Camera Module 3 Wide",
+     "specs": [
+      [
+       "Sensör",
+       "Sony IMX708, 12 MP"
+      ],
+      [
+       "Yatay açı",
+       "102°"
+      ],
+      [
+       "Bağlantı",
+       "MIPI CSI"
+      ],
+      [
+       "Odak",
+       "Otomatik"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "csi",
+      "csi": 1
+     },
+     "source": {
+      "label": "Raspberry Pi ürün özeti",
+      "url": "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf"
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-3-wide-camera",
+       "price": 2598.93,
+       "stock": "yok",
+       "id": "rpi-cam3-wide@robotistan"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-camera-3-wide",
+       "price": 2737.81,
+       "stock": "yok",
+       "id": "rpi-cam3-wide@samm"
+      },
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/raspberry-pi-kamera-modul-3-genis-aci-3861",
+       "price": 2847.9,
+       "stock": "bilinmiyor",
+       "id": "rpi-cam3-wide@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "imx219-160",
+     "name": "IMX219 160° geniş açılı kamera",
+     "brand": "Waveshare",
+     "model": "IMX219-160",
+     "specs": [
+      [
+       "Sensör",
+       "Sony IMX219, 8 MP"
+      ],
+      [
+       "Açı",
+       "160° (çapraz)"
+      ],
+      [
+       "Bağlantı",
+       "MIPI CSI"
+      ],
+      [
+       "Odak",
+       "Sabit"
+      ]
+     ],
+     "props": {
+      "w": 0.6,
+      "iface": "csi",
+      "csi": 1
+     },
+     "source": {
+      "label": "Waveshare",
+      "url": "https://www.waveshare.com/imx219-d160.htm"
+     },
+     "note": "IMX219, Jetson belgelerinde adı geçen sensördür.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/imx219-camera-module-160-degree-angle-of-view",
+       "price": 1004.86,
+       "stock": "bilinmiyor",
+       "id": "imx219-160@robotistan"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/imx219-kamera-modulu-160-derece-fov-en",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "imx219-160@direnc"
+      }
+     ]
+    },
+    {
+     "id": "imx179-usb",
+     "name": "Waveshare IMX179 8 MP USB kamera",
+     "brand": "Waveshare",
+     "model": "IMX179 8MP USB Camera (A)",
+     "specs": [
+      [
+       "Çözünürlük",
+       "8 MP"
+      ],
+      [
+       "Bağlantı",
+       "USB"
+      ],
+      [
+       "Mikrofon",
+       "Dahili"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "usb"
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/imx179-hd-usb-camera-a-8mp-internal-microphone",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "imx179-usb@robotistan"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/imx179-8mp-usb-kamera-a",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "imx179-usb@samm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamera_stereo",
+   "category": "B",
+   "name": "Direk kamerası",
+   "where": "Direğin ucundaki iki eksenli çatal, yerden 950 mm.",
+   "why": "Hedefleri uzaktan tanır, panorama çeker. Stereo ya da derinlik kamerası hedef uzaklığını da ölçer.",
+   "unit": "adet",
+   "step": "kamera",
+   "parts": [
+    "kamera_kafasi"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "imx219-83-stereo",
+     "name": "Waveshare IMX219-83 stereo kamera",
+     "brand": "Waveshare",
+     "model": "IMX219-83 Stereo Camera",
+     "specs": [
+      [
+       "Sensör",
+       "2 x IMX219, 3280 x 2464"
+      ],
+      [
+       "Açı",
+       "83° çapraz, 73° yatay"
+      ],
+      [
+       "Taban aralığı",
+       "60 mm"
+      ],
+      [
+       "IMU",
+       "ICM20948"
+      ],
+      [
+       "Bağlantı",
+       "2 x MIPI CSI"
+      ]
+     ],
+     "props": {
+      "w": 1.2,
+      "iface": "csi",
+      "csi": 2,
+      "depth": true
+     },
+     "source": {
+      "label": "Waveshare",
+      "url": "https://www.waveshare.com/imx219-83-stereo-camera.htm"
+     },
+     "note": "Bilgisayarın iki CSI girişini de kullanır.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/imx219-83-stereo-binoculars-camera-module-with-depth-sensing-8mp",
+       "price": 4597.39,
+       "stock": "yok",
+       "id": "imx219-83-stereo@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "oak-d-lite",
+     "name": "Luxonis OAK-D Lite",
+     "brand": "Luxonis",
+     "model": "OAK-D Lite",
+     "specs": [
+      [
+       "Stereo",
+       "OV7251 çifti, 73° yatay"
+      ],
+      [
+       "Taban aralığı",
+       "75 mm"
+      ],
+      [
+       "Derinlik",
+       "0,4-8 m (üretici önerisi)"
+      ],
+      [
+       "Bağlantı",
+       "USB-C"
+      ],
+      [
+       "Güç",
+       "2,5-3 W, en çok yaklaşık 5 W"
+      ]
+     ],
+     "props": {
+      "w": 4,
+      "iface": "usb",
+      "depth": true
+     },
+     "source": {
+      "label": "Luxonis belgesi",
+      "url": "https://docs.luxonis.com/hardware/products/OAK-D%20Lite"
+     },
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Luxonis-Oak-D-Lite-Sabit-Odakl%C4%B1-Kamera/dp/B09T5BKGCH",
+       "price": null,
+       "stock": "yok",
+       "id": "oak-d-lite@amazon"
+      }
+     ]
+    },
+    {
+     "id": "d435if",
+     "name": "Intel RealSense D435if",
+     "brand": "Intel",
+     "model": "D435if",
+     "specs": [
+      [
+       "Derinlik açısı",
+       "87° x 58°"
+      ],
+      [
+       "Önerilen aralık",
+       "0,3-3 m"
+      ],
+      [
+       "Obtüratör",
+       "Global"
+      ],
+      [
+       "Bağlantı",
+       "USB-C 3.1 Gen 1"
+      ],
+      [
+       "IMU",
+       "Var"
+      ]
+     ],
+     "props": {
+      "w": 3.5,
+      "iface": "usb",
+      "depth": true
+     },
+     "source": {
+      "label": "Intel ürün sayfası (D435i)",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/190004/intel-realsense-depth-camera-d435i/specifications.html"
+     },
+     "offers": [
+      {
+       "seller": "openzeka",
+       "url": "https://openzeka.com/urun/intel-realsense-depth-kamera-d435if/",
+       "price": 27784.8,
+       "stock": "yok",
+       "id": "d435if@openzeka"
+      },
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Intel-RealSense-Derin-kamera-D435i/dp/B07MWR2YJB",
+       "price": null,
+       "stock": "yok",
+       "note": "D435i sürümü",
+       "id": "d435if@amazon"
+      }
+     ]
+    },
+    {
+     "id": "oak-d",
+     "name": "Luxonis OAK-D",
+     "brand": "Luxonis",
+     "model": "OAK-D",
+     "specs": [
+      [
+       "Stereo",
+       "OV9282 çifti"
+      ],
+      [
+       "Taban aralığı",
+       "75 mm"
+      ],
+      [
+       "Bağlantı",
+       "USB-C"
+      ]
+     ],
+     "props": {
+      "w": 4,
+      "iface": "usb",
+      "depth": true
+     },
+     "source": {
+      "label": "Luxonis belgesi",
+      "url": "https://docs.luxonis.com/hardware/products/oak-d"
+     },
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/oak-d-opencv-artificial-intelligence-computer-vision-kit-en",
+       "price": 30979.06,
+       "stock": "yok",
+       "id": "oak-d@samm"
+      }
+     ]
+    },
+    {
+     "id": "rpi-cam3",
+     "name": "Raspberry Pi Camera Module 3",
+     "brand": "Raspberry Pi",
+     "model": "Camera Module 3",
+     "specs": [
+      [
+       "Sensör",
+       "Sony IMX708, 12 MP"
+      ],
+      [
+       "Yatay açı",
+       "66°"
+      ],
+      [
+       "Bağlantı",
+       "MIPI CSI"
+      ],
+      [
+       "Derinlik",
+       "Yok"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "csi",
+      "csi": 1
+     },
+     "source": {
+      "label": "Raspberry Pi ürün özeti",
+      "url": "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf"
+     },
+     "caution": "Derinlik ölçmez. Hedef uzaklığı zemin düzlemi varsayımıyla kestirilir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberrypi-camera-module",
+       "price": 2227.67,
+       "stock": "bilinmiyor",
+       "id": "rpi-cam3@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamera_kol",
+   "category": "B",
+   "name": "Kol kamerası",
+   "where": "Bilek takım plakasının üstü.",
+   "why": "Numune alanını yakından gösterir, tutucunun hizasını doğrular.",
+   "unit": "adet",
+   "step": "kamera",
+   "parts": [
+    "kol_kamera"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "ov5640-usb-af",
+     "name": "OV5640 USB kamera, otomatik odak",
+     "brand": "Waveshare sınıfı",
+     "model": "OV5640 5MP AF",
+     "specs": [
+      [
+       "Çözünürlük",
+       "5 MP, 1080p video"
+      ],
+      [
+       "Bağlantı",
+       "USB"
+      ],
+      [
+       "Odak",
+       "Otomatik"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "usb"
+     },
+     "note": "Kol yakın çalıştığı için otomatik odak önerilir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/ov5640-usbcamera-5mp-1080p-af",
+       "price": 2407.34,
+       "stock": "bilinmiyor",
+       "id": "ov5640-usb-af@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "ov5640-usb-ff",
+     "name": "OV5640 USB kamera, sabit odak",
+     "brand": "Waveshare sınıfı",
+     "model": "OV5640 5MP FF",
+     "specs": [
+      [
+       "Çözünürlük",
+       "5 MP, 1080p video"
+      ],
+      [
+       "Bağlantı",
+       "USB"
+      ],
+      [
+       "Odak",
+       "Sabit"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "usb"
+     },
+     "caution": "Sabit odak 5-30 cm aralığında net olmayabilir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/ov5640-usb-camera-5mp-1080p",
+       "price": 2105.39,
+       "stock": "bilinmiyor",
+       "id": "ov5640-usb-ff@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "esp32-cam",
+     "name": "ESP32-CAM OV2640",
+     "brand": "AI Thinker tasarımı",
+     "model": "ESP32-CAM",
+     "specs": [
+      [
+       "Çözünürlük",
+       "2 MP"
+      ],
+      [
+       "Bağlantı",
+       "Wi-Fi (MJPEG)"
+      ],
+      [
+       "Besleme",
+       "5 V"
+      ]
+     ],
+     "props": {
+      "w": 1.2,
+      "iface": "wifi"
+     },
+     "caution": "Görüntü gecikmesi Wi-Fi yoğunluğuna bağlıdır. Hassas hizalamada otomatik odaklı USB kamera daha uygundur.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/esp32-cam-wifi-bluetooth-kamera-modulu-gelistirme-karti-2703",
+       "price": 489.6,
+       "stock": "bilinmiyor",
+       "id": "esp32-cam@robocombo"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/esp32-cam-wifi-bluetooth-gelistirme-karti-kamera-modul",
+       "price": 924,
+       "stock": "bilinmiyor",
+       "id": "esp32-cam@robolink"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/esp32-cam-esp32-bazli-kamera-board-ov2640-kamera",
+       "price": 842.7,
+       "stock": "yok",
+       "id": "esp32-cam@direnc"
+      }
+     ]
+    },
+    {
+     "id": "arducam-ov5648",
+     "name": "Arducam OV5648 USB geniş açı",
+     "brand": "Arducam",
+     "model": "OV5648 5MP M12",
+     "specs": [
+      [
+       "Çözünürlük",
+       "5 MP"
+      ],
+      [
+       "Bağlantı",
+       "USB (UVC)"
+      ],
+      [
+       "Odak",
+       "Elle, M12 mercek"
+      ]
+     ],
+     "props": {
+      "w": 0.8,
+      "iface": "usb"
+     },
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/arducam-5mp-ov5648-usb-camera-module-with-wide-angle-m12-lens-and-single-microphone-en",
+       "price": 4862.33,
+       "stock": "yok",
+       "id": "arducam-ov5648@samm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamera_kablosu",
+   "category": "B",
+   "name": "Kamera şerit kablosu",
+   "where": "CSI kameralar ile bilgisayar arasında.",
+   "why": "Raspberry Pi 5 ve Jetson 22 pin, kamera modülleri 15 pin bağlantı kullanır. Modülle gelen kablo doğrudan uymaz.",
+   "unit": "adet",
+   "step": "kamera",
+   "parts": [
+    "kamera_kafasi",
+    "on_kamera"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "fpc-samm",
+     "name": "Raspberry Pi 5 kamera FPC kablosu",
+     "brand": "Marka belirtilmemiş",
+     "model": "22 pin - 15 pin",
+     "specs": [
+      [
+       "Uçlar",
+       "22 pin ve 15 pin"
+      ],
+      [
+       "Boy",
+       "Sayfadan seçilir"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/raspberry-pi-5-kamera-fpc-kablosu",
+       "price": 68.48,
+       "stock": "var",
+       "note": "Arama kaydında 245 adet stok görünüyordu. Boy seçeneğini doğrulayın.",
+       "id": "fpc-samm@samm"
+      }
+     ]
+    },
+    {
+     "id": "fpc-300",
+     "name": "Raspberry Pi 5 kamera FPC kablosu, 300 mm",
+     "brand": "Raspberry Pi",
+     "model": "22 pin - 15 pin, 300 mm",
+     "specs": [
+      [
+       "Uçlar",
+       "22 pin 0,5 mm ve 15 pin 1 mm"
+      ],
+      [
+       "Boy",
+       "300 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/raspberry-pi-5-kamera-fpc-kablosu-300mm",
+       "price": 234,
+       "stock": "celiskili",
+       "note": "Arama kayıtlarında 163,50 TL ile 234 TL arasında farklı fiyat ve tükendi ifadesi var.",
+       "id": "fpc-300@robolink"
+      },
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/raspberry-pi-5-kamera-baglanti-kablosu-30cm-fpc--3939",
+       "price": 193.05,
+       "stock": "bilinmiyor",
+       "id": "fpc-300@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "fpc-500",
+     "name": "Raspberry Pi 5 kamera FPC kablosu, 500 mm",
+     "brand": "Raspberry Pi",
+     "model": "22 pin - 15 pin, 500 mm",
+     "specs": [
+      [
+       "Uçlar",
+       "22 pin ve 15 pin"
+      ],
+      [
+       "Boy",
+       "500 mm"
+      ]
+     ],
+     "note": "Direk kamerası için 500 mm bile kısa kalabilir. Kablo boyunu montajdan önce ölçün.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-pi-camera-cable-standard-mini-500mm-en",
+       "price": 226.46,
+       "stock": "bilinmiyor",
+       "id": "fpc-500@robotistan"
+      },
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/raspberry-pi-5-kamera-baglanti-kablosu-fpc-kablo-3420",
+       "price": 237.6,
+       "stock": "bilinmiyor",
+       "id": "fpc-500@robocombo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "led_far",
+   "category": "B",
+   "name": "LED far",
+   "where": "Ön panel, kameranın iki yanı.",
+   "why": "Gece görevinde ön kameranın baktığı alanı aydınlatır.",
+   "unit": "adet",
+   "step": "kamera",
+   "parts": [
+    "aydinlatma"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "cob-24w",
+     "name": "Su geçirmez COB LED modül 12 V 2,4 W",
+     "brand": "Marka belirtilmemiş",
+     "model": "COB 30 x 47 mm",
+     "specs": [
+      [
+       "Besleme",
+       "12 V DC"
+      ],
+      [
+       "Güç",
+       "2,4 W"
+      ],
+      [
+       "Koruma",
+       "IP65 (satıcı beyanı)"
+      ]
+     ],
+     "props": {
+      "w": 2.4,
+      "v": 12
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/single-waterproof-cob-led-module-daylight-12v-2",
+       "price": 36,
+       "stock": "bilinmiyor",
+       "note": "Gün ışığı renk",
+       "id": "cob-24w@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "cob-2w",
+     "name": "COB LED modül 12 V 2 W",
+     "brand": "Marka belirtilmemiş",
+     "model": "COB 2 W",
+     "specs": [
+      [
+       "Besleme",
+       "12 V DC"
+      ],
+      [
+       "Güç",
+       "2 W"
+      ]
+     ],
+     "props": {
+      "w": 2,
+      "v": 12
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/cob-led-module-daylight-12v-2w",
+       "price": 20.26,
+       "stock": "bilinmiyor",
+       "id": "cob-2w@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "led-10w",
+     "name": "10 W beyaz güç LED'i",
+     "brand": "Marka belirtilmemiş",
+     "model": "10 W, 9-12 V",
+     "specs": [
+      [
+       "Gerilim",
+       "9-12 V"
+      ],
+      [
+       "Akım",
+       "600-700 mA"
+      ],
+      [
+       "Gereksinim",
+       "Soğutucu ve sabit akım sürücü"
+      ]
+     ],
+     "props": {
+      "w": 8,
+      "v": 12
+     },
+     "caution": "Bataryaya doğrudan bağlanmaz. Sabit akım sürücüsü ve soğutucu ister.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/10w-smd-led-beyaz",
+       "price": 21.15,
+       "stock": "bilinmiyor",
+       "id": "led-10w@robocombo"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/10w-beyaz-power-led-en",
+       "price": 26.15,
+       "stock": "bilinmiyor",
+       "id": "led-10w@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lidar",
+   "category": "C",
+   "name": "LiDAR",
+   "where": "Güverte ortası, dört ayaklı kaide. Tarama düzlemi yerden 600 mm.",
+   "why": "360° mesafe taramasıyla SLAM haritasını çıkarır ve çarpışmayı önler.",
+   "unit": "adet",
+   "step": "lidar",
+   "parts": [
+    "lidar"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "rplidar-c1",
+     "name": "Slamtec RPLIDAR C1",
+     "brand": "Slamtec",
+     "model": "RPLIDAR C1",
+     "specs": [
+      [
+       "Menzil",
+       "12 m"
+      ],
+      [
+       "Besleme",
+       "5 V, 230 mA"
+      ],
+      [
+       "Arayüz",
+       "UART 460800 bit/s, USB çevirici"
+      ],
+      [
+       "Yöntem",
+       "dToF"
+      ],
+      [
+       "Konektör",
+       "XH2.54, 5 pin"
+      ]
+     ],
+     "props": {
+      "w": 1.15,
+      "range": 12,
+      "iface": "usb"
+     },
+     "source": {
+      "label": "Slamtec veri sayfası",
+      "url": "https://files.waveshare.com/wiki/RPLIDAR-C1/SLAMTEC_rplidar_datasheet_C1_v1.0_en.pdf"
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/slamtec-rplidar-c1-lidar-laser-scanner-en",
+       "price": 4595,
+       "stock": "celiskili",
+       "note": "Sayfa metni ile yapısal veri stok konusunda çelişiyor.",
+       "id": "rplidar-c1@robotistan"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/rplidar-c1-dtof-lidar-360-lazer-mesafe-tarayici-12m-ip54",
+       "price": 6427.35,
+       "stock": "yok",
+       "id": "rplidar-c1@direnc"
+      },
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/rplidar-c1-dtof-360-derece-lazer-tarayici-lidar-4388",
+       "price": 6468,
+       "stock": "var",
+       "note": "Arama kaydında 2 adet stok görünüyordu.",
+       "id": "rplidar-c1@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "rplidar-a1",
+     "name": "Slamtec RPLIDAR A1M8-R6",
+     "brand": "Slamtec",
+     "model": "A1M8-R6",
+     "specs": [
+      [
+       "Menzil",
+       "0,15-12 m"
+      ],
+      [
+       "Örnekleme",
+       "8000 ölçüm/s"
+      ],
+      [
+       "Tarama",
+       "5,5 Hz (tipik)"
+      ],
+      [
+       "Arayüz",
+       "UART, USB çevirici"
+      ]
+     ],
+     "props": {
+      "w": 2.0,
+      "range": 12,
+      "iface": "usb"
+     },
+     "source": {
+      "label": "Waveshare belgesi",
+      "url": "https://www.waveshare.com/wiki/RPLIDAR_A1"
+     },
+     "caution": "Tarama düzlemi açıktadır, tozlu ortamda koruma ister.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/rplidar-a1m8-r6-360-derece-lazer-tarayici-lidar-2996",
+       "price": 6981,
+       "stock": "bilinmiyor",
+       "id": "rplidar-a1@robocombo"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/rplidar-a1m8-360-derece-lazer-tarayici-gelistirme-kiti-en",
+       "price": 8055.09,
+       "stock": "bilinmiyor",
+       "id": "rplidar-a1@direnc"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/rplidar-a1",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "rplidar-a1@samm"
+      }
+     ]
+    },
+    {
+     "id": "stl27l",
+     "name": "STL27L dToF LiDAR",
+     "brand": "LDROBOT",
+     "model": "STL27L",
+     "specs": [
+      [
+       "Yöntem",
+       "dToF"
+      ],
+      [
+       "Montaj",
+       "LD19 ile aynı delik düzeni (satıcı beyanı)"
+      ]
+     ],
+     "props": {
+      "w": null,
+      "range": null,
+      "iface": "usb"
+     },
+     "note": "Menzil ve akım değerleri üretici belgesinden doğrulanamadı.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/dtof-laser-lidar-stl27l",
+       "price": 10046.23,
+       "stock": "bilinmiyor",
+       "id": "stl27l@samm"
+      }
+     ]
+    },
+    {
+     "id": "rplidar-s2",
+     "name": "Slamtec RPLIDAR S2",
+     "brand": "Slamtec",
+     "model": "RPLIDAR S2",
+     "specs": [
+      [
+       "Menzil",
+       "0,05-30 m (%90 yansıma)"
+      ],
+      [
+       "Örnekleme",
+       "32000 ölçüm/s"
+      ],
+      [
+       "Tarama",
+       "10 Hz"
+      ],
+      [
+       "Koruma",
+       "IP65"
+      ]
+     ],
+     "props": {
+      "w": 2.0,
+      "range": 30,
+      "iface": "usb"
+     },
+     "source": {
+      "label": "Slamtec",
+      "url": "https://www.slamtec.com/en/S2/Spec"
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/s2-rplidar-laser-scanner-18-meters",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "rplidar-s2@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imu",
+   "category": "C",
+   "name": "Ataletsel ölçüm birimi",
+   "where": "Taban plakası, rocker mil ekseninin yanı.",
+   "why": "Gövde eğimini ve dönüş hızını ölçer. Teker kaymasını yakalar, devrilme uyarısı üretir.",
+   "unit": "adet",
+   "step": "lidar",
+   "parts": [
+    "imu"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "bno055",
+     "name": "BNO055 9 eksen modül",
+     "brand": "Bosch sensörlü",
+     "model": "BNO055",
+     "specs": [
+      [
+       "Eksen",
+       "9, füzyon sonucu hazır"
+      ],
+      [
+       "Arayüz",
+       "I²C 0x28 / 0x29, UART"
+      ],
+      [
+       "Besleme",
+       "3,3-5 V (kart düzenine göre)"
+      ]
+     ],
+     "source": {
+      "label": "Adafruit bağlantı kılavuzu",
+      "url": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts"
+     },
+     "note": "Raspberry Pi donanım I²C hattında saat uzatma sorunu bilinir. Bu projede ESP32'ye bağlanır.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/bno055-9dof-sensor-modul",
+       "price": 769.96,
+       "stock": "bilinmiyor",
+       "id": "bno055@robotistan"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/gy-bno05",
+       "price": 1209,
+       "stock": "bilinmiyor",
+       "id": "bno055@robolink"
+      }
+     ]
+    },
+    {
+     "id": "bno055-boardoza",
+     "name": "Boardoza BNO055",
+     "brand": "Boardoza",
+     "model": "BNO055 IMU",
+     "specs": [
+      [
+       "Eksen",
+       "9"
+      ],
+      [
+       "Arayüz",
+       "I²C"
+      ]
+     ],
+     "source": {
+      "label": "Adafruit bağlantı kılavuzu",
+      "url": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts"
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/boardoza-bno055-imu-sensor-module-en",
+       "price": 1169.15,
+       "stock": "bilinmiyor",
+       "id": "bno055-boardoza@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "bno055-adafruit",
+     "name": "Adafruit BNO055",
+     "brand": "Adafruit",
+     "model": "2472",
+     "specs": [
+      [
+       "Eksen",
+       "9"
+      ],
+      [
+       "Besleme",
+       "3,3-5 V, regülatörlü"
+      ],
+      [
+       "Arayüz",
+       "I²C 0x28 / 0x29, UART"
+      ]
+     ],
+     "source": {
+      "label": "Adafruit bağlantı kılavuzu",
+      "url": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/pinouts"
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/9-dof-absolute-orientation-imu-fusion-breakout-bno055-adafruit-en",
+       "price": 2630.92,
+       "stock": "bilinmiyor",
+       "id": "bno055-adafruit@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gnss",
+   "category": "C",
+   "name": "GNSS alıcısı",
+   "where": "Güverte sağ arka, metal parçalardan uzakta.",
+   "why": "Açık alanda mutlak konum verir, uzun sürüşte odometri sürüklenmesini sınırlar.",
+   "unit": "adet",
+   "step": "lidar",
+   "parts": [
+    "gnss"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "neo-6m",
+     "name": "u-blox NEO-6M modül",
+     "brand": "u-blox yongalı",
+     "model": "GY-NEO6MV2",
+     "specs": [
+      [
+       "Sistem",
+       "GPS"
+      ],
+      [
+       "Arayüz",
+       "UART, 9600 bit/s"
+      ],
+      [
+       "Anten",
+       "Seramik, ayrı"
+      ]
+     ],
+     "props": {
+      "w": 0.25
+     },
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/gy-neo6mv2-gps-module-en",
+       "price": 244.18,
+       "stock": "bilinmiyor",
+       "id": "neo-6m@samm"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/gy-neo6mv2-gps-module-for-flight-controller-systems",
+       "price": 247.43,
+       "stock": "bilinmiyor",
+       "id": "neo-6m@robotistan"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/neo-6m-v2-gps-module-with-antenna",
+       "price": 429.24,
+       "stock": "bilinmiyor",
+       "id": "neo-6m@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "neo-m8n",
+     "name": "u-blox M8N ve pusula",
+     "brand": "u-blox yongalı",
+     "model": "M8N, IST8310",
+     "specs": [
+      [
+       "Sistem",
+       "GPS, GLONASS, Galileo, BeiDou"
+      ],
+      [
+       "Konum doğruluğu",
+       "2,0 m CEP"
+      ],
+      [
+       "Pusula",
+       "IST8310"
+      ],
+      [
+       "Arayüz",
+       "UART ve I²C"
+      ]
+     ],
+     "props": {
+      "w": 0.35
+     },
+     "source": {
+      "label": "u-blox ürün özeti",
+      "url": "https://cdn.shopify.com/s/files/1/1560/1473/files/NEO-M8_ProductSummary_UBX-16000345.pdf"
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/m8n-gps-module-built-in-ist8310-compass-pixhawk-compatible",
+       "price": 2631.6,
+       "stock": "bilinmiyor",
+       "id": "neo-m8n@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ultrasonik",
+   "category": "C",
+   "name": "Yakın mesafe sensörü",
+   "where": "Ön panelde iki, arka panelde iki adet. Yerden 320 mm.",
+   "why": "LiDAR düzleminin altında kalan alçak engeli yakalar.",
+   "unit": "adet",
+   "step": "lidar",
+   "parts": [
+    "ultrasonik"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "jsn-sr04t",
+     "name": "JSN-SR04T su geçirmez ultrasonik",
+     "brand": "Marka belirtilmemiş",
+     "model": "JSN-SR04T",
+     "specs": [
+      [
+       "Besleme",
+       "5 V"
+      ],
+      [
+       "En kısa ölçüm",
+       "20-25 cm (sürüme göre)"
+      ],
+      [
+       "En uzun ölçüm",
+       "4,5-6 m (sürüme göre)"
+      ],
+      [
+       "Tetik",
+       "10 µs ve üzeri darbe"
+      ]
+     ],
+     "props": {
+      "w": 0.15
+     },
+     "source": {
+      "label": "Ürün belgesi",
+      "url": "https://www.mikrocontroller.net/attachment/541933/JSN-SR04T-2.0.pdf"
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/5v-ultrasonic-mesafe-olcer-transducer-su-gecirmez-en",
+       "price": 188.88,
+       "stock": "bilinmiyor",
+       "id": "jsn-sr04t@direnc"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/jsn-sr04t-su-gecirmez-ultrasonic-mesafe-olcer-sensoru",
+       "price": 199.68,
+       "stock": "yok",
+       "id": "jsn-sr04t@samm"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/su-gecirmez-ultrasonik-modul-jsn-sr04t",
+       "price": 333,
+       "stock": "bilinmiyor",
+       "id": "jsn-sr04t@robolink"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/jsn-sr04t-waterproof-ultrasonic-sensor",
+       "price": 427.82,
+       "stock": "bilinmiyor",
+       "id": "jsn-sr04t@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "vl53l1x",
+     "name": "VL53L1X lazer mesafe sensörü",
+     "brand": "ST yongalı",
+     "model": "VL53L1X modül",
+     "specs": [
+      [
+       "Menzil",
+       "4 m"
+      ],
+      [
+       "Arayüz",
+       "I²C"
+      ]
+     ],
+     "props": {
+      "w": 0.07
+     },
+     "caution": "Güçlü gün ışığında menzil düşer. Toz için pencere gerekir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/cjmcu531-vl53l1x-laser-distance-sensor",
+       "price": 557.29,
+       "stock": "yok",
+       "id": "vl53l1x@robotistan"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/tof400c-vl53l1x-4m-distance-sensor-module",
+       "price": 558.6,
+       "stock": "celiskili",
+       "id": "vl53l1x@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "tf-luna",
+     "name": "Benewake TF-Luna",
+     "brand": "Benewake",
+     "model": "TF-Luna",
+     "specs": [
+      [
+       "Menzil",
+       "8 m"
+      ],
+      [
+       "Arayüz",
+       "UART / I²C"
+      ]
+     ],
+     "props": {
+      "w": 0.35
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/tf-luna-sensor",
+       "price": 1547.06,
+       "stock": "yok",
+       "id": "tf-luna@robotistan"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/tf-luna-lidar-ranging-sensor",
+       "price": 1767.53,
+       "stock": "yok",
+       "id": "tf-luna@samm"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/tf-luna-lidar-distance-sensor",
+       "price": 3393.6,
+       "stock": "bilinmiyor",
+       "id": "tf-luna@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "akim_sensoru",
+   "category": "C",
+   "name": "Akım ve gerilim ölçer",
+   "where": "Ana sigorta ile dağıtım arasında.",
+   "why": "Batarya akımını ve gerilimini ölçer. Kalan enerji hesabı ve düşük gerilim kesimi bu ölçüme dayanır.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "ina226",
+     "name": "INA226 modül",
+     "brand": "TI yongalı",
+     "model": "INA226",
+     "specs": [
+      [
+       "Bara gerilimi",
+       "0-36 V"
+      ],
+      [
+       "Besleme",
+       "2,7-5,5 V"
+      ],
+      [
+       "Şönt aralığı",
+       "±81,92 mV"
+      ],
+      [
+       "Adres",
+       "0x40-0x4F"
+      ],
+      [
+       "Gerekli şönt",
+       "2 mΩ (40 A aralık)"
+      ]
+     ],
+     "source": {
+      "label": "TI veri sayfası",
+      "url": "https://www.ti.com/lit/gpn/INA226"
+     },
+     "caution": "Üstünde R100 (0,1 Ω) şönt bulunan modül en çok 0,8 A ölçer. Ana hatta kullanmak için şönt 2 mΩ ile değiştirilmeli ya da harici şönt bağlanmalı.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/ina226-iki-yonlu-akim-guc-izleme-sensor-modulu-en",
+       "price": 104.61,
+       "stock": "bilinmiyor",
+       "id": "ina226@direnc"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/ina226-i2c-current-sensor",
+       "price": 148.07,
+       "stock": "yok",
+       "id": "ina226@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "ina219",
+     "name": "INA219 modül",
+     "brand": "TI yongalı",
+     "model": "INA219",
+     "specs": [
+      [
+       "Bara gerilimi",
+       "0-26 V"
+      ],
+      [
+       "Tipik şönt",
+       "0,1 Ω (3,2 A)"
+      ]
+     ],
+     "caution": "Hazır şöntü yaklaşık 3 A ile sınırlıdır. Ana hat için şönt değişimi gerekir.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/ina129-cift-yonlu-akim-sensor-modulu-en",
+       "price": 84.87,
+       "stock": "bilinmiyor",
+       "id": "ina219@direnc"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/ina219-i2c-cift-yonlu-akim-sensoru-modulu",
+       "price": 112.5,
+       "stock": "bilinmiyor",
+       "id": "ina219@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "motor",
+   "category": "D",
+   "name": "Redüktörlü motor, enkoderli",
+   "where": "Her tekerleğin içinde, süspansiyon ucundaki kelepçede.",
+   "why": "Her teker ayrı sürülür. Enkoder hız döngüsünün ve odometrinin tek ölçümüdür.",
+   "unit": "adet",
+   "step": "motor",
+   "parts": [
+    "motor"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "pololu-37d-100",
+     "name": "Pololu 37D 100:1, 12 V",
+     "brand": "Pololu",
+     "model": "37Dx73L 100:1, 64 CPR",
+     "specs": [
+      [
+       "Boşta hız",
+       "100 dev/dk"
+      ],
+      [
+       "Durma torku",
+       "34 kg·cm (üretici ekstrapolasyonu)"
+      ],
+      [
+       "Durma akımı",
+       "5,5 A"
+      ],
+      [
+       "Sürekli yük sınırı",
+       "10 kg·cm"
+      ],
+      [
+       "Enkoder",
+       "64 CPR, 3,5-20 V besleme"
+      ],
+      [
+       "Mil",
+       "6 mm D"
+      ]
+     ],
+     "props": {
+      "v": 12,
+      "rpm0": 100,
+      "stall_kgcm": 34,
+      "cont_kgcm": 10,
+      "stall_a": 5.5,
+      "encoder": true
+     },
+     "source": {
+      "label": "Pololu 37D tablosu",
+      "url": "https://www.pololu.com/category/116/37d-metal-gearmotors"
+     },
+     "note": "Rover hesapları bu motor sınıfına göre yapıldı.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/pololu-1",
+       "price": 2831.23,
+       "stock": "bilinmiyor",
+       "note": "Marka sayfasındaki fiyat. Enkoderli sürümü seçtiğinizi doğrulayın.",
+       "id": "pololu-37d-100@samm"
+      }
+     ]
+    },
+    {
+     "id": "pololu-37d-50",
+     "name": "Pololu 37D 50:1, 12 V",
+     "brand": "Pololu",
+     "model": "37Dx70L 50:1, 64 CPR",
+     "specs": [
+      [
+       "Boşta hız",
+       "200 dev/dk"
+      ],
+      [
+       "Durma torku",
+       "21 kg·cm"
+      ],
+      [
+       "Durma akımı",
+       "5,5 A"
+      ],
+      [
+       "Enkoder",
+       "64 CPR"
+      ],
+      [
+       "Mil",
+       "6 mm D"
+      ]
+     ],
+     "props": {
+      "v": 12,
+      "rpm0": 200,
+      "stall_kgcm": 21,
+      "cont_kgcm": 10,
+      "stall_a": 5.5,
+      "encoder": true
+     },
+     "source": {
+      "label": "Pololu 37D tablosu",
+      "url": "https://www.pololu.com/category/116/37d-metal-gearmotors"
+     },
+     "caution": "Hızlıdır ama 20° eğimde tork payı 100:1 sürüme göre düşüktür.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/pololu-50-1-metal-disli-reduktorlu-dc-motor",
+       "price": 4377.27,
+       "stock": "bilinmiyor",
+       "id": "pololu-37d-50@samm"
+      }
+     ]
+    },
+    {
+     "id": "jgb37-60",
+     "name": "JGB37-520 12 V 60 dev/dk, enkoderli",
+     "brand": "Marka belirtilmemiş",
+     "model": "JGB37-520",
+     "specs": [
+      [
+       "Boşta hız",
+       "60 dev/dk"
+      ],
+      [
+       "Enkoder",
+       "Hall, motor milinde"
+      ],
+      [
+       "Mil",
+       "6 mm D"
+      ],
+      [
+       "Tork ve durma akımı",
+       "Üretici belgesinde doğrulanamadı"
+      ]
+     ],
+     "props": {
+      "v": 12,
+      "rpm0": 60,
+      "stall_kgcm": null,
+      "cont_kgcm": null,
+      "stall_a": null,
+      "encoder": true
+     },
+     "caution": "Tork değeri belgelenmemiş. Önce tek motor alıp yük altında ölçün, eğimli arazide kullanmayın.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/jgb37-520-12v-60rpm-enkoderli-motor",
+       "price": 673.2,
+       "stock": "celiskili",
+       "id": "jgb37-60@direnc"
+      }
+     ]
+    },
+    {
+     "id": "dfrobot-100",
+     "name": "DFRobot 12 V 100 dev/dk",
+     "brand": "DFRobot",
+     "model": "FIT0492-B",
+     "specs": [
+      [
+       "Boşta hız",
+       "100 dev/dk"
+      ],
+      [
+       "Durma torku",
+       "12 kg·cm (üretici sayfası)"
+      ],
+      [
+       "Durma akımı",
+       "2,19 A"
+      ],
+      [
+       "Enkoder",
+       "Yok"
+      ]
+     ],
+     "props": {
+      "v": 12,
+      "rpm0": 100,
+      "stall_kgcm": 12,
+      "cont_kgcm": null,
+      "stall_a": 2.19,
+      "encoder": false
+     },
+     "source": {
+      "label": "DFRobot ürün sayfası",
+      "url": "https://www.dfrobot.com/product-1472.html"
+     },
+     "caution": "Satıcı başlığında 42 kg·cm yazsa da üretici sayfası 12 kg·cm veriyor. Enkoderi de olmadığı için bu rover'a uygun değil.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/metal-dc-geared-motor-12v-100rpm-42kgcm-dfrobot-en",
+       "price": 1331.73,
+       "stock": "bilinmiyor",
+       "id": "dfrobot-100@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "motor_braketi",
+   "category": "D",
+   "name": "Motor bağlantı parçası",
+   "where": "Süspansiyon kolunun ucu.",
+   "why": "Motoru tekerlek eksenine sabitler ve tekerin yan yükünü kola aktarır.",
+   "unit": "adet",
+   "step": "motor",
+   "parts": [
+    "motor"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "pololu-37d-braket",
+     "name": "Pololu 37D alüminyum L braket (çift)",
+     "brand": "Pololu",
+     "model": "1084",
+     "specs": [
+      [
+       "Paket",
+       "2 adet, M3 vidalarla"
+      ],
+      [
+       "Uyumluluk",
+       "37D gövdeli motor"
+      ]
+     ],
+     "source": {
+      "label": "Pololu",
+      "url": "https://www.pololu.com/product/1084"
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/37mm-motorlar-icin-baglanti-aparati-pololu-en",
+       "price": 738.2,
+       "stock": "bilinmiyor",
+       "id": "pololu-37d-braket@direnc"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/pololu",
+       "price": 749.9,
+       "stock": "bilinmiyor",
+       "note": "Marka sayfasındaki fiyat.",
+       "id": "pololu-37d-braket@samm"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/aluminyum-l-tipi-37d-motor-tutucu",
+       "price": null,
+       "stock": "bilinmiyor",
+       "usd": 8.0,
+       "note": "Sayfada 8,00 USD + KDV yazıyordu.",
+       "id": "pololu-37d-braket@robotistan"
+      }
+     ],
+     "units": 2
+    },
+    {
+     "id": "braket-3b",
+     "name": "3B baskı sıkma kelepçesi",
+     "brand": "Kendi üretiminiz",
+     "model": "PETG, %60 doluluk",
+     "specs": [
+      [
+       "Malzeme",
+       "PETG, yaklaşık 45 g"
+      ],
+      [
+       "Bağlantı",
+       "2 x M4, T-somun"
+      ]
+     ],
+     "note": "Motor yan yükünü kelepçe taşır. Katman yönü mile dik olmalı.",
+     "make": "Filament kaleminden karşılanır.",
+     "offers": []
+    }
+   ]
+  },
+  {
+   "id": "motor_surucu",
+   "category": "D",
+   "name": "Motor sürücü",
+   "where": "Gövde içi, sağ taraf.",
+   "why": "ESP32'nin PWM sinyalini motor akımına çevirir, aşırı akımda kapanır.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "motor_suruculer"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "vnh5019-shield",
+     "name": "Pololu Dual VNH5019 sürücü kartı",
+     "brand": "Pololu",
+     "model": "2507",
+     "specs": [
+      [
+       "Kanal",
+       "2"
+      ],
+      [
+       "Gerilim",
+       "5,5-24 V"
+      ],
+      [
+       "Akım",
+       "Kanal başına 12 A sürekli, 30 A tepe"
+      ],
+      [
+       "Lojik yüksek eşiği",
+       "2,1 V (3,3 V ile uyumlu)"
+      ],
+      [
+       "PWM",
+       "En çok 20 kHz"
+      ],
+      [
+       "Akım ölçümü",
+       "yaklaşık 140 mV/A"
+      ],
+      [
+       "Ters kutup koruması",
+       "16 V'a kadar"
+      ]
+     ],
+     "props": {
+      "channels": 2,
+      "cont_a": 12,
+      "peak_a": 30,
+      "vmin": 5.5,
+      "vmax": 24,
+      "logic33": true
+     },
+     "source": {
+      "label": "Pololu kullanım kılavuzu",
+      "url": "https://www.pololu.com/docs/0J49/all"
+     },
+     "note": "Arduino'ya takılmadan, sinyal pinlerinden ESP32'ye bağlanır.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://direnc.net/dual-vnh5019-motor-driver-shield-for-arduino-pololu",
+       "price": 1633.28,
+       "stock": "bilinmiyor",
+       "id": "vnh5019-shield@direnc"
+      }
+     ],
+     "units": 2
+    },
+    {
+     "id": "vnh5019-tek",
+     "name": "Pololu VNH5019 tek kanal",
+     "brand": "Pololu",
+     "model": "1451",
+     "specs": [
+      [
+       "Kanal",
+       "1"
+      ],
+      [
+       "Gerilim",
+       "5,5-24 V"
+      ],
+      [
+       "Akım",
+       "12 A sürekli, 30 A tepe"
+      ]
+     ],
+     "props": {
+      "channels": 1,
+      "cont_a": 12,
+      "peak_a": 30,
+      "vmin": 5.5,
+      "vmax": 24,
+      "logic33": true
+     },
+     "source": {
+      "label": "Pololu",
+      "url": "https://www.pololu.com/product/1451"
+     },
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/VNH5019-Yusek-Guclu-DC-Motor-Surucu-Karti,PR-34.html",
+       "price": 1564.82,
+       "stock": "bilinmiyor",
+       "id": "vnh5019-tek@robocombo"
+      }
+     ],
+     "units": 1
+    },
+    {
+     "id": "bts7960",
+     "name": "BTS7960B 43 A sürücü modülü (IBT-2)",
+     "brand": "Marka belirtilmemiş",
+     "model": "IBT-2",
+     "specs": [
+      [
+       "Kanal",
+       "1"
+      ],
+      [
+       "Akım",
+       "43 A (yonga tepe değeri)"
+      ],
+      [
+       "Kontrol",
+       "RPWM, LPWM, iki EN"
+      ],
+      [
+       "Lojik besleme",
+       "5 V"
+      ]
+     ],
+     "props": {
+      "channels": 1,
+      "cont_a": null,
+      "peak_a": 43,
+      "vmin": 6,
+      "vmax": 27,
+      "logic33": null
+     },
+     "caution": "3,3 V sinyalle güvenli tetikleme üretici belgesinden doğrulanamadı. Araya seviye dönüştürücü koyun ya da 5 V sinyal kullanın.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/bts7960b-dc-43a-cift-motor-surucu-2867",
+       "price": 267.84,
+       "stock": "celiskili",
+       "note": "Arama kayıtlarında 76 ve 2 adet stok bilgisi var.",
+       "id": "bts7960@robocombo"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/bts7960b-43a-motor-surucu-karti",
+       "price": 408,
+       "stock": "yok",
+       "id": "bts7960@robolink"
+      }
+     ],
+     "units": 1
+    },
+    {
+     "id": "zk-bm1",
+     "name": "ZK-BM1 10 A çift kanal",
+     "brand": "Marka belirtilmemiş",
+     "model": "ZK-BM1",
+     "specs": [
+      [
+       "Kanal",
+       "2"
+      ],
+      [
+       "Gerilim",
+       "3-18 V"
+      ],
+      [
+       "Akım",
+       "10 A (satıcı beyanı)"
+      ]
+     ],
+     "props": {
+      "channels": 2,
+      "cont_a": 10,
+      "peak_a": null,
+      "vmin": 3,
+      "vmax": 18,
+      "logic33": null
+     },
+     "caution": "Üretici belgesi bulunamadı. Durma akımında denenmeden kullanılmamalı.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/zk-bm1-10a-3-18v-dc-pwm-dual-motor-driver",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "zk-bm1@motorobit"
+      }
+     ],
+     "units": 2
+    }
+   ]
+  },
+  {
+   "id": "teker",
+   "category": "D",
+   "name": "Tekerlek",
+   "where": "Altı köşe, Ø200 x 105 mm.",
+   "why": "Geniş taban kumda batmayı azaltır. Tırnaklar eğimde tutunmayı sağlar.",
+   "unit": "adet",
+   "step": "teker",
+   "parts": [
+    "tekerlek"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "teker-3b",
+     "name": "3B baskı jant ve TPU lastik",
+     "brand": "Kendi üretiminiz",
+     "model": "Ø200 x 105 mm, 26 tırnak",
+     "specs": [
+      [
+       "Jant",
+       "PETG, yaklaşık 170 g"
+      ],
+      [
+       "Lastik",
+       "TPU 95A, yaklaşık 130 g"
+      ],
+      [
+       "Baskı süresi",
+       "Yazıcıya göre değişir"
+      ]
+     ],
+     "props": {
+      "d": 0.2,
+      "w": 0.105
+     },
+     "note": "Ölçü ve tırnak biçimi 3B modelden alınır. Hazır tekerlerde bu genişlik bulunamadı.",
+     "make": "PETG ve TPU filament kalemlerinden karşılanır.",
+     "offers": []
+    },
+    {
+     "id": "teker-200x50",
+     "name": "200 x 50 dolgu lastik, alüminyum jant",
+     "brand": "L-faster",
+     "model": "200 mm scooter tekeri",
+     "specs": [
+      [
+       "Çap",
+       "200 mm"
+      ],
+      [
+       "Genişlik",
+       "50 mm"
+      ],
+      [
+       "Tip",
+       "Dolgu lastik"
+      ]
+     ],
+     "props": {
+      "d": 0.2,
+      "w": 0.05
+     },
+     "caution": "Genişlik yarıya indiği için kumda batma artar. Göbek ölçüsü 6 mm mile göre uyarlanmalı.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/L-faster-elektrikli-scooter-tekerlek-al%C3%BCminyum/dp/B0DF39RMPH",
+       "price": 424,
+       "stock": "bilinmiyor",
+       "id": "teker-200x50@amazon"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/titi/yuk-tasima-dolgu-lastik-teker-celik-sac-jant-200-x-50-mm-p-920773379",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "teker-200x50@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "teker-88",
+     "name": "88 mm arazi tekeri (2 adet)",
+     "brand": "Marka belirtilmemiş",
+     "model": "88 mm",
+     "specs": [
+      [
+       "Çap",
+       "88 mm"
+      ],
+      [
+       "Paket",
+       "2 adet"
+      ]
+     ],
+     "props": {
+      "d": 0.088,
+      "w": null
+     },
+     "caution": "Çap küçük kaldığı için engel aşma ve hız düşer. Yalnızca masaüstü deneme şasisinde kullanın.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/arazi-tekerlegi-2-adet-88mm-en",
+       "price": 229.39,
+       "stock": "bilinmiyor",
+       "id": "teker-88@direnc"
+      }
+     ],
+     "units": 2
+    }
+   ]
+  },
+  {
+   "id": "gobek",
+   "category": "D",
+   "name": "Tekerlek göbeği, 6 mm mil",
+   "where": "Motor mili ile jant arasında.",
+   "why": "Motor torkunu janta kaydırmadan aktarır.",
+   "unit": "adet",
+   "step": "teker",
+   "parts": [
+    "tekerlek"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "hex-6",
+     "name": "6 mm altıgen kaplin",
+     "brand": "Marka belirtilmemiş",
+     "model": "Pirinç, 30 mm",
+     "specs": [
+      [
+       "Mil",
+       "6 mm"
+      ],
+      [
+       "Bağlantı",
+       "Setuskur ve altıgen"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/robot-car-hex-wheel-coupling-6mm-30mm-en",
+       "price": 78.53,
+       "stock": "bilinmiyor",
+       "id": "hex-6@robotistan"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/hex-wheel-coupling-compatible-with-6mm-motor-shaft",
+       "price": 121.2,
+       "stock": "bilinmiyor",
+       "id": "hex-6@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "pololu-hub-6",
+     "name": "Pololu 6 mm alüminyum göbek (2'li)",
+     "brand": "Pololu",
+     "model": "Universal Mounting Hub 6 mm",
+     "specs": [
+      [
+       "Mil",
+       "6 mm D"
+      ],
+      [
+       "Paket",
+       "2 adet"
+      ]
+     ],
+     "note": "Jant yüzeyine dört vidayla bağlandığı için 3B baskı jantta yükü daha iyi dağıtır.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/pololu-6mm-saft-icin-universal-aluminyum-montaj-gobegi-4-40-delikli-2li-paket",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "pololu-hub-6@samm"
+      }
+     ],
+     "units": 2
+    },
+    {
+     "id": "hub-6-motorobit",
+     "name": "6 mm alüminyum bağlantı göbeği",
+     "brand": "Marka belirtilmemiş",
+     "model": "6 mm göbek",
+     "specs": [
+      [
+       "Mil",
+       "6 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/6mm-engine-mounting-apparatus-aluminum-hub",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "hub-6-motorobit@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rulman",
+   "category": "D",
+   "name": "Pivot rulmanı, 12 mm",
+   "where": "Rocker ve bogie pivotları.",
+   "why": "Süspansiyon kollarının boşluksuz ve sürtünmesiz dönmesini sağlar.",
+   "unit": "adet",
+   "step": "rocker",
+   "parts": [
+    "rocker",
+    "bogie",
+    "sasi"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "kfl001",
+     "name": "KFL001 yataklı rulman, 12 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "KFL001",
+     "specs": [
+      [
+       "İç çap",
+       "12 mm"
+      ],
+      [
+       "Bağlantı",
+       "2 cıvatalı flanş"
+      ],
+      [
+       "Sabitleme",
+       "Setuskur"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/kfl-001-yatakli-rulman-delik-capi-12mm",
+       "price": 96,
+       "stock": "bilinmiyor",
+       "id": "kfl001@robolink"
+      }
+     ]
+    },
+    {
+     "id": "kp001",
+     "name": "KP001 ayaklı rulman, 12 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "KP001",
+     "specs": [
+      [
+       "İç çap",
+       "12 mm"
+      ],
+      [
+       "Bağlantı",
+       "Ayaklı"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/kp-001-yatakli-rulman-delik-capi-12mm",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "kp001@robolink"
+      }
+     ]
+    },
+    {
+     "id": "kfl08",
+     "name": "KFL08 yataklı rulman, 8 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "KFL08",
+     "specs": [
+      [
+       "İç çap",
+       "8 mm"
+      ],
+      [
+       "Bağlantı",
+       "2 cıvatalı flanş"
+      ]
+     ],
+     "caution": "8 mm mil kullanılırsa mil eğilmesi yeniden hesaplanmalı.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://motorobit.com/urun/kfl08-yatakli-rulman-8mm",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "kfl08@motorobit"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/kfl08-dokum-rulmanli-yatak-8mm",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "kfl08@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rulman_608",
+   "category": "D",
+   "name": "Rulman 608ZZ",
+   "where": "Diferansiyel çubuğu ve kol tabanı.",
+   "why": "Düşük yüklü dönme noktalarında kullanılır.",
+   "unit": "adet",
+   "step": "rocker",
+   "parts": [
+    "diferansiyel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "608zz",
+     "name": "608ZZ 8 x 22 x 7 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "608ZZ",
+     "specs": [
+      [
+       "Ölçü",
+       "8 x 22 x 7 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/3d-yazici-rulmani-608zz",
+       "price": 16.5,
+       "stock": "bilinmiyor",
+       "id": "608zz@robolink"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/608-zz-3d-printer-rulmani",
+       "price": 17.44,
+       "stock": "bilinmiyor",
+       "id": "608zz@direnc"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/608zz-rulman-8x22x7-mm-metal",
+       "price": 22.5,
+       "stock": "bilinmiyor",
+       "id": "608zz@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "608zz-nsk",
+     "name": "608ZZ NSK",
+     "brand": "NSK",
+     "model": "608ZZ",
+     "specs": [
+      [
+       "Ölçü",
+       "8 x 22 x 7 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/608zz-rulman-nsk",
+       "price": 127.5,
+       "stock": "bilinmiyor",
+       "id": "608zz-nsk@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil",
+   "category": "D",
+   "name": "Çelik mil, 12 mm",
+   "where": "Rocker ana mili ve bogie milleri.",
+   "why": "Rocker yükünü gövdenin içinden karşı tarafa geçirir. Yan paneller yük taşımaz.",
+   "unit": "adet",
+   "step": "rocker",
+   "parts": [
+    "rocker",
+    "bogie"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "mil-12-1000",
+     "name": "12 mm krom kaplı indüksiyonlu mil, 1 m",
+     "brand": "HTH",
+     "model": "Ø12 x 1000 mm",
+     "specs": [
+      [
+       "Çap",
+       "12 mm"
+      ],
+      [
+       "Boy",
+       "1000 mm"
+      ],
+      [
+       "Kesim",
+       "1 x 480 mm, 2 x 90 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/hth/12mm-krom-kapli-indiksiyonlu-transmisyon-mili-1-metre-p-80478598",
+       "price": 399.9,
+       "stock": "bilinmiyor",
+       "id": "mil-12-1000@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "mil-12-500",
+     "name": "12 mm krom kaplı indüksiyonlu mil, 500 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "Ø12 x 500 mm",
+     "specs": [
+      [
+       "Çap",
+       "12 mm"
+      ],
+      [
+       "Boy",
+       "500 mm"
+      ]
+     ],
+     "note": "Bogie milleri için ikinci bir parça gerekir.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/12mm-krom-kapli-induksiyonlu-mil-500mm",
+       "price": 328.02,
+       "stock": "celiskili",
+       "note": "Aynı sayfada iki farklı fiyat görünüyordu.",
+       "id": "mil-12-500@direnc"
+      }
+     ],
+     "units": 0.5
+    },
+    {
+     "id": "mil-12-400",
+     "name": "12 mm krom kaplı indüksiyonlu mil, 400 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "Ø12 x 400 mm",
+     "specs": [
+      [
+       "Çap",
+       "12 mm"
+      ],
+      [
+       "Boy",
+       "400 mm"
+      ]
+     ],
+     "caution": "Ana mil 480 mm olduğu için yalnızca bogie millerinde kullanılabilir.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/12mm-krom-kapli-induksiyonlu-mil-400mm",
+       "price": 270.36,
+       "stock": "bilinmiyor",
+       "id": "mil-12-400@direnc"
+      }
+     ],
+     "units": 0.4
+    }
+   ]
+  },
+  {
+   "id": "profil_kol",
+   "category": "D",
+   "name": "Süspansiyon kolu profili",
+   "where": "Rocker ve bogie kolları.",
+   "why": "Hafif ve burulmaya dayanıklı kutu kesit, tekerleklerden gelen yükü taşır.",
+   "unit": "metre",
+   "step": "rocker",
+   "parts": [
+    "rocker",
+    "bogie",
+    "diferansiyel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "kutu-20-15",
+     "name": "Alüminyum kutu profil 20 x 20 x 1,5 mm, 1 m",
+     "brand": "Metal Deposu",
+     "model": "20x20x1,5",
+     "specs": [
+      [
+       "Kesit",
+       "20 x 20 mm"
+      ],
+      [
+       "Et kalınlığı",
+       "1,5 mm"
+      ],
+      [
+       "Boy",
+       "1 m"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/metal-deposu/aluminyum-kutu-profil-20x20mm-1-5mm-et-kalinligi-100cm-boy-p-1208264789",
+       "price": 509,
+       "stock": "bilinmiyor",
+       "id": "kutu-20-15@trendyol"
+      },
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/aluminyum-kutu-profil-20x20mm-1-5mm-et-kalinligi-50cm-boy-pm-HBC0000L0MOBF",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "50 cm boy, 399 TL görünüyordu.",
+       "id": "kutu-20-15@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "kutu-20-10",
+     "name": "Alüminyum kutu profil 20 x 20 x 1 mm, 1 m",
+     "brand": "maker ticaret",
+     "model": "20x20x1",
+     "specs": [
+      [
+       "Kesit",
+       "20 x 20 mm"
+      ],
+      [
+       "Et kalınlığı",
+       "1 mm"
+      ],
+      [
+       "Boy",
+       "1 m"
+      ]
+     ],
+     "caution": "İnce et kalınlığı cıvata sıkıldığında ezilir. Delik bölgelerine iç takviye konmalı.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/maker-ticaret/20-x-20-kare-kutu-profil1-mm-kalinlik-1-metre-fiyatidir-maks-2-metre-kesim-istege-gore-ebatlama-p-818597466",
+       "price": 125,
+       "stock": "bilinmiyor",
+       "id": "kutu-20-10@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "kutu-20-n11",
+     "name": "Alüminyum kare boru 20 x 20 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "20x20",
+     "specs": [
+      [
+       "Kesit",
+       "20 x 20 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/aluminyum-kutu-profil-kare-boru-20x20-mm-483770490-26049573",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "kutu-20-n11@n11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_buyuk",
+   "category": "E",
+   "name": "Omuz ve dirsek servosu",
+   "where": "Omuz mili (2 adet, karşılıklı) ve dirsek (1 adet).",
+   "why": "Kol tam açıkken en büyük moment omuzdadır. Tek servo sürekli durma torkunun %80'inde kalacağı için omuzda iki servo birlikte çalışır.",
+   "unit": "adet",
+   "step": "kol",
+   "parts": [
+    "kol_omuz",
+    "kol_ust"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "ds5160-180",
+     "name": "DS5160 60 kg servo, 180°",
+     "brand": "DSServo",
+     "model": "DS5160 180°",
+     "specs": [
+      [
+       "Durma torku",
+       "58 kg·cm (6 V), 65 kg·cm (7,4 V)"
+      ],
+      [
+       "Durma akımı",
+       "4,1 A (6 V)"
+      ],
+      [
+       "Gerilim",
+       "6,0-8,4 V"
+      ],
+      [
+       "Sinyal",
+       "500-2500 µs"
+      ],
+      [
+       "Kütle",
+       "yaklaşık 160 g"
+      ]
+     ],
+     "props": {
+      "stall_kgcm": 58,
+      "stall_a": 4.1,
+      "v": 6
+     },
+     "source": {
+      "label": "Üretici mağazası",
+      "url": "https://aifitlab.com/collections/dsservo-motor/products/dsservo-rds5160-servo-motor"
+     },
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/dsservo-ds5160-60kg-servo-motor-180-derece-su--4147",
+       "price": 1928.52,
+       "stock": "bilinmiyor",
+       "note": "Havale fiyatı 1.709,37 TL görünüyordu.",
+       "id": "ds5160-180@robocombo"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/ds5160-hv-60kg-digital-servo-motor-180",
+       "price": 2304,
+       "stock": "bilinmiyor",
+       "id": "ds5160-180@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "ds5160-270",
+     "name": "DS5160 60 kg servo, 270°",
+     "brand": "DSServo",
+     "model": "DS5160 270°",
+     "specs": [
+      [
+       "Durma torku",
+       "58 kg·cm (6 V)"
+      ],
+      [
+       "Durma akımı",
+       "4,1 A (6 V)"
+      ],
+      [
+       "Açı",
+       "270°"
+      ]
+     ],
+     "props": {
+      "stall_kgcm": 58,
+      "stall_a": 4.1,
+      "v": 6
+     },
+     "source": {
+      "label": "Üretici mağazası",
+      "url": "https://aifitlab.com/collections/dsservo-motor/products/dsservo-rds5160-servo-motor"
+     },
+     "note": "Omuz 190° hareket istediği için tam aralık gerekiyorsa 270° sürüm seçilir.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/ds5160-hv-60kg-digital-servo-motor-270",
+       "price": 2400,
+       "stock": "bilinmiyor",
+       "id": "ds5160-270@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "rds5180",
+     "name": "RDS5180 80 kg servo, U braketli",
+     "brand": "DSServo",
+     "model": "RDS5180",
+     "specs": [
+      [
+       "Tork sınıfı",
+       "80 kg·cm (satıcı beyanı)"
+      ],
+      [
+       "Braket",
+       "U braket dahil"
+      ]
+     ],
+     "props": {
+      "stall_kgcm": 80,
+      "stall_a": null,
+      "v": 7.4
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/rds5180-80kg-digital-servo-motor-180-u-servo-bracket-included-en1",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "rds5180@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_orta",
+   "category": "E",
+   "name": "Taban, bilek ve tutucu servosu",
+   "where": "Kol tabanı, bilek eğimi ve tutucu.",
+   "why": "Orta yükteki üç ekseni sürer.",
+   "unit": "adet",
+   "step": "kol",
+   "parts": [
+    "kol_omuz",
+    "kol_on",
+    "kol_tutucu"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "ds3225",
+     "name": "DS3225 25 kg servo",
+     "brand": "DSServo",
+     "model": "DS3225",
+     "specs": [
+      [
+       "Durma torku",
+       "21-24,5 kg·cm (5 V), 24,5-28 kg·cm (6,8 V)"
+      ],
+      [
+       "Durma akımı",
+       "1,9-2,1 A (5 V), 2,3-2,9 A (6,8 V)"
+      ],
+      [
+       "Sinyal",
+       "500-2500 µs"
+      ]
+     ],
+     "props": {
+      "stall_kgcm": 23,
+      "stall_a": 2.4,
+      "v": 6
+     },
+     "source": {
+      "label": "DSServo belgesi",
+      "url": "https://cdn.shopify.com/s/files/1/0331/9994/7908/files/DS3225datasheet.pdf"
+     },
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/motor-ve-suruculer-4?sayfa=2",
+       "price": 1024.65,
+       "stock": "bilinmiyor",
+       "note": "Liste sayfasındaki fiyat.",
+       "id": "ds3225@robocombo"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/ds3225-su-gecirmez-servo-motor-en",
+       "price": 1278.59,
+       "stock": "bilinmiyor",
+       "id": "ds3225@direnc"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/ds3225-25kg-waterproof-digital-servo-motor",
+       "price": 1393.8,
+       "stock": "yok",
+       "id": "ds3225@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "mg996r",
+     "name": "MG996R metal dişli servo",
+     "brand": "TowerPro",
+     "model": "MG996R",
+     "specs": [
+      [
+       "Durma torku",
+       "9,4 kg·cm (4,8 V), 11 kg·cm (6 V)"
+      ],
+      [
+       "Durma akımı",
+       "2,5 A (6 V)"
+      ],
+      [
+       "Açı",
+       "180°"
+      ]
+     ],
+     "props": {
+      "stall_kgcm": 11,
+      "stall_a": 2.5,
+      "v": 6
+     },
+     "source": {
+      "label": "Ürün belgesi",
+      "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2017/kmv48_rp625/kmv48_rp625/kmv48_rp625/MG996RTowerPro.pdf"
+     },
+     "caution": "Eğimli zeminde kol tabanını çevirmekte zorlanır. Kol yalnızca düz zeminde çalıştırılmalı.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/mg996-13kg-servo-motor",
+       "price": 239.3,
+       "stock": "bilinmiyor",
+       "id": "mg996r@robotistan"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/tower-pro-mg996r-servo-motor",
+       "price": 288,
+       "stock": "bilinmiyor",
+       "id": "mg996r@robolink"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/mg996r-metal-disli-servo-motor",
+       "price": 290.46,
+       "stock": "bilinmiyor",
+       "id": "mg996r@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "st-25",
+     "name": "25 kg·cm seri haberleşmeli servo",
+     "brand": "Feetech / Waveshare sınıfı",
+     "model": "Manyetik enkoderli, 360°",
+     "specs": [
+      [
+       "Tork sınıfı",
+       "25 kg·cm"
+      ],
+      [
+       "Haberleşme",
+       "Seri hat"
+      ],
+      [
+       "Geri bildirim",
+       "Konum, akım, sıcaklık"
+      ]
+     ],
+     "props": {
+      "stall_kgcm": 25,
+      "stall_a": null,
+      "v": 7.4
+     },
+     "note": "Eklem konumunu geri okuyabildiği için gelişmiş kol denetimine uygundur. PCA9685 yerine seri sürücü kartı ister.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/25kgcm-360-derece-manyetik-enkoderli-seri-haberlesmeli-servo-motor",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "st-25@samm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_kucuk",
+   "category": "E",
+   "name": "Mikro servo",
+   "where": "Direk dönüş ve eğim, bilek dönüşü, numune karuseli.",
+   "why": "Hafif eksenleri çevirir. Karusel 1:2 dişliyle altı tüpe ulaşır.",
+   "unit": "adet",
+   "step": "kol",
+   "parts": [
+    "kamera_kafasi",
+    "kol_tutucu",
+    "karusel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "mg90s",
+     "name": "MG90S metal dişli mikro servo",
+     "brand": "TowerPro sınıfı",
+     "model": "MG90S",
+     "specs": [
+      [
+       "Dişli",
+       "Metal"
+      ],
+      [
+       "Kütle",
+       "yaklaşık 14 g"
+      ],
+      [
+       "Açı",
+       "180°"
+      ]
+     ],
+     "props": {
+      "stall_a": 0.8,
+      "v": 6
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/mg90s-servo-motor-en",
+       "price": 120.98,
+       "stock": "bilinmiyor",
+       "id": "mg90s@direnc"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/mg90s-micro-servo-motor-metal-gear-en",
+       "price": 129.98,
+       "stock": "bilinmiyor",
+       "id": "mg90s@samm"
+      }
+     ]
+    },
+    {
+     "id": "sg90",
+     "name": "SG90 mikro servo",
+     "brand": "TowerPro",
+     "model": "SG90",
+     "specs": [
+      [
+       "Dişli",
+       "Plastik"
+      ],
+      [
+       "Durma torku",
+       "1,8 kg·cm"
+      ],
+      [
+       "Kütle",
+       "9 g"
+      ]
+     ],
+     "props": {
+      "stall_a": 0.7,
+      "v": 5
+     },
+     "caution": "Plastik dişli titreşimde çabuk aşınır.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/tower-pro-sg-90-rc-mini-servo-motor",
+       "price": 61.5,
+       "stock": "bilinmiyor",
+       "id": "sg90@samm"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/sg90-9g-servo-motor-1",
+       "price": 104.61,
+       "stock": "yok",
+       "id": "sg90@direnc"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/tower-pro-micro-servo-9g-sg90",
+       "price": 114,
+       "stock": "var",
+       "id": "sg90@robolink"
+      }
+     ]
+    },
+    {
+     "id": "mg90s-360",
+     "name": "MG90S sürekli dönen",
+     "brand": "TowerPro sınıfı",
+     "model": "MG90S 360°",
+     "specs": [
+      [
+       "Hareket",
+       "Sürekli dönüş, konum denetimi yok"
+      ]
+     ],
+     "props": {
+      "stall_a": 0.8,
+      "v": 6
+     },
+     "caution": "Yalnızca karuselde, optik indeks sensörüyle birlikte kullanılabilir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/tower-pro-mg90s-micro-servo-motor-continuously-rotating",
+       "price": 188.89,
+       "stock": "yok",
+       "id": "mg90s-360@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_surucu",
+   "category": "E",
+   "name": "Servo sürücü kartı",
+   "where": "Gövde içi, kol tabanının altı.",
+   "why": "On servoya titreşimsiz PWM üretir, bilgisayarın pinlerini boşta bırakır.",
+   "unit": "adet",
+   "step": "kol",
+   "parts": [
+    "kol_omuz"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "pca9685",
+     "name": "PCA9685 16 kanal kart",
+     "brand": "Marka belirtilmemiş",
+     "model": "PCA9685",
+     "specs": [
+      [
+       "Kanal",
+       "16"
+      ],
+      [
+       "Arayüz",
+       "I²C, 0x40"
+      ],
+      [
+       "Lojik besleme",
+       "3-5 V"
+      ],
+      [
+       "Servo hattı",
+       "5-6 V, klemensten"
+      ]
+     ],
+     "source": {
+      "label": "Adafruit bağlantı kılavuzu",
+      "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts"
+     },
+     "note": "Büyük servoların akımı kartın yollarından geçirilmez. Güçleri doğrudan 6 V dağıtımından alınır.",
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/pca9685-16-kanal-i2c-pwm-servo-surucu-karti-klon",
+       "price": 198.56,
+       "stock": "var",
+       "note": "Arama kaydında 43 adet stok görünüyordu.",
+       "id": "pca9685@samm"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/pca9685-16-kanal-12-bit-pwmservo-i2c-surucu-modul-en",
+       "price": 226.44,
+       "stock": "bilinmiyor",
+       "id": "pca9685@direnc"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/pca9685-16-channel-i2c-pwmservo-driver-boardclon",
+       "price": 250.69,
+       "stock": "yok",
+       "id": "pca9685@robotistan"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/16-kanal-i2c-pwmservo-surucu-karti-pca9685",
+       "price": 386.1,
+       "stock": "bilinmiyor",
+       "id": "pca9685@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servo_braketi",
+   "category": "E",
+   "name": "Servo braketi ve bağlantı",
+   "where": "Bütün kol eklemleri.",
+   "why": "Servo mili ile kol parçalarını birleştirir.",
+   "unit": "adet",
+   "step": "kol",
+   "parts": [
+    "kol_ust",
+    "kol_on"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "servo-braket-3b",
+     "name": "3B baskı eklem gövdeleri",
+     "brand": "Kendi üretiminiz",
+     "model": "PETG, %50 doluluk",
+     "specs": [
+      [
+       "Malzeme",
+       "PETG, yaklaşık 260 g"
+      ],
+      [
+       "Metal parça",
+       "25T servo kolu"
+      ]
+     ],
+     "note": "Plastik gövde yükü metal servo koluna dört vidayla aktarır.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/25t-metal-servo-motor-kolu",
+       "price": 78,
+       "stock": "bilinmiyor",
+       "note": "Eklem başına bir adet 25T metal kol gerekir.",
+       "id": "servo-braket-3b@robolink"
+      }
+     ]
+    },
+    {
+     "id": "braket-u",
+     "name": "Uzun U servo braketi",
+     "brand": "Marka belirtilmemiş",
+     "model": "2 mm alüminyum",
+     "specs": [
+      [
+       "Malzeme",
+       "Alüminyum"
+      ],
+      [
+       "Kalınlık",
+       "2 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/long-u-type-servo-frame-black",
+       "price": 91.74,
+       "stock": "bilinmiyor",
+       "id": "braket-u@robotistan"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/cok-fonksiyonlu-servo-motor-tutucu",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Çok amaçlı gövde braketi",
+       "id": "braket-u@robotistan2"
+      }
+     ]
+    },
+    {
+     "id": "kol-seti-6dof",
+     "name": "6 eksen alüminyum kol seti, servosuz",
+     "brand": "Marka belirtilmemiş",
+     "model": "6 DOF",
+     "specs": [
+      [
+       "Eksen",
+       "6"
+      ],
+      [
+       "Malzeme",
+       "Alüminyum"
+      ],
+      [
+       "Servo",
+       "Dahil değil"
+      ]
+     ],
+     "caution": "Kol boyları bu rover'ın ters kinematik ölçülerinden farklıdır. Kullanılırsa rover_spec.json güncellenmeli.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/aluminyum-robot-kol-seti-6-dof-eklem",
+       "price": 3856.31,
+       "stock": "bilinmiyor",
+       "id": "kol-seti-6dof@robocombo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tutucu",
+   "category": "E",
+   "name": "Tutucu",
+   "where": "Bilek takım plakası.",
+   "why": "Numuneyi kavrar ve karuseldeki tüpe bırakır.",
+   "unit": "adet",
+   "step": "kol",
+   "parts": [
+    "kol_tutucu"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "tutucu-55",
+     "name": "Alüminyum tutucu, 55 mm açıklık",
+     "brand": "Marka belirtilmemiş",
+     "model": "MG996 uyumlu",
+     "specs": [
+      [
+       "Açıklık",
+       "55 mm"
+      ],
+      [
+       "Servo",
+       "MG996 boyutu"
+      ]
+     ],
+     "caution": "3B modeldeki tutucu 70 mm açılır. Bu parçada açıklık 55 mm ile sınırlıdır.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/aluminyum-robot-kol-kiskaci-en",
+       "price": 257.15,
+       "stock": "bilinmiyor",
+       "id": "tutucu-55@direnc"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/gripper-kit-robotic-gripper",
+       "price": 428.4,
+       "stock": "bilinmiyor",
+       "id": "tutucu-55@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "tutucu-86",
+     "name": "Alüminyum pençe seti, 86 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "Pençe seti",
+     "specs": [
+      [
+       "Açıklık",
+       "86 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/aluminyum-robot-kol-gripper-pence-seti",
+       "price": 1187.28,
+       "stock": "bilinmiyor",
+       "id": "tutucu-86@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "tutucu-2dof",
+     "name": "2 eksen alüminyum kıskaç seti",
+     "brand": "Marka belirtilmemiş",
+     "model": "2 DOF",
+     "specs": [
+      [
+       "Eksen",
+       "2"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/aluminyum-robot-kol-kiskac-seti-gripper-2-dof-eklem",
+       "price": 691.97,
+       "stock": "yok",
+       "id": "tutucu-2dof@robocombo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matkap_motoru",
+   "category": "E",
+   "name": "Numune matkabı motoru",
+   "where": "Bilek takım plakasının altı.",
+   "why": "Yüzeyi birkaç santimetre delerek toz halinde numune çıkarır.",
+   "unit": "adet",
+   "step": "numune",
+   "parts": [
+    "matkap"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "mikro-12-100",
+     "name": "12 mm mikro redüktörlü motor, 12 V 100 dev/dk",
+     "brand": "Marka belirtilmemiş",
+     "model": "N20 sınıfı",
+     "specs": [
+      [
+       "Gerilim",
+       "12 V"
+      ],
+      [
+       "Hız",
+       "100 dev/dk"
+      ],
+      [
+       "Gövde",
+       "12 mm"
+      ]
+     ],
+     "caution": "Sert kayayı delmez. Gevşek toprak ve alçı benzeri malzemede denenmelidir.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/12v-12mm-100rpm-reduktorlu-mikro-dc-motor",
+       "price": 223.5,
+       "stock": "bilinmiyor",
+       "id": "mikro-12-100@robolink"
+      }
+     ]
+    },
+    {
+     "id": "pololu-298",
+     "name": "Pololu 298:1 mikro metal motor, 12 V HPCB",
+     "brand": "Pololu",
+     "model": "3045",
+     "specs": [
+      [
+       "Gerilim",
+       "12 V"
+      ],
+      [
+       "Hız",
+       "100 dev/dk"
+      ]
+     ],
+     "source": {
+      "label": "Pololu",
+      "url": "https://www.pololu.com/product/3045"
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/2981-12v-100rpm-karbon-fircali-mikro-metal-dc-motor-pl-3045",
+       "price": null,
+       "stock": "celiskili",
+       "usd": 17.5,
+       "note": "Sayfada 17,50 USD + KDV yazıyordu.",
+       "id": "pololu-298@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "dc-25-100",
+     "name": "25 mm redüktörlü motor, 12 V 100 dev/dk",
+     "brand": "Marka belirtilmemiş",
+     "model": "25 mm",
+     "specs": [
+      [
+       "Gerilim",
+       "12 V"
+      ],
+      [
+       "Hız",
+       "100 dev/dk"
+      ]
+     ],
+     "caution": "Daha ağırdır, bilek yükünü artırır.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/25mm-12v-100-rpm-reduktorlu-dc-motor-en",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "dc-25-100@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "numune_tupu",
+   "category": "E",
+   "name": "Numune kabı",
+   "where": "Güverte ortasındaki karusel, altı yuva.",
+   "why": "Her numuneyi ayrı ve etiketli saklar.",
+   "unit": "adet",
+   "step": "numune",
+   "parts": [
+    "karusel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "kap-3b",
+     "name": "3B baskı numune tüpü ve kapağı",
+     "brand": "Kendi üretiminiz",
+     "model": "Ø20 x 44 mm",
+     "specs": [
+      [
+       "Malzeme",
+       "PETG, takım yaklaşık 60 g"
+      ],
+      [
+       "Kapak",
+       "Bastırmalı, conta oluklu"
+      ]
+     ],
+     "note": "Karusel yuvaları bu ölçüye göre tasarlandı.",
+     "make": "PETG filament kaleminden karşılanır.",
+     "offers": []
+    },
+    {
+     "id": "flakon-10",
+     "name": "10 ml cam numune şişesi, vidalı kapak (20'li)",
+     "brand": "BENECREAT",
+     "model": "10 ml",
+     "specs": [
+      [
+       "Hacim",
+       "10 ml"
+      ],
+      [
+       "Kapak",
+       "Alüminyum, vidalı"
+      ],
+      [
+       "Paket",
+       "20 adet"
+      ]
+     ],
+     "caution": "Çap ölçüsü sayfadan doğrulanmalı. Karusel yuvası buna göre yeniden basılır.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/BENECREAT-al%C3%BCminyum-kapakl%C4%B1-kavanozu-baharat/dp/B07VZZWYXF",
+       "price": 367.27,
+       "stock": "bilinmiyor",
+       "id": "flakon-10@amazon"
+      }
+     ],
+     "units": 20
+    },
+    {
+     "id": "falkon-50",
+     "name": "50 ml santrifüj tüpü",
+     "brand": "ATEL-SAN",
+     "model": "50 ml konik (10'lu)",
+     "specs": [
+      [
+       "Hacim",
+       "50 ml"
+      ],
+      [
+       "Ölçü",
+       "30 x 120 mm sınıfı"
+      ],
+      [
+       "Paket",
+       "10 adet"
+      ]
+     ],
+     "caution": "Karusele sığmaz. Numunenin üs istasyonunda aktarılması için kullanılır.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/atel-san/falkon-tupu-50-ml-santrifuj-tupu-dibi-konik-10-adet-p-684629058",
+       "price": 160,
+       "stock": "bilinmiyor",
+       "id": "falkon-50@trendyol"
+      },
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/steril-falkon-tupu-50-ml-tek-tek-posetli-santrifuj-tupu-2688426",
+       "price": 5.99,
+       "stock": "bilinmiyor",
+       "note": "Tek adet",
+       "id": "falkon-50@n11"
+      }
+     ],
+     "units": 10
+    }
+   ]
+  },
+  {
+   "id": "batarya",
+   "category": "F",
+   "name": "Batarya",
+   "where": "Gövde içi, arka taban. Sökülebilir kayışla bağlanır.",
+   "why": "Rover'ın bütün enerjisini sağlar. Alçakta durduğu için devrilme direncini de artırır.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "batarya"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "lipo-3s-10000",
+     "name": "ProFuse 11,1 V 3S 10000 mAh 65C LiPo",
+     "brand": "ProFuse",
+     "model": "3S 10000 mAh 65C",
+     "specs": [
+      [
+       "Gerilim",
+       "11,1 V nominal, 12,6 V dolu"
+      ],
+      [
+       "Kapasite",
+       "10 Ah, 111 Wh"
+      ],
+      [
+       "Konektör",
+       "XT60"
+      ],
+      [
+       "Kesim",
+       "9,9 V (hücre başına 3,3 V)"
+      ]
+     ],
+     "props": {
+      "v": 11.1,
+      "vmax": 12.6,
+      "vmin": 9.9,
+      "ah": 10,
+      "c": 65
+     },
+     "note": "Rover'ın enerji hesabı bu bataryaya göredir.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/111v-3s-10000mah-65c-lipo-batarya-10438",
+       "price": 5437.5,
+       "stock": "bilinmiyor",
+       "id": "lipo-3s-10000@robolink"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/111v-3s-lipo-battery-10000mah",
+       "price": 7886.69,
+       "stock": "yok",
+       "id": "lipo-3s-10000@robotistan"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/111v-3s-10000mah-65c-lipo-battery",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "lipo-3s-10000@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "lipo-3s-5000",
+     "name": "ProFuse 11,1 V 3S 5000 mAh LiPo",
+     "brand": "ProFuse",
+     "model": "3S 5000 mAh",
+     "specs": [
+      [
+       "Gerilim",
+       "11,1 V nominal"
+      ],
+      [
+       "Kapasite",
+       "5 Ah, 55 Wh"
+      ],
+      [
+       "Konektör",
+       "XT60"
+      ],
+      [
+       "Kütle",
+       "yaklaşık 450 g (100C sürüm)"
+      ]
+     ],
+     "props": {
+      "v": 11.1,
+      "vmax": 12.6,
+      "vmin": 9.9,
+      "ah": 5,
+      "c": 65
+     },
+     "caution": "Çalışma süresi yarıya iner.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/111v-3s-5000mah-65c-lipo-battery",
+       "price": 3200.15,
+       "stock": "bilinmiyor",
+       "id": "lipo-3s-5000@motorobit"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/111v-3s-lipo-battery-5000mah",
+       "price": 3974.66,
+       "stock": "yok",
+       "id": "lipo-3s-5000@robotistan"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/111v-3s-5000mah-100c-lipo-batarya",
+       "price": 5709,
+       "stock": "bilinmiyor",
+       "note": "100C sürüm",
+       "id": "lipo-3s-5000@robolink"
+      }
+     ]
+    },
+    {
+     "id": "lifepo4-12",
+     "name": "LiFePO4 12,8 V 12 Ah, BMS dahili",
+     "brand": "Bataryasan",
+     "model": "12V 12Ah LiFePO4",
+     "specs": [
+      [
+       "Gerilim",
+       "12,8 V nominal"
+      ],
+      [
+       "Kapasite",
+       "12 Ah, yaklaşık 154 Wh"
+      ],
+      [
+       "Koruma",
+       "BMS dahili (satıcı beyanı)"
+      ]
+     ],
+     "props": {
+      "v": 12.8,
+      "vmax": 14.6,
+      "vmin": 10.0,
+      "ah": 12,
+      "c": null
+     },
+     "caution": "Kimyası LiPo'dan daha güvenlidir. BMS'in sürekli akımı sayfada yazmıyor. En az 20 A olduğunu satıcıdan doğrulayın, LiFePO4 şarj aleti kullanın.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/bataryasan/12v-12ah-lifepo4-aku-lityum-aku-p-755302927",
+       "price": 3478,
+       "stock": "bilinmiyor",
+       "id": "lifepo4-12@trendyol"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/lifepo4/12v-12ah-lifepo4-batarya-ve-sarj-aleti-seti-p-844925912",
+       "price": 4990,
+       "stock": "bilinmiyor",
+       "note": "Şarj aletiyle birlikte satılan başka marka",
+       "id": "lifepo4-12@trendyol2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bms",
+   "category": "F",
+   "name": "Batarya koruma devresi (BMS)",
+   "where": "Hücreden paket yapılırsa paketin içinde.",
+   "why": "Li-ion hücrelerden paket yapıldığında aşırı şarj, aşırı deşarj ve kısa devreye karşı korur. Hazır LiPo pakette bu görev dengeli şarj aleti, pil alarmı ve yazılım kesimiyle yapılır.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "batarya"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "bms-3s-40-dengeli",
+     "name": "3S 40 A BMS, balanslı",
+     "brand": "Marka belirtilmemiş",
+     "model": "3S 40A 12,6 V",
+     "specs": [
+      [
+       "Hücre",
+       "3S Li-ion"
+      ],
+      [
+       "Akım",
+       "40 A (satıcı beyanı)"
+      ],
+      [
+       "Balans",
+       "Var"
+      ]
+     ],
+     "props": {
+      "a": 40
+     },
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/3s-40a-bms-12.6v-18650-lityum-pil-balans-devresi-2742",
+       "price": 105.8,
+       "stock": "bilinmiyor",
+       "id": "bms-3s-40-dengeli@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "bms-3s-40",
+     "name": "3S 40 A batarya koruma kartı",
+     "brand": "Marka belirtilmemiş",
+     "model": "40A 11,1/12,6 V",
+     "specs": [
+      [
+       "Hücre",
+       "3S 18650"
+      ],
+      [
+       "Akım",
+       "40 A (satıcı beyanı)"
+      ]
+     ],
+     "props": {
+      "a": 40
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/40a-battery-protection-board",
+       "price": 94.96,
+       "stock": "bilinmiyor",
+       "id": "bms-3s-40@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "bms-3s",
+     "name": "3S BMS LiPo / Li-ion",
+     "brand": "Marka belirtilmemiş",
+     "model": "3S balans devresi",
+     "specs": [
+      [
+       "Hücre",
+       "3S"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/lipo-lion-18650-3s-bms-battery-protector-balance-circuit",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "bms-3s@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sarj_aleti",
+   "category": "F",
+   "name": "Dengeli şarj aleti",
+   "where": "Atölye.",
+   "why": "Her hücreyi eşit gerilime getirerek şarj eder. LiPo dengesiz şarj edilirse yangın çıkabilir.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "batarya"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "b6ac-80",
+     "name": "B6AC 80 W dengeli şarj aleti",
+     "brand": "Marka belirtilmemiş",
+     "model": "B6AC 80W",
+     "specs": [
+      [
+       "Güç",
+       "80 W"
+      ],
+      [
+       "Hücre",
+       "1-6S LiPo"
+      ],
+      [
+       "Giriş",
+       "220 V AC"
+      ]
+     ],
+     "props": {
+      "w": 80
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/b6ac-lipo-pil-sarj-aleti-80w",
+       "price": 1587.82,
+       "stock": "celiskili",
+       "note": "Arama kayıtlarında 1.348,40 TL de görünüyor.",
+       "id": "b6ac-80@direnc"
+      },
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/imax-b6ac-lipo-sarj-modulu-lixx-nixx-pb-sarj-cihazi-80-w",
+       "price": 1687.26,
+       "stock": "bilinmiyor",
+       "note": "Orijinal iMAX olmadığı belirtiliyor.",
+       "id": "b6ac-80@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "imax-b6ac-80",
+     "name": "iMAX B6AC 80 W",
+     "brand": "iMAX",
+     "model": "B6AC 80W",
+     "specs": [
+      [
+       "Güç",
+       "80 W"
+      ],
+      [
+       "Giriş",
+       "220 V AC"
+      ]
+     ],
+     "props": {
+      "w": 80
+     },
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/imax-b6ac-dahili-adaptorlu-sarj-aleti-80w",
+       "price": 3217.5,
+       "stock": "bilinmiyor",
+       "id": "imax-b6ac-80@robolink"
+      }
+     ]
+    },
+    {
+     "id": "imax-b6ac-50",
+     "name": "iMAX B6AC 50 W",
+     "brand": "iMAX",
+     "model": "B6AC 50W",
+     "specs": [
+      [
+       "Güç",
+       "50 W"
+      ]
+     ],
+     "props": {
+      "w": 50
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/imax-b6ac-professionel-li-po-with-adaptor-ni-mh-charger-balancer-50w",
+       "price": 1810.53,
+       "stock": "yok",
+       "id": "imax-b6ac-50@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pil_alarmi",
+   "category": "F",
+   "name": "Pil gerilim göstergesi ve alarmı",
+   "where": "Bataryanın balans konektörü.",
+   "why": "Hücre gerilimi sınırın altına inince yazılımdan bağımsız olarak sesli uyarır.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "batarya"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "lipo-alarm",
+     "name": "LiPo gerilim göstergesi ve alarmı, 1-8S",
+     "brand": "Marka belirtilmemiş",
+     "model": "1-8S",
+     "specs": [
+      [
+       "Hücre",
+       "1-8S"
+      ],
+      [
+       "Uyarı",
+       "Ayarlanabilir eşik, sesli"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/lipo-tester-battery-cell-voltage-level-voltmeter-en",
+       "price": 97.41,
+       "stock": "bilinmiyor",
+       "id": "lipo-alarm@samm"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/lipo-level-meter-and-alarm-module",
+       "price": 114,
+       "stock": "bilinmiyor",
+       "id": "lipo-alarm@motorobit"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/lipo-seviye-olcer-ve-alarm-modulu",
+       "price": null,
+       "stock": "bilinmiyor",
+       "usd": 1.87,
+       "note": "Sayfada 1,87 USD + KDV yazıyordu.",
+       "id": "lipo-alarm@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sigorta",
+   "category": "F",
+   "name": "Ana sigorta ve yuvası",
+   "where": "Bataryanın artı ucundan en çok 10 cm sonra.",
+   "why": "Kısa devrede kabloyu ve bataryayı korur. Bataryadan çıkan ilk eleman olmalıdır.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "sigorta-30",
+     "name": "Kablolu bıçak sigorta yuvası, 30 A sigorta",
+     "brand": "Marka belirtilmemiş",
+     "model": "Standart bıçak",
+     "specs": [
+      [
+       "Sigorta",
+       "30 A bıçak"
+      ],
+      [
+       "Kablo",
+       "30 cm, yuvada"
+      ]
+     ],
+     "props": {
+      "a": 30
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/sigota-yuvasi-kablolu-30cm",
+       "price": 38.36,
+       "stock": "bilinmiyor",
+       "id": "sigorta-30@direnc"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/kablolu-bicak-sigorta-yuvasi-standart-boy",
+       "price": 46.66,
+       "stock": "bilinmiyor",
+       "id": "sigorta-30@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "sigorta-su",
+     "name": "IC-237D su geçirmez sigorta yuvası",
+     "brand": "Marka belirtilmemiş",
+     "model": "IC-237D",
+     "specs": [
+      [
+       "Akım",
+       "20 A"
+      ],
+      [
+       "Koruma",
+       "Kapaklı"
+      ]
+     ],
+     "props": {
+      "a": 20
+     },
+     "caution": "20 A sınırı altı motorlu tahrikte düşük kalır. Yalnızca tek teker testlerinde kullanın.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/kablolu-bicak-sigorta-yuvasi-su-gecirmez",
+       "price": 60,
+       "stock": "bilinmiyor",
+       "id": "sigorta-su@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sigorta_seti",
+   "category": "F",
+   "name": "Bıçak sigorta takımı",
+   "where": "Sigorta kutusu.",
+   "why": "Her hat kendi akımına göre korunur. 3, 5, 10, 15 ve 30 A değerleri ile yedekleri gerekir.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "sigorta-set-120",
+     "name": "120 parça bıçak sigorta takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "Mikro / mini",
+     "specs": [
+      [
+       "Parça",
+       "120"
+      ],
+      [
+       "Değer",
+       "Karışık"
+      ]
+     ],
+     "caution": "Sigorta boyu ile kutunun yuvası aynı olmalı (mini ya da standart).",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/120-piece-micro-auto-fuse-blade-fuse-set-aluminum",
+       "price": 606,
+       "stock": "bilinmiyor",
+       "id": "sigorta-set-120@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "sigorta-keenso",
+     "name": "100 parça mini bıçak sigorta takımı",
+     "brand": "Keenso",
+     "model": "2-35 A",
+     "specs": [
+      [
+       "Parça",
+       "100"
+      ],
+      [
+       "Değer",
+       "2, 3, 5, 7,5, 10, 15, 20, 25, 30, 35 A"
+      ]
+     ],
+     "note": "Sensör hattının 3 A sigortası bu takımda vardır.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Otomatik-Sigorta-Standart-Sigortalar-Elektrik/dp/B07X5KFGLM",
+       "price": 601.98,
+       "stock": "bilinmiyor",
+       "id": "sigorta-keenso@amazon"
+      }
+     ]
+    },
+    {
+     "id": "sigorta-mini-50",
+     "name": "50 parça mini bıçak sigorta takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "5-40 A",
+     "specs": [
+      [
+       "Parça",
+       "50"
+      ],
+      [
+       "Değer",
+       "5-40 A"
+      ]
+     ],
+     "caution": "3 A değeri yoktur. Sensör hattı için ayrıca alınmalıdır.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Sigorta-B%C4%B1%C3%A7ak-Mini-50-Adet/dp/B0GVB7XBMD",
+       "price": 208.78,
+       "stock": "bilinmiyor",
+       "id": "sigorta-mini-50@amazon"
+      }
+     ]
+    },
+    {
+     "id": "sigorta-mta",
+     "name": "MTA mini bıçak sigorta takımı, 100 adet",
+     "brand": "MTA",
+     "model": "5-30 A",
+     "specs": [
+      [
+       "Parça",
+       "100"
+      ],
+      [
+       "Değer",
+       "5-30 A"
+      ]
+     ],
+     "caution": "3 A değeri yoktur.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/mta/mini-bicak-sigorta-seti-100-adet-karisik-5a-7-5-10a-15a-20a-25a-30a-p-748802424",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "sigorta-mta@trendyol"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dagitim",
+   "category": "F",
+   "name": "Güç dağıtımı",
+   "where": "Gövde içi, bataryanın yanı.",
+   "why": "Her hattı ayrı sigortayla besler. Bir hattaki arıza bütün rover'ı karartmaz.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "sigorta-kutusu-6",
+     "name": "6 hatlı bıçak sigorta kutusu, LED'li, şase baralı",
+     "brand": "Motorobit",
+     "model": "6 kanal",
+     "specs": [
+      [
+       "Hat",
+       "6"
+      ],
+      [
+       "Gerilim",
+       "0-32 V DC"
+      ],
+      [
+       "Gösterge",
+       "Atan sigorta LED'i"
+      ],
+      [
+       "Bara",
+       "Artı ve eksi"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/motorobit/6-kanal-oto-bicak-sigorta-kutusu-p-788705520",
+       "price": 499.57,
+       "stock": "bilinmiyor",
+       "id": "sigorta-kutusu-6@trendyol"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/6-kanal-oto-bicak-sigorta-kutusu-ledli-ve-sase-bareli",
+       "price": 803.4,
+       "stock": "bilinmiyor",
+       "id": "sigorta-kutusu-6@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "sigorta-kutusu-jtron",
+     "name": "6 hatlı sigorta kutusu, LED göstergeli",
+     "brand": "Jtron",
+     "model": "6 yollu",
+     "specs": [
+      [
+       "Hat",
+       "6"
+      ],
+      [
+       "Gerilim",
+       "12 V DC"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Jtron-standart-sigortas%C4%B1-ta%C5%9F%C4%B1y%C4%B1c%C4%B1-g%C3%B6stergeli/dp/B08PNMTWWT",
+       "price": 420,
+       "stock": "bilinmiyor",
+       "id": "sigorta-kutusu-jtron@amazon"
+      }
+     ]
+    },
+    {
+     "id": "sigorta-kutusu-aksa",
+     "name": "6'lı sigorta kutusu 12/24 V",
+     "brand": "Aksa",
+     "model": "01-002",
+     "specs": [
+      [
+       "Hat",
+       "6"
+      ],
+      [
+       "Gerilim",
+       "12/24 V"
+      ]
+     ],
+     "note": "Eksi bara ayrıca alınmalıdır.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/aksa/01-002-ak-sa-6-li-sigorta-kutusu-12v-24v-p-807281123",
+       "price": 329,
+       "stock": "bilinmiyor",
+       "id": "sigorta-kutusu-aksa@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "pdb-matek",
+     "name": "Matek PDB-XT60, 5 V ve 12 V BEC",
+     "brand": "Matek",
+     "model": "PDB-XT60",
+     "specs": [
+      [
+       "Bağlantı",
+       "XT60, lehim"
+      ],
+      [
+       "BEC",
+       "5 V ve 12 V"
+      ],
+      [
+       "Sigorta",
+       "Yok"
+      ]
+     ],
+     "caution": "Hat sigortası yoktur. Kullanılırsa her çıkışa ayrı kablolu sigorta eklenmeli.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/matek-xt60-bec-5v-12v-esc-guc-dagitim-karti-2720",
+       "price": 282.72,
+       "stock": "bilinmiyor",
+       "id": "pdb-matek@robocombo"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/matek-pdb-xt60-w-bec-5v-12v-esc-power-distribution",
+       "price": 363.6,
+       "stock": "bilinmiyor",
+       "id": "pdb-matek@motorobit"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/matek-pdb-xt60-w-bec-5v-12v-esc-guc-dagitim",
+       "price": 436.5,
+       "stock": "bilinmiyor",
+       "id": "pdb-matek@robolink"
+      },
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/pdb-xt60-w/bec-guc-dagitim-karti",
+       "price": 499.39,
+       "stock": "bilinmiyor",
+       "id": "pdb-matek@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "role",
+   "category": "F",
+   "name": "Acil durdurma rölesi",
+   "where": "Sigorta kutusu ile motor sürücüler arasında.",
+   "why": "Acil durdurma düğmesi rölenin bobinini keser, röle de motor hattını ayırır. Düğmeden motor akımı geçmez.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "jd2912",
+     "name": "JD2912-1H 12 V 40 A röle, kablolu soketli",
+     "brand": "Marka belirtilmemiş",
+     "model": "JD2912-1H",
+     "specs": [
+      [
+       "Kontak",
+       "1 NO, 40 A"
+      ],
+      [
+       "Bobin",
+       "12 V DC"
+      ],
+      [
+       "Uç numaraları",
+       "30, 85, 86, 87"
+      ],
+      [
+       "Montaj",
+       "Soket ve kablo dahil"
+      ]
+     ],
+     "props": {
+      "a": 40,
+      "coil_a": 0.2
+     },
+     "caution": "Üretici belgesi bulunamadı. Bobin uçlarını (85-86) bağlamadan önce ölçü aletiyle doğrulayın.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/jd2912-1h-12v-40a-4-pin-waterproof-automotive-relay-with-wires",
+       "price": 385.56,
+       "stock": "bilinmiyor",
+       "id": "jd2912@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "cb1",
+     "name": "Panasonic CB1-P-12V 40 A röle",
+     "brand": "Panasonic",
+     "model": "CB1-P-12V",
+     "specs": [
+      [
+       "Kontak",
+       "1 değişken, 40 A, 14 V DC"
+      ],
+      [
+       "Bobin",
+       "12 V, 117 mA, 103 Ω"
+      ],
+      [
+       "Montaj",
+       "Baskı devre"
+      ]
+     ],
+     "props": {
+      "a": 40,
+      "coil_a": 0.117
+     },
+     "source": {
+      "label": "Panasonic ürün sayfası",
+      "url": "https://industry.panasonic.com/ap/en/products/control/relay/vehicle/number/acb13101"
+     },
+     "note": "Verileri belgeli tek seçenek. Baskı devre tipi olduğu için kalın yollu bir taşıyıcı kart gerekir.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/cb1-p-40a-12v-panasonic-role-5-pin-en",
+       "price": 138.24,
+       "stock": "bilinmiyor",
+       "id": "cb1@direnc"
+      }
+     ]
+    },
+    {
+     "id": "yl314",
+     "name": "YL314-12V-C-S 30/40 A röle",
+     "brand": "Marka belirtilmemiş",
+     "model": "YL314",
+     "specs": [
+      [
+       "Kontak",
+       "1 değişken"
+      ],
+      [
+       "Bobin",
+       "12 V DC"
+      ],
+      [
+       "Uç",
+       "5"
+      ]
+     ],
+     "props": {
+      "a": 30,
+      "coil_a": 0.2
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/yl314-12v-c-s-12v-30a40a-automotive-relay-5-pin",
+       "price": 137.7,
+       "stock": "bilinmiyor",
+       "id": "yl314@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "slb",
+     "name": "Songle SLB-12VDC-SL-CE 40 A",
+     "brand": "Songle",
+     "model": "SLB-12VDC-SL-CE",
+     "specs": [
+      [
+       "Kontak",
+       "40 A"
+      ],
+      [
+       "Bobin",
+       "12 V DC"
+      ]
+     ],
+     "props": {
+      "a": 40,
+      "coil_a": 0.2
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/slb-12vdc-sl-ce-12v-40a-en",
+       "price": 87.71,
+       "stock": "bilinmiyor",
+       "id": "slb@direnc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acil_stop",
+   "category": "F",
+   "name": "Acil durdurma düğmesi",
+   "where": "Güverte arkası, her yönden erişilebilir.",
+   "why": "Basıldığında motor hattını donanım düzeyinde keser. Yazılımın çalışmasına bağlı değildir.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "acil_stop"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "22m-q1",
+     "name": "22 mm metal acil stop, 1 NO + 1 NC",
+     "brand": "Marka belirtilmemiş",
+     "model": "22M-Q1",
+     "specs": [
+      [
+       "Delik",
+       "22 mm"
+      ],
+      [
+       "Kontak",
+       "1 NO + 1 NC, 5 A"
+      ],
+      [
+       "Koruma",
+       "IP65 (satıcı beyanı)"
+      ],
+      [
+       "Bırakma",
+       "Çevirerek"
+      ]
+     ],
+     "props": {
+      "a": 5
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/22m-q1-22mm-metal-acil-stop-butonu",
+       "price": 420,
+       "stock": "bilinmiyor",
+       "id": "22m-q1@motorobit"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/22m-q1-22mm-metal-emergency-stop-button-2no2nc",
+       "price": 424.2,
+       "stock": "bilinmiyor",
+       "note": "2 NO + 2 NC sürüm",
+       "id": "22m-q1@motorobit2"
+      }
+     ]
+    },
+    {
+     "id": "ism-bs542",
+     "name": "ISM-BS542 metal acil stop, 1 NC",
+     "brand": "Marka belirtilmemiş",
+     "model": "ISM-BS542",
+     "specs": [
+      [
+       "Delik",
+       "20 mm"
+      ],
+      [
+       "Kontak",
+       "1 NC"
+      ]
+     ],
+     "props": {
+      "a": 5
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/ism-bs542-metal-emergency-stop-button",
+       "price": 336,
+       "stock": "bilinmiyor",
+       "id": "ism-bs542@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "xb4bs8442",
+     "name": "Schneider Harmony XB4BS8442, 1 NC",
+     "brand": "Schneider Electric",
+     "model": "XB4BS8442",
+     "specs": [
+      [
+       "Delik",
+       "22 mm"
+      ],
+      [
+       "Başlık",
+       "40 mm mantar, çevirerek bırakma"
+      ],
+      [
+       "Kontak",
+       "1 NC"
+      ],
+      [
+       "Standart",
+       "Endüstriyel acil durdurma sınıfı"
+      ]
+     ],
+     "props": {
+      "a": 5
+     },
+     "source": {
+      "label": "Schneider Electric",
+      "url": "https://eshop.se.com/sg/emergency-stop-switching-off-harmony-xb4-metal-red-mushroom-40mm-22mm-trigger-latching-turn-to-release-1nc-xb4bs8442.html"
+     },
+     "note": "Yarışma teknik kontrolü sertifikalı düğme isterse bu seçenek uygundur.",
+     "offers": [
+      {
+       "seller": "tme",
+       "url": "https://www.tme.com/us/en-us/details/xb4bs8442/panel-mount-switches-standard-22mm/schneider-electric/",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "TME Türkiye'den sipariş edilir, fiyat için giriş gerekebilir.",
+       "id": "xb4bs8442@tme"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dcdc_5v",
+   "category": "F",
+   "name": "5 V dönüştürücü",
+   "where": "Güç dağıtım bölmesi. Biri bilgisayar, biri sensör ve USB hattı için.",
+   "why": "Batarya gerilimini bilgisayarın ve sensörlerin 5 V'una indirir. Hatları ayırmak sensör arızasının bilgisayarı kapatmasını önler.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "d24v50f5",
+     "name": "Pololu D24V50F5, 5 V 5 A",
+     "brand": "Pololu",
+     "model": "2851",
+     "specs": [
+      [
+       "Giriş",
+       "6-38 V"
+      ],
+      [
+       "Çıkış",
+       "5 V, 5 A (tipik)"
+      ],
+      [
+       "Koruma",
+       "Ters gerilim (-40 V), aşırı akım, ısı"
+      ]
+     ],
+     "props": {
+      "a": 5,
+      "vmin": 6,
+      "vmax": 38,
+      "vout": 5
+     },
+     "source": {
+      "label": "Pololu",
+      "url": "https://www.pololu.com/product/2851"
+     },
+     "note": "Kapalı gövdede çıkış akımı düşer. Hava akımının önüne yerleştirin.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/pololu-5v-5a-step-down-voltaj-regulator-d24v50f5-pl-2851",
+       "price": null,
+       "stock": "bilinmiyor",
+       "usd": 31.2,
+       "note": "Sayfada 31,20 USD + KDV yazıyordu.",
+       "id": "d24v50f5@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "xl4015",
+     "name": "XL4015 ayarlı dönüştürücü, 5 A",
+     "brand": "Marka belirtilmemiş",
+     "model": "XL4015",
+     "specs": [
+      [
+       "Giriş",
+       "4-38 V"
+      ],
+      [
+       "Çıkış",
+       "1,25-36 V ayarlı, 5 A tepe"
+      ],
+      [
+       "Ayar",
+       "Trimpot"
+      ]
+     ],
+     "props": {
+      "a": 3,
+      "vmin": 8,
+      "vmax": 38,
+      "vout": 5
+     },
+     "caution": "Sürekli yükte 3 A üzerinde ısınır. Çıkışı yük bağlamadan 5,1 V'a ayarlayıp trimpotu sabitleyin. Raspberry Pi 5 tam yükte bu akımı aşabilir.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/xl4015-5a-ayarlanabilir-dc-dc-voltaj-dusurucu-en",
+       "price": 69.74,
+       "stock": "bilinmiyor",
+       "id": "xl4015@direnc"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/xl4015-ayarlanabilir-dc-dc-voltaj-regulatoru",
+       "price": 88.5,
+       "stock": "bilinmiyor",
+       "id": "xl4015@robolink"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/xl4015-5a-amperage-adjustable-voltage-reducer-regulator-card",
+       "price": 144,
+       "stock": "bilinmiyor",
+       "id": "xl4015@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "ups-hat-b",
+     "name": "Waveshare UPS HAT (B), 5 V 5 A",
+     "brand": "Waveshare",
+     "model": "UPS HAT (B)",
+     "specs": [
+      [
+       "Çıkış",
+       "5 V, 5 A"
+      ],
+      [
+       "Bağlantı",
+       "Raspberry Pi pogo pin"
+      ],
+      [
+       "Pil",
+       "2 x 18650, ayrı alınır"
+      ]
+     ],
+     "props": {
+      "a": 5,
+      "vmin": null,
+      "vmax": null,
+      "vout": 5
+     },
+     "note": "Batarya değişiminde bilgisayar kapanmaz. Kendi pilleriyle çalıştığı için rover bataryasından ayrı şarj edilir.",
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/raspberry-kesintisiz-guc-kaynagi-b",
+       "price": 1217.45,
+       "stock": "bilinmiyor",
+       "id": "ups-hat-b@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dcdc_6v",
+   "category": "F",
+   "name": "6 V servo dönüştürücü",
+   "where": "Güç dağıtım bölmesi. Biri omuz ve dirsek, biri diğer servolar için.",
+   "why": "Servolar kalkışta ani akım çeker. Ayrı hat, bilgisayarın gerilimini etkilemesini önler.",
+   "unit": "adet",
+   "step": "guc",
+   "parts": [
+    "guc_dagitim"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "xl4016",
+     "name": "XL4016 300 W 8 A dönüştürücü",
+     "brand": "Marka belirtilmemiş",
+     "model": "XL4016E1",
+     "specs": [
+      [
+       "Giriş",
+       "8-40 V"
+      ],
+      [
+       "Çıkış",
+       "1,25-36 V ayarlı"
+      ],
+      [
+       "Akım",
+       "8 A (yonga sınırı)"
+      ]
+     ],
+     "props": {
+      "a": 8,
+      "vmin": 8,
+      "vmax": 40,
+      "vout": 6
+     },
+     "source": {
+      "label": "XLSEMI veri sayfası",
+      "url": "https://datasheetspdf.com/pdf/839856/Xlsemi/XL4016/1"
+     },
+     "caution": "Çıkışı servo bağlamadan 6,0 V'a ayarlayın. PCA9685 kartının servo hattı 6 V'u geçmemeli.",
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/dc-dc-step-down-modul-xl4016-300w",
+       "price": 162.73,
+       "stock": "bilinmiyor",
+       "id": "xl4016@direnc"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/xl4016-300w-dc-dc-step-down-modul",
+       "price": 190.51,
+       "stock": "bilinmiyor",
+       "id": "xl4016@robotistan"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/xl4016-8a-dc-dc-step-down-voltage-regulator",
+       "price": 240,
+       "stock": "bilinmiyor",
+       "note": "XH-M401 sürümü",
+       "id": "xl4016@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "xh-m401",
+     "name": "XH-M401 XL4016E1 modül",
+     "brand": "Marka belirtilmemiş",
+     "model": "XH-M401",
+     "specs": [
+      [
+       "Giriş",
+       "8-40 V"
+      ],
+      [
+       "Akım",
+       "8 A (yonga sınırı)"
+      ]
+     ],
+     "props": {
+      "a": 8,
+      "vmin": 8,
+      "vmax": 40,
+      "vout": 6
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/xhm401-voltage-suppressor-module",
+       "price": 163.56,
+       "stock": "yok",
+       "id": "xh-m401@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "usb_hub",
+   "category": "F",
+   "name": "USB çoklayıcı",
+   "where": "Gövde içi, ana bilgisayarın yanı.",
+   "why": "Raspberry Pi 5'in USB akımı toplam 1,6 A ile sınırlıdır. LiDAR, kameralar ve Wi-Fi birlikte bu sınıra yaklaşır.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "ana_bilgisayar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "uh700",
+     "name": "TP-Link UH700, 7 portlu USB 3.0 çoklayıcı",
+     "brand": "TP-Link",
+     "model": "UH700",
+     "specs": [
+      [
+       "Port",
+       "7 x USB 3.0"
+      ],
+      [
+       "Besleme",
+       "Harici, 12 V 2,5 A adaptör"
+      ]
+     ],
+     "props": {
+      "powered": true
+     },
+     "note": "Harici beslemeli olduğu için bilgisayarın USB akım sınırını devre dışı bırakır.",
+     "caution": "Üretici 12 V giriş ister. Bataryanın 9,9 V'a inen geriliminde çalıştığı belgelenmemiştir, rover'a takmadan masada deneyin.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/tp-link/uh700-7-port-5gbps-12v-2-5a-guc-adaptoru-usb-3-0-coklayici-p-2053141",
+       "price": 1029,
+       "stock": "bilinmiyor",
+       "id": "uh700@trendyol"
+      },
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/tp-link-uh700-7-port-usb-30-hub12v-25a-3297966",
+       "price": 1998.57,
+       "stock": "bilinmiyor",
+       "id": "uh700@n11"
+      },
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/TP-Link-UH700-USB-7-Port-Siyah/dp/B00LI4O9EA",
+       "price": null,
+       "stock": "yok",
+       "id": "uh700@amazon"
+      }
+     ]
+    },
+    {
+     "id": "ugreen-50985",
+     "name": "Ugreen 4 portlu USB 3.0 çoklayıcı",
+     "brand": "Ugreen",
+     "model": "50985",
+     "specs": [
+      [
+       "Port",
+       "4 x USB 3.0"
+      ],
+      [
+       "Ek besleme",
+       "Güç girişi olup olmadığını sayfadan doğrulayın"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/ugreen/4-portlu-usb-3-0-hub-usb-coklayici-adaptor-50985-p-69153753",
+       "price": 716.38,
+       "stock": "bilinmiyor",
+       "id": "ugreen-50985@trendyol"
+      },
+      {
+       "seller": "vatan",
+       "url": "https://www.vatanbilgisayar.com/ugreen-4-portlu-usb-3-0-hub-usb-coklayici-adaptor.html",
+       "price": 949,
+       "stock": "bilinmiyor",
+       "note": "Model numarasını sayfadan doğrulayın.",
+       "id": "ugreen-50985@vatan"
+      }
+     ]
+    },
+    {
+     "id": "ugreen-4",
+     "name": "Ugreen 4 portlu USB 3.0 çoklayıcı, 50 cm",
+     "brand": "Ugreen",
+     "model": "USB 3.0 4 port",
+     "specs": [
+      [
+       "Port",
+       "4 x USB 3.0"
+      ]
+     ],
+     "caution": "Harici beslemesi yoksa akım sınırını yükseltmez, yalnızca port sayısını artırır.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Ugreen-Portlu-USB-3-0-%C3%87oklay%C4%B1c%C4%B1/dp/B01E9MY6N6",
+       "price": 508.99,
+       "stock": "bilinmiyor",
+       "id": "ugreen-4@amazon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profil_2020",
+   "category": "G",
+   "name": "Sigma profil 20 x 20",
+   "where": "Şasi iskeleti.",
+   "why": "Bütün alt sistemler bu iskelete bağlanır. T-yuva sayesinde yeni delik açmadan parça taşınabilir.",
+   "unit": "boy",
+   "step": "sasi",
+   "parts": [
+    "sasi"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "sigma-k6",
+     "name": "20 x 20 sigma profil, kanal 6, 1 m",
+     "brand": "Doğuş Kalıp",
+     "model": "20x20 K6",
+     "specs": [
+      [
+       "Kesit",
+       "20 x 20 mm"
+      ],
+      [
+       "Kanal",
+       "6 mm"
+      ],
+      [
+       "Boy",
+       "1 m"
+      ]
+     ],
+     "note": "Kesim planı: her 1 m profilden 520 + 296 + 115 mm.",
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/20x20-sigma-profil-kanal-6-1-metre",
+       "price": 334.5,
+       "stock": "bilinmiyor",
+       "id": "sigma-k6@robolink"
+      }
+     ]
+    },
+    {
+     "id": "sigma-v",
+     "name": "20 x 20 V-slot profil, kanal 6, 1 m",
+     "brand": "Marka belirtilmemiş",
+     "model": "20x20 V-slot",
+     "specs": [
+      [
+       "Kesit",
+       "20 x 20 mm"
+      ],
+      [
+       "Boy",
+       "1 m"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/20x20-v-slot-sigma-profil-kanal-6-1-metre",
+       "price": 450,
+       "stock": "bilinmiyor",
+       "id": "sigma-v@robolink"
+      }
+     ]
+    },
+    {
+     "id": "sigma-n11",
+     "name": "20 x 20 sigma profil radius, 1 m",
+     "brand": "Marka belirtilmemiş",
+     "model": "20x20",
+     "specs": [
+      [
+       "Kesit",
+       "20 x 20 mm"
+      ],
+      [
+       "Boy",
+       "1 m"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/aluminyum-sigma-profil-radius-20x20-1metre-3504788",
+       "price": 275,
+       "stock": "bilinmiyor",
+       "id": "sigma-n11@n11"
+      }
+     ]
+    },
+    {
+     "id": "sigma-1700",
+     "name": "20 x 20 V-slot profil, 1700 mm",
+     "brand": "Sigma",
+     "model": "1700 mm",
+     "specs": [
+      [
+       "Kesit",
+       "20 x 20 mm"
+      ],
+      [
+       "Boy",
+       "1700 mm"
+      ]
+     ],
+     "note": "Toplam 3,72 m profil gerekir. Bu boydan üç adet alınır, artan parça fazladır.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/sigma/20x20-v-slot-sigma-profil-6-kanal-metraj-1700-mm-p-769136105",
+       "price": 459.39,
+       "stock": "bilinmiyor",
+       "id": "sigma-1700@trendyol"
+      }
+     ],
+     "units": 1.34
+    }
+   ]
+  },
+  {
+   "id": "kose_baglanti",
+   "category": "G",
+   "name": "Köşe bağlantısı",
+   "where": "Şasi profillerinin birleşim yerleri.",
+   "why": "Profilleri dik açıda ve rijit birleştirir.",
+   "unit": "adet",
+   "step": "sasi",
+   "parts": [
+    "sasi"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "kose-genis",
+     "name": "20 x 20 geniş köşe bağlantısı",
+     "brand": "Marka belirtilmemiş",
+     "model": "Alüminyum, 15,5 g",
+     "specs": [
+      [
+       "Malzeme",
+       "Alüminyum"
+      ],
+      [
+       "Uyum",
+       "20 x 20, kanal 6"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/20x20-genis-kose-baglanti",
+       "price": 19.5,
+       "stock": "bilinmiyor",
+       "id": "kose-genis@robolink"
+      }
+     ]
+    },
+    {
+     "id": "kose-gizli",
+     "name": "20 x 20 gizli köşe bağlantısı",
+     "brand": "Marka belirtilmemiş",
+     "model": "Zamak, 6 g",
+     "specs": [
+      [
+       "Malzeme",
+       "Zamak"
+      ],
+      [
+       "Uyum",
+       "Kanal 6"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/20x20-kanal-6-gizli-kose-baglanti",
+       "price": 25.5,
+       "stock": "bilinmiyor",
+       "id": "kose-gizli@robolink"
+      }
+     ]
+    },
+    {
+     "id": "kose-trendyol",
+     "name": "Sigma profil geniş köşe bağlantısı",
+     "brand": "Sigma",
+     "model": "20x20 - 20x40",
+     "specs": [
+      [
+       "Uyum",
+       "20 x 20 ve 20 x 40, 6 kanal"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/sigma/profil-genis-kose-baglantisi-profil-olcusu-20x20-20x40-6-kanal-p-769322134",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "kose-trendyol@trendyol"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_somun",
+   "category": "G",
+   "name": "T-somun M5",
+   "where": "Profil kanalları.",
+   "why": "Panel, braket ve elektronik tepsisini profile bağlar.",
+   "unit": "adet",
+   "step": "sasi",
+   "parts": [
+    "sasi"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "tsomun-robotistan",
+     "name": "20 serisi M5 T-somun",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Uyum",
+       "20 serisi profil"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/20-series-m5-t-nut",
+       "price": 10.96,
+       "stock": "bilinmiyor",
+       "id": "tsomun-robotistan@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "tsomun-robolink",
+     "name": "M5/20 T-kanal somun",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5-20",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Uyum",
+       "20 serisi profil"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m5-20-t-kanal-somun",
+       "price": 15,
+       "stock": "bilinmiyor",
+       "id": "tsomun-robolink@robolink"
+      }
+     ]
+    },
+    {
+     "id": "tsomun-50",
+     "name": "6 kanal tırtıklı M5 somun, 50 adet",
+     "brand": "Hobi Mekatronik",
+     "model": "M5, 50'li",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Paket",
+       "50 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/hobi-mekatronik/6-kanal-sigma-profil-somun-50-adet-m5-tirtikli-somun-p-263567183",
+       "price": 289.3,
+       "stock": "bilinmiyor",
+       "note": "Arama kayıtlarında 315,50 TL de görünüyor.",
+       "id": "tsomun-50@trendyol"
+      },
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/hobi-mekatronik-6-kanal-sigma-profil-somun-m5-tirtikli-somun-pm-HBC000022J97K",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "tsomun-50@hepsiburada"
+      }
+     ],
+     "units": 50
+    }
+   ]
+  },
+  {
+   "id": "levha",
+   "category": "G",
+   "name": "Alüminyum levha, 3 mm",
+   "where": "Taban plakası (500 x 336 mm) ve üst güverte.",
+   "why": "Taban plakası bataryayı ve elektroniği taşır, güverte direğin ve kolun yükünü yayar.",
+   "unit": "adet",
+   "step": "sasi",
+   "parts": [
+    "sasi",
+    "guverte"
+   ],
+   "critical": true,
+   "options": [
+    {
+     "id": "levha-yerel",
+     "name": "3 mm alüminyum levha, ölçüye kesim",
+     "brand": "Yerel alüminyum satıcısı",
+     "model": "5754 / 6061, 3 mm",
+     "specs": [
+      [
+       "Ölçü",
+       "2 parça, 500 x 356 mm"
+      ],
+      [
+       "Delik",
+       "M4, 25 mm ızgara (lazer ya da CNC)"
+      ]
+     ],
+     "note": "Bu ölçüde satın alınabilir çevrim içi ürün bulunamadı. Yerel satıcıdan ölçü vererek fiyat alın ve fiyatı elle girin.",
+     "offers": []
+    },
+    {
+     "id": "levha-pinox",
+     "name": "Pinox alüminyum levha, 3 mm",
+     "brand": "Pinox",
+     "model": "3 mm",
+     "specs": [
+      [
+       "Kalınlık",
+       "3 mm"
+      ],
+      [
+       "Ölçü",
+       "Sayfadan seçilir"
+      ]
+     ],
+     "caution": "Rover'ın taban plakası 500 x 336 mm. Yeterli büyüklükte parça satıldığını sayfadan doğrulayın.",
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/pinox-aluminyum-levha-3-mm-pm-HBC00007G3ZDF",
+       "price": null,
+       "stock": "bilinmiyor",
+       "note": "Arama kaydındaki fiyat eski ve ölçüsü belirsiz olduğu için yazılmadı.",
+       "id": "levha-pinox@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "levha-3b",
+     "name": "3B baskı güverte parçaları",
+     "brand": "Kendi üretiminiz",
+     "model": "PETG, 6 mm",
+     "specs": [
+      [
+       "Malzeme",
+       "PETG, yaklaşık 900 g"
+      ],
+      [
+       "Parça",
+       "4 karo, profil üstünde birleşir"
+      ]
+     ],
+     "caution": "Direk tabanı altına mutlaka 3 mm metal takviye konmalı.",
+     "make": "PETG filament kaleminden karşılanır.",
+     "offers": []
+    }
+   ]
+  },
+  {
+   "id": "filament",
+   "category": "G",
+   "name": "PETG filament",
+   "where": "Gövde panelleri, jantlar, kelepçeler, kapaklar.",
+   "why": "PLA'ya göre daha yüksek sıcaklığa dayanır, darbede kırılmaz.",
+   "unit": "makara",
+   "step": "sasi",
+   "parts": [
+    "govde",
+    "tekerlek"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "petg-trid",
+     "name": "Tri-d PETG 1,75 mm 1 kg",
+     "brand": "Tri-d",
+     "model": "PETG siyah",
+     "specs": [
+      [
+       "Çap",
+       "1,75 mm"
+      ],
+      [
+       "Makara",
+       "1 kg"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/siyah-petg-filament-175mm-1kg-tri-d",
+       "price": 653.82,
+       "stock": "celiskili",
+       "note": "Arama kayıtlarında 576,18 TL de görünüyor.",
+       "id": "petg-trid@direnc"
+      }
+     ]
+    },
+    {
+     "id": "petg-fibromast",
+     "name": "Fibromast PETG 1,75 mm 1 kg",
+     "brand": "Fibromast",
+     "model": "PETG siyah",
+     "specs": [
+      [
+       "Çap",
+       "1,75 mm"
+      ],
+      [
+       "Makara",
+       "1 kg"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/fibromast-petg-siyah-filament-175mm-1kg",
+       "price": 650,
+       "stock": "var",
+       "note": "Arama kaydında 2 adet stok görünüyordu.",
+       "id": "petg-fibromast@samm"
+      }
+     ]
+    },
+    {
+     "id": "petg-esun",
+     "name": "eSUN PETG 1,75 mm 1 kg",
+     "brand": "eSUN",
+     "model": "PETG siyah",
+     "specs": [
+      [
+       "Çap",
+       "1,75 mm"
+      ],
+      [
+       "Makara",
+       "1 kg"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/esun-siyah-petg-filament-1.75mm-1-kg-4429",
+       "price": 772.2,
+       "stock": "bilinmiyor",
+       "id": "petg-esun@robocombo"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/esun-petg-filament-siyah-175mm-1000gr",
+       "price": 826.5,
+       "stock": "bilinmiyor",
+       "id": "petg-esun@robolink"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/esun-petg-duz-siyah-filament-175mm-1-kg-1",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "petg-esun@samm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filament_tpu",
+   "category": "G",
+   "name": "TPU filament",
+   "where": "Tekerlek lastikleri ve tutucu parmak uçları.",
+   "why": "Esnek lastik kaya kenarında tutunur ve darbeyi emer.",
+   "unit": "makara",
+   "step": "teker",
+   "parts": [
+    "tekerlek"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "tpu-creality",
+     "name": "Creality CR-TPU 1,75 mm 1 kg",
+     "brand": "Creality",
+     "model": "CR-TPU",
+     "specs": [
+      [
+       "Sertlik",
+       "95A sınıfı"
+      ],
+      [
+       "Makara",
+       "1 kg"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/creality-cr-tpu-mavi-filament-175mm-1000gr",
+       "price": 1075.5,
+       "stock": "bilinmiyor",
+       "note": "Mavi renk",
+       "id": "tpu-creality@robolink"
+      }
+     ]
+    },
+    {
+     "id": "tpu-esun",
+     "name": "eSUN eTPU-95A 1,75 mm 1 kg",
+     "brand": "eSUN",
+     "model": "eTPU-95A",
+     "specs": [
+      [
+       "Sertlik",
+       "95A"
+      ],
+      [
+       "Makara",
+       "1 kg"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/esun-e-tpu-95a-filament-siyah-175mm-1000gr",
+       "price": 1180.5,
+       "stock": "bilinmiyor",
+       "id": "tpu-esun@robolink"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/esun-etpu-95a-transparan-turuncu-filament-175mm-1-kg",
+       "price": 1228.76,
+       "stock": "bilinmiyor",
+       "note": "Turuncu renk",
+       "id": "tpu-esun@samm"
+      },
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/esun-tpu-95a-siyah-filament-175mm-1-kg-1",
+       "price": 989,
+       "stock": "yok",
+       "id": "tpu-esun@samm2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "karbon_boru",
+   "category": "G",
+   "name": "Karbon fiber boru",
+   "where": "Kamera direği ve ön kol.",
+   "why": "Aynı kütlede alüminyumdan daha rijittir, direkteki titreşimi azaltır.",
+   "unit": "adet",
+   "step": "kamera",
+   "parts": [
+    "direk",
+    "kol_on"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "karbon-30",
+     "name": "Karbon fiber boru 30 x 28 x 500 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "3K, 30x28",
+     "specs": [
+      [
+       "Dış çap",
+       "30 mm"
+      ],
+      [
+       "İç çap",
+       "28 mm"
+      ],
+      [
+       "Boy",
+       "500 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/carbon-fiber-pipe-3k-30x28x500mm",
+       "price": 1050,
+       "stock": "bilinmiyor",
+       "id": "karbon-30@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "karbon-20",
+     "name": "Karbon fiber boru 20 x 18 x 500 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "3K, 20x18",
+     "specs": [
+      [
+       "Dış çap",
+       "20 mm"
+      ],
+      [
+       "Boy",
+       "500 mm"
+      ]
+     ],
+     "caution": "Direkte kullanılırsa salınım artar. Ön kol için uygundur.",
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/carbon-fiber-pipe-3k-20x18x500mm",
+       "price": 690,
+       "stock": "bilinmiyor",
+       "id": "karbon-20@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "karbon-18",
+     "name": "Karbon fiber boru 18 x 16 x 500 mm",
+     "brand": "Marka belirtilmemiş",
+     "model": "3K, 18x16",
+     "specs": [
+      [
+       "Dış çap",
+       "18 mm"
+      ],
+      [
+       "Boy",
+       "500 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://motorobit.com/urun/karbon-fiber-boru-3k-18x16x500mm",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "karbon-18@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida_seti",
+   "category": "G",
+   "name": "Vida, somun ve pul takımı",
+   "where": "Bütün montaj.",
+   "why": "M3 elektronik ve motorlar, M4 güverte ve kol, M5 profil bağlantıları için.",
+   "unit": "takım",
+   "step": "sasi",
+   "parts": [
+    "sasi",
+    "guverte"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m3-900",
+     "name": "900 parça M3 vida takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "M3",
+     "specs": [
+      [
+       "Diş",
+       "M3"
+      ],
+      [
+       "Parça",
+       "900"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/900-piece-m3-screw-set",
+       "price": 235.29,
+       "stock": "bilinmiyor",
+       "id": "m3-900@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "m4-335",
+     "name": "M4 imbus paslanmaz cıvata takımı, 335 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "M4",
+     "specs": [
+      [
+       "Diş",
+       "M4"
+      ],
+      [
+       "Malzeme",
+       "Paslanmaz"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m4-imbus-paslanmaz-civata-seti-335-parca",
+       "price": 1185,
+       "stock": "bilinmiyor",
+       "id": "m4-335@robolink"
+      }
+     ]
+    },
+    {
+     "id": "m3-500",
+     "name": "M3 imbus paslanmaz cıvata takımı, 500 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "M3",
+     "specs": [
+      [
+       "Diş",
+       "M3"
+      ],
+      [
+       "Malzeme",
+       "Paslanmaz"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m3-imbus-paslanmaz-civata-seti-500-parca",
+       "price": 1111.5,
+       "stock": "bilinmiyor",
+       "id": "m3-500@robolink"
+      }
+     ]
+    },
+    {
+     "id": "m5-437",
+     "name": "M5 cıvata, somun, pul takımı, 437 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "M5 YSB",
+     "specs": [
+      [
+       "Diş",
+       "M5"
+      ],
+      [
+       "Parça",
+       "437"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m5-ysb-vida-somun-ve-pul-seti-437-parca",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m5-437@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kablo_ana",
+   "category": "G",
+   "name": "Ana hat kablosu, 12 AWG",
+   "where": "Batarya, ana sigorta, röle ve motor barası.",
+   "why": "Altı motorun toplam akımı bu hattan geçer. İnce kablo ısınır ve gerilim düşürür.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "guc_dagitim",
+    "batarya"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "12awg-set",
+     "name": "12 AWG silikon kablo, 1 m kırmızı + 1 m siyah",
+     "brand": "Marka belirtilmemiş",
+     "model": "12 AWG",
+     "specs": [
+      [
+       "Kesit",
+       "12 AWG (3,3 mm²)"
+      ],
+      [
+       "Paket",
+       "Kırmızı ve siyah, birer metre"
+      ]
+     ],
+     "props": {
+      "awg": 12
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/silicone-wire-12-gauge-1-meter-red-1-meter-black",
+       "price": 202.61,
+       "stock": "bilinmiyor",
+       "id": "12awg-set@robotistan"
+      }
+     ],
+     "units": 2
+    },
+    {
+     "id": "12awg-m",
+     "name": "12 AWG silikon kablo, metre",
+     "brand": "Marka belirtilmemiş",
+     "model": "12 AWG",
+     "specs": [
+      [
+       "Kesit",
+       "12 AWG"
+      ]
+     ],
+     "props": {
+      "awg": 12
+     },
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/12-awg-silikon-kablo-1-metre-kirmizi",
+       "price": 151.5,
+       "stock": "bilinmiyor",
+       "id": "12awg-m@robolink"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/12-awg-silikon-kablo-1-metre-siyah",
+       "price": 145.8,
+       "stock": "bilinmiyor",
+       "note": "Siyah",
+       "id": "12awg-m@robolink2"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/12-awg-silikon-kablo-kirmizi-1-metre",
+       "price": null,
+       "stock": "bilinmiyor",
+       "usd": 1.7,
+       "note": "Sayfada 1,70 USD + KDV yazıyordu.",
+       "id": "12awg-m@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kablo_silikon",
+   "category": "G",
+   "name": "Hat kablosu, 14 AWG",
+   "where": "Motor sürücüler, motorlar ve dönüştürücüler.",
+   "why": "Her motor hattı kendi sigortasıyla uyumlu kesitte çekilir.",
+   "unit": "takım",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "14awg-set",
+     "name": "14 AWG silikon kablo, 1 m kırmızı + 1 m siyah",
+     "brand": "Marka belirtilmemiş",
+     "model": "14 AWG",
+     "specs": [
+      [
+       "Kesit",
+       "14 AWG (2,1 mm²)"
+      ],
+      [
+       "Paket",
+       "Kırmızı ve siyah, birer metre"
+      ]
+     ],
+     "props": {
+      "awg": 14
+     },
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/silicone-wire-14-gauge-1-meter-red-1-meter-black",
+       "price": 113.89,
+       "stock": "bilinmiyor",
+       "id": "14awg-set@robotistan"
+      }
+     ],
+     "units": 2
+    },
+    {
+     "id": "14awg-m",
+     "name": "14 AWG silikon kablo, metre",
+     "brand": "Marka belirtilmemiş",
+     "model": "14 AWG",
+     "specs": [
+      [
+       "Kesit",
+       "14 AWG"
+      ]
+     ],
+     "props": {
+      "awg": 14
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/14-awg-silicone-cable-red-1-meter",
+       "price": 67.32,
+       "stock": "bilinmiyor",
+       "id": "14awg-m@motorobit"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/14-awg-silicone-cable-black-1-meter",
+       "price": 66,
+       "stock": "bilinmiyor",
+       "note": "Siyah",
+       "id": "14awg-m@motorobit2"
+      },
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/14-awg-silikon-kablo-1-metre-kirmizi",
+       "price": 103.5,
+       "stock": "bilinmiyor",
+       "id": "14awg-m@robolink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "konnektor_guc",
+   "category": "G",
+   "name": "XT60 güç konektörü",
+   "where": "Batarya çıkışı.",
+   "why": "Ters takılamaz, sürekli 30 A taşır.",
+   "unit": "adet",
+   "step": "kablo",
+   "parts": [
+    "batarya"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "xt60-kablolu",
+     "name": "XT60 dişi-erkek kablo takımı, 10 cm",
+     "brand": "Amass",
+     "model": "XT60",
+     "specs": [
+      [
+       "Akım",
+       "30 A sürekli (12 AWG ile)"
+      ],
+      [
+       "Paket",
+       "Dişi ve erkek"
+      ]
+     ],
+     "source": {
+      "label": "Holybro ölçümü",
+      "url": "https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating"
+     },
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/xt60-female-male-lipo-battery-charging-cable-set-10cm",
+       "price": 214.2,
+       "stock": "bilinmiyor",
+       "id": "xt60-kablolu@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "xt60-robolink",
+     "name": "XT60 kablolu erkek-dişi takım, 6 cm",
+     "brand": "Marka belirtilmemiş",
+     "model": "XT60",
+     "specs": [
+      [
+       "Kablo",
+       "6 cm"
+      ],
+      [
+       "Paket",
+       "Dişi, erkek ve 220 µF 63 V kondansatör"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/xt60-kablolu-erkek-disi-guc-baglanti-seti",
+       "price": 201,
+       "stock": "bilinmiyor",
+       "id": "xt60-robolink@robolink"
+      }
+     ]
+    },
+    {
+     "id": "xt60-erkek",
+     "name": "XT60 erkek konektör",
+     "brand": "Marka belirtilmemiş",
+     "model": "XT60",
+     "specs": [
+      [
+       "Paket",
+       "1 adet"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/xt60-male-lipo-battery-connector",
+       "price": 14.7,
+       "stock": "bilinmiyor",
+       "id": "xt60-erkek@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "konnektor_sinyal",
+   "category": "G",
+   "name": "Sinyal konektörü takımı",
+   "where": "Enkoder, sensör ve servo hatları.",
+   "why": "Titreşimde gevşemeyen kilitli bağlantı sağlar, bakımı kolaylaştırır.",
+   "unit": "takım",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "jst-robolink",
+     "name": "JST-XH 2,54 mm konektör takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "JST-XH",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/jst-xh-xhp-254mm-tunik-konnektor-seti",
+       "price": 186,
+       "stock": "bilinmiyor",
+       "id": "jst-robolink@robolink"
+      }
+     ]
+    },
+    {
+     "id": "jst-460",
+     "name": "JST-XH 2,54 mm takım, 460 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "2-6 pin",
+     "specs": [
+      [
+       "Adım",
+       "2,54 mm"
+      ],
+      [
+       "Pin",
+       "2-6"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/jst-xh254-male-female-connector-set-460-pieces",
+       "price": 512.4,
+       "stock": "yok",
+       "id": "jst-460@robotistan"
+      }
+     ]
+    },
+    {
+     "id": "jst-4",
+     "name": "JST-XH 4 pin konektör takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "4 pin",
+     "specs": [
+      [
+       "Pin",
+       "4"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/jst-xh-254-4-pin-connector-set",
+       "price": 36.72,
+       "stock": "bilinmiyor",
+       "id": "jst-4@motorobit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "makaron",
+   "category": "G",
+   "name": "Isıyla daralan makaron",
+   "where": "Bütün lehimli ekler.",
+   "why": "Lehim noktasını yalıtır ve gerilmeyi azaltır.",
+   "unit": "takım",
+   "step": "kablo",
+   "parts": [
+    "kablo_demeti"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "makaron-530",
+     "name": "530 parça renkli makaron takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "530 parça",
+     "specs": [
+      [
+       "Parça",
+       "530"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/renkli-makaron-seti-530-parca-isiyla-daralan-kablo",
+       "price": 148.5,
+       "stock": "bilinmiyor",
+       "id": "makaron-530@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "makaron-140",
+     "name": "140 parça kutulu makaron takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "140 parça",
+     "specs": [
+      [
+       "Parça",
+       "140"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/140pcs-heat-shrink-tubing-set-with-box",
+       "price": 195,
+       "stock": "bilinmiyor",
+       "id": "makaron-140@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "makaron-328",
+     "name": "328 parça renkli makaron takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "328 parça",
+     "specs": [
+      [
+       "Parça",
+       "328"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/328-parca-renkli-makaron-seti-kutulu",
+       "price": 231,
+       "stock": "bilinmiyor",
+       "id": "makaron-328@robolink"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/328-adet-renkli-makaron",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "makaron-328@robotistan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wifi_anten",
+   "category": "H",
+   "name": "5 GHz Wi-Fi bağdaştırıcı",
+   "where": "Güverte sol arka, yönlü anten kaidesi.",
+   "why": "Kamera akışını ve telemetriyi üs istasyonuna taşır. Metal gövde içindeki dahili anten yetersiz kalır.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "hga"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "archer-t3u-plus",
+     "name": "TP-Link Archer T3U Plus AC1300",
+     "brand": "TP-Link",
+     "model": "Archer T3U Plus",
+     "specs": [
+      [
+       "Bant",
+       "2,4 / 5 GHz"
+      ],
+      [
+       "Bağlantı",
+       "USB 3.0"
+      ],
+      [
+       "Anten",
+       "Harici, ayarlanabilir"
+      ]
+     ],
+     "props": {
+      "w": 2.0
+     },
+     "caution": "Linux sürücüsünün kullanılan çekirdekle uyumunu satın almadan önce denetleyin.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/TP-Link-T3U-Adapt%C3%B6r-MU-MIMO-Kapsama/dp/B0859M539M",
+       "price": 948.36,
+       "stock": "bilinmiyor",
+       "id": "archer-t3u-plus@amazon"
+      },
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/tp-link/archer-t3u-plus-1300-mbps-kablosuz-usb-ag-adaptoru-p-62861902",
+       "price": 999.99,
+       "stock": "bilinmiyor",
+       "id": "archer-t3u-plus@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "archer-t2u-plus",
+     "name": "TP-Link Archer T2U Plus AC600",
+     "brand": "TP-Link",
+     "model": "Archer T2U Plus",
+     "specs": [
+      [
+       "Bant",
+       "2,4 / 5 GHz"
+      ],
+      [
+       "Bağlantı",
+       "USB 2.0"
+      ],
+      [
+       "Anten",
+       "5 dBi"
+      ]
+     ],
+     "props": {
+      "w": 1.5
+     },
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/tp-link/archer-t2u-plus-ac600-mbps-antenli-wireless-usb-adaptor-p-7029153",
+       "price": 599,
+       "stock": "celiskili",
+       "note": "Arama kayıtlarında 454,85 TL de görünüyor.",
+       "id": "archer-t2u-plus@trendyol"
+      },
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Tp-Link-T2U-TP-Link-Kazan%C3%A7l%C4%B1-Wireless/dp/B07P681N66",
+       "price": 664.18,
+       "stock": "bilinmiyor",
+       "id": "archer-t2u-plus@amazon"
+      },
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/tp-link-archer-t2u-plus-ac600-600-mbps-kablosuz-usb-adaptor-3189510",
+       "price": 730,
+       "stock": "bilinmiyor",
+       "id": "archer-t2u-plus@n11"
+      }
+     ]
+    },
+    {
+     "id": "rtl8811cu",
+     "name": "Raspberry Pi çift bant USB Wi-Fi",
+     "brand": "Marka belirtilmemiş",
+     "model": "RTL8811CU",
+     "specs": [
+      [
+       "Bant",
+       "2,4 / 5 GHz"
+      ],
+      [
+       "Boyut",
+       "Nano"
+      ]
+     ],
+     "props": {
+      "w": 1.0
+     },
+     "offers": [
+      {
+       "seller": "samm",
+       "url": "https://market.samm.com/en/raspberry-pi-dual-band-5ghz-24ghz-usb-wifi-nano-adapter-dongle-en",
+       "price": 787.86,
+       "stock": "yok",
+       "id": "rtl8811cu@samm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telemetri",
+   "category": "H",
+   "name": "Yedek telemetri modülü",
+   "where": "Güverte sağ arka ve üs istasyonu (birer adet).",
+   "why": "Wi-Fi koptuğunda durum bilgisini taşır ve durdurma komutunu iletir.",
+   "unit": "adet",
+   "step": "elektronik",
+   "parts": [
+    "telsiz"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "e32-433",
+     "name": "EBYTE E32-433T20D LoRa",
+     "brand": "EBYTE",
+     "model": "E32-433T20D",
+     "specs": [
+      [
+       "Frekans",
+       "433 MHz"
+      ],
+      [
+       "Çıkış gücü",
+       "20 dBm (100 mW), düşürülebilir"
+      ],
+      [
+       "Arayüz",
+       "UART"
+      ],
+      [
+       "Yonga",
+       "SX1278"
+      ]
+     ],
+     "props": {
+      "w": 0.4
+     },
+     "source": {
+      "label": "Kullanım kılavuzu",
+      "url": "https://manualshive.com/en/manual/ebyte/e32-433t20d/530516"
+     },
+     "caution": "BTK tablosunda 433,05-434,79 MHz için sınır 10 mW ve %10 görev oranıdır. Modülün gücü 10 dBm'e düşürülmelidir.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/ebyte-e32-433t20d-lora-uart-rf-module-433mhz-20db-4680",
+       "price": 438.08,
+       "stock": "bilinmiyor",
+       "id": "e32-433@robocombo"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/e32-433t20d-v8-sx1278-3km-433mhz-lora-module",
+       "price": 1352.4,
+       "stock": "bilinmiyor",
+       "id": "e32-433@motorobit"
+      }
+     ]
+    },
+    {
+     "id": "3dr-433",
+     "name": "3DR telemetri seti 433 MHz",
+     "brand": "3DR uyumlu",
+     "model": "433 MHz",
+     "specs": [
+      [
+       "Frekans",
+       "433 MHz"
+      ],
+      [
+       "Çıkış gücü",
+       "500-1000 mW"
+      ],
+      [
+       "Paket",
+       "İki modül"
+      ]
+     ],
+     "props": {
+      "w": 1.5
+     },
+     "caution": "Çıkış gücü bu bant için izin verilen 10 mW sınırının çok üstündedir. Gücü düşürmeden kullanılamaz.",
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://robocombo.com/3dr-v5-radio-telemetry-433mhz-1000mw-3985",
+       "price": 6000,
+       "stock": "bilinmiyor",
+       "note": "1000 mW sürüm",
+       "id": "3dr-433@robocombo"
+      },
+      {
+       "seller": "motorobit",
+       "url": "https://www.motorobit.com/3dr-radio-telemetry-433mhz-500mw-pixhawk-and-apm-compatible",
+       "price": 8262,
+       "stock": "bilinmiyor",
+       "note": "500 mW sürüm",
+       "id": "3dr-433@motorobit"
+      }
+     ],
+     "units": 2
+    },
+    {
+     "id": "sx1278",
+     "name": "LoRa SX1278 433 MHz modül",
+     "brand": "Semtech yongalı",
+     "model": "SX1278",
+     "specs": [
+      [
+       "Frekans",
+       "433 MHz"
+      ],
+      [
+       "Arayüz",
+       "SPI"
+      ]
+     ],
+     "props": {
+      "w": 0.4
+     },
+     "offers": [
+      {
+       "seller": "direnc",
+       "url": "https://www.direnc.net/lora-sx1278-433-mhz-modul-en",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "sx1278@direnc"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
