@@ -4,7 +4,7 @@ test.beforeEach(async ({ server }) => fresh(server.api));
 
 test("görev yokken deneme değerlendirmesi ve ağırlıklar kararı yeniden hesaplar", async ({ page }) => {
   await page.goto("/merak5");
-  await expect(page.getByText("Deneme değerlendirmesi")).toBeVisible();
+  await expect(page.getByText("Deneme değerlendirmesi", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Hedef .+:/ })).toBeVisible();
   await page.getByRole("radio", { name: "Tablo" }).click();
   await expect(page.getByRole("table").getByRole("row")).toHaveCount(6);

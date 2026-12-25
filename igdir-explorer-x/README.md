@@ -26,7 +26,7 @@ cp .env.example .env       # IGDIR_ADMIN_PASSWORD satırına ilk parolayı yazı
 docker compose up -d       # http://127.0.0.1:8000
 ```
 
-İki yol da Linux'ta denendi. Windows ve macOS 15 için bütün paketler hazır bulunuyor, ama platform oralarda denenmedi.
+İki yol da Linux'ta denendi. Windows ve macOS 15 (Apple silicon) için bütün paketler hazır bulunuyor, ama platform oralarda denenmedi.
 
 3B sahneler ekran kartı ister. Tarayıcıda donanım hızlandırma kapalıysa çalışır ama yavaşlar. Durumu **Sistem** sayfası gösterir.
 
