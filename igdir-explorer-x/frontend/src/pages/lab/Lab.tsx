@@ -205,7 +205,7 @@ function PartDetail({ onFocus }: { onFocus: (id: string) => void }) {
           <Row label="Azami hız">{fmt(SPEC.limits.max_speed, 1)} m/s</Row>
           <Row label="Azami eğim">{fmt(SPEC.limits.max_slope_deg)}°</Row>
         </div>
-        <p className="text-[12px] leading-[18px] text-faint">Ölçüler tasarım değerleridir. Kütleler parça seçilmeden önceki bütçedir, tartım sonucu değildir.</p>
+        <p className="text-[12px] leading-[18px] text-faint">Ölçüler tasarım değerleridir. Baskı parçalarının kütlesi dilimleyiciden gelir, ötekiler tahmindir. Hiçbiri tartılmadı.</p>
       </div>
     );
   return (
