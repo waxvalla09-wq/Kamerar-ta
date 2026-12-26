@@ -30,6 +30,9 @@
 {"id": "mikro_en", "group": "mikro", "name": "MG90S gövdesinin eni", "value": 12.4, "min": 11.8, "max": 13, "status": "kaynak", "source": null, "note": ""},
 {"id": "mikro_mil", "group": "mikro", "name": "Milin yakın uca uzaklığı", "value": 6, "min": 5, "max": 7, "status": "olc", "source": null, "note": ""},
 {"id": "mikro_delik", "group": "mikro", "name": "Kulak deliklerinin aralığı", "value": 28, "min": 27, "max": 30, "status": "olc", "source": null, "note": ""},
+{"id": "mikro_kol", "group": "mikro", "name": "Kulağın alt yüzünden servo kolunun dış yüzüne", "value": 14, "min": 9, "max": 16, "status": "olc", "source": null, "note": ""},
+{"id": "mikro_kulak", "group": "mikro", "name": "Kulağın kalınlığı", "value": 2.5, "min": 1.5, "max": 3.2, "status": "olc", "source": null, "note": ""},
+{"id": "mikro_alt", "group": "mikro", "name": "Tabandan kulağın alt yüzüne", "value": 18.5, "min": 15, "max": 20, "status": "kaynak", "source": null, "note": ""},
 {"id": "direk_kart_en", "group": "kamera_direk", "name": "Kamera kartının eni", "value": 80, "min": 20, "max": 100, "status": "kaynak", "source": null, "note": ""},
 {"id": "direk_kart_boy", "group": "kamera_direk", "name": "Kamera kartının yüksekliği", "value": 16.5, "min": 8, "max": 38, "status": "kaynak", "source": null, "note": ""},
 {"id": "direk_mercek_aralik", "group": "kamera_direk", "name": "Mercekler arası (tek mercekte 0)", "value": 60, "min": 0, "max": 80, "status": "olc", "source": null, "note": ""},
@@ -44,6 +47,7 @@
 {"id": "gnss_anten", "group": "gnss", "name": "Seramik antenin kenarı", "value": 25, "min": 15, "max": 35, "status": "olc", "source": null, "note": ""},
 {"id": "ds_boy", "group": "ds5160", "name": "DS5160 gövdesinin boyu", "value": 65, "min": 60, "max": 68, "status": "kaynak", "source": null, "note": ""},
 {"id": "ds_en", "group": "ds5160", "name": "DS5160 gövdesinin eni", "value": 30, "min": 28, "max": 32, "status": "kaynak", "source": null, "note": ""},
+{"id": "ds_yuk", "group": "ds5160", "name": "DS5160 gövdesinin yüksekliği (mil hariç)", "value": 48, "min": 42, "max": 52, "status": "kaynak", "source": null, "note": ""},
 {"id": "ds_mil", "group": "ds5160", "name": "Milin yakın uca uzaklığı", "value": 17.5, "min": 14, "max": 22, "status": "olc", "source": null, "note": ""},
 {"id": "ds_kulak", "group": "ds5160", "name": "Çıkış yüzünden kulağın arka yüzüne", "value": 12.8, "min": 8, "max": 18, "status": "olc", "source": null, "note": ""},
 {"id": "ds_delik_boy", "group": "ds5160", "name": "Kulak deliklerinin aralığı, boyuna", "value": 76, "min": 70, "max": 82, "status": "olc", "source": null, "note": ""},
@@ -63,5 +67,13 @@
 {"id": "kol_derin", "group": "kamera_kol", "name": "Kutunun iç derinliği", "value": 12, "min": 6, "max": 25, "status": "olc", "source": null, "note": ""},
 {"id": "kol_mercek_cap", "group": "kamera_kol", "name": "Mercek gövdesinin çapı", "value": 10, "min": 5, "max": 20, "status": "olc", "source": null, "note": ""},
 {"id": "n20_en", "group": "n20", "name": "Mikro motorun eni", "value": 12, "min": 11.5, "max": 13, "status": "olc", "source": null, "note": ""},
-{"id": "n20_boy", "group": "n20", "name": "Mikro motorun yüksekliği", "value": 10, "min": 9.5, "max": 13, "status": "olc", "source": null, "note": ""}
+{"id": "n20_boy", "group": "n20", "name": "Mikro motorun yüksekliği", "value": 10, "min": 9.5, "max": 13, "status": "olc", "source": null, "note": ""},
+{"id": "n20_mil", "group": "n20", "name": "Mil çapı", "value": 3, "min": 2, "max": 4, "status": "kaynak", "source": null, "note": ""},
+{"id": "n20_duz", "group": "n20", "name": "Milin düz yüzünden karşı yana", "value": 2.5, "min": 1.5, "max": 4, "status": "olc", "source": null, "note": ""},
+{"id": "matkap_uc", "group": "n20", "name": "Matkap ucunun sap çapı", "value": 6, "min": 4, "max": 8, "status": "olc", "source": null, "note": ""},
+{"id": "batarya_boy", "group": "batarya", "name": "Bataryanın boyu", "value": 168, "min": 100, "max": 172, "status": "olc", "source": null, "note": ""},
+{"id": "batarya_en", "group": "batarya", "name": "Bataryanın eni", "value": 68, "min": 35, "max": 80, "status": "olc", "source": null, "note": ""},
+{"id": "kablo_demet", "group": "kablo", "name": "Kablo demetinin çapı", "value": 9, "min": 4, "max": 14, "status": "olc", "source": null, "note": ""},
+{"id": "ped_boy", "group": "tutucu", "name": "Parmağın iç yüzünün boyu", "value": 32, "min": 12, "max": 60, "status": "olc", "source": null, "note": ""},
+{"id": "ped_en", "group": "tutucu", "name": "Parmağın iç yüzünün eni", "value": 15.5, "min": 6, "max": 30, "status": "olc", "source": null, "note": ""}
 ]}

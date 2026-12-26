@@ -12,10 +12,10 @@ from manifold3d import CrossSection, Manifold
 
 from ..core.spec import SPEC
 from .measure import Dims
-from .mech import EAR, WALL, camera_box, camera_screws, camera_size, clamp
-from .piece import STAY, Piece, move, spin
+from .mech import EAR, camera_box, camera_screws, camera_size, clamp, micro_center
+from .piece import Piece, Place, move, spin
 from .rover import DECK, G, mm
-from .shape import EPS, HEAD, HOLE, NUT, P2, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, limb, nut, poly, prism, rect, ring, round_in, round_out, slot, spots, step_hole, turned
+from .shape import EPS, HOLE, NUT, P2, SKIN, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, limb, nut, poly, prism, rect, ring, round_in, round_out, slot, spots, step_hole, teardrop, turned
 
 BASE = (mm(G["arm_base"]["x"]), mm(G["arm_base"]["y"]), DECK)
 _L = SPEC["arm"]["links"]
@@ -79,7 +79,7 @@ def coupler(d: Dims) -> Manifold:
     lo, hi = COUPLER
     keys = flat_union([circle(3.2, *p) for p in spots(7.5, 4)])
     return cut(
-        cyl(14.5, lo, hi),
+        cyl(13.2, lo, hi),
         cyl(4.6, lo - 1, lo + 4),
         [prism(s, lo - 1, lo + 4) for s in radial(6, 8.8, HOLE[3])],
         cyl(11, lo + 3, lo + 6),
@@ -95,12 +95,13 @@ def hanger(d: Dims) -> Manifold:
     face = COUPLER[0] - d.std_kol  # servonun çıkış yüzü
     top = face - (d.std_kulak - d.std_kulak_et)  # kulağın üst yüzü bu düzleme dayanır
     c = -(d.std_boy / 2 - d.std_mil)
-    body = join(prism(rect(66, 78, -11, 0, 6), top, top + 5), [box(x - 6, x + 6, y - 6, y + 6, top, under) for x, y in M4_AT])
+    body = join(prism(rect(66, 74, -11, 0, 6), top, top + 5), [box(x - 6, x + 6, y - 6, y + 6, top, under) for x, y in M4_AT])
     tools = [prism(rect(d.std_boy + 0.7, d.std_en + 0.7, c, 0), top - 1, top + 6)]
     tools += [prism(slot(HOLE[4], (c + s * (d.std_delik_boy / 2 - 1), t * d.std_delik_en / 2), (c + s * (d.std_delik_boy / 2 + 1), t * d.std_delik_en / 2)), top - 1, top + 6) for s in (-1, 1) for t in (-1, 1)]
     for x, y in M4_AT:
         out = 1 if y > 0 else -1
-        tools += [cyl(HOLE[4] / 2, under - 16, under + 1, (x, y)), box(x - 3.75, x + 3.75, *sorted((y - out * 3.75, y + out * 7)), under - 10.4, under - 6.9)]
+        # Somun yuvasının tavanı ince zarla kapalıdır, cıvata delip geçer
+        tools += [cyl(HOLE[4] / 2, under - 16, under - 6.9, (x, y)), cyl(HOLE[4] / 2, under - 6.9 + SKIN, under + 1, (x, y)), box(x - 3.75, x + 3.75, *sorted((y - out * 3.75, y + out * 7)), under - 10.4, under - 6.9)]
     return cut(body, tools)
 
 
@@ -108,7 +109,7 @@ def table(d: Dims) -> Manifold:
     """Döner tabla. M8 cıvatanın altıgen başı üstteki yuvaya oturur ve tablayla birlikte döner."""
     side = lambda s: poly([(-58, s * 30), (-64, s * 59), (-49, s * 88.8), (34, s * 88.8), (34, s * 40), (20, s * 36), (20, s * 20), (-40, 0)])  # noqa: E731
     shape = round_in(flat_union([side(1), side(-1), circle(26), rect(70, 60, -18, 0) ^ rect(76, 200, -18, 0)]), 6)
-    ribs = flat_union([rect(5, 170, -38, 0), rect(5, 170, 12, 0), rect(70, 5, -18, 40), rect(70, 5, -18, -40), rect(60, 5, -20, 0)]) ^ shape.offset(-1)
+    ribs = flat_union([rect(5, 144, -38, 0), rect(5, 170, 12, 0), rect(70, 5, -18, 40), rect(70, 5, -18, -40), rect(60, 5, -20, 0)]) ^ shape.offset(-1)
     body = join(prism(shape, TABLE_HI - 4.2, TABLE_HI), prism(ribs, TABLE_LO + 1, TABLE_HI - 4), cyl(26, TABLE_LO, TABLE_HI))
     seat = TABLE_HI - 5.8
     # Ters basılır: yuvanın tavanı iki yönlü köprüyle kapanır
@@ -219,10 +220,15 @@ def spacer_block(x0: float, x1: float, bolts: list[P2]) -> Manifold:
     return cut(body, tools)
 
 
+def elbow_face(d: Dims) -> float:
+    """Dirsek servosunun çıkış yüzü: arkası sağ plakaya 0,5 mm kala biter"""
+    return d.ds_yuk - P_IN + 0.5
+
+
 def cage(d: Dims) -> Manifold:
     """Dirsek servosunun kafesi. Servo soldan girer, kulakları içerideki basamağa oturur."""
     y = P_IN - 0.1
-    face = 22.2
+    face = elbow_face(d)
     ledge = face - d.ds_kulak
     c = UPPER - (d.ds_boy / 2 - d.ds_mil)
     x1 = c + d.ds_boy / 2 + 14.2
@@ -231,8 +237,8 @@ def cage(d: Dims) -> Manifold:
     tools = [
         prism(rect(d.ds_boy + 0.8, d.ds_en + 0.8, c, 0), -y - 1, y + 1, "y"),
         prism(rect(d.ds_boy + 24.4, d.ds_en + 0.8, c, 0), ledge, y + 1, "y"),
-        # Kablo yolu üstte
-        box(205, 243, -9, 9, z - 7, z + 1),
+        # Kablo yolu üstte, tavanı 45 derece
+        prism(poly([(-9, z + 1), (-9, z - 7), (5, z - 7), (13, z + 1)]), 205, 243, "x"),
     ]
     for s in (-1, 1):
         for t in (-1, 1):
@@ -240,11 +246,15 @@ def cage(d: Dims) -> Manifold:
             tools += [cyl(HOLE[4] / 2, ledge - 14, ledge + 1, p, "y"), nut(4, ledge - 8, -y - 1, p, "y", 90)]
     body = cut(body, tools)
     slots: list[Manifold] = []
+    skins: list[Manifold] = []
     for x, h in CAGE_BOLTS:
         for s in (-1, 1):
             t = 1 if h > 0 else -1
-            slots += [cyl(HOLE[4] / 2, *sorted((s * 11, s * (y + 1))), (x, h), "y"), box(x - 3.75, x + 3.75, *sorted((s * (y - 7), s * (y - 10.6))), *sorted((h - t * 3.75, t * (z + 1))))]
-    return cut(body, slots)
+            # Basarken üstte kalan yüzde ince zar bırakılır (yukarı yön +y)
+            lo, hi = sorted((s * (y - 7), s * (y - 10.6)))
+            slots += [cyl(HOLE[4] / 2, *sorted((s * 11, s * (y + 1))), (x, h), "y"), box(x - 3.75, x + 3.75, lo, hi, *sorted((h - t * 3.75, t * (z + 1))))]
+            skins.append(cyl(HOLE[4] / 2 + 0.2, hi, hi + SKIN, (x, h), "y"))
+    return join(cut(body, slots), skins)
 
 
 def upper(d: Dims) -> list[Piece]:
@@ -279,11 +289,11 @@ def fork(d: Dims) -> Manifold:
     """Dirsek çatalı: sol yanak servo diskine, sağ yanak mafsal burcuna bağlanır. Boru ucu tablada basılır."""
     ri = _tube(d)
     ro, end = ri + 5.4, 122.0
-    l0 = 22.2 + d.ds_kol
+    l0 = elbow_face(d) + d.ds_kol
     l1 = l0 + 5
     r0, r1 = R_CHEEK
     ears, slit = clamp(ro, 94, end, (107.5, 117), 90, "lo", (103, end + 1))
-    cheek = limb([((0, 0), 18), ((46, 0), 13), ((84, 0), 13)])
+    cheek = limb([((0, 0), 18), ((46, 0), 13), ((84, 0), 13)]) ^ rect(100, 60, 20, 0)
     web = poly([(60, l1), (104 - (l1 - ro), l1), (104, ro), (104, -ro), (104 - (r1 - ro), -r1), (60, -r1), (60, -r0), (100 - (r0 - 17) - 5, -r0), (95, -17), (95, 17), (100 - (l0 - 17) - 5, l0), (60, l0)])
     body = join(
         prism(cheek, l0, l1, "y"),
@@ -295,14 +305,18 @@ def fork(d: Dims) -> Manifold:
         body,
         _along_x(join(cyl(ri, TUBE_LO, end + 1), cyl(11, TUBE_LO - 4.2, TUBE_LO + EPS, r2=ri), cyl(11, 80, TUBE_LO), cyl(ri, end - 0.8, end + 0.01, r2=ri + 0.8))),
         [_along_x(c) for c in slit],
-        [prism(s, l0 - 1, l1 + 1, "y") for s in [*radial(8, 12.8, HOLE[3], 4, 45), circle(6)]],
-        cyl(6 + d.bosluk_mil, -r1 - 1, -r0 + 1, (0, 0), "y"),
+        [prism(s, l0 - 1, l1 + 1, "y") for s in [*radial(8, 12.8, HOLE[3], 4, 45), teardrop(6, 0, 0, 180)]],
+        prism(teardrop(6 + d.bosluk_mil, 0, 0, 180), -r1 - 1, -r0 + 1, "y"),
     )
 
 
 def bush(d: Dims) -> Manifold:
     """Mafsal burcu: M4 x 16 ile sabittir, sağ yanak bunun çevresinde döner"""
     return cut(join(cyl(9, 0, 5), cyl(6, 0, 11.05)), bore(4, 0, 12, (0, 0)))
+
+
+#: Bilek gövdesinin ucu: arkasındaki U braket ve dönüş servosu bu yarıçapın dışında döner
+NOSE = 21.0
 
 
 def wrist_floor(d: Dims) -> float:
@@ -320,7 +334,7 @@ def wrist(d: Dims) -> Manifold:
     z = d.std_en / 2 + 0.35 + 4
     r = ri + 5.4
     x0 = 212.0
-    nose = circle(20.3, FORE, 0) + rect(FORE - 238, 2 * z, (FORE + 238) / 2, 0)
+    nose = circle(NOSE, FORE, 0) + rect(FORE - 238, 2 * z, (FORE + 238) / 2, 0)
     cagebody = prism((nose ^ rect(200, 2 * z, 280, 0)), low, face, "y")
     collar = prism(poly([(low, -r), (13, -r), (r, -13), (r, 13), (13, r), (low, r)]), x0, 240, "x")
     ears, slit = clamp(r, x0, TUBE_HI, (x0 + 7, x0 + 17), 90, "lo", (x0 - 1, TUBE_HI + 0.5))
@@ -328,13 +342,13 @@ def wrist(d: Dims) -> Manifold:
     ears = box(x0, TUBE_HI, 13, r + 9.5, -6.8, 6.8)
     body = join(cagebody, collar, ears)
     tools = [
-        prism(teardrop_x(ri), x0 - 1, TUBE_HI, "x"),
-        prism(teardrop_x(ri - 1.8), x0 - 1, TUBE_HI + 1.5, "x"),
+        prism(teardrop(ri, 0, 0, 0, 1.335), x0 - 1, TUBE_HI, "x"),
+        prism(teardrop(ri - 1.8, 0, 0, 0, 1.335), x0 - 1, TUBE_HI + 1.5, "x"),
         [_along_x(s) for s in slit],
         # Kablo borudan üste çıkar
-        box(TUBE_HI - 3, TUBE_HI + 6.2, -8, 8, 0, r + 1),
+        prism(poly([(TUBE_HI - 3, -8), (TUBE_HI + 6.2, -8), (TUBE_HI + 6.2, 4), (TUBE_HI + 1.6, 8.6), (TUBE_HI - 3, 4)]), 0, r + 1),
         prism(rect(d.std_boy + 0.7, d.std_en + 0.7, c, 0), floor, face + 1, "y"),
-        prism(rect(d.std_delik_boy + 7.4, d.std_en + 0.7, c, 0), ledge, face + 1, "y"),
+        prism(rect(d.std_delik_boy + 6.4, d.std_en + 0.7, c, 0, 1.5), ledge, face + 1, "y"),
         nut(4, floor - 3.6, floor + 1, (FORE, 0), "y"),
         cyl(HOLE[4] / 2, low - 1, floor, (FORE, 0), "y"),
     ]
@@ -345,18 +359,11 @@ def wrist(d: Dims) -> Manifold:
     return cut(body, tools)
 
 
-def teardrop_x(r: float) -> CrossSection:
-    """(y, z) düzleminde, çatısı +y yönünde damla delik"""
-    from .shape import teardrop
-
-    return teardrop(r, 0, 0, 0, 1.2)
-
-
 # ------------------------------------------------------------------ bilek braketi ve takım plakası
 
-U_LO, U_HI = 39.0, 43.5
+U_LO, U_HI = 43.0, 47.5
 RING_AT = 17.5
-TOOL_LO, TOOL_HI = 51.5, 57.5
+TOOL_LO, TOOL_HI = 55.5, 61.5
 #: Kol kamerasının ve matkabın takım plakasındaki yeri
 CAM_Z = 34.0
 DRILL = (mm(G["drill"]["y"]), mm(G["drill"]["z"]))
@@ -370,7 +377,7 @@ def u_bracket(d: Dims) -> Manifold:
     r1 = r0 + 5
     ear = limb([((0, 0), 15), ((22, 0), 13), ((U_HI - 1, 0), 13)]) ^ rect(100, 60, U_HI - 50, 0)
     web = [poly([(U_LO + 1, l0 + 1), (U_LO + 1, l0 - 7), (U_LO - 7, l0 + 1)]), poly([(U_LO + 1, -r0 - 1), (U_LO + 1, -r0 + 7), (U_LO - 7, -r0 - 1)])]
-    c = d.mikro_boy / 2 - d.mikro_mil
+    c = micro_center(d)
     body = join(
         prism(ear, l0, l1, "y"),
         prism(ear, -r1, -r0, "y"),
@@ -384,8 +391,8 @@ def u_bracket(d: Dims) -> Manifold:
         [prism(slot(HOLE[2], (-c + s * (d.mikro_delik / 2 - 0.8), 0), (-c + s * (d.mikro_delik / 2 + 0.8), 0)), U_LO - 1, U_HI + 1, "x") for s in (-1, 1)],
         [bore(3, U_LO, U_HI, p, "x") for p in corners],
         [nut(3, U_LO + 1.6, U_LO - 1, p, "x") for p in corners],
-        [prism(s, l0 - 1, l1 + 1, "y") for s in [*radial(5.6, 9.4, HOLE[3], 4, 45), circle(4.6)]],
-        cyl(6 + d.bosluk_mil, -r1 - 1, -r0 + 1, (0, 0), "y"),
+        [prism(s, l0 - 1, l1 + 1, "y") for s in [*radial(5.6, 9.4, HOLE[3], 4, 45), teardrop(4.6, 0, 0, 180)]],
+        prism(teardrop(6 + d.bosluk_mil, 0, 0, 180), -r1 - 1, -r0 + 1, "y"),
     )
 
 
@@ -420,14 +427,18 @@ def tool_plate(d: Dims) -> Manifold:
     lip = U_HI + 0.2
     hub = [cyl(21, lip, lip + 1.2, (0, 0), "x"), cyl(21, lip + 1.2 - EPS, lip + 5.2, (0, 0), "x", r2=17), cyl(17, lip, TOOL_LO + 1, (0, 0), "x")]
     body = join(prism(round_in(shape, 4), TOOL_LO, TOOL_HI, "x"), hub)
+    # Servonun kulakları U braketin arkasındadır, kolu göbeğin içindeki tabana vidalanır
+    seat = min(max(U_LO - d.mikro_kulak + d.mikro_kol, lip + 1), TOOL_LO + 1.5)
     grip = radial(6, 12, HOLE[3], 4, 45)
     channel = [s.offset(1.35) for s in grip]
     side = [(s * cam_y, CAM_Z) for s in (-1, 1)] + [(dy + s * 11, dz) for s in (-1, 1)]
     return cut(
         body,
-        cyl(14.6, lip - 1, TOOL_LO, (0, 0), "x"),
-        [prism(s, TOOL_LO - 1, TOOL_HI + 1, "x") for s in [*grip, *radial(4.6, 11, HOLE[2], 4), circle(3.6)]],
-        [prism(s, TOOL_LO - 1, TOOL_LO + 2.8, "x") for s in channel],
+        cyl(14.6, lip - 1, seat, (0, 0), "x"),
+        [prism(s, lip - 1, TOOL_HI + 1, "x") for s in [*grip, circle(3.6)]],
+        [prism(s, lip - 1, TOOL_LO + 2.8, "x") for s in channel],
+        # Servonun kendi sac vidaları bu kör yarıklara diş açar
+        [prism(s, seat - 1, seat + 5, "x") for s in radial(4.6, 11, 1.7, 4)],
         [bore(3, TOOL_LO, TOOL_HI, p, "x") for p in side],
         [nut(3, TOOL_LO + 2.7, TOOL_LO - 1, p, "x") for p in side],
     )
@@ -439,33 +450,36 @@ def arm_camera(d: Dims) -> Manifold:
 
 
 def drill_seat(d: Dims) -> Manifold:
-    """Matkap motorunun sıkma yuvası"""
+    """Matkap motorunun sıkma yuvası. Takım plakasına iki M3 ile bağlanır, motoru yandaki M3 sıkar."""
     dy, dz = DRILL
-    x0, x1 = TOOL_HI, TOOL_HI + 26
+    high = 26.0
     w, h = d.n20_en + 0.3, d.n20_boy + 0.3
     outer = rect(w + 8, h + 8, 0, 0, 2.5)
-    ear = rect(9, 13.6, w / 2 + 7, 0, 1.5)
-    flange = rect(30, 22, 0, 0, 4)
-    body = join(prism(flange, 0, 4), prism(outer, 0, x1 - x0), prism(ear, 4, x1 - x0).trim_by_plane((-1, 0, 1), -(w / 2 + 4 - 4) + 0) if False else prism(outer, 0, x1 - x0), prism(outer + rect(9.5, 13.6, w / 2 + 7, 0, 1.5), 12, x1 - x0))
-    cone = Manifold.batch_hull([prism(rect(9.5, 13.6, w / 2 + 7, 0, 1.5), 12, 12.1), prism(rect(1, 13.6, w / 2 + 2.6, 0), 2.6, 2.7)])
-    body = join(body, cone)
-    xm = w / 2 + 7.4
+    x = w / 2 + 7
+    ear = rect(9.5, 13.6, x, 0, 1.5)
+    # Kulak 45 derece eğimle başlar, desteksiz basılır
+    cone = Manifold.batch_hull([prism(ear, 12, 12.1), prism(rect(1, 13.6, w / 2 + 2.6, 0), 2.6, 2.7)])
     body = cut(
-        body,
-        prism(rect(w, h, 0, 0, 0.6), -1, x1 - x0 + 1),
-        box(0, 40, -1, 1, 5, x1 - x0 + 1),
-        cyl(HOLE[3] / 2, -20, 20, (xm, 19.5), "y"),
-        prism(hexagon(NUT[3][0], xm, 19.5, 90), -8, -4.4, "y"),
+        join(prism(rect(30, 22, 0, 0, 4), 0, 4), prism(outer, 0, high), prism(ear, 12, high), cone),
+        prism(rect(w, h, 0, 0, 0.6), -1, high + 1),
+        box(0, 40, -1, 1, 5, high + 1),
+        cyl(HOLE[3] / 2, -20, 20, (x + 0.4, 19.5), "y"),
+        prism(hexagon(NUT[3][0], x + 0.4, 19.5, 90), -8, -4.4, "y"),
         [bore(3, 0, 4, (s * 11, 0)) for s in (-1, 1)],
-        [cyl(3.3, 4, x1 - x0 + 1, (s * 11, 0)) for s in (-1, 1)],
+        [cyl(3.3, 4, high + 1, (s * 11, 0)) for s in (-1, 1)],
     )
     # z ekseninde kurulur, x yönüne yatırılır: yerel x -> y, yerel y -> z
-    return body.transform([[0, 0, 1, x0], [1, 0, 0, dy], [0, 1, 0, dz]])
+    return body.transform([[0, 0, 1, TOOL_HI], [1, 0, 0, dy], [0, 1, 0, dz]])
+
+
+def tool_frame() -> Place:
+    """Bilek eğim ekseni, bütün eklemler sıfırdayken"""
+    return move(BASE[0] + UPPER + FORE, BASE[1], DECK + SH)
 
 
 def fore(d: Dims) -> list[Piece]:
     e = move(BASE[0] + UPPER, BASE[1], DECK + SH)
-    w = e @ move(FORE)
+    w = tool_frame()
     f1 = move(0, -(R_CHEEK[0] - 0.75), 0) @ spin("x", 90)
     f2 = move(0, wrist_floor(d) - 5, 0) @ spin("x", 90)
     # Burcun flanşı dışta kalır
@@ -482,5 +496,3 @@ def fore(d: Dims) -> list[Piece]:
         Piece("matkap", "Matkap motoru yuvası", drill_seat(d), (0, -90, 0), (w,), "Matkaplı kurulumda gerekir.", "takim"),
     ]
 
-
-_ = STAY, WALL, HEAD

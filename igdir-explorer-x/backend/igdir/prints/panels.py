@@ -22,10 +22,10 @@ TOP = DECK - PLATE - 0.3
 SIDE: list[P2] = [(-262, 271), (262, 271), (279.5, 292), (279.5, 392), (253.5, 421), (253.5, TOP), (-253.5, TOP), (-253.5, 421), (-279.5, 404), (-279.5, 292)]
 #: Üç parçanın birleştiği yerler. Tabla 220 mm
 JOINTS = (-93.0, 70.0)
-HATCH = (-147.0, 338.0, 176.0, 84.0)
+HATCH = (-141.0, 338.0, 176.0, 84.0)
 VENT = (142.0, 338.0, 112.0, 70.0)
 #: M5 x 8 cıvatalar: iki alt, iki üst boy profiline
-BOLTS: list[P2] = [(-235, LOW), (-112, HIGH), (112, HIGH), (220, LOW)]
+BOLTS: list[P2] = [(-232, LOW), (-112, HIGH), (112, HIGH), (220, LOW)]
 #: Uç panel kulaklarına giren M3 vidalar (ön için, arkada x işaret değiştirir ve pah farklıdır)
 FRONT_TABS: list[P2] = [(270, 300), (270, 382), (246, 429)]
 REAR_TABS: list[P2] = [(-270, 300), (-270, 392), (-246, 429)]
@@ -43,7 +43,7 @@ def _hatch(grow: float = 0) -> CrossSection:
 
 def _hatch_screws() -> list[P2]:
     x, z, w, h = HATCH
-    return [(x + a * (w / 2 - 9), z + b * (h / 2 - 8)) for a in (-1, 1) for b in (-1, 1)]
+    return [(x + a * (w / 2 - 22), z + b * (h / 2 - 6.5)) for a in (-1, 1) for b in (-1, 1)]
 
 
 def _frame_screws() -> list[P2]:
@@ -118,13 +118,13 @@ def hatch_cover(d: Dims) -> Manifold:
 
 
 def hatch_frame(d: Dims) -> Manifold:
-    """Kapağın arkasındaki çerçeve: köşelerinde kapağın somunları vardır, arka ve orta parçayı birbirine bağlar"""
+    """Kapağın arkasındaki çerçeve: dört kulağında kapağın somunları vardır, arka ve orta parçayı birbirine bağlar"""
     x, z, w, h = HATCH
     lo, hi = IN - 4.4, IN
     outer = rect(w + 28, h + 28, x, z, 8).translate((0, 0)) ^ rect(400, 200, x, 292 + 100)
-    leg = 25.0
-    corner = [poly([(x + a * (w / 2 + 2), z + b * (h / 2 + 2)), (x + a * (w / 2 - leg), z + b * (h / 2 + 2)), (x + a * (w / 2 + 2), z + b * (h / 2 - leg))]) for a in (-1, 1) for b in (-1, 1)]
-    shape = (outer - _hatch(-0.5)) + flat_union(corner)
+    # Kapak vidalarının kulakları 12 mm'yi geçmez: arada 60 mm kalır, batarya buradan çıkar
+    lugs = [poly([(px - 15, z + b * (h / 2 + 2)), (px + 15, z + b * (h / 2 + 2)), (px + 6, z + b * (h / 2 - 12)), (px - 6, z + b * (h / 2 - 12))]) for px in (x - w / 2 + 22, x + w / 2 - 22) for b in (-1, 1)]
+    shape = (outer - _hatch(-0.5)) + flat_union(lugs)
     # M5 ayağının çevresi boş kalır
     shape = shape - flat_union([circle(8.4, *p) for p in BOLTS])
     body = prism(shape, lo, hi, "y")
@@ -132,10 +132,10 @@ def hatch_frame(d: Dims) -> Manifold:
     return cut(body, [bore(3, lo, hi, p, "y") for p in screws], [nut(3, lo + 2.4, lo - 1, p, "y") for p in screws])
 
 
-def _splice(points: list[P2], pad: float = 6.5) -> Manifold:
+def _splice(points: list[P2], side: float = 5.2, pad: float = 6.5) -> Manifold:
     lo, hi = IN - 4.4, IN
     xs, zs = [p[0] for p in points], [p[1] for p in points]
-    shape = rect(max(xs) - min(xs) + 2 * pad, max(zs) - min(zs) + 2 * pad, (max(xs) + min(xs)) / 2, (max(zs) + min(zs)) / 2, 3)
+    shape = rect(max(xs) - min(xs) + 2 * side, max(zs) - min(zs) + 2 * pad, (max(xs) + min(xs)) / 2, (max(zs) + min(zs)) / 2, 3)
     return cut(prism(shape, lo, hi, "y"), [bore(3, lo, hi, p, "y") for p in points], [nut(3, lo + 2.4, lo - 1, p, "y") for p in points])
 
 
@@ -168,6 +168,8 @@ REAR_SONAR = (28.0, 312.0)
 REAR_VENT = (100.0, 350.0)
 #: Kamera ayağının iki M3 deliği ve kablo geçişi
 CAMERA_FOOT = (19.0, 377.0)
+#: Ön kameranın USB fişi buradan geçer (genişlik, yükseklik)
+CABLE_GAP = (12.0, 17.0)
 SONAR_R = 13.0
 
 
@@ -212,7 +214,7 @@ def end_half(d: Dims, front: bool) -> Manifold:
             # Far: kablo deliği ve yerini gösteren çizgi. Vida delikleri modülden işaretlenir
             prism(circle(3.5, *LAMP), lo, hi, "x"),
             prism(rect(d.far_en + 1, d.far_boy + 1, *LAMP, 2) - rect(d.far_en, d.far_boy, *LAMP, 2), *sorted((x_out - s * 0.4, x_out + s)), "x"),
-            prism(rect(8, 12, 0, CAMERA_FOOT[1] - 14, 3), lo, hi, "x"),
+            prism(rect(CABLE_GAP[0], CABLE_GAP[1], 0, CAMERA_FOOT[1] - 14, 3), lo, hi, "x"),
         ]
     else:
         tools += [
@@ -245,8 +247,8 @@ def end_splice(d: Dims, front: bool) -> Manifold:
     back = face - s * 4.4
     zs = [p[1] for p in pts]
     if front:
-        shape = round_in(rect(30, 72, 0, 325, 3) + rect(52, 30, 0, CAMERA_FOOT[1] - 3, 3), 3)
-        shape = shape - rect(8.4, 12.4, 0, CAMERA_FOOT[1] - 14, 3)
+        shape = round_in(rect(30, 67, 0, 327.5, 3) + rect(52, 30, 0, CAMERA_FOOT[1] - 3, 3), 3)
+        shape = shape - rect(CABLE_GAP[0] + 0.4, CABLE_GAP[1] + 0.4, 0, CAMERA_FOOT[1] - 14, 3)
     else:
         shape = rect(29, max(zs) - min(zs) + 13, 0, (max(zs) + min(zs)) / 2, 3)
     lo, hi = sorted((face, back))

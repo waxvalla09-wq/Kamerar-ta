@@ -10,7 +10,7 @@ from .measure import Dims
 from .mech import WALL, camera_box, camera_screws, camera_size, clamp, gear, horn_slots, micro_center, micro_window
 from .piece import Piece, move, spin
 from .rover import DECK, G, mm
-from .shape import HEAD, HOLE, NUT, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, nut, poly, prism, rect, ring, slot, spots, text, turned
+from .shape import EPS, HEAD, HOLE, NUT, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, nut, poly, prism, rect, ring, slot, spots, text, turned
 
 MAST = (mm(G["mast"]["x"]), mm(G["mast"]["y"]))
 PAN, TILT = mm(G["mast"]["pan_z"]), mm(G["mast"]["head_z"])
@@ -55,7 +55,9 @@ CENTER = (PINION + WHEEL) * MODULE / 2 + 0.15
 POST_R = 8.0
 THRUST = PLATE_HI + 4.2
 HUB_SEAT = PAN + 2.4
-YOKE_LO, YOKE_HI = PAN + 6, PAN + 13
+#: Çatalın tabanı ve göbek flanşının altı. Servo dişlisi flanşın altında döner
+YOKE_LO, YOKE_HI = PAN + 11, PAN + 18
+RIM_LO = YOKE_LO - 5.8
 
 
 def pan_base(d: Dims) -> Manifold:
@@ -95,16 +97,16 @@ def pan_hub(d: Dims) -> Manifold:
     """Çatalın altındaki dişli göbek. Sabit milin çevresinde döner."""
     lo, hi = THRUST + 0.3, YOKE_LO
     pts = spots(17.4, 4, 45)
-    body = join(prism(gear(PINION, MODULE), lo, hi - 1), cyl(22, PAN - 0.6, hi))
-    body = cut(
-        body,
-        cyl(POST_R + d.bosluk_mil, lo - 1, hi + 1),
+    r = POST_R + d.bosluk_mil
+    return cut(
+        join(prism(gear(PINION, MODULE), lo, hi - 1), cyl(22, RIM_LO, hi)),
+        cyl(r, lo - 1, hi + 1),
         # Konik oturma yüzü: ters basılırken desteksizdir, göbeği de ortalar
-        cyl(POST_R + d.bosluk_mil, HUB_SEAT, hi + 1, r2=POST_R + d.bosluk_mil + hi + 1 - HUB_SEAT),
-        [bore(3, PAN - 1, hi, p) for p in pts],
-        [nut(3, PAN + 2.2, PAN - 2, p) for p in pts],
+        cyl(r, HUB_SEAT, HUB_SEAT + 3.6, r2=r + 3.6),
+        cyl(r + 3.6, HUB_SEAT + 3.6 - EPS, hi + 1),
+        [bore(3, RIM_LO, hi, p) for p in pts],
+        [nut(3, RIM_LO + 2.6, RIM_LO - 1, p) for p in pts],
     )
-    return body
 
 
 def pan_washer(d: Dims) -> Manifold:
@@ -115,9 +117,11 @@ def pan_washer(d: Dims) -> Manifold:
 
 def servo_gear(d: Dims) -> Manifold:
     """Servo koluna alttan geçen dişli. Altındaki cep servonun kendi plastik kolunu alır."""
-    lo, hi = THRUST + 0.6, THRUST + 8.6
-    body = prism(gear(WHEEL, MODULE), lo, hi)
-    return cut(body, cyl(17.5, lo - 1, lo + 4), prism(horn_slots(6, 15), lo, hi + 1)).translate((0, -CENTER, 0))
+    horn = PLATE_HI + d.mikro_kol  # servo kolunun dış yüzü
+    hi = RIM_LO - 0.7
+    lo = max(horn - 4, THRUST + 0.6)
+    body = prism(gear(WHEEL, MODULE).rotate(180 / WHEEL), lo, hi)
+    return cut(body, cyl(17.5, lo - 1, min(horn, hi - 3)), prism(horn_slots(6, 15), lo, hi + 1)).translate((0, -CENTER, 0))
 
 
 #: Çatal kulağının iç ve dış yüzü
@@ -158,6 +162,11 @@ BOX = (-27.0, 19.0, 56.0, 25.0)
 FACE_T = 3.0
 
 
+def tilt_gap(d: Dims) -> float:
+    """Kutunun sol yüzü ile servo kolunun dış yüzü arasında kalan boşluk. Servonun kulakları çatalın dış yüzündedir."""
+    return max(EAR_OUT + d.mikro_kulak - d.mikro_kol - BOX[2], 0)
+
+
 def head_box(d: Dims) -> Manifold:
     """Kamera kutusu, önü açıktır. Arka yüzü tablada basılır."""
     x0, x1, y, z = BOX
@@ -166,11 +175,15 @@ def head_box(d: Dims) -> Manifold:
     posts = [prism(rect(9, 9, a * (y - 5.4), b * (z - 5.4), 2), x0 + 1, x1, "x") for a in (-1, 1) for b in (-1, 1)]
     # Servo kolunun bağlandığı sol yüz ve M4 somununun durduğu sağ yüz kalındır
     pads = [prism(rect(16 - x0 - 1, 32, (16 + x0 + 1) / 2, 0), *sorted((s * (y - 1), s * (y - 5))), "y") for s in (-1, 1)]
+    # Boşluğu dolduran çıkıntı 45 derece eğimlidir, desteksiz basılır
+    gap = tilt_gap(d)
+    if gap > 0.2:
+        pads.append(cyl(17 + gap, y - 0.5, y + gap, (0, 0), "y", r2=17) ^ box(x0, x1, 0, 100, -z, z))
     body = join(cut(body, room), posts, pads)
     return cut(
         body,
         [cyl(1.4, x1 - 14, x1 + 1, (a * (y - 5), b * (z - 5)), "x") for a in (-1, 1) for b in (-1, 1)],
-        prism(horn_slots(6, 13.5), y - 6, y + 1, "y"),
+        prism(horn_slots(6, 13.5, turn=45), y - 6, y + 10, "y"),
         cyl(HOLE[4] / 2, -y - 1, -y + 8, (0, 0), "y"),
         prism(hexagon(NUT[4][0], 0, 0, 90), -y + 2.2, -y + 8, "y"),
         # Kablo ağzı ve hava yarıkları
@@ -236,12 +249,15 @@ def d435(d: Dims) -> Manifold:
     x = 17.0
     shape = rect(x + 14, 2 * y, (x - 14) / 2, 0, 0) - rect(x + 20, 2 * y - 2 * t, x - t - (x + 20) / 2, 0, 3)
     shape = shape + flat_union([poly([(x - t + 0.5, s * (y - t - 6)), (x - t - 6, s * (y - t + 0.5)), (x - t + 0.5, s * (y - t + 0.5))]) for s in (-1, 1)])
+    gap = tilt_gap(d)
+    if gap > 0.2:
+        shape = shape + poly([(-14, y - 0.5), (13, y - 0.5), (13, y + gap), (-14, y + gap)])
     body = prism(shape, -h / 2, h / 2)
     k = d.derinlik_delik / 2
     return cut(
         body,
         [prism(slot(HOLE[3], (s * (k - 1.5), 0), (s * (k + 1.5), 0)), x - t - 1, x + 1, "x") for s in (-1, 1)],
-        prism(horn_slots(6, 10.5, turn=45), y - t - 1, y + 1, "y"),
+        prism(horn_slots(6, 10.5, turn=45), y - t - 1, y + 10, "y"),
         cyl(HOLE[4] / 2, -y - 1, -y + t + 1, (0, 0), "y"),
     ).translate((0, 0, TILT))
 
@@ -257,7 +273,7 @@ def pan_tilt(d: Dims) -> list[Piece]:
         Piece("mil", "Dönüş mili", pan_post(d), (0, 0, 0), (at,), "%100 doluluk."),
         Piece("gobek", "Çatal göbeği", pan_hub(d), (180, 0, 0), (at,), "Miline sürtmeden dönmeli. Gres sürün.", "direk"),
         Piece("pul", "Tutma pulu", pan_washer(d), (180, 0, 0), (at,), "Konik yüzü göbeğe bakar."),
-        Piece("servo_disli", "Dönüş servosu dişlisi", servo_gear(d), (180, 0, 0), (at,), "Servonun kendi plastik kolu alttaki cebe vidalanır.", "servo"),
+        Piece("servo_disli", "Dönüş servosu dişlisi", servo_gear(d), (180, 0, 0), (at,), "Servonun kendi plastik kolu alttaki cebe vidalanır.", "direk_disli"),
         Piece("catal", "Kamera çatalı", yoke(d), (0, -90, 0), (at,), link="direk"),
         Piece("kutu", "Kamera kutusu", head_box(d), (0, -90, 0), (at,), "Stereo ve tek mercekli kart kameralar içindir.", "bas", closed),
         Piece("on_yuz", "Kamera ön yüzü", face(d), (0, 90, 0), (at,), "Kamera kartının ölçülerine göre üretilir.", "bas", closed),
@@ -347,11 +363,13 @@ def lidar(d: Dims) -> list[Piece]:
 
 GNSS = (mm(G["gnss"]["x"]), mm(G["gnss"]["y"]))
 DISC_LO, DISC_T = 13.0, 2.0
+#: Kaideyi güverteye bağlayan dört M3. Somunları altta profillere değmez
+GNSS_FEET = spots(22, 4)
 
 
 def gnss(d: Dims) -> list[Piece]:
     """Altta alıcı kartı, ortada metal disk, üstte seramik anten. Kapak konik basılır, desteksizdir."""
-    pts, feet = spots(31, 4, 45), spots(31, 4, 0)
+    pts, feet = spots(31, 4, 45), GNSS_FEET
     cup = join(cyl(37, 0, 3), ring(37, 34.6, 0, DISC_LO), [cyl(4.6, 0, DISC_LO, p) for p in pts])
     cup = cut(cup, [cyl(1.4, 2, DISC_LO + 1, p) for p in pts], [bore(3, 0, 3, p) for p in feet], box(20, 40, -5, 5, 3, 9.5))
     lo, hi = DISC_LO + DISC_T, DISC_LO + DISC_T + 17
