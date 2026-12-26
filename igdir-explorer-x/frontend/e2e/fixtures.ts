@@ -40,7 +40,9 @@ export async function startRover({ bridge }: Server, { source = "sanal", speed =
 /** Sunucudan gelen son telemetri. Tarayıcıdan bağımsız kendi bağlantısını kullanır */
 type Rover = () => RoverState;
 
-export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { server: Server }>({
+export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { server: Server; own: string }>({
+  /** Sunucuyu sonraki testler için kullanılmaz bırakan dosya, başında `test.use({ own: "ad" })` der ve kendi sunucusunu alır */
+  own: ["", { option: true, scope: "worker" }],
   /** Tarayıcı konsolunda beklenen hatalar */
   ignore: [null, { option: true }],
   server: [

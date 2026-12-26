@@ -6,13 +6,22 @@ import { SensorPass } from "./sensor";
 
 const wait = () => new Promise((r) => requestAnimationFrame(r));
 
+/** Sayfa yeni açıldıysa sahne ve rover modeli daha yüklenmemiştir */
+async function ready(signal?: AbortSignal, limit = 60_000) {
+  for (const end = performance.now() + limit; ; await new Promise((r) => setTimeout(r, 150))) {
+    signal?.throwIfAborted();
+    const { gl, scene, stage } = shared;
+    if (gl && scene && stage?.rig) return { gl, scene, stage, rig: stage.rig };
+    if (performance.now() > end) throw new Error("3B sahne yüklenemedi. Sayfayı yenileyip yeniden deneyin.");
+  }
+}
+
 /**
  * Direk kamerasının yerinden 360° silindirik panorama üretir.
  * Dar dikey dilimler ayrı ayrı çizilip yan yana eklenir; dilimler ince olduğu için eklem yeri görünmez.
  */
-export async function capturePanorama(onProgress: (p: number) => void, { height = 640, vertical = 58, slices = 72 } = {}): Promise<HTMLCanvasElement> {
-  const { gl, scene, stage } = shared;
-  if (!gl || !scene || !stage?.rig) throw new Error("Panorama için simülasyon sahnesi açık olmalı.");
+export async function capturePanorama(onProgress: (p: number) => void, { height = 640, vertical = 58, slices = 72, signal }: { height?: number; vertical?: number; slices?: number; signal?: AbortSignal } = {}): Promise<HTMLCanvasElement> {
+  const { gl, scene, stage, rig } = await ready(signal);
   const RAD = Math.PI / 180;
   const f = height / 2 / Math.tan((vertical / 2) * RAD);
   const sliceW = Math.round((Math.PI * 2 * f) / slices);
@@ -21,8 +30,8 @@ export async function capturePanorama(onProgress: (p: number) => void, { height 
   out.height = height;
   const ctx = out.getContext("2d")!;
   const eye = new THREE.Vector3();
-  stage.rig.eyes.mast.updateWorldMatrix(true, false);
-  eye.setFromMatrixPosition(stage.rig.eyes.mast.matrixWorld);
+  rig.eyes.mast.updateWorldMatrix(true, false);
+  eye.setFromMatrixPosition(rig.eyes.mast.matrixWorld);
   const yaw = stage.joints.pose.yaw;
   const cam = new THREE.PerspectiveCamera();
   const pass = new SensorPass(4);
@@ -52,6 +61,7 @@ export async function capturePanorama(onProgress: (p: number) => void, { height 
       if (i % 4 === 3) {
         onProgress((i + 1) / slices);
         await wait();
+        signal?.throwIfAborted();
       }
     }
   } finally {

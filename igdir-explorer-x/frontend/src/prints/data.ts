@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { api } from "@/lib/api";
+import { change } from "@/lib/change";
 import { download } from "@/lib/download";
 import { fmt } from "@/lib/format";
 import type { TierId } from "@/materials/data";
@@ -90,7 +91,7 @@ export interface PrintsState {
   changed: number;
   entries: PrintEntry[];
   plates: CutPlate[];
-  screws: { size: string; qty: number; nuts: number }[];
+  screws: { size: string; qty: number; nuts: number; item: string }[];
   totals: { files: number; copies: number; minutes: number; grams: Record<string, number> };
 }
 export interface CheckResult {
@@ -113,9 +114,7 @@ export const usePrints = () => useQuery({ queryKey: KEY, queryFn: ({ signal }) =
 
 export function useDims() {
   const client = useQueryClient();
-  return useAction(async (values: Record<string, number | null>) => {
-    client.setQueryData(KEY, await api.put<PrintsState>("/api/prints/dims", { values }));
-  });
+  return useAction((values: Record<string, number | null>) => change(client, KEY, () => api.put<PrintsState>("/api/prints/dims", { values })));
 }
 
 export function useAssemblyCheck(revision: string) {

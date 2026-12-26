@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { api } from "@/lib/api";
+import { change } from "@/lib/change";
 import { fmt } from "@/lib/format";
 import { toast, type Tone, useAction } from "@/ui/surface";
 
@@ -126,8 +127,7 @@ export const useMaterials = () => useQuery({ queryKey: ["materials"], queryFn: (
 /** Seçim değişiklikleri: her uç güncel durumun tamamını döndürür */
 export function useEdit(tier: TierId) {
   const client = useQueryClient();
-  const put = (s: MaterialsState) => client.setQueryData(["materials"], s);
-  const [run, busy] = useAction(async (work: () => Promise<MaterialsState>) => put(await work()));
+  const [run, busy] = useAction((send: () => Promise<MaterialsState>) => change(client, ["materials"], send));
   return useMemo(
     () => ({
       busy,

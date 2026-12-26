@@ -60,7 +60,7 @@ export function Detail({ state, entry, piece, onSave, busy }: { state: PrintsSta
         <Fact name="Filaman">{mass(piece.grams)}{piece.qty > 1 && `, ${piece.qty} adet ${mass(piece.grams * piece.qty)}`}</Fact>
         <Fact name="Süre">{hours(piece.minutes)}{piece.qty > 1 && `, ${piece.qty} adet ${hours(piece.minutes * piece.qty)}`}</Fact>
       </dl>
-      <p className="mt-1.5 text-[12px] leading-4 text-faint">{piece.estimated ? "Ölçü değiştiği için filaman ve süre hacimden tahmin edildi." : `Filaman ve süre ${state.slicer} sonucudur. Süre yazıcınıza göre değişir.`}</p>
+      <p className="mt-1.5 text-[12px] leading-4 text-faint">{piece.estimated ? "Parça bu ölçülerle dilimlenmedi. Filaman ve süre hacimden tahmin edildi." : `Filaman ve süre ${state.slicer} sonucudur. Süre yazıcınıza göre değişir.`}</p>
 
       {(piece.note || entry.note) && (
         <Block title="Basarken ve takarken">

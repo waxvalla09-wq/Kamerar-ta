@@ -250,14 +250,17 @@ def problem(p: Piece) -> str | None:
     return None
 
 
-def screws(options: Mapping[str, str | None], entries: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
+#: Cıvatanın malzeme listesindeki kalemi: önce boyuna, yoksa çapına bakılır
+SCREW_ITEM = {"M2": "vida_m2", "M2,5": "vida_m25", "M3": "vida_m3", "M4": "vida_seti", "M5 x 8": "vida_m5", "M5 x 20": "vida_m5_uzun", "M6": "vida_m6", "M8": "vida_m8"}
+
+
+def screws(options: Mapping[str, str | None]) -> list[dict[str, Any]]:
     """Baskı parçalarını bağlayan cıvataların boya göre toplamı"""
     total: dict[str, dict[str, Any]] = {}
     for e in ENTRIES:
-        if entries is not None and e.id not in entries:
-            continue
         for s in screws_of(e, options):
-            row = total.setdefault(s.size, {"size": s.size, "qty": 0, "nuts": 0})
+            item = SCREW_ITEM.get(s.size) or SCREW_ITEM[s.size.split(" ")[0]]
+            row = total.setdefault(s.size, {"size": s.size, "qty": 0, "nuts": 0, "item": item})
             row["qty"] += s.qty
             row["nuts"] += s.qty if s.nut else 0
     key = lambda r: tuple(float(v.replace(",", ".")) for v in r["size"][1:].split(" x "))  # noqa: E731

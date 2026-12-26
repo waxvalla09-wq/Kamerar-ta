@@ -47,7 +47,15 @@ test("panoramik kamera: düğme, klavye, sürükleme, otomatik tarama", async ({
 
 test("360° panorama üretilir ve indirilebilir", async ({ page }) => {
   await feed(page, "Panoramik kamera").click();
-  await page.getByRole("button", { name: "360° panorama" }).click();
+  // Yarıda kapatılan çizim durur, pencere kendiliğinden geri açılmaz
+  const start = page.getByRole("button", { name: "360° panorama" });
+  await start.click();
+  await expect(page.getByRole("dialog", { name: "360° panorama" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(2500);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await start.click();
   await expect(page.getByAltText(/360 derecelik/)).toBeVisible({ timeout: 60_000 });
   const size = await page.getByAltText(/360 derecelik/).evaluate((i: HTMLImageElement) => [i.naturalWidth, i.naturalHeight]);
   expect(size[0] / size[1]).toBeGreaterThan(3);

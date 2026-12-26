@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
 import { api, errorText } from "@/lib/api";
+import { inOrder } from "@/lib/change";
 import type { LiveTarget } from "@/lib/types";
 import { useTelemetry } from "@/stores/telemetry";
 import { toast } from "@/ui/surface";
@@ -21,7 +22,7 @@ export function useTargets() {
       const old = client.getQueryData<Targets>(KEY);
       client.setQueryData<Targets>(KEY, (d) => d && { ...d, targets });
       try {
-        await api.put("/api/live/targets", { targets });
+        await inOrder("live-targets", () => api.put("/api/live/targets", { targets }));
       } catch (e) {
         client.setQueryData(KEY, old);
         toast(errorText(e), "critical");

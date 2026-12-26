@@ -46,6 +46,11 @@ def rover_facts(s: Source) -> list[tuple[str, str]]:
     ]
 
 
+def unmeasured(s: Source) -> int:
+    """Belgesi bulunamayan, ürün gelince kumpasla ölçülecek baskı ölçüleri"""
+    return sum(d["status"] == "olc" for g in s.prints["groups"] for d in g["dims"])
+
+
 def status_rows(s: Source) -> list[list[str]]:
     """Projenin parçaları ve bugünkü durumları."""
     n = s.wiring["summary"]
@@ -55,6 +60,7 @@ def status_rows(s: Source) -> list[list[str]]:
     unsure = f", {n['warn'] + n['unknown']} konuda ölçüm gerekiyor" if n["warn"] + n["unknown"] else ""
     return [
         ["Mekanik tasarım ve 3B model", "Tamam", "Ölçüler tek dosyadan okunur. 3B model, simülasyon ve URDF aynı ölçüyü kullanır."],
+        ["Baskı ve kesim dosyaları", "Hazır, basılmadı", f"{s.prints['totals']['files']} baskı dosyası, {len(s.prints['plates'])} levha çizimi. {unmeasured(s)} ürün ölçüsü elde doğrulanacak."],
         ["Elektrik tasarımı", "Tamam", f"{len(s.wiring['wires'])} telin planı ve {len(s.wiring['checks'])} denetim: {n['ok']} uygun{unsure}."],
         ["Malzeme araştırması", price, f"{len(s.catalog['items'])} kalem, {len(s.catalog['sellers'])} satıcı."],
         ["Simülasyon ve MERAK-5", "Çalışıyor", "40 rastgele arazide üç yöntemle karşılaştırıldı."],

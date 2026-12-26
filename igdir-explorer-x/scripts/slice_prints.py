@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from igdir.prints import registry  # noqa: E402
+from igdir.prints import measure, model, registry  # noqa: E402
 from igdir.prints.export import stl  # noqa: E402
 
 OUT = ROOT / "backend/igdir/data/print_slices.json"
@@ -74,7 +74,7 @@ def main() -> None:
         raise SystemExit("PrusaSlicer bulunamadı.")
     version = re.search(r"PrusaSlicer-[\d.]+", subprocess.run([tool, "--help"], capture_output=True, text=True).stdout)
     old = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {"pieces": {}}
-    built = registry.build()
+    built = registry.build(measure.resolve(model.options())[0])  # orta yapılandırmanın ürünleriyle
     ids = sys.argv[1:] or [e.id for e in registry.ENTRIES]
     jobs = [(e, p) for e in registry.ENTRIES if e.id in ids for p in built[e.id][0]]
     keys = [f"{e.id}/{p.id}" for e in registry.ENTRIES for p in built[e.id][0]]

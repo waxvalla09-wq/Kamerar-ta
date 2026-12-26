@@ -19,6 +19,7 @@ PAGES = [
     ["MERAK-5", "Kararın puanları, gerekçesi, hafızası ve yöntemlerin karşılaştırması."],
     ["Malzeme ve satın alma", "Türkiye satıcılarından ürünler, üç yapılandırma, bütçe ve satın alma takibi."],
     ["Üretim kılavuzu", "16 adım: parça, alet, montaj yeri, bağlantı şeması, test ve güvenlik."],
+    ["Baskı parçaları", "Parçaların STL ve 3MF, metal plakaların DXF dosyaları. Ölçü ya da ürün değişince yeniden üretilir."],
     ["Yazılım merkezi", "10 modülün kaynağı, kurulumu ve sanal denemesi. Rover'ı süren betikler."],
     ["Canlı operasyon", "ROS 2 ile bağlanan rover'ın ölçümleri, kameraları ve görevi."],
     ["Belgeler", "Bu belge ve öteki raporlar. Proje değiştikçe yeniden üretilir, PDF olarak indirilir."],

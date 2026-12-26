@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { api } from "@/lib/api";
+import { change } from "@/lib/change";
 import { fmt } from "@/lib/format";
 import type { LiveSource } from "@/lib/types";
 import { useTelemetry } from "@/stores/telemetry";
@@ -25,7 +26,7 @@ function Form({ link }: { link: RoverLink }) {
   const [probe, setProbe] = useState<Probe | null>(null);
   useEffect(() => setUrl(link.url), [link.url]);
   const [save, saving] = useAction(async (to: string) => {
-    client.setQueryData(["system", "rover"], await api.put<RoverLink>("/api/system/rover", { url: to }));
+    await change(client, ["system", "rover"], () => api.put<RoverLink>("/api/system/rover", { url: to }));
     await client.invalidateQueries({ queryKey: ["system", "audit"] });
   }, "Rover adresi kaydedildi.");
   const [test, testing] = useAction(async () => {

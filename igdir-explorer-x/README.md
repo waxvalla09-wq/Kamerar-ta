@@ -211,6 +211,7 @@ python3 yonet.py dene                                      # on yazılım modül
 | ROS 2 düğümleri | Sanal kartla ve Gazebo'da | Raspberry Pi üzerinde |
 | Kart yazılımı | Bilgisayarda birim testleri, ESP-IDF 5.5 ile derleme, öykünücüde açılış | Gerçek ESP32, PlatformIO |
 | Elektrik | Gerilim düşümü, sigorta ve akım hesapları | Ölçü aletiyle ölçüm |
+| Baskı dosyaları | Dilimleyicide desteksiz dilimleme, 17 duruşta çakışma denetimi | Gerçek baskı ve montaj |
 | `setup.sh` | Sözdizimi ve paket listesi | Gerçek kurulum |
 
 ## Bilinen sınırlar

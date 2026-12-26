@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { fmt } from "@/lib/format";
 import { Button } from "@/ui/controls";
 import { useAction } from "@/ui/surface";
@@ -63,7 +64,7 @@ export function Metal({ state }: { state: PrintsState }) {
       </div>
       <section className="rounded-[6px] border border-line bg-plate/70 p-4">
         <h2 className="text-[15px] font-semibold text-ink">Cıvata dökümü</h2>
-        <p className="mt-1 text-[13px] leading-[19px] text-soft">Baskı parçalarını bağlayan cıvatalar, rover'ın tamamı için. Birkaç yedek ekleyin.</p>
+        <p className="mt-1 text-[13px] leading-[19px] text-soft">Baskı parçalarını bağlayan cıvatalar, rover'ın tamamı için. Boya tıklayınca malzeme listesindeki ürün açılır.</p>
         <table className="num mt-3 w-full text-[13px]">
           <thead>
             <tr className="border-b border-line-strong text-left text-[12px] text-faint">
@@ -75,7 +76,7 @@ export function Metal({ state }: { state: PrintsState }) {
           <tbody>
             {state.screws.map((s) => (
               <tr key={s.size} className="border-b border-line/60">
-                <td className="py-1.5 text-ink">{s.size}</td>
+                <td className="py-1.5"><Link to={`/malzeme?kalem=${s.item}`} className="text-ink underline decoration-line-strong underline-offset-[3px] transition-colors hover:text-cyan hover:decoration-cyan">{s.size}</Link></td>
                 <td className="py-1.5 text-right text-ink">{s.qty}</td>
                 <td className="py-1.5 text-right text-soft">{s.nuts || "—"}</td>
               </tr>

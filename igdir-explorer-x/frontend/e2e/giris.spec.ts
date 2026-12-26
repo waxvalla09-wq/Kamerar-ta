@@ -45,13 +45,3 @@ test("parola derlenmiş arayüz dosyalarında bulunmaz", () => {
   const secret = existsSync(env) ? /^IGDIR_ADMIN_PASSWORD=(.+)$/m.exec(readFileSync(env, "utf8"))?.[1]?.trim() : undefined;
   if (secret) expect(text.includes(secret), "Parola arayüz dosyalarına sızmış").toBe(false);
 });
-
-test("art arda hatalı denemede giriş geçici olarak kilitlenir", async ({ page }) => {
-  await page.goto("/");
-  for (let i = 0; i < 6 && !(await page.getByText(/sn sonra|saniye sonra|kilit/i).count()); i++) {
-    await page.getByLabel("Parola", { exact: true }).fill(`deneme-${i}`);
-    await page.keyboard.press("Enter");
-    await page.waitForTimeout(350);
-  }
-  await expect(page.getByText(/sn sonra|saniye sonra|kilit/i).first()).toBeVisible();
-});

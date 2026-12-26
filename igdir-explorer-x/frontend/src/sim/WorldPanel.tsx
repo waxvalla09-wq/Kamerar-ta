@@ -1,5 +1,5 @@
 import { Dices, Mountain } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { fmt } from "@/lib/format";
 import type { WorldParams } from "@/lib/types";
@@ -18,28 +18,37 @@ const PRESETS: { name: string; p: Partial<WorldParams> }[] = [
 /** Arazi üretici. Aynı tohum ve ayarlar her zaman aynı araziyi verir. */
 export function WorldPanel({ world }: { world: WorldModel | null }) {
   const [p, setP] = useState<WorldParams | null>(world?.data.params ?? null);
+  const edited = useRef(false); // yeni arazi gelince, henüz üretilmemiş ayarlar silinmez
   useEffect(() => {
-    if (world) setP(world.data.params);
+    if (world && !edited.current) setP(world.data.params);
   }, [world]);
   const busyMission = useTelemetry((s) => s.rover?.mission?.status === "active" || s.rover?.mission?.status === "paused");
   const demo = useTelemetry((s) => s.mode === "demo");
   const [make, busy] = useAction((b: WorldParams) => api.post("/api/world", b), "Yeni arazi hazır.");
   if (!p) return null;
-  const set = (x: Partial<WorldParams>) => setP({ ...p, ...x });
+  const set = (x: Partial<WorldParams>) => {
+    edited.current = true;
+    setP({ ...p, ...x });
+  };
+  const generate = (next: WorldParams) => {
+    edited.current = false;
+    setP(next);
+    void make(next);
+  };
   const pct = (v: number) => `%${fmt(v * 100)}`;
   return (
     <form
       className="space-y-3.5"
       onSubmit={(e) => {
         e.preventDefault();
-        void make(p);
+        generate(p);
       }}
     >
       <div>
         <div className="mb-1.5 text-[12.5px] text-soft">Hazır arazi türleri</div>
         <div className="flex flex-wrap gap-1.5">
           {PRESETS.map((q) => (
-            <Button key={q.name} size="sm" disabled={busy || busyMission || !demo} onClick={() => void make({ ...p, ...q.p, seed: Math.floor(Math.random() * 1e6) })}>
+            <Button key={q.name} size="sm" disabled={busy || busyMission || !demo} onClick={() => generate({ ...p, ...q.p, seed: Math.floor(Math.random() * 1e6) })}>
               {q.name}
             </Button>
           ))}

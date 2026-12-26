@@ -90,10 +90,10 @@ def test_ids_are_safe_file_names_and_unique():
 
 def test_every_piece_was_sliced_and_effort_scales_with_volume():
     assert {f"{e}/{i}" for e, i in ALL} == set(registry.slices()["pieces"])
-    for e, (ps, _) in registry.build().items():
+    for e, (ps, _) in built("orta")[0].items():
         for p in ps:
             row = registry.effort(e, p)
-            assert row["estimated"] is False and row["grams"] > 0 and row["minutes"] > 0
+            assert row["estimated"] is False and row["grams"] > 0 and row["minutes"] > 0, (e, p.id)
     long = next(p for p in registry.build({"batarya_boy": 190.0})["batarya_yatagi"][0])
     base = registry.effort("batarya_yatagi", piece("batarya_yatagi", long.id))
     more = registry.effort("batarya_yatagi", long)
@@ -117,6 +117,9 @@ def test_printed_mass_matches_the_mass_budget():
 def test_screw_sets_in_the_list_are_enough(tier):
     """Takımların içeriği ilandaki boy listesinden okunur. Kılavuzun izin verdiği iki boy değişimi hesaba katılır."""
     total = {s["size"]: s for s in registry.screws(picks(tier))}
+    # Dökümdeki her boy, listede seçili bir kaleme bağlıdır ve o kalem gerçekten bu çaptadır
+    for size, row in total.items():
+        assert picks(tier)[row["item"]] and ITEMS[row["item"]]["name"].startswith(size.split(" ")[0]), size
     # Kol profillerinde M4 x 30 yerine 25, panel eklerinde M3 x 8 yerine 10 olur
     may = {("M4", 30): (25, sum(s.qty for e in registry.ENTRIES for s in registry.screws_of(e, picks(tier)) if "M4 x 25 de olur" in s.use)), ("M3", 8): (10, 76)}
     for item, dia in (("vida_m3", "M3"), ("vida_seti", "M4")):

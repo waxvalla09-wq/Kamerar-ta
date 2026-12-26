@@ -187,12 +187,12 @@ export function Toaster() {
 
 /** Sunucu komutunu çalıştırır, hatayı bildirim olarak gösterir. Başarıda true döner. */
 export function useAction<A extends unknown[]>(fn: (...args: A) => Promise<unknown>, success?: string) {
-  const [busy, setBusy] = useState(false);
+  const [running, setRunning] = useState(0);
   const ref = useRef(fn);
   ref.current = fn;
   const run = useCallback(
     async (...args: A) => {
-      setBusy(true);
+      setRunning((n) => n + 1);
       try {
         await ref.current(...args);
         if (success) toast(success);
@@ -201,10 +201,10 @@ export function useAction<A extends unknown[]>(fn: (...args: A) => Promise<unkno
         toast(errorText(e), "critical");
         return false;
       } finally {
-        setBusy(false);
+        setRunning((n) => n - 1);
       }
     },
     [success],
   );
-  return [run, busy] as const;
+  return [run, running > 0] as const;
 }

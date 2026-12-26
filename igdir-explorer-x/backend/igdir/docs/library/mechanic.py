@@ -6,7 +6,7 @@ from ...core.text import num, number
 from .. import art
 from ..blocks import Block, bars, bullets, facts, figure, h, note, p, table
 from ..source import Source
-from .common import outer, torque_rows
+from .common import outer, torque_rows, unmeasured
 
 
 def print_table(s: Source) -> Block:
@@ -31,7 +31,7 @@ def print_text(s: Source) -> str:
 
 
 def print_note(s: Source) -> Block:
-    todo = sum(d["status"] == "olc" for g in s.prints["groups"] for d in g["dims"])
+    todo = unmeasured(s)
     open_ = f"{todo} ürün ölçüsü belgede bulunamadı, varsayılan değerle çizildi: basmadan önce ürün kumpasla ölçülmelidir. " if todo else ""
     return note(f"STL, 3MF ve DXF dosyaları platformun Baskı parçaları sayfasından indirilir ve listedeki ürünlere göre üretilir. {open_}Dosyalar dilimleyicide ve montaj denetiminde sınandı, hiçbiri basılıp denenmedi.", "warning", "Dosyalar")
 

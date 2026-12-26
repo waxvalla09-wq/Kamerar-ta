@@ -532,6 +532,17 @@ def _tall(f: Flowable, w: float) -> float:
     return 0.0 if isinstance(f, (CondPageBreak, NextPageTemplate, PageBreak)) else f.wrap(w, 9999)[1] + f.getSpaceBefore() + f.getSpaceAfter()
 
 
+def _start(out: list[Flowable], table: Table, w: float) -> None:
+    """Uzun tablo sayfanın dibinde tek satırla başlamaz: başlığı, girişi ve ilk üç satırı birlikte durur."""
+    at = len(out)
+    if at > 1 and type(out[-1]) is Paragraph and isinstance(out[-2], Title):
+        at -= 1
+    while at and isinstance(out[at - 1], (Title, CondPageBreak)):
+        at -= 1
+    table.wrap(w, 9999)
+    out.insert(at, CondPageBreak(sum(_tall(f, w) for f in out[at:]) + sum(table._rowHeights[:4]) + 6))
+
+
 def flow(blocks: list[Block], w: float, wide: float, room: float, wide_room: float, st: dict[str, ParagraphStyle], t: dict[str, str]) -> list[Flowable]:
     out: list[Flowable] = []
     width, height = w, room
@@ -562,6 +573,7 @@ def flow(blocks: list[Block], w: float, wide: float, room: float, wide_room: flo
             if len(b["rows"]) <= 8:
                 _hold(out, rows)
             else:
+                _start(out, rows[1], width)
                 out += rows
         elif kind == "note":
             out += [Spacer(1, 3), _note(b, width, st, t), Spacer(1, 10)]

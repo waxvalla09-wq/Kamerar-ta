@@ -70,7 +70,7 @@ test("ölçü değişince parça yeniden üretilir, sınır dışı değer kabul
   // Parça ayrıntısı aynı ölçüyü gösterir, süre artık hacimden tahmindir
   await page.goto("/uretim/parcalar?kalem=motor_yuvasi_on");
   await expect(page.getByRole("textbox", { name: dim.name })).toHaveValue("36,6");
-  await expect(page.getByText("Ölçü değiştiği için filaman ve süre hacimden tahmin edildi.")).toBeVisible();
+  await expect(page.getByText("Filaman ve süre hacimden tahmin edildi.")).toBeVisible();
   await page.getByRole("button", { name: `${dim.name}: başlangıç değerine dön` }).click();
   await expect(page.getByText(/sonucudur\. Süre yazıcınıza göre değişir\./)).toBeVisible();
   expect((await state(server)).revision).toBe(before.revision);
@@ -107,6 +107,11 @@ test("plaka çizimi DXF olarak iner, cıvata dökümü sunucudakiyle aynıdır",
   const rows = page.getByRole("table").getByRole("row");
   await expect(rows).toHaveCount(s.screws.length + 1);
   for (const [i, c] of s.screws.entries()) await expect(rows.nth(i + 1)).toHaveText(`${c.size}${c.qty}${c.nuts || "—"}`);
+
+  // Boya tıklayınca malzeme listesinde o cıvatanın ürünü açılır
+  await page.getByRole("link", { name: "M8 x 60" }).click();
+  await expect(page).toHaveURL(/\/malzeme\?kalem=vida_m8$/);
+  await expect(page.getByRole("heading", { name: "M8 x 60" })).toBeVisible();
 });
 
 test("malzeme seçimi baskı listesini değiştirir, uymayan ürün uyarı verir", async ({ page, server }) => {

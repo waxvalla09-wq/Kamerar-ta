@@ -44,6 +44,11 @@ test("kalem çıkarma, adet, alternatif, satıcı ve elle fiyat toplamı güncel
 
   await motor.getByRole("button", { name: "Artır" }).click();
   await expect.poll(async () => (await line("motor")).qty).toBe(7);
+  // Hızlı tıklamaların hepsi sayılır, sunucunun yanıtı beklenmez
+  await motor.getByRole("button", { name: "Artır" }).click({ clickCount: 3, delay: 5 });
+  await motor.getByRole("button", { name: "Azalt" }).click();
+  await expect(motor.getByRole("textbox", { name: "Adet" })).toHaveValue("9");
+  await expect.poll(async () => (await line("motor")).qty).toBe(9);
   await motor.getByRole("textbox", { name: "Adet" }).fill("8");
   await motor.getByRole("textbox", { name: "Adet" }).press("Enter");
   await expect.poll(async () => (await line("motor")).qty).toBe(8);
@@ -95,7 +100,7 @@ test("bütçe, dolar kuru ve satın alma durumu kaydedilir", async ({ page, serv
 });
 
 test("arama, süzgeçler ve parça bağlantısı", async ({ page, server }) => {
-  const { items } = (await (await server.api.get("/api/materials/catalog")).json()) as { items: { category: string }[] };
+  const { items } = (await (await server.api.get("/api/materials/catalog")).json()) as { items: { category: string; parts: string[] }[] };
   const rows = page.getByRole("checkbox", { name: / listede$/ });
   await page.getByLabel("Katalogda ara").fill("vnh5019");
   await expect(rows).toHaveCount(1);
@@ -107,7 +112,7 @@ test("arama, süzgeçler ve parça bağlantısı", async ({ page, server }) => {
   await expect(page).toHaveURL(/kategori=E/);
   await expect(rows).toHaveCount(items.filter((i) => i.category === "E").length);
   await page.goto("/malzeme?parca=lidar");
-  await expect(rows).toHaveCount(1);
+  await expect(rows).toHaveCount(items.filter((i) => i.parts.includes("lidar")).length);
   await page.getByRole("button", { name: "Parça süzgecini kaldır" }).click();
   await expect.poll(() => rows.count()).toBeGreaterThan(40);
 });

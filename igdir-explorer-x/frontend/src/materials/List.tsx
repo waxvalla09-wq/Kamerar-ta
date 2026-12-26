@@ -7,23 +7,29 @@ import { Thumb } from "./Thumb";
 
 const TEXT: Record<string, string> = { good: "text-good", alert: "text-alert", amber: "text-amber", ice: "text-ice", mute: "text-faint", cyan: "text-cyan" };
 
-function Quantity({ line, onChange }: { line: Line; onChange: (qty: number | null) => void }) {
+function Quantity({ line, onChange }: { line: Line; onChange: (qty: number) => Promise<boolean> }) {
   const [draft, setDraft] = useState(String(line.qty));
   useEffect(() => setDraft(String(line.qty)), [line.qty]);
+  // Düğmeler ekrandaki sayıdan sürer: hızlı tıklamada sunucunun yanıtı beklenmez, hiçbir tıklama boşa gitmez
+  const now = Math.round(Number(draft)) || line.qty;
+  const save = async (v: number) => {
+    setDraft(String(v));
+    if (!(await onChange(v))) setDraft(String(line.qty));
+  };
   const commit = () => {
     const v = Math.round(Number(draft));
     if (v === line.qty) return;
-    if (v >= 1 && v <= 999) onChange(v);
+    if (v >= 1 && v <= 999) void save(v);
     else setDraft(String(line.qty));
   };
   const btn = "grid h-7 w-6 place-items-center text-soft transition-colors hover:text-cyan disabled:opacity-30";
   return (
     <div className="flex h-7 w-[84px] items-center rounded-[4px] border border-line-strong bg-void/50">
-      <button type="button" aria-label="Azalt" disabled={line.qty <= 1} onClick={() => onChange(line.qty - 1)} className={btn}>
+      <button type="button" aria-label="Azalt" disabled={now <= 1} onClick={() => void save(now - 1)} className={btn}>
         <Minus className="size-3" />
       </button>
       <input aria-label="Adet" inputMode="numeric" value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} className="num w-full min-w-0 bg-transparent text-center text-[13px] font-medium text-ink outline-none" />
-      <button type="button" aria-label="Artır" onClick={() => onChange(line.qty + 1)} className={btn}>
+      <button type="button" aria-label="Artır" disabled={now >= 999} onClick={() => void save(now + 1)} className={btn}>
         <Plus className="size-3" />
       </button>
     </div>
@@ -76,7 +82,7 @@ const Row = memo(function Row({ item, line, catalog, photo, status, issue, selec
           </span>
         </button>
         <div className={cx("flex shrink-0 items-center gap-3 max-sm:flex-col max-sm:items-end max-sm:gap-1.5", !line.included && "opacity-45")}>
-          <Quantity line={line} onChange={(qty) => void edit.line(item.id, { qty })} />
+          <Quantity line={line} onChange={(qty) => edit.line(item.id, { qty })} />
           <div className="w-[118px] text-right">
             <div className="num text-[14px] font-semibold leading-5 text-ink">{line.made ? "—" : line.total === null ? "Fiyat yok" : lira(line.total)}</div>
             {!line.made && line.unit_price !== null && line.qty > 1 && <div className="num text-[12px] leading-4 text-faint">birim {lira(line.unit_price)}</div>}

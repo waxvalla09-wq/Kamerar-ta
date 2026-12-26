@@ -3,6 +3,7 @@ import { ArrowUpRight, FlaskConical, Radio, Square } from "lucide-react";
 import type { ReactNode } from "react";
 import { Code, Rich } from "@/doc/Text";
 import { api } from "@/lib/api";
+import { change } from "@/lib/change";
 import { cx, date, duration, fmt } from "@/lib/format";
 import { LOOK_TONE, useOrigin } from "@/lib/origin";
 import type { LinkStatus } from "@/lib/types";
@@ -27,9 +28,8 @@ export const VIEWS: [View, string][] = [
 export function Module({ software, module: m, state, view, onView, onModule }: { software: Software; module: SoftModule; state: SoftState | undefined; view: View; onView: (v: View) => void; onModule: (id: string) => void }) {
   const client = useQueryClient();
   const status = statusOf(m.id, state);
-  const put = (s: SoftState) => client.setQueryData(["software", "state"], s);
-  const [start, starting] = useAction(async () => put(await api.post<SoftState>("/api/software/test", { modules: [m.id] })));
-  const [stop, stopping] = useAction(async () => put(await api.post<SoftState>("/api/software/cancel")));
+  const [start, starting] = useAction(() => change(client, ["software", "state"], () => api.post<SoftState>("/api/software/test", { modules: [m.id] })));
+  const [stop, stopping] = useAction(() => change(client, ["software", "state"], () => api.post<SoftState>("/api/software/cancel")));
   const run = status === "running" ? state!.running! : null;
   return (
     <article className="flex min-w-0 flex-col">

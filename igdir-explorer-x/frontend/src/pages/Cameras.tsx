@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Crosshair, Download, ScanSearch } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useBoxes } from "@/cameras/boxes";
 import { type BoxKind, type Detection, type Detector, FEEDS, type FeedId, feedOf, RESOLUTIONS, useFeeds, useSources, useStamp } from "@/cameras/feeds";
 import { FeedRenderer, shared } from "@/cameras/FeedRenderer";
@@ -105,18 +105,24 @@ function MastAim() {
   const { ok, why } = useMovement();
   const [auto] = useAction(m.scan, "Direk kendiliğinden tarıyor.");
   const [pano, setPano] = useState<{ p: number; url?: string } | null>(null);
+  const job = useRef<AbortController | null>(null);
+  useEffect(() => () => job.current?.abort(), []);
   const capture = async () => {
+    const { signal } = (job.current = new AbortController());
     setPano({ p: 0 });
     try {
-      const c = await capturePanorama((p) => setPano({ p }), softwareGL() ? { height: 360, slices: 48 } : undefined);
+      const c = await capturePanorama((p) => signal.aborted || setPano({ p }), { signal, ...(softwareGL() && { height: 360, slices: 48 }) });
       const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/jpeg", 0.92));
-      setPano({ p: 1, url: blob ? URL.createObjectURL(blob) : undefined });
+      if (!blob) throw new Error("Panorama üretilemedi.");
+      if (!signal.aborted) setPano({ p: 1, url: URL.createObjectURL(blob) });
     } catch (e) {
+      if (signal.aborted) return;
       setPano(null);
       toast(e instanceof Error ? e.message : "Panorama üretilemedi.", "critical");
     }
   };
   const close = () => {
+    job.current?.abort();
     if (pano?.url) URL.revokeObjectURL(pano.url);
     setPano(null);
   };
@@ -180,7 +186,7 @@ function MastAim() {
           </div>
         ) : (
           <div className="py-10 text-center" role="status">
-            <p>Çevre dilim dilim çiziliyor</p>
+            <p>{pano?.p ? "Çevre dilim dilim çiziliyor" : "3B sahne hazırlanıyor"}</p>
             <div className="mx-auto mt-3 h-1.5 w-64 overflow-hidden rounded-[2px] bg-line">
               <div className="h-full bg-cyan transition-[width]" style={{ width: `${(pano?.p ?? 0) * 100}%` }} />
             </div>
