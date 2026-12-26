@@ -7,13 +7,39 @@ export interface SessionInfo {
   seconds_left: number;
 }
 
-type Status = "loading" | "anonymous" | "active" | "offline";
+interface Answer {
+  authenticated: boolean;
+  configured: boolean;
+  session: SessionInfo | null;
+}
+
+/** Girişin yapıldığı yer: sunucunun uçları. Web sürümünde `web/gate.ts` bunun yerine geçer. */
+export interface Door {
+  /** "elsewhere": platform başka bir sekmede açık (yalnız web sürümü) */
+  check(): Promise<Answer | "elsewhere">;
+  login(password: string): Promise<SessionInfo | "elsewhere">;
+  logout(): Promise<unknown>;
+  password(current: string, next: string): Promise<unknown>;
+}
+
+let door: Door = {
+  check: () => api.get<Answer>("/api/auth/session"),
+  login: async (password) => (await api.post<{ session: SessionInfo }>("/api/auth/login", { password })).session,
+  logout: () => api.post("/api/auth/logout"),
+  password: (current, next) => api.post("/api/auth/password", { current, new: next }),
+};
+export const setDoor = (d: Door) => (door = d);
+export const changePassword = (current: string, next: string) => door.password(current, next);
+
+type Status = "loading" | "anonymous" | "active" | "offline" | "elsewhere";
 
 interface SessionState {
   status: Status;
   configured: boolean;
   /** Oturum süresi dolduğu için girişe dönüldüyse true */
   expired: boolean;
+  /** Oturumun başka bir nedenle kapandığını giriş ekranında açıklayan yazı */
+  note: string | null;
   /** Yerel saate göre bitiş anı (ms) */
   endsAt: number;
   check: () => Promise<void>;
@@ -29,11 +55,13 @@ export const useSession = create<SessionState>((set, get) => ({
   status: "loading",
   configured: true,
   expired: false,
+  note: null,
   endsAt: 0,
 
   async check() {
     try {
-      const r = await api.get<{ authenticated: boolean; configured: boolean; session: SessionInfo | null }>("/api/auth/session");
+      const r = await door.check();
+      if (r === "elsewhere") return set({ status: r, endsAt: 0 });
       set({ status: r.authenticated ? "active" : "anonymous", configured: r.configured, endsAt: r.session ? endOf(r.session) : 0 });
     } catch {
       set({ status: "offline" });
@@ -41,13 +69,14 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   async login(password) {
-    const r = await api.post<{ session: SessionInfo }>("/api/auth/login", { password });
-    set({ status: "active", expired: false, endsAt: endOf(r.session) });
+    const s = await door.login(password);
+    if (s === "elsewhere") return set({ status: s, endsAt: 0 });
+    set({ status: "active", expired: false, note: null, endsAt: endOf(s) });
   },
 
   async logout() {
-    await api.post("/api/auth/logout").catch(() => undefined);
-    set({ status: "anonymous", expired: false, endsAt: 0 });
+    await door.logout().catch(() => undefined);
+    set({ status: "anonymous", expired: false, note: null, endsAt: 0 });
   },
 
   expire() {

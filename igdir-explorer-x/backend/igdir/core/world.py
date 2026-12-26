@@ -142,6 +142,10 @@ class World:
         self._place_rocks()
         self._rock_cache: dict[tuple[int, int, int], np.ndarray] = {}
 
+    def __reduce__(self) -> tuple[Any, ...]:
+        """Başka sürece yalnız parametreler gider, arazi orada aynı biçimde yeniden üretilir."""
+        return get_world, (self.params,)
+
     # ------------------------------------------------------------------ yükseklik
 
     def _place_craters(self) -> None:

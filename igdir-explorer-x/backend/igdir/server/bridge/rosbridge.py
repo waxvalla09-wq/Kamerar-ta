@@ -116,6 +116,8 @@ def _json(text: Any) -> Any:
 
 def explain(e: Exception) -> str:
     """Bağlantı hatasının operatöre söylenecek nedeni."""
+    if advice := getattr(e, "advice", None):  # web sürümünde nedeni tarayıcı katmanı söyler
+        return advice
     if isinstance(e, TimeoutError):
         return "Adres yanıt vermedi. Rover kapalı ya da başka bir ağda olabilir."
     if isinstance(e, socket.gaierror):

@@ -140,13 +140,18 @@ def main() -> None:
             out.flush()
 
     sys.path.insert(0, str(HERE.parents[2]))
+    execute(job, emit, os.getcwd())
+    out.flush()
+
+
+def execute(job: dict[str, Any], emit: Callable[[dict[str, Any]], None], folder: str) -> None:
+    """Betiği bu süreçte çalıştırır. Kısıtlar süreç kapanana kadar kalkmaz. `folder`: yazabildiği klasör"""
     from igdir.core.world import WorldParams
     from igdir.software.sdk import Rover, RoverError
 
     rover = Rover(WorldParams(**job["world"]), emit, float(job.get("pace", 0)), float(job.get("compute_s", 60)))
     rover.RoverError = RoverError  # type: ignore[attr-defined]
     sys.modules["rover"] = rover  # type: ignore[assignment]
-    folder = os.getcwd()
     limits(float(job.get("compute_s", 60)))
     guard([folder, tempfile.gettempdir()], [str(HERE.parents[1]), folder, *python_folders()])
     console = _Console(rover._write)
@@ -168,7 +173,6 @@ def main() -> None:
         emit({"t": "error", "at": rover.time(), "line": _where(error), "kind": "" if own else type(error).__name__, "text": text or type(error).__name__})
     rover._show()
     emit({"t": "end", "ok": error is None, "stats": rover._stats()})
-    out.flush()
 
 
 if __name__ == "__main__":

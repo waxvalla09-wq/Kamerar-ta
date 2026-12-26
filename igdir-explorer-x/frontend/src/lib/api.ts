@@ -1,4 +1,5 @@
 import { useSession } from "@/stores/session";
+import { net } from "./net";
 
 export class ApiError extends Error {
   constructor(
@@ -15,7 +16,7 @@ export class ApiError extends Error {
 async function open(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await net.request(path, {
       method,
       credentials: "same-origin",
       headers: { "X-Requested-With": "igdir", ...(body === undefined ? {} : { "Content-Type": "application/json" }) },

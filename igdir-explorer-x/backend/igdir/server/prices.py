@@ -20,7 +20,6 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 from bs4 import BeautifulSoup
-from PIL import Image
 
 from ..core.sizing import catalog
 from .db import Database
@@ -131,8 +130,14 @@ def parse_page(html: str, url: str) -> dict[str, Any]:
 
 def thumbnail(raw: bytes) -> bytes:
     """Fotoğrafı yeniden kodlar: en çok 640 piksel, WebP. Bozuk ya da görüntü olmayan veri reddedilir."""
+    from PIL import Image
+
     Image.MAX_IMAGE_PIXELS = 40_000_000
-    with Image.open(io.BytesIO(raw)) as im:
+    try:
+        im = Image.open(io.BytesIO(raw))
+    except Image.DecompressionBombError as e:
+        raise ValueError(str(e)) from None
+    with im:
         im = im.convert("RGBA")
         im.thumbnail((640, 640))
         flat = Image.new("RGB", im.size, "white")
@@ -276,7 +281,7 @@ class PriceChecker:
         try:
             raw, _ = await self._get(web, url, urlsplit(url).hostname or "", MAX_IMAGE, "image")
             data = await asyncio.to_thread(thumbnail, raw)
-        except (Refused, httpx.HTTPError, OSError, ValueError, Image.DecompressionBombError):
+        except (Refused, httpx.HTTPError, OSError, ValueError):
             return
         self.folder.mkdir(parents=True, exist_ok=True)
         name = hashlib.sha256(data).hexdigest()[:24] + ".webp"

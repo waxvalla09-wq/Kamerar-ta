@@ -5,7 +5,10 @@ import { defineConfig } from "vitest/config";
 
 const backend = process.env.IGDIR_BACKEND ?? "http://127.0.0.1:8000";
 
-export default defineConfig({
+/** `--mode web`: sunucunun kendisi tarayıcıda çalışır (`src/web/`), derlemesi `web/build.mjs` */
+export default defineConfig(({ mode }) => ({
+  define: { __WEB__: JSON.stringify(mode === "web") },
+  worker: { format: "es" },
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -35,4 +38,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

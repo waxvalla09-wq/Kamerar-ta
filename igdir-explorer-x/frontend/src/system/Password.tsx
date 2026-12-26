@@ -1,8 +1,8 @@
 import { Check, Circle, Eye, EyeOff } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
-import { api } from "@/lib/api";
 import { cx } from "@/lib/format";
+import { changePassword } from "@/stores/session";
 import { Button, Field } from "@/ui/controls";
 import { Note, useAction } from "@/ui/surface";
 
@@ -13,7 +13,7 @@ export function PasswordForm({ locked }: { locked: boolean }) {
   const [q, setQ] = useState({ current: "", next: "", again: "" });
   const [show, setShow] = useState(false);
   const [save, busy] = useAction(async () => {
-    await api.post("/api/auth/password", { current: q.current, new: q.next });
+    await changePassword(q.current, q.next);
     setQ({ current: "", next: "", again: "" });
     await client.invalidateQueries({ queryKey: ["system"] });
   }, "Parola değiştirildi, öteki oturumlar kapatıldı.");

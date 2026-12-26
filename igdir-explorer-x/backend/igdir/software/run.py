@@ -16,7 +16,7 @@ import sys
 import tempfile
 import traceback
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from ..docs.blocks import code
 from .checks import CHECKS
@@ -70,6 +70,16 @@ def show(module: str, d: dict[str, Any]) -> None:
         print(f"  {MARK[c['state']]} {c['name']}: {value}" + (f" (sınır: {c['limit']})" if c["limit"] else "") + (f"  {c['note']}" if c["note"] and c["state"] != "ok" else ""))
 
 
+def serve(modules: list[str], emit: Callable[[dict[str, Any]], None], draft: bool = False) -> None:
+    """Sunucunun istediği denemeler: adımlar ve sonuç olay olarak verilir. Taslak, kısıtlı izinlerle çalışır."""
+    if draft:
+        guard([str(ROOT), tempfile.gettempdir()], [str(ROOT), tempfile.gettempdir(), *python_folders(), "/proc", "/sys", "/dev", "/etc"], loopback=True, programs=(sys.executable,))
+    used = Used()
+    for m in modules:
+        d = check(m, lambda text: emit({"t": "step", "text": text}))
+        emit({"t": "result", "module": m, "result": d | {"used": used.files()}})
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="python -m igdir.software.run", description="Yazılım modüllerini sanal simülasyonda dener.")
     ap.add_argument("module", nargs="*", metavar="MODÜL", help="boşsa hepsi: " + ", ".join(CHECKS))
@@ -95,12 +105,7 @@ def main() -> int:
         out.write(json.dumps(event, ensure_ascii=False) + "\n")
         out.flush()
 
-    if args.taslak:
-        guard([str(ROOT), tempfile.gettempdir()], [str(ROOT), tempfile.gettempdir(), *python_folders(), "/proc", "/sys", "/dev", "/etc"], loopback=True, programs=(sys.executable,))
-    used = Used()
-    for m in args.module:
-        d = check(m, lambda text: emit({"t": "step", "text": text}))
-        emit({"t": "result", "module": m, "result": d | {"used": used.files()}})
+    serve(args.module, emit, args.taslak)
     return 0
 
 

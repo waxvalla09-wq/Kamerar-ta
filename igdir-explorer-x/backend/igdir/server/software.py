@@ -81,12 +81,15 @@ class SoftwareLab:
 
     # ------------------------------------------------------------------ süreç
 
+    async def _open(self, args: list[str], cwd: str, home: str, piped: bool) -> asyncio.subprocess.Process:
+        return await asyncio.create_subprocess_exec(
+            sys.executable, *args, cwd=cwd, env=clean_env(home), limit=32 * 1024**2, start_new_session=True,
+            stdin=asyncio.subprocess.PIPE if piped else asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+        )
+
     async def _lines(self, args: list[str], cwd: str, home: str, wall: float, stdin: bytes | None = None, check: bool = False) -> AsyncIterator[Event]:
         """Süreci çalıştırır, yazdığı JSON satırlarını verir. Okuyan vazgeçerse ya da süre dolarsa süreç durdurulur."""
-        proc = await asyncio.create_subprocess_exec(
-            sys.executable, *args, cwd=cwd, env=clean_env(home), limit=32 * 1024**2, start_new_session=True,
-            stdin=asyncio.subprocess.DEVNULL if stdin is None else asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
-        )
+        proc = await self._open(args, cwd, home, stdin is not None)
         self._live.add(proc)
         if check:
             self._current = proc
@@ -208,9 +211,8 @@ class SoftwareLab:
                 self.running = {"module": module, "draft": True, "step": "", "since": time.time(), "stopped": False}
                 try:
                     yield {"t": "step", "text": "Proje geçici klasöre kopyalanıyor"}
-                    root = Path(folder).resolve() / "proje"
-                    await asyncio.to_thread(overlay, root, files)
-                    async for e in self._lines(["-m", "igdir.software.run", module, "--json", "--taslak"], str(root / "backend"), folder, self._limit(module)):
+                    cwd = await self._copy(folder, files)
+                    async for e in self._lines(["-m", "igdir.software.run", module, "--json", "--taslak"], cwd, folder, self._limit(module)):
                         if e["t"] == "error":
                             yield {"t": "result", "module": module, "result": broken(e)}
                         else:
@@ -219,6 +221,12 @@ class SoftwareLab:
                     self.running = None
         finally:
             self._drop(folder)
+
+    async def _copy(self, folder: str, files: dict[str, str]) -> str:
+        """Taslakların deneneceği proje kopyası. Dönen: çalışma klasörü"""
+        root = Path(folder).resolve() / "proje"
+        await asyncio.to_thread(overlay, root, files)
+        return str(root / "backend")
 
     # ------------------------------------------------------------------ betikler
 

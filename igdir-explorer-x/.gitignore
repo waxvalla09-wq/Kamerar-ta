@@ -16,6 +16,8 @@ backend/var/
 # Node
 node_modules/
 frontend/dist/
+frontend/dist-web/
+frontend/dist-web.firebase.json
 *.tsbuildinfo
 .vite/
 

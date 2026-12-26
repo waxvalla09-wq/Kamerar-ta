@@ -52,6 +52,23 @@ class SecurityHeaders:
         await self.app(scope, receive, reply if scope["type"] == "http" else send)
 
 
+@asynccontextmanager
+async def services(app: FastAPI, settings: Settings, db: Database, auth: AuthService, lab: SoftwareLab) -> AsyncIterator[None]:
+    """Uçların kullandığı parçalar. Uygulama kapanınca hepsi durur."""
+    app.state.settings, app.state.db, app.state.auth = settings, db, auth
+    rt = Runtime(settings, db)
+    rt.cameras = CameraHub(rt.ros, settings.usb_camera_enabled)
+    app.state.runtime = rt
+    app.state.prices = PriceChecker(db, settings.data_dir, settings.price_check_enabled)
+    app.state.software = lab
+    rt.start()
+    yield
+    await app.state.software.close()
+    await app.state.prices.stop()
+    await rt.close()
+    db.close()
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -59,19 +76,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         db = Database(settings.data_dir / "igdir.db")
-        app.state.settings, app.state.db = settings, db
-        app.state.auth = AuthService(db, settings)
-        rt = Runtime(settings, db)
-        rt.cameras = CameraHub(rt.ros, settings.usb_camera_enabled)
-        app.state.runtime = rt
-        app.state.prices = PriceChecker(db, settings.data_dir, settings.price_check_enabled)
-        app.state.software = SoftwareLab(settings, db)
-        rt.start()
-        yield
-        await app.state.software.close()
-        await app.state.prices.stop()
-        await rt.close()
-        db.close()
+        async with services(app, settings, db, AuthService(db, settings), SoftwareLab(settings, db)):
+            yield
 
     app = FastAPI(title="İĞDIR-EXPLORER X", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.add_middleware(GZipMiddleware, minimum_size=2000)

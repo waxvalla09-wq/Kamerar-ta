@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { net, OPEN, type Socket } from "@/lib/net";
 import type { Decision, GridMap, LogEvent, MapState, Mode, RoverState } from "@/lib/types";
 import { useSession } from "./session";
 
@@ -87,7 +88,7 @@ async function openGrid(g: (Omit<GridMap, "cells"> & { data: string }) | null) {
   }
 }
 
-let ws: WebSocket | null = null;
+let ws: Socket | null = null;
 let retry = 0;
 let timer = 0;
 let pingTimer = 0;
@@ -173,15 +174,14 @@ function onMessage(raw: string) {
 
 function open() {
   if (!wanted) return;
-  const url = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/telemetry`;
-  const sock = new WebSocket(url);
+  const sock = net.socket("/ws/telemetry");
   ws = sock;
   sock.onopen = () => {
     retry = 0;
     useTelemetry.setState({ socket: "open" });
     pingTimer = window.setInterval(() => send({ type: "ping", t: performance.now() }), 2000);
   };
-  sock.onmessage = (e) => onMessage(e.data as string);
+  sock.onmessage = (e) => onMessage(e.data);
   sock.onclose = (e) => {
     window.clearInterval(pingTimer);
     if (ws !== sock) return;
@@ -213,5 +213,5 @@ export function connectTelemetry() {
 }
 
 export function send(msg: Record<string, unknown>) {
-  if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
+  if (ws?.readyState === OPEN) ws.send(JSON.stringify(msg));
 }
