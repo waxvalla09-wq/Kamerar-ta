@@ -124,7 +124,8 @@ export function Dialog({ open, onClose, title, children, footer, width = 520 }: 
     <dialog
       ref={ref}
       aria-label={title}
-      onClose={onClose}
+      // Olay, pencere kapandıktan sonra gelir. O arada yeniden açılmış pencereyi kapatmasın
+      onClose={() => open && !ref.current?.open && onClose()}
       onPointerDown={(e) => e.target === ref.current && onClose()}
       style={{ width: `min(${width}px, calc(100vw - 32px))` }}
       className="m-auto max-h-[86dvh] overflow-hidden rounded-[8px] border border-line-strong bg-plate p-0 text-ink shadow-[0_32px_80px_rgb(0_0_0/0.6)] backdrop:bg-void/75 backdrop:backdrop-blur-sm"

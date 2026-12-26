@@ -46,6 +46,7 @@ class Server:
         from .host import DEVICE, Host
         from .jobs import Jobs
         from .process import WebLab
+        from .restore import router as restore_router
         from .store import WebDatabase
 
         given = json.loads(session)
@@ -60,7 +61,8 @@ class Server:
         shims.offload = self.jobs.offload
         self.app = app
         app.router.lifespan_context = _nothing  # type: ignore[assignment]
-        app.include_router(extra(self.link))
+        app.state.flush = self.link.flush
+        app.include_router(restore_router)
         self.host = Host(app, self.link, given["origin"])
         self._close_draft()
         await self._life.enter_async_context(services(app, settings, self.db, self.auth, WebLab(settings, self.db, self.link.spawn)))
@@ -70,9 +72,11 @@ class Server:
         self._drafts = asyncio.create_task(self._keep_draft())
 
     def _close_draft(self) -> None:
-        """Önceki açılışta yarıda kalan görevi geçmişe yazar."""
-        for sql, args in self.db.get_setting(DRAFT, []):
-            self.db.run(sql, args)
+        """Önceki açılışta yarıda kalan görevi geçmişe yazar. Görev bittikten hemen sonra sayfa kapandıysa kaydı zaten vardır."""
+        rows = self.db.get_setting(DRAFT, [])
+        if rows and not self.db.one("SELECT 1 FROM missions WHERE id = ?", (rows[0][1][0],)):
+            for sql, args in rows:
+                self.db.run(sql, args)
         self.db.run("DELETE FROM settings WHERE key = ?", (DRAFT,))
 
     async def _keep_draft(self) -> None:
@@ -200,33 +204,3 @@ def app_settings() -> Any:
     from ..server.config import get_settings
 
     return get_settings()
-
-
-def extra(link: Any) -> Any:
-    """Yalnız web sürümünde olan uçlar."""
-    import tempfile
-    from pathlib import Path
-
-    from fastapi import APIRouter, Depends, Request
-
-    from ..server import system
-    from ..server.deps import Db, Rt, client_ip, fail, require_session
-
-    router = APIRouter(prefix="/api/system", dependencies=[Depends(require_session)])
-
-    @router.post("/restore")
-    async def restore(request: Request, db: Db, rt: Rt) -> dict[str, Any]:
-        """Yedeği geri yükler. Asıl sürümde bu iş uçbirimden yapılır. Yanıt gelince kayıtlar depoya yazılmıştır, sayfa yenilenir."""
-        with tempfile.TemporaryDirectory() as folder:
-            file = Path(folder) / "yedek.db"
-            file.write_bytes(await request.body())
-            try:
-                rows = system.restore(db, file)
-            except ValueError as e:
-                raise fail(422, "backup", str(e)) from None
-        db.audit("restore_cli", f"{sum(rows.values())} kayıt", client_ip(request))
-        if not await link.flush():
-            raise fail(507, "storage", "Tarayıcı, kayıtları deposuna yazmaya izin vermedi. Cihazda yer açıp yeniden deneyin.")
-        return {"rows": rows}
-
-    return router

@@ -136,11 +136,13 @@ class _Browser(Connection):
         import js  # type: ignore[import-not-found]
         from pyodide.ffi import create_proxy  # type: ignore[import-not-found]
 
+        if js.location.protocol == "https:" and not url.startswith("wss:") and not _local(url):
+            raise Unreachable(REFUSAL)
         self.ready: asyncio.Future[None] = asyncio.get_running_loop().create_future()
         try:
             self.ws = js.WebSocket.new(url)
         except Exception as e:  # tarayıcı adresi hiç denemeden reddetti
-            raise Unreachable(refusal(url)) from e
+            raise Unreachable(REFUSAL) from e
         self.ws.binaryType = "arraybuffer"
         self._hooks = {"open": create_proxy(self._opened), "message": create_proxy(self._heard), "close": create_proxy(self._ended)}
         for name, hook in self._hooks.items():
@@ -176,8 +178,7 @@ def _local(url: str) -> bool:
     return urlsplit(url).hostname in LOCAL
 
 
-def refusal(url: str) -> str:
-    return "Web sürümü yalnız wss:// ile başlayan adreslere ve bu cihazdaki (127.0.0.1) köprüye bağlanabilir. Tarayıcı, güvenli sayfadan şifresiz adrese izin vermez."
+REFUSAL = "Web sürümü yalnız wss:// ile başlayan adreslere ve bu cihazdaki (127.0.0.1) köprüye bağlanabilir. Tarayıcı, güvenli sayfadan şifresiz adrese izin vermez."
 
 
 def silence(url: str) -> str:

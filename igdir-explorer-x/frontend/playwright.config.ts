@@ -3,6 +3,7 @@ import { defineConfig } from "playwright/test";
 // Her işçi kendi sunucusunu boş bir veri klasörüyle başlatır (e2e/fixtures.ts). Derlenmiş arayüz sınanır.
 export default defineConfig({
   testDir: "e2e",
+  testIgnore: "web.spec.ts",
   outputDir: "e2e/out",
   globalSetup: "./e2e/build.ts",
   timeout: 90_000,

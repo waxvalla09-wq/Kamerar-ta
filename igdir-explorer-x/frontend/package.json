@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:web": "tsc -b && node web/build.mjs",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "e2e:web": "playwright test -c playwright.web.config.ts"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

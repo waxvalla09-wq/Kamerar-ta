@@ -136,6 +136,7 @@ test("yavaş bilgisayarda tıklanan kalem hemen açılır", async ({ page }) => 
     await row(page, item).getByRole("button", { name: product }).click();
     await expect(detail(page, item)).toBeVisible({ timeout: 3000 });
   }
+  await cdp.detach();
 });
 
 test("telefonda ayrıntı ayrı bir panelde açılıp kapanır", async ({ page }) => {

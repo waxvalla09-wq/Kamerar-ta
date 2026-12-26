@@ -235,7 +235,10 @@ export const gate: Door = {
   },
 
   async password(current, next) {
-    const pass = await setPassword((await signIn(current)).id, next);
+    const { id } = await signIn(current).catch((e) => {
+      throw e instanceof ApiError && e.code === "bad_password" ? new ApiError(400, e.code, "Mevcut parola hatalı.") : e;
+    });
+    const pass = await setPassword(id, next);
     if (kept) await keep({ ...kept, refresh: pass.refresh });
     boot.passwordChanged();
   },

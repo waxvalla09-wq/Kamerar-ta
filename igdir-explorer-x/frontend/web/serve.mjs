@@ -19,10 +19,11 @@ export function serve(config, port = 0) {
     const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let file = join(root, normalize(path));
     if (path === "/") file = join(root, "index.html");
-    if (hidden.some((h) => h.test(path)) || !file.startsWith(resolve(root)) || !existsSync(file) || !statSync(file).isFile()) file = rewrites.some((r) => pattern(r.source).test(path)) ? join(root, "index.html") : null;
+    if (hidden.some((h) => h.test(path)) || !file.startsWith(resolve(root)) || !existsSync(file) || !statSync(file).isFile()) file = rewrites.some((r) => pattern(r.source).test(path.replace(/\/$/, ""))) ? join(root, "index.html") : null;
     for (const r of rules) if (r.at.test(path)) for (const h of r.set) res.setHeader(h.key, h.value);
-    if (!file) return res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Sayfa bulunamadı.");
-    res.writeHead(200, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream", "Content-Length": statSync(file).size });
+    const found = file !== null;
+    file ??= join(root, "404.html");
+    res.writeHead(found ? 200 : 404, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream", "Content-Length": statSync(file).size });
     createReadStream(file).pipe(res);
   });
   return new Promise((done) => server.listen(port, "127.0.0.1", () => done(server)));

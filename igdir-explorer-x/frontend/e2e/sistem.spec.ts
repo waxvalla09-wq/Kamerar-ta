@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { request } from "playwright/test";
-import { expect, startRover, test } from "./fixtures";
+import { expect, startRover, test, WEB } from "./fixtures";
 
 const NEW = "e2e-yeni-parola";
 
 test.describe(() => {
   test.use({ ignore: /400/ });
   test("parola değişir, yanlış parola reddedilir", async ({ page, server }) => {
+    test.skip(WEB, "Web sürümünün parolasını Google tutar: web.spec.ts");
     const login = async (password: string) => {
       const api = await request.newContext({ baseURL: server.url, extraHTTPHeaders: { "X-Requested-With": "igdir", Origin: server.url } });
       const status = (await api.post("/api/auth/login", { data: { password } })).status();
@@ -40,6 +41,7 @@ test.describe(() => {
 });
 
 test("öteki oturum kapatılır", async ({ page, server }) => {
+  test.skip(WEB, "Web sürümünün sunucusunda tek oturum vardır");
   await server.api.delete("/api/auth/sessions");
   const other = await request.newContext({ baseURL: server.url, extraHTTPHeaders: { "X-Requested-With": "igdir", Origin: server.url }, userAgent: "Mozilla/5.0 (Android 16) Firefox/149.0" });
   await other.post("/api/auth/login", { data: { password: server.password } });
@@ -66,7 +68,7 @@ test("rover adresi denenir, kaydedilir ve geri alınır", async ({ page, server 
   await expect(field).toHaveValue(`ws://127.0.0.1:${server.bridge}`);
   await field.fill(`127.0.0.1:${server.bridge}`);
   await box.getByRole("button", { name: "Bağlantıyı dene" }).click();
-  await expect(box.getByText("Bilgisayar açık ama bu kapıda köprü çalışmıyor.")).toBeVisible();
+  await expect(box.getByText(WEB ? "Bu cihazda çalışan bir köprü bulunamadı." : "Bilgisayar açık ama bu kapıda köprü çalışmıyor.")).toBeVisible();
   const stop = await startRover(server);
   await box.getByRole("button", { name: "Bağlantıyı dene" }).click();
   await expect(box.getByText("Rover yazılımı sanal kartlarla çalışıyor.")).toBeVisible();
@@ -76,15 +78,17 @@ test("rover adresi denenir, kaydedilir ve geri alınır", async ({ page, server 
   await expect(field).toHaveValue("ws://10.1.2.3:9090");
   await page.reload();
   await expect(field).toHaveValue("ws://10.1.2.3:9090");
-  await box.getByRole("button", { name: /^Dosyadaki adrese dön/ }).click();
-  await expect(field).toHaveValue(`ws://127.0.0.1:${server.bridge}`);
-  await expect(box.getByRole("button", { name: /^Dosyadaki adrese dön/ })).toHaveCount(0);
+  const back = box.getByRole("button", { name: /^(Dosyadaki|İlk) adrese dön/ });
+  await back.click();
+  await expect(field).toHaveValue(`ws://127.0.0.1:${WEB ? 9090 : server.bridge}`);
+  await expect(back).toHaveCount(0);
+  if (WEB) await server.api.put("/api/system/rover", { data: { url: `ws://127.0.0.1:${server.bridge}` } });
 });
 
 test("sunucu ölçülür ve yedek iner", async ({ page }) => {
   await page.goto("/sistem?bolum=sunucu");
   const box = page.getByRole("region", { name: "Sunucu", exact: true });
-  await expect(box.getByRole("img", { name: /^İşlemci, son değer \d/ })).toBeVisible();
+  await expect(box.getByRole("img", { name: WEB ? /^Telemetri döngüsünün yükü, son değer \d/ : /^İşlemci, son değer \d/ })).toBeVisible();
   await expect(box.getByText("Açık ekran")).toBeVisible();
   const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Yedeği indir" }).click()]);
   expect(file.suggestedFilename()).toMatch(/^igdir-explorer-x-yedek-\d{4}-\d\d-\d\d\.db$/);

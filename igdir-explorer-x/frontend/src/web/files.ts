@@ -12,6 +12,8 @@ export class Files {
   private readonly got = new Map<string, number>();
   private readonly wanted = new Set<string>();
   private said = 0;
+  /** Paket ağından en son bayt gelen an */
+  private heard = 0;
 
   constructor(
     private readonly list: FileList,
@@ -55,7 +57,12 @@ export class Files {
 
   private async wasm(name: string, sha256: string) {
     const init = { integrity: `sha256-${b64(sha256)}` };
-    const res = await network(this.list.cdn + name, init).catch(() => null);
+    // Bütünlük denetimi yanıtı dosya bitene kadar bekletir. Ağın durup durmadığı öteki dosyalardan anlaşılır
+    const began = performance.now();
+    const stop = new AbortController();
+    const watch = setInterval(() => performance.now() - Math.max(began, this.heard) > STALL_MS && stop.abort(), 500);
+    const res = await network(this.list.cdn + name, { ...init, signal: stop.signal }).catch(() => null);
+    clearInterval(watch);
     const out = res?.ok ? res : await network(this.list.dir + name, init);
     if (!out.ok) throw new Error(`${name} indirilemedi (${out.status}).`);
     this.count(name, this.info(name)!.size);
@@ -90,6 +97,7 @@ export class Files {
       for await (const part of chunks(res.body!)) {
         clearTimeout(timer);
         timer = setTimeout(() => stop.abort(), STALL_MS);
+        if (url.startsWith(this.list.cdn)) this.heard = performance.now();
         if (n + part.length > size) throw new Error(`${name} beklenenden büyük.`);
         out.set(part, n);
         this.count(name, (n += part.length));
@@ -134,5 +142,9 @@ export async function unseal(url: string, name: string, key: string): Promise<Ui
   const data = new Uint8Array(await res.arrayBuffer());
   const raw = Uint8Array.from(atob(key), (c) => c.charCodeAt(0));
   const k = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.subarray(0, 12), additionalData: new TextEncoder().encode(name) }, k, data.subarray(12)));
+  try {
+    return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.subarray(0, 12), additionalData: new TextEncoder().encode(name) }, k, data.subarray(12)));
+  } catch {
+    throw new Error("Hesabın anahtarı bu sitenin paketine uymuyor. Yayın betiğini yeniden çalıştırın.");
+  }
 }

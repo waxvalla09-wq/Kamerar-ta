@@ -1,5 +1,5 @@
 import type { Page } from "playwright/test";
-import { expect, fresh, test } from "./fixtures";
+import { expect, fresh, test, WEB } from "./fixtures";
 
 const feed = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
@@ -74,7 +74,7 @@ test("kol kamerası hazır pozlarla numune alanına iner", async ({ page, rover 
 test("tarayıcı kamerası simülasyondan ayrı etiketlenir, OpenCV aynı görüntüde çalışır", async ({ page }) => {
   await page.getByLabel("Kaynak").selectOption("browser");
   await expect(page.getByText("GERÇEK KAMERA").first()).toBeVisible();
-  await expect(page.getByText(/OpenCV algılama açıkken/)).toBeVisible();
+  await expect(page.getByText(WEB ? /Görüntü bu cihazdan çıkmaz/ : /OpenCV algılama açıkken/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Kaya", exact: true })).toBeVisible();
   await page.getByRole("radio", { name: "OpenCV" }).click();
   await expect(page.getByText(/\d+ ms/).first()).toBeVisible({ timeout: 30_000 });

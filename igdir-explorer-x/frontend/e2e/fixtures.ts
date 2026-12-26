@@ -4,16 +4,20 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type APIRequestContext, test as base, expect, request } from "playwright/test";
+import { type APIRequestContext, test as base, expect, type Page, request } from "playwright/test";
 import type { RoverState } from "../src/lib/types";
+import { Tab } from "./inpage";
 
 const BACKEND = resolve(import.meta.dirname, "../../backend");
 const PYTHON = process.env.IGDIR_PYTHON ?? join(BACKEND, process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python");
 
+/** Aynı testler web sürümünde de çalışır: `playwright test -c playwright.web.config.ts` */
+export const WEB = process.env.IGDIR_E2E === "web";
+
 export interface Server {
   url: string;
   password: string;
-  api: APIRequestContext;
+  api: Pick<APIRequestContext, "get" | "post" | "put" | "delete">;
   /** Canlı kipte aranan rover köprüsünün kapısı. `startRover` çağrılana dek kapalıdır */
   bridge: number;
   state: Awaited<ReturnType<APIRequestContext["storageState"]>>;
@@ -40,7 +44,25 @@ export async function startRover({ bridge }: Server, { source = "sanal", speed =
 /** Sunucudan gelen son telemetri. Tarayıcıdan bağımsız kendi bağlantısını kullanır */
 type Rover = () => RoverState;
 
-export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { server: Server; own: string }>({
+/** Testin sonunda tarayıcı konsolunda beklenmeyen hata kalmadığını denetler */
+async function quiet(page: Page, ignore: RegExp | null, use: () => Promise<void>) {
+  const errors: string[] = [];
+  const add = (t: string) => void (ignore?.test(t) || errors.push(t));
+  const thrown = (e: Error) => add(e.message);
+  const said = (m: { type(): string; text(): string }) => m.type() === "error" && add(m.text());
+  page.on("pageerror", thrown).on("console", said);
+  await use();
+  page.off("pageerror", thrown).off("console", said);
+  expect(errors, "Tarayıcı konsolunda hata").toEqual([]);
+}
+
+// Yazılımla çizilen 3B sahne testleri yavaşlatmasın diye en hafif çizim ayarı seçilir
+const PREFS = { name: "igdir-tercihler", value: JSON.stringify({ state: { quality: "low", callouts: true }, version: 0 }) };
+
+type Fixtures = { ignore: RegExp | null; rover: Rover };
+type Shared = { server: Server; own: string };
+
+const local = base.extend<Fixtures, Shared>({
   /** Sunucuyu sonraki testler için kullanılmaz bırakan dosya, başında `test.use({ own: "ad" })` der ve kendi sunucusunu alır */
   own: ["", { option: true, scope: "worker" }],
   /** Tarayıcı konsolunda beklenen hatalar */
@@ -59,9 +81,7 @@ export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { serve
       }
       const api = await request.newContext({ baseURL: url, extraHTTPHeaders: { "X-Requested-With": "igdir", Origin: url } });
       expect((await api.post("/api/auth/login", { data: { password } })).ok()).toBe(true);
-      // Yazılımla çizilen 3B sahne testleri yavaşlatmasın diye en hafif çizim ayarı seçilir
-      const prefs = { name: "igdir-tercihler", value: JSON.stringify({ state: { quality: "low", callouts: true }, version: 0 }) };
-      await use({ url, password, api, bridge, state: { ...(await api.storageState()), origins: [{ origin: url, localStorage: [prefs] }] } });
+      await use({ url, password, api, bridge, state: { ...(await api.storageState()), origins: [{ origin: url, localStorage: [PREFS] }] } });
       await api.dispose();
       run.kill();
       rmSync(dir, { recursive: true, force: true });
@@ -83,18 +103,61 @@ export const test = base.extend<{ ignore: RegExp | null; rover: Rover }, { serve
   },
   baseURL: ({ server }, use) => use(server.url),
   storageState: ({ server }, use) => use(server.state),
-  page: async ({ page, ignore }, use) => {
-    const errors: string[] = [];
-    const add = (t: string) => ignore?.test(t) || errors.push(t);
-    page.on("pageerror", (e) => add(e.message));
-    page.on("console", (m) => m.type() === "error" && add(m.text()));
-    await use(page);
-    expect(errors, "Tarayıcı konsolunda hata").toEqual([]);
+  page: ({ page, ignore }, use) => quiet(page, ignore, () => use(page)),
+});
+
+/** Web sürümü: bir işçinin testleri aynı tarayıcı profilini kullanır, her test sayfayı yeniden açarak başlar */
+const inPage = base.extend<Fixtures & { renew: void }, Shared & { tab: Tab }>({
+  own: ["", { option: true, scope: "worker" }],
+  ignore: [null, { option: true }],
+  tab: [
+    async ({ browser }, use) => {
+      const tab = await Tab.open(browser);
+      await tab.login();
+      await use(tab);
+      await tab.close();
+    },
+    { scope: "worker" },
+  ],
+  server: [
+    async ({ tab }, use) => {
+      const bridge = await freePort();
+      await tab.api.put("/api/system/rover", { data: { url: `ws://127.0.0.1:${bridge}` } });
+      await use({ url: tab.url, password: tab.google.password, api: tab.api as unknown as Server["api"], bridge, state: { cookies: [], origins: [] } });
+    },
+    { scope: "worker" },
+  ],
+  renew: [
+    async ({ tab, viewport }, use) => {
+      await tab.page.setViewportSize(viewport!);
+      await tab.page.evaluate(({ name, value }) => (localStorage.clear(), sessionStorage.clear(), localStorage.setItem(name, value)), PREFS);
+      tab.last = null;
+      await tab.page.goto(tab.url);
+      await tab.ready();
+      await use();
+    },
+    { auto: true, timeout: 60_000 },
+  ],
+  page: async ({ tab, ignore }, use) => {
+    const page = new Proxy(tab.page, {
+      get(target, name) {
+        if (name === "goto") return (path: string) => tab.go(path);
+        const v = Reflect.get(target, name) as unknown;
+        return typeof v === "function" ? v.bind(target) : v;
+      },
+    });
+    await quiet(tab.page, ignore, () => use(page));
+  },
+  rover: async ({ tab }, use) => {
+    await expect.poll(() => tab.last !== null, { message: "Telemetri gelmedi" }).toBe(true);
+    await use(() => tab.last!);
   },
 });
 
+export const test = WEB ? (inPage as unknown as typeof local) : local;
+
 /** Görevi bitirir, rover'ı küçük ve hafif bir arazinin üssüne alır, ayarları başlangıca döndürür */
-export async function fresh(api: APIRequestContext, seed = 7) {
+export async function fresh(api: Server["api"], seed = 7) {
   await api.post("/api/missions/current/abort");
   await api.post("/api/rover/estop/release");
   await api.post("/api/rover/stop");

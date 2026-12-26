@@ -27,6 +27,8 @@ export function hosting(dir) {
         header("**", {
           "Content-Security-Policy": csp("'self'"), "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin",
           "Permissions-Policy": "camera=(self), microphone=(), geolocation=()", "Cross-Origin-Opener-Policy": "same-origin", "Cache-Control": "no-cache",
+          // Parolayla girilen bir site, arama sonuçlarında çıkmasın
+          "X-Robots-Tag": "noindex",
         }),
         header("/assets/**", { "Cache-Control": FOREVER }),
         header("/py/*/**", { "Cache-Control": FOREVER }),

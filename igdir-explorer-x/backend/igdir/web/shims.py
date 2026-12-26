@@ -27,6 +27,10 @@ def install() -> None:
     import anyio.to_thread
 
     anyio.to_thread.run_sync = _run_sync  # type: ignore[assignment]
+    if sys.platform == "emscripten":
+        from pyodide.webloop import WebLoop  # type: ignore[import-not-found]
+
+        WebLoop.run_in_executor = _run_in_executor
     sys.meta_path.insert(0, _Absent())
     for name in LATER:
         sys.modules[name] = _Later(name)
@@ -62,6 +66,11 @@ async def _to_thread(f: Callable[..., Any], /, *args: Any, **kw: Any) -> Any:
         return await asyncio.wrap_future(later)
     await asyncio.sleep(0)  # bekleyen telemetri önce gönderilir
     return f(*args, **kw)
+
+
+def _run_in_executor(loop: asyncio.AbstractEventLoop, executor: Any, f: Callable[..., Any], *args: Any) -> asyncio.Future[Any]:
+    """Pyodide'nin olay döngüsü havuza bakmaz, işi o anda yapar: arka arkaya verilen işler sunucuyu kilitler."""
+    return loop.create_task(_to_thread(f, *args))
 
 
 async def _run_sync(f: Callable[..., Any], *args: Any, abandon_on_cancel: bool = False, cancellable: bool | None = None, limiter: Any = None) -> Any:

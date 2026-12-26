@@ -1,6 +1,6 @@
 import type { Locator, Page } from "playwright/test";
 import type { LinkStatus, LiveTarget, MissionRecord } from "../src/lib/types";
-import { expect, fresh, type Server, startRover, test } from "./fixtures";
+import { expect, fresh, type Server, startRover, test, WEB } from "./fixtures";
 
 let stop: (() => void) | null = null;
 const mode = async (server: Server, m: "demo" | "live") => expect((await server.api.post("/api/ops/mode", { data: { mode: m } })).ok()).toBe(true);
@@ -62,7 +62,8 @@ test("rover yokken ne yapılacağını söyler, rover açılınca kendiliğinden
   const help = page.getByRole("heading", { name: "Rover bekleniyor" });
   await expect(help).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "CANLI KİP, BAĞLANTI YOK" })).toHaveAttribute("data-origin", "nolink");
-  await expect(page.getByRole("button", { name: "Hareket izni ver" })).toBeDisabled();
+  if (WEB) await expect(page.getByText(/Web sürümü yalnız wss:\/\/ ile başlayan/)).toBeVisible();
+  else await expect(page.getByRole("button", { name: "Hareket izni ver" })).toBeDisabled();
   await page.getByRole("radio", { name: "Gazebo" }).click();
   await expect(page.getByText("ros2 launch igdir_bringup sim.launch.py")).toBeVisible();
   stop = await startRover(server, { source: "gazebo" });
@@ -78,6 +79,15 @@ test("izinsiz kıpırdamaz, izinle sürülür, acil durdurma izni düşürür", 
   await page.waitForTimeout(700);
   await page.keyboard.up("w");
   expect(rover().odometer ?? 0).toBeLessThan(0.02);
+  if (WEB) {
+    // Web sürümü gerçek rover'ı yalnız izler ve durdurur
+    await page.getByRole("button", { name: "Donanım komutları kapalı" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "ACİL DURDUR" }).click();
+    await expect.poll(() => rover().estop).toBe(true);
+    return;
+  }
   await permit(page);
   await page.keyboard.down("w");
   await expect.poll(v).toBeGreaterThan(0.1);
@@ -91,6 +101,7 @@ test("izinsiz kıpırdamaz, izinle sürülür, acil durdurma izni düşürür", 
 });
 
 test("haritadan hedef, görülen taş ve gerçek görev", async ({ server, page, rover }) => {
+  test.skip(WEB, "Web sürümü gerçek rover'a hareket komutu göndermez");
   await connect(server, page, 5);
   await permit(page);
   await page.getByRole("radio", { name: "Hedef ver" }).click();

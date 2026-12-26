@@ -83,18 +83,20 @@ export function Arming() {
         <Dialog open={open} onClose={close} title={__WEB__ ? "Web sürümü rover'ı yalnız izler" : "Donanım komutları sunucuda kapalı"} footer={<Button onClick={close}>Tamam</Button>}>
           {__WEB__ ? (
             <p>Gerçek motorlara hareket komutu yalnız bilgisayara kurulan sürümden, hareket izniyle gönderilir. Acil durdurma bu sürümde de çalışır.</p>
-          ) : <div className="space-y-3">
-            <p>Platform şu an rover'ı yalnız izler. Bu ayar bilerek dosyadan değiştirilir, ekrandan açılamaz.</p>
-            <ol className="list-decimal space-y-2 pl-5">
-              <li>
-                <code className="font-mono text-[12.5px] text-ink">igdir-explorer-x/.env</code> dosyasında şu satırı değiştirin:
-                <pre className="mt-1.5 overflow-x-auto rounded-[4px] border border-line bg-void/60 px-3 py-2 font-mono text-[12.5px] text-ice">IGDIR_ALLOW_HARDWARE_COMMANDS=true</pre>
-              </li>
-              <li>Platform sunucusunu yeniden başlatın.</li>
-              <li>Bu sayfaya dönün ve hareket izni verin.</li>
-            </ol>
-            <p>Acil durdurma bu ayardan bağımsızdır, her zaman çalışır.</p>
-          </div>}
+          ) : (
+            <div className="space-y-3">
+              <p>Platform şu an rover'ı yalnız izler. Bu ayar bilerek dosyadan değiştirilir, ekrandan açılamaz.</p>
+              <ol className="list-decimal space-y-2 pl-5">
+                <li>
+                  <code className="font-mono text-[12.5px] text-ink">igdir-explorer-x/.env</code> dosyasında şu satırı değiştirin:
+                  <pre className="mt-1.5 overflow-x-auto rounded-[4px] border border-line bg-void/60 px-3 py-2 font-mono text-[12.5px] text-ice">IGDIR_ALLOW_HARDWARE_COMMANDS=true</pre>
+                </li>
+                <li>Platform sunucusunu yeniden başlatın.</li>
+                <li>Bu sayfaya dönün ve hareket izni verin.</li>
+              </ol>
+              <p>Acil durdurma bu ayardan bağımsızdır, her zaman çalışır.</p>
+            </div>
+          )}
         </Dialog>
       )}
     </>

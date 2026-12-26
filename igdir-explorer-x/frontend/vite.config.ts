@@ -5,11 +5,20 @@ import { defineConfig } from "vitest/config";
 
 const backend = process.env.IGDIR_BACKEND ?? "http://127.0.0.1:8000";
 
+/** Yayındaki sayfanın telefonda ana ekrana eklenebilmesi için. Dosyaları `web/site/` */
+const installable = {
+  name: "ana-ekran",
+  transformIndexHtml: () => [
+    { tag: "link", attrs: { rel: "manifest", href: "/site.webmanifest" } },
+    { tag: "link", attrs: { rel: "apple-touch-icon", href: "/ikon-maske-512.png" } },
+  ],
+};
+
 /** `--mode web`: sunucunun kendisi tarayıcıda çalışır (`src/web/`), derlemesi `web/build.mjs` */
 export default defineConfig(({ mode }) => ({
   define: { __WEB__: JSON.stringify(mode === "web") },
   worker: { format: "es" },
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), mode === "web" && installable],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

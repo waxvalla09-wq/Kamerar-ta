@@ -7,6 +7,8 @@ let worker: Worker | null = null;
 let ids = 0;
 let lost: () => void = () => undefined;
 let started: { done: () => void; fail: (e: Error) => void } | null = null;
+/** İşçiye ilk iletisi gitti. Sunucuyu açma isteği ondan önce gönderilemez */
+let listed: Promise<unknown> = Promise.resolve();
 const waits = new Map<number, () => void>();
 
 interface Call {
@@ -101,7 +103,7 @@ export function prepare() {
   worker = w;
   w.onmessage = (e: MessageEvent<FromServer>) => worker === w && hear(e.data);
   w.onerror = (e) => worker === w && !running() && hear({ t: "olmadi", text: "Sunucunun işçisi açılamadı.", detail: e.message ?? "" });
-  fetch("/py/liste.json")
+  listed = fetch("/py/liste.json")
     .then((r) => (r.ok ? (r.json() as Promise<FileList>) : Promise.reject(new Error(String(r.status)))))
     .then((list) => w.postMessage({ t: "hazirla", list } satisfies ToServer))
     .catch((e) => worker === w && hear({ t: "olmadi", text: "Dosya listesi alınamadı. İnternet bağlantısını denetleyin.", detail: String(e) }));
@@ -114,7 +116,7 @@ export function open(files: Identity["files"], key: string, admission: Admission
   useBoot.setState({ signed: true });
   return new Promise((done, fail) => {
     started = { done, fail };
-    post({ t: "ac", files, key, admission, device, owner: OWNER });
+    void listed.then(() => post({ t: "ac", files, key, admission, device, owner: OWNER }));
   });
 }
 

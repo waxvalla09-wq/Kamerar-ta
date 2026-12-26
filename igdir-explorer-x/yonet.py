@@ -11,6 +11,11 @@
     python3 yonet.py parola-ozeti         IGDIR_ADMIN_PASSWORD_HASH için özet üretir
     python3 yonet.py geri-yukle yedek.db  Sistem sayfasından indirilen yedeği geri yükler
 
+    python3 yonet.py web-yayinla          web sürümünü Firebase'de kendi projesine yayınlar, öteki projelere dokunmaz
+    python3 yonet.py web-yayinla --parola sitenin giriş parolasını da değiştirir
+    python3 yonet.py web-yayinla --cikis  bu bilgisayardaki Google girişini siler
+    python3 yonet.py web-derle            web sürümünü yayınlamadan derler
+
     python3 yonet.py gelistir             kod değişince yenilenen sunucu ve arayüz: http://127.0.0.1:5173
     python3 yonet.py test [--tarayici]    birim testleri, istenirse tarayıcı testleri
 
@@ -170,6 +175,27 @@ def develop(args):
         server.wait()
 
 
+def web_tools():
+    """Web sürümü yalnız Node.js ister, sunucunun kurulu olması gerekmez."""
+    n = npm()
+    if not (FRONT / "node_modules").exists():
+        say("Arayüz paketleri")
+        need(run([n, "ci", "--no-audit", "--no-fund"], FRONT), "Arayüz paketleri kurulamadı")
+    return n
+
+
+def web_build(args):
+    need(run([web_tools(), "run", "build:web"], FRONT), "Web sürümü derlenemedi")
+
+
+def web_publish(args):
+    if not {"--giris", "--cikis"} & set(args):
+        web_build([])
+    else:
+        web_tools()
+    return run([shutil.which("node"), "web/publish.mjs", *args], FRONT)
+
+
 def test(args):
     python, n = ready(), npm()
     steps = [
@@ -178,7 +204,7 @@ def test(args):
         ("Arayüzün birim testleri", [n, "test"], FRONT),
     ]
     if "--tarayici" in args:
-        steps.append(("Tarayıcı testleri", [n, "run", "e2e"], FRONT))
+        steps += [("Tarayıcı testleri", [n, "run", "e2e"], FRONT), ("Web sürümünün tarayıcı testleri", [n, "run", "e2e:web"], FRONT)]
     failed = []
     for name, cmd, cwd in steps:
         say(name)
@@ -204,6 +230,8 @@ COMMANDS = {
     "parola": module("igdir.cli", "set-password"),
     "parola-ozeti": module("igdir.cli", "hash-password"),
     "geri-yukle": module("igdir.cli", "restore"),
+    "web-derle": web_build,
+    "web-yayinla": web_publish,
 }
 
 
@@ -214,7 +242,7 @@ def main():
         return 0
     if cmd not in COMMANDS:
         fail(f"Böyle bir komut yok: {cmd}\nKomutlar: {', '.join(COMMANDS)}")
-    if args and args[0] in ("-h", "--help") and cmd in ("kur", "gelistir", "test"):
+    if args and args[0] in ("-h", "--help") and cmd in ("kur", "gelistir", "test", "web-derle", "web-yayinla"):
         print("\n".join(line for line in __doc__.splitlines() if f"yonet.py {cmd}" in line))
         return 0
     return COMMANDS[cmd](args) or 0

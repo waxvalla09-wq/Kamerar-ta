@@ -28,3 +28,4 @@ ros2_ws/log/
 
 # Test çıktıları
 frontend/e2e/out/
+frontend/e2e/out-web/

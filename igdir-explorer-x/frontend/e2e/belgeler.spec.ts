@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import type { Page } from "playwright/test";
-import { expect, fresh, test } from "./fixtures";
+import { expect, fresh, test, WEB } from "./fixtures";
 
 const library = async (api: { get: (p: string) => Promise<{ json: () => Promise<{ groups: { items: { id: string; title: string; file: string }[] }[] }> }> }) => (await (await api.get("/api/documents")).json()).groups.flatMap((g) => g.items);
 
-/** Düğmeye basınca inen dosyanın adı ve başlangıcı */
+/** Düğmeye basınca inen dosyanın adı ve başlangıcı. Web sürümünde belgeyi tarayıcı üretir, ilki uzun sürer */
 async function pdf(page: Page, press: () => Promise<void>) {
-  const [file] = await Promise.all([page.waitForEvent("download"), press()]);
+  const [file] = await Promise.all([page.waitForEvent("download", { timeout: WEB ? 90_000 : 15_000 }), press()]);
   return { name: file.suggestedFilename(), head: readFileSync(await file.path()).subarray(0, 4).toString() };
 }
 

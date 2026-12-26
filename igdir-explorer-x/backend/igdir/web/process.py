@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib
 import json
 import sys
 import time
@@ -15,6 +16,7 @@ from typing import Any, Callable, Protocol
 from ..server.config import PROJECT_ROOT, Settings
 from ..server.db import Database
 from ..server.software import SoftwareLab
+from .shims import LATER
 
 
 class Child(Protocol):
@@ -137,12 +139,16 @@ def _run_loop(main: Any, *, debug: bool | None = None, loop_factory: Any = None)
 
 
 def _place(files: dict[str, str]) -> None:
-    """Taslakları yazar. Eski derlenmiş hâlleri silinir, yoksa Python onları kullanır."""
+    """Taslakları yazar. Asıl kodun derlenmiş ve önceden yüklenmiş hâlleri bırakılır, yoksa deneme onunla yapılır."""
     for path, text in files.items():
         file = PROJECT_ROOT / path
         file.write_text(text, "utf-8", newline="\n")
         for old in (file.parent / "__pycache__").glob(f"{file.stem}.*.pyc"):
             old.unlink()
+    if files:
+        for name in [n for n in sys.modules if n.startswith("igdir.") and not n.startswith("igdir.web") and n not in LATER]:
+            del sys.modules[name]
+        importlib.invalidate_caches()
 
 
 def run(job: str, write: Callable[[str], None]) -> int:

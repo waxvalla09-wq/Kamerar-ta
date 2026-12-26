@@ -80,6 +80,9 @@ async function python() {
 
 function site() {
   execFileSync(process.execPath, [join(front, "node_modules/vite/bin/vite.js"), "build", "--mode", "web", "--outDir", OUT, "--emptyOutDir", "false", "--logLevel", "warn"], { cwd: front, stdio: "inherit" });
+  cpSync(join(here, "site"), OUT, { recursive: true });
+  // Bilinmeyen adreste de platform açılır, yanıtın kodu 404 olur
+  cpSync(join(OUT, "index.html"), join(OUT, "404.html"));
   const figures = join(root, "backend/igdir/data/figures");
   mkdirSync(join(OUT, "belge"), { recursive: true });
   for (const f of readdirSync(figures)) if (f.endsWith(".jpg")) cpSync(join(figures, f), join(OUT, "belge", f));

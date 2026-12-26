@@ -6,6 +6,7 @@ yardımcılar arasında paylaştırılır.
 
 from __future__ import annotations
 
+import asyncio
 import pickle
 from concurrent.futures import Future
 from itertools import count
@@ -62,15 +63,21 @@ class Jobs:
         return None
 
     def done(self, id: int, answer: bytes | None) -> None:
-        """answer None ise işçi kapandı: hesap burada yapılır."""
-        answer = answer.to_bytes() if hasattr(answer, "to_bytes") else answer
+        """answer None ise işçi kapandı: hesap burada yapılır. Her iş ayrı bir adımdır, araya telemetri ve istekler girer."""
         out, (f, args), finish = self._waiting.pop(id)
+        if answer is None:
+            asyncio.get_event_loop().call_soon(self._settle, out, lambda: f(*args))
+            return
+        ok, value = pickle.loads(answer.to_bytes() if hasattr(answer, "to_bytes") else answer)
+        if ok:
+            self._settle(out, lambda: finish(value))
+        else:
+            out.set_exception(value)
+
+    @staticmethod
+    def _settle(out: Future[Any], work: Callable[[], Any]) -> None:
         try:
-            if answer is None:
-                out.set_result(f(*args))
-                return
-            ok, value = pickle.loads(answer)
-            out.set_result(finish(value)) if ok else out.set_exception(value)
+            out.set_result(work())
         except Exception as e:  # noqa: BLE001 - hata sonucu bekleyene ulaşır
             out.set_exception(e)
 
