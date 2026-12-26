@@ -34,7 +34,7 @@ from .export import mesh
 from .measure import Dims
 from .mech import camera_screws, camera_size
 from .piece import Piece, Place
-from .rover import BASE_TOP, BOGIE, BOGIE_Y, CY, DECK, DIFF_ARM, DIFF_BAR, DIFF_X, FRONT, HIGH, HORN, KNEE, LOW, MIDDLE, PIVOT, PLATE, PROFILE, REAR, ROCKER_Y, TRIM, WHEEL_Y, along, angle, unit
+from .rover import BASE_TOP, BOGIE, BOGIE_Y, CY, DECK, DIFF_ARM, DIFF_BAR, DIFF_X, FRONT, HIGH, KNEE, LOW, MIDDLE, PIVOT, PLATE, PROFILE, REAR, ROCKER_Y, TRIM, WHEEL_Y, along, angle, unit
 from .shape import box, spots, text
 
 OUT = DATA_DIR.parents[2] / "frontend/src/three/rover"

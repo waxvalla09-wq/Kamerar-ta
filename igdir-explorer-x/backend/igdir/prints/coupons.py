@@ -8,7 +8,7 @@ from __future__ import annotations
 from manifold3d import Manifold
 
 from .measure import Dims
-from .piece import Piece
+from .piece import Piece, having
 from .shape import EPS, box, circle, cut, cyl, hexagon, join, poly, prism, rect, ring, text
 from .suspension import plug
 
@@ -47,5 +47,5 @@ def coupons(d: Dims) -> list[Piece]:
         Piece("boru", "Karbon boru denemesi", seat(d.boru_dis / 2 + d.bosluk_boru, 3.5, 8, "BORU"), note="Boru elle girmeli, sallanmamalı.", loose=True),
         Piece("mil", "Döner mil denemesi", pin, note="Halkayla birlikte denenir.", loose=True),
         Piece("halka", "Döner göbek denemesi", hub, note="Milin çevresinde sallanmadan, sürtmeden dönmeli.", loose=True),
-        Piece("sensor", "Ultrasonik ağız denemesi", mouth, note="Sensörün dişli boğazı geçmeli.", loose=True),
+        Piece("sensor", "Ultrasonik ağız denemesi", mouth, note="Sensörün dişli boğazı geçmeli.", loose=True, when=having("ultrasonik")),
     ]

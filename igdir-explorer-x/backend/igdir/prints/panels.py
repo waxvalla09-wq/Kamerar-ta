@@ -7,9 +7,9 @@ import math
 from manifold3d import CrossSection, Manifold
 
 from .measure import Dims
-from .piece import STAY, Piece, flip, move, spin
+from .piece import STAY, Piece, flip, having, move, spin
 from .rover import CY, DECK, HIGH, LOW, PIVOT, PLATE, PROFILE
-from .shape import EPS, HEAD, HOLE, NUT, SKIN, bore, box, circle, cut, cyl, flat_union, join, limb, loft, mirror_y, nut, poly, prism, rect, ring, round_in, round_out, slot, spots, teardrop
+from .shape import EPS, HEAD, SKIN, bore, box, circle, cut, cyl, flat_union, join, limb, mirror_y, nut, poly, prism, rect, round_in, round_out, slot, teardrop
 from .suspension import engrave
 
 P2 = tuple[float, float]
@@ -273,5 +273,5 @@ def end_panels(d: Dims) -> list[Piece]:
     y, z = FRONT_SONAR
     ry, rz = REAR_SONAR
     rear = [move(0, s * ry, rz) @ spin("z", 180) @ spin("x", 90) @ move(0, -y, -z) for s in (1, -1)]
-    out.append(Piece("sensor_halka", "Ultrasonik sensör halkası", sonar_ring(d), (0, 90, 0), (STAY, flip("y"), *rear), "Önce bir tane basıp sensörü deneyin."))
+    out.append(Piece("sensor_halka", "Ultrasonik sensör halkası", sonar_ring(d), (0, 90, 0), (STAY, flip("y"), *rear), "Önce bir tane basıp sensörü deneyin.", when=having("ultrasonik")))
     return out

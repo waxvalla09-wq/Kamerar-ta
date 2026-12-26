@@ -94,7 +94,7 @@ const figures = {
       await page.waitForTimeout(5000);
       save(name, await page.evaluate(studio, camera));
     };
-    await shot("govde.jpg", { explode: 0 }, { eye: [1.95, 1.05, 1.9], at: [0, 0.43, 0], fov: 25, w: 1800, h: 1100, exposure: 1.4 });
+    await shot("govde.jpg", { explode: 0 }, { eye: [1.95, 1.05, 1.9], at: [0, 0.41, 0], fov: 26.5, w: 1800, h: 1100, exposure: 1.4 });
     await shot("patlatilmis.jpg", { explode: 1 }, { eye: [2.9, 1.8, 2.9], at: [0.03, 0.55, 0.03], fov: 28, w: 1800, h: 1260, exposure: 1.75, floor: false });
     await page.close();
   },

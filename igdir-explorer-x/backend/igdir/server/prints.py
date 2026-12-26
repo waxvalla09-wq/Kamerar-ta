@@ -17,7 +17,7 @@ from ..prints import assembly, plates, registry
 from ..prints.export import entry as add
 from ..prints.export import glb, stl, threemf
 from ..prints.measure import DimError, Dims, clean, resolve, table
-from ..prints.piece import STAY, Piece
+from ..prints.piece import STAY, Piece, wanted
 from ..prints.registry import BY_ID, DENSITY, ENTRIES, Entry
 from .db import Database
 from .materials import Materials
@@ -38,6 +38,7 @@ class Prints:
         lines = m.lines(self.tier, m.prices())
         self.options: dict[str, str | None] = {r["item"]: r["option"] if r["included"] else None for r in lines}
         self.products = {i: self._product(m, i) for i in self.options}
+        self.names = {i: row["name"] for i, row in m.items.items()}
         self.manual = self._saved()
         self.values, self.groups = resolve(self.options, self.manual)
         self.steps = {s["id"]: s for s in guide()["steps"]}
@@ -81,7 +82,7 @@ class Prints:
             return None
         item = p.when[0]  # type: ignore[index]
         product = self.products.get(item)
-        return f"Listenizdeki {product} bu parçayı kullanmaz." if product else "Bu parçanın ürünü malzeme listenizde yok."
+        return f"Listenizdeki {product} bu parçayı kullanmaz." if product else f"Malzeme listenizde bu kalem yok: {self.names[item]}."
 
     def _piece(self, e: Entry, p: Piece) -> dict[str, Any]:
         x0, y0, z0, x1, y1, z1 = p.printed().bounding_box()
@@ -107,14 +108,13 @@ class Prints:
             minutes += entries[-1]["minutes"]
             files += len(on)
             copies += sum(r["qty"] for r in on)
-        d = Dims(self.values)
         s = registry.slices()
         return {
             "tier": self.tier, "revision": self.revision(), "checked_at": table()["checked_at"], "slicer": s["slicer"], "nozzle_mm": s["nozzle_mm"], "layer_mm": s["layer_mm"], "bed_mm": registry.BED,
             "groups": [g | {"product": self.products.get(g["item"]) if g["item"] else None} for g in self.groups if g["shown"]], "changed": len(self.manual), "entries": entries,
             "plates": [
                 {"id": p.id, "name": p.name, "qty": p.qty, "thick_mm": plates.PLATE, "grams": round(p.area() * plates.PLATE * ALU / 1000), "note": p.note, "outline": self._cut(p.outline), "holes": [self._cut(h) for h in p.holes]}
-                for p in plates.plates(d)
+                for p in self.plates()
             ],
             "screws": registry.screws(self.options), "totals": {"files": files, "copies": copies, "minutes": minutes, "grams": {k: round(v) for k, v in grams.items()}},
         }  # fmt: skip
@@ -153,7 +153,7 @@ class Prints:
                 for p in ps:
                     add(z, folder + self.file_name(e, p, "stl"), self.file(e, p, "stl"))
             if not only:
-                for plate in plates.plates(Dims(self.values)):
+                for plate in self.plates():
                     add(z, f"plakalar/{plate.id}-{plate.qty}adet-{plates.PLATE:g}mm.dxf", plates.dxf(plate))
                 add(z, "olculer.csv", self._dims_csv())
             add(z, "parcalar.csv", self._pieces_csv(ready))
@@ -195,11 +195,14 @@ class Prints:
         ]  # fmt: skip
         if not only:
             lines += ["Önce deneme parçalarını basın. Sıkı ya da bol gelen yuvanın payını platformda düzeltip dosyaları yeniden indirin.", ""]
-        todo = [f"  {g['name']}: {d['name']} = {tr(format(d['value'], 'g'))} mm" for g in self.groups if g["shown"] for d in g["dims"] if d["status"] == "olc" and any(d["id"] in self.built()[k][1] for k in ready)]
+        todo = [f"  {g['name']}: {d['name']} = {tr(format(d['value'], 'g'))} mm" for g in self.groups if g["shown"] for d in g["dims"] if d["status"] == "olc" and any(d["id"] in self.built()[k][1] for k, ps in ready.items() if ps)]
         if todo:
             lines += ["Doğrulanmamış ölçüler. Bu parçaları basmadan önce elinizdeki ürünü kumpasla ölçün:", *todo, ""]
         lines += ["Dosyalar dilimleyicide ve montaj denetiminde sınandı, gerçek bir yazıcıda basılıp denenmedi."]
         return ("\ufeff" + "\r\n".join(lines) + "\r\n").encode("utf-8")
+
+    def plates(self) -> list[plates.Plate]:
+        return [p for p in plates.plates(Dims(self.values)) if wanted(p.when, self.options)]
 
     def plate(self, id: str) -> plates.Plate | None:
         return next((p for p in plates.plates(Dims(self.values)) if p.id == id), None)

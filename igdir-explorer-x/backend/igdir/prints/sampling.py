@@ -10,7 +10,7 @@ from manifold3d import Manifold
 from .arm import DRILL, TOOL_HI, tool_frame
 from .measure import Dims
 from .mech import gear, horn_slots, micro_center
-from .piece import Piece, move, spin
+from .piece import Piece, having, move, spin
 from .rover import DECK, G, mm
 from .shape import EPS, HOLE, NUT, bore, box, circle, cut, cyl, flat_union, hexagon, join, lathe, poly, prism, rect, round_in, slot, spots, text
 
@@ -164,4 +164,4 @@ def drill_coupling(d: Dims) -> list[Piece]:
     body = cut(cyl(r, 0, L), tools)
     # Mikro motorun redüktör yüzü yuvanın ön kenarıyla aynı düzlemdedir
     at = tool_frame() @ move(TOOL_HI + 26.5, *DRILL) @ spin("y", 90)
-    return [Piece("kaplin", "Matkap kaplini", body, (0, 0, 0), (at,), "%100 doluluk. Mile ve uca M3 setuskur basar, somunlar yandan girer.", "takim")]
+    return [Piece("kaplin", "Matkap kaplini", body, (0, 0, 0), (at,), "%100 doluluk. Mile ve uca M3 setuskur basar, somunlar yandan girer.", "takim", having("matkap_motoru"))]

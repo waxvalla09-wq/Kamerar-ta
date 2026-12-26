@@ -9,7 +9,7 @@ from manifold3d import CrossSection, Manifold
 from .measure import Dims
 from .piece import STAY, Piece, Place, flip, move, spin
 from .rover import BOGIE, BOGIE_Y, DECK, DIFF_ARM, DIFF_BAR, DIFF_X, FRONT, HORN, KNEE, MIDDLE, PIVOT, PLATE, REAR, ROCKER_Y, TRIM, WHEEL_Y, along, angle, unit
-from .shape import EPS, HOLE, NUT, SKIN, bore, box, circle, cut, cyl, flat_union, head, join, limb, loft, nut, poly, prism, rect, ring, round_in, spots, step_hole, text, turned
+from .shape import EPS, HOLE, NUT, bore, box, circle, cut, cyl, flat_union, head, join, limb, loft, nut, poly, prism, rect, ring, round_in, spots, step_hole, text, turned
 
 #: Düğüm profilin içine bu kadar girer, M4 delikleri profil ucundan bu uzaklıklardadır
 DEPTH = 40.0

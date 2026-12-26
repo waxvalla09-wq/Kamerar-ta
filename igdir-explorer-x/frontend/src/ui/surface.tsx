@@ -123,6 +123,7 @@ export function Dialog({ open, onClose, title, children, footer, width = 520 }: 
   return (
     <dialog
       ref={ref}
+      aria-label={title}
       onClose={onClose}
       onPointerDown={(e) => e.target === ref.current && onClose()}
       style={{ width: `min(${width}px, calc(100vw - 32px))` }}

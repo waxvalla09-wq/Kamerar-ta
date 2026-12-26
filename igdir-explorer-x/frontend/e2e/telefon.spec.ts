@@ -6,7 +6,8 @@ test.use({ viewport: { width: 390, height: 844 } });
 test("telefon genişliğinde hiçbir sayfa yana taşmaz", async ({ page, server }) => {
   test.setTimeout(110_000);
   await fresh(server.api);
-  for (const { path, title } of NAV) {
+  const prints = ["", "?gorunum=olculer", "?gorunum=metal"].map((q) => ({ path: `/uretim/parcalar${q}`, title: "Baskı parçaları" }));
+  for (const { path, title } of [...NAV, ...prints]) {
     await page.goto(path);
     await expect(page.getByRole("heading").first(), title).toBeVisible();
     await page.waitForTimeout(400);

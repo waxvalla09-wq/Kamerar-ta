@@ -8,7 +8,7 @@ from manifold3d import CrossSection, Manifold
 
 from .measure import Dims
 from .mech import WALL, camera_box, camera_screws, camera_size, clamp, gear, horn_slots, micro_center, micro_window
-from .piece import Piece, move, spin
+from .piece import Piece, having, move, spin
 from .rover import DECK, PLATE, G, mm
 from .shape import EPS, HEAD, HOLE, NUT, P2, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, nut, poly, prism, rect, ring, slot, spots, text, turned
 
@@ -327,8 +327,8 @@ def front_camera(d: Dims) -> list[Piece]:
         [put(prism(hexagon(NUT[3][0], s * y, 0, 90), -dep - 25, -dep - 3.2, "x")) for s in (-1, 1)],
     )
     return [
-        Piece("kutu", "Ön kamera kutusu", shell, (0, 90 - tilt, 0), note="Kamera kartının ölçülerine göre üretilir."),
-        Piece("ayak", "Ön kamera ayağı", foot, (0, -90, 0), note="Kamera 8 derece aşağı bakar."),
+        Piece("kutu", "Ön kamera kutusu", shell, (0, 90 - tilt, 0), note="Kamera kartının ölçülerine göre üretilir.", when=having("kamera_on")),
+        Piece("ayak", "Ön kamera ayağı", foot, (0, -90, 0), note="Kamera 8 derece aşağı bakar.", when=having("kamera_on")),
     ]
 
 
@@ -372,7 +372,7 @@ def lidar_tower(d: Dims) -> Manifold:
 
 
 def lidar(d: Dims) -> list[Piece]:
-    return [Piece("ayak", "LiDAR kulesi", lidar_tower(d), (180, 0, 0), (move(LIDAR[0], LIDAR[1]),), "Üst yüzü tablada, ters basılır. Üst yüz su terazisinde olmalı.")]
+    return [Piece("ayak", "LiDAR kulesi", lidar_tower(d), (180, 0, 0), (move(LIDAR[0], LIDAR[1]),), "Üst yüzü tablada, ters basılır. Üst yüz su terazisinde olmalı.", when=having("lidar"))]
 
 
 # ------------------------------------------------------------------ GNSS kaidesi
@@ -398,11 +398,11 @@ def gnss(d: Dims) -> list[Piece]:
     a = d.gnss_anten / 2 + 0.4
     nest = prism(rect(2 * a + 3.2, 2 * a + 3.2, 0, 0, 1) - rect(2 * a, 2 * a) - rect(60, 14) - rect(14, 60), lo + 4, hi - 1)
     cap = join(cut(join(outer, cone), room), nest ^ cyl(40, lo, hi, r2=40 - (hi - lo)))
-    cap = cut(cap, [bore(3, lo, hi, p) for p in pts], [cyl(HEAD[3][0] / 2 + 0.2, lo + 2.4, hi + 5, p) for p in pts], box(18, 40, -2.5, 2.5, lo - 1, lo + 2.2), prism(text("GNSS", 6, 0, 0, 1.6), hi - 0.2, hi + 1))
+    cap = cut(cap, [bore(3, lo, hi, p) for p in pts], [cyl(HEAD[3][0] / 2 + 0.2, lo + 2.4, hi + 5, p) for p in pts], box(18, 40, -2.5, 2.5, lo - 1, lo + 2.2), prism(text("GNSS", 6, 0, 0, 1.4), hi - 0.2, hi + 1))
     at = move(GNSS[0], GNSS[1], DECK)
     return [
-        Piece("kaide", "GNSS kaidesi", cup, (0, 0, 0), (at,), "Alıcı kartı kaidenin içine, 72 mm metal disk üstüne gelir. Diskin çizimi plaka dosyalarındadır."),
-        Piece("kapak", "GNSS kapağı", cap, (180, 0, 0), (at,), "Seramik anten metal diskin ortasına, bu kapağın altına oturur."),
+        Piece("kaide", "GNSS kaidesi", cup, (0, 0, 0), (at,), "Alıcı kartı kaidenin içine, 72 mm metal disk üstüne gelir. Diskin çizimi plaka dosyalarındadır.", when=having("gnss")),
+        Piece("kapak", "GNSS kapağı", cap, (180, 0, 0), (at,), "Seramik anten metal diskin ortasına, bu kapağın altına oturur.", when=having("gnss")),
     ]
 
 

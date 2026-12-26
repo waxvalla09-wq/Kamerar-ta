@@ -5,6 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import { api } from "@/lib/api";
 import { clock, cx, dateTime, fmt } from "@/lib/format";
 import { LOOK_TONE, recordOrigin, useOrigin } from "@/lib/origin";
+import { showIn } from "@/lib/scroll";
 import type { CriterionId, Decision } from "@/lib/types";
 import { useWorld } from "@/lib/world";
 import { BenchmarkTab } from "@/merak/BenchmarkTab";
@@ -259,19 +260,19 @@ function Why({ d, trial }: { d: Decision; trial: boolean }) {
 }
 
 function Timeline({ list, empty, current, follow, title, onPick }: { list: Decision[]; empty: string; current: number | null; follow: boolean; title: React.ReactNode; onPick: (seq: number | null) => void }) {
-  const end = useRef<HTMLLIElement>(null);
+  const row = useRef<HTMLOListElement>(null);
   const n = list.length;
   useEffect(() => {
-    if (follow) end.current?.scrollIntoView({ block: "nearest", inline: "end" });
+    if (follow) showIn(row.current, row.current?.lastElementChild);
   }, [n, follow]);
   return (
     <Plate title="Karar geçmişi" className="shrink-0" actions={<div className="w-[min(320px,46vw)]">{title}</div>}>
       {n ? (
-        <ol className="flex gap-1.5 overflow-x-auto pb-1">
+        <ol ref={row} className="flex gap-1.5 overflow-x-auto pb-1">
           {list.map((d, i) => {
             const on = d.seq === current;
             return (
-              <li key={d.seq ?? i} ref={i === n - 1 ? end : undefined} className="shrink-0">
+              <li key={d.seq ?? i} className="shrink-0">
                 <button type="button" aria-pressed={on} onClick={() => onPick(i === n - 1 ? null : (d.seq ?? null))} className={cx("w-[168px] rounded-[4px] border px-2.5 py-1.5 text-left transition-colors", on ? "border-cyan/60 bg-cyan/10" : "border-line hover:border-line-strong")}>
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="text-[13px] font-semibold text-ink">{d.selected ? `Hedef ${d.selected}` : "Üsse dönüş"}</span>

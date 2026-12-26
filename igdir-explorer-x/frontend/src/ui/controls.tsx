@@ -186,7 +186,7 @@ export function Field({ label, hint, className, unit, ...rest }: InputHTMLAttrib
 export function Select({ label, className, children, bare, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & { label: string; bare?: boolean }) {
   const id = useId();
   return (
-    <div className={className}>
+    <div className={cx("relative", className)}>
       <label htmlFor={id} className={bare ? "sr-only" : "mb-1 block text-[12.5px] text-soft"}>
         {label}
       </label>
@@ -199,7 +199,7 @@ export function Select({ label, className, children, bare, ...rest }: SelectHTML
 
 export function Check({ checked, onChange, children, disabled }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode; disabled?: boolean }) {
   return (
-    <label className={cx("group flex cursor-pointer items-start gap-2.5 text-[13px] leading-5", disabled && "pointer-events-none opacity-50")}>
+    <label className={cx("group relative flex cursor-pointer items-start gap-2.5 text-[13px] leading-5", disabled && "pointer-events-none opacity-50")}>
       <input type="checkbox" className="peer sr-only" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
       <span className={cx("mt-0.5 grid size-4 shrink-0 place-items-center rounded-[3px] border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan", checked ? "border-cyan bg-cyan text-void" : "border-line-strong bg-void group-hover:border-soft")}>
         {checked && (

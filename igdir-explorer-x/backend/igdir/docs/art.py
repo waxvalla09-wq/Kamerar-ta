@@ -69,7 +69,7 @@ def side_view(caption: str = "", dims: bool = True) -> Block:
     d = Draw()
     v = View(d, 300, 470, 380)
     r, wx = W["radius"], G["wheel_x"]
-    body, ch, s = G["body"], G["chassis"], G["suspension"]
+    body, s = G["body"], G["suspension"]
     d.line((40, 470), (740, 470), stroke="edge", sw=1.2)
     # gövde
     v.box(-body["length"] / 2, body["bottom"], body["length"], body["height"], "raised", 5, sw=1.3)
@@ -201,7 +201,6 @@ def reach(caption: str = "") -> Block:
                 x, _, z = arm.forward([0, a, b, pitch, 0])["tip"]
                 dots[round(x / 0.02), round(z / 0.02)] = (x, z)
     body, r = G["body"], W["radius"]
-    top = body["bottom"] + body["height"]
     pose = _arm_points([float(v) for v in arm.inverse(0.62, G["arm_base"]["y"], 0.02)])
     return plan(
         "Kolun numune alırken ulaştığı alan", [series("Zemin", [(-0.5, 0), (1.1, 0)], color=0), series("Kol, numune alırken", pose, color=2)],

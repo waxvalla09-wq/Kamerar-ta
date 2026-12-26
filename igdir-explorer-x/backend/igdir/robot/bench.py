@@ -14,13 +14,12 @@ import math
 import sys
 import time
 from collections.abc import Callable
-from typing import Any
 
 from ..core.spec import SPEC, WHEEL_NAMES, WHEEL_RADIUS
 from . import config as cfg
 from . import link as ln
 from . import protocol as p
-from .rover import COUNTS, FLAGS, JOINT_INDEX, JOINTS, RANGES, Rover, attitude, flag_text, tube_angle
+from .rover import COUNTS, FLAGS, JOINT_INDEX, JOINTS, Rover, attitude, flag_text, tube_angle
 
 RESET = {1: "enerji verildi", 3: "yazılım yeniden başlattı", 4: "yazılım hatası (panic)", 5: "kesme bekçisi", 6: "döngü takıldı (bekçi)", 7: "bekçi", 9: "gerilim düştü (brownout)"}
 I2C = {p.Side.SOL: {0x40: "servo sürücü"}, p.Side.SAG: {0x28: "IMU", 0x29: "IMU (ADR ucu 3,3 V'ta)", 0x40: "akım ölçer"}}

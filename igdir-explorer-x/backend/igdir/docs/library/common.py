@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 from itertools import zip_longest
-from typing import Any
 
 from ...core.energy import rolling_force
 from ...core.text import num

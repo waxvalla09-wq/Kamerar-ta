@@ -18,6 +18,7 @@ from . import mast as M
 from . import sampling as K
 from .measure import Dims
 from .mech import micro_center
+from .piece import When, having
 from .rover import BASE_TOP, CX, CY, DECK, DIFF_X, HIGH, LOW, PIVOT, PLATE, PROFILE, C, G, mm
 from .shape import HOLE, P2, circle, flat_union, prism, rect, spots
 
@@ -57,6 +58,7 @@ class Plate:
     outline: Cut
     holes: tuple[Cut, ...]
     note: str = ""
+    when: When | None = None
 
     def flat(self) -> CrossSection:
         return self.outline.shape() - flat_union([h.shape() for h in self.holes])
@@ -129,7 +131,7 @@ def disc_plate(d: Dims) -> Plate:
     return Plate(
         "gnss", "GNSS diski", 1, Cut("Dış kenar", (0, 0), 2 * r, 2 * r, r),
         (*_drill("Kapak vidaları, M3", HOLE[3], M.GNSS_CAP), *_drill("Anten kablosu", 9, [(0, 20)])),
-        "Seramik antenin altındaki toprak düzlemidir.",
+        "Seramik antenin altındaki toprak düzlemidir.", having("gnss"),
     )  # fmt: skip
 
 

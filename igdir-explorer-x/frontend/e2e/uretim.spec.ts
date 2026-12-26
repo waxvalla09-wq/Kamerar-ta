@@ -25,6 +25,8 @@ test("16 adımın hepsi açılır, istenen bölümler her adımda bulunur", asyn
     await expect(text.getByRole("checkbox")).toHaveCount(s.id === "kablo" ? await text.getByRole("checkbox").count() : s.actions.length + s.tests.length);
   }
   await expect(page).toHaveURL(/adim=gorev/);
+  // Geniş ekranda yalnız metin sütunu kayar, sayfanın altında boşluk açılmaz
+  expect(await page.locator("#icerik").evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(0);
 });
 
 test("işaretler ve not sunucuda saklanır, kılavuz kalınan adımdan açılır", async ({ page, server }) => {

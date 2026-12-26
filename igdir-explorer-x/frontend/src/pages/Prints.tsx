@@ -2,6 +2,7 @@ import { ArrowLeft, Download, ScanSearch } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { cx, fmt } from "@/lib/format";
+import { showIn } from "@/lib/scroll";
 import { type CheckResult, hours, mass, type PrintEntry, type PrintsState, save, useAssemblyCheck, useDims, usePrints } from "@/prints/data";
 import { Detail } from "@/prints/Detail";
 import { Dims } from "@/prints/Dims";
@@ -103,8 +104,7 @@ function List({ entries, entry, piece, onPick }: { entries: PrintEntry[]; entry:
   const box = useRef<HTMLElement>(null);
   // Montaj görünümünde tıklanan parça listede de görünür
   useEffect(() => {
-    const el = box.current?.querySelector<HTMLElement>("[aria-current=true]");
-    if (el && box.current && box.current.scrollHeight > box.current.clientHeight) el.scrollIntoView({ block: "nearest" });
+    showIn(box.current, box.current?.querySelector("[aria-current=true]"));
   }, [entry, piece]);
   return (
     <nav ref={box} aria-label="Baskı listesi" className="min-w-0 max-lg:max-h-[46dvh] max-lg:overflow-y-auto max-lg:rounded-[6px] max-lg:border max-lg:border-line max-lg:p-2 lg:overflow-y-auto lg:pr-1.5">

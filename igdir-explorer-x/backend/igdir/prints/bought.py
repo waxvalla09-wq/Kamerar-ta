@@ -206,7 +206,7 @@ def inside(d: Dims) -> list[Bought]:
     return out + [Bought(n, box(p[0] - s[0] / 2, p[0] + s[0] / 2, p[1] - s[1] / 2, p[1] + s[1] / 2, h[0], h[1])) for n, p, s, h in boards]
 
 
-def robot_arm(d: Dims, options: Mapping[str, str | None]) -> list[Bought]:
+def robot_arm(d: Dims) -> list[Bought]:
     b = move(*A.BASE)
     sh = b @ move(0, 0, A.SH)
     el = sh @ move(A.UPPER)
@@ -231,8 +231,6 @@ def robot_arm(d: Dims, options: Mapping[str, str | None]) -> list[Bought]:
         # Mil sağ dişlinin ekseninde ve yukarı bakar, gövde matkabın öteki yanında aşağı sarkar
         Bought("Tutucu servosu", _put(mid_servo(d, False), wr @ move(75, -18.8, -11.8) @ spin("z", -90)), "takim"),
     ]
-    if options.get("matkap_motoru", "") is None:
-        return out
     dy, dz = A.DRILL
     drill = join(prism(rect(d.n20_en, d.n20_boy, dy, dz), A.TOOL_HI + 1, A.TOOL_HI + 26, "x"), prism(circle(d.n20_mil / 2, dy, dz) ^ rect(9, 9, dy, dz - d.n20_duz + d.n20_mil / 2 + 4.5), A.TOOL_HI + 25.9, A.TOOL_HI + 35, "x"))
     out.append(Bought("Matkap motoru", _put(drill, wr), "takim"))
@@ -244,7 +242,12 @@ def sampling(d: Dims) -> list[Bought]:
     return [Bought("Karusel servosu", _put(small_servo(d), at))]
 
 
+#: Listeden çıkarılınca montajda da görünmeyen ürünler: gövde adı -> katalog kalemi
+MAY_LACK = {"LiDAR": "lidar", "GNSS diski": "gnss", "Matkap motoru": "matkap_motoru"}
+
+
 def everything(d: Dims, options: Mapping[str, str | None] | None = None) -> list[Bought]:
-    """options: katalog kalemi -> seçilen ürün. Verilmezse altıgen kaplin ve matkap motoru vardır"""
+    """options: katalog kalemi -> seçilen ürün. Verilmezse altıgen kaplin vardır ve hiçbir ürün eksik değildir"""
     o = options or {}
-    return [*chassis(d), *suspension(d, o), *differential(d), *deck_gear(d), *inside(d), *robot_arm(d, o), *sampling(d)]
+    every = [*chassis(d), *suspension(d, o), *differential(d), *deck_gear(d), *inside(d), *robot_arm(d), *sampling(d)]
+    return [b for b in every if b.name not in MAY_LACK or o.get(MAY_LACK[b.name], "") is not None]

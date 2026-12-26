@@ -65,7 +65,7 @@
   "on_kamera_yuvasi/ayak": {"g": 13.1, "min": 56, "cm3": 16.401},
   "lidar_ayagi/ayak": {"g": 102.2, "min": 400, "cm3": 95.799},
   "gnss_kaidesi/kaide": {"g": 22.2, "min": 85, "cm3": 20.237},
-  "gnss_kaidesi/kapak": {"g": 27.1, "min": 109, "cm3": 30.38},
+  "gnss_kaidesi/kapak": {"g": 27.1, "min": 109, "cm3": 30.383},
   "kol_tabani/yatak": {"g": 58.3, "min": 250, "cm3": 83.526},
   "kol_tabani/aski": {"g": 33.9, "min": 163, "cm3": 36.625},
   "kol_tabani/kaplin": {"g": 5.9, "min": 27, "cm3": 4.608},

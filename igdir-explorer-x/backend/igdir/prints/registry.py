@@ -17,7 +17,7 @@ from manifold3d import Error
 from ..core.spec import DATA_DIR
 from . import arm, coupons, fittings, mast, panels, sampling, suspension, wheel
 from .measure import Dims
-from .piece import Piece, When, wanted
+from .piece import Piece, When, having, wanted
 
 #: Tablanın kenarı ve en büyük baskı yüksekliği, mm
 BED = 220.0
@@ -57,7 +57,7 @@ class Entry:
 SOLID = (6, 100)
 _HUB, _ECO = ("gobek", "+", ("pololu-hub-6",)), ("gobek", "-", ("pololu-hub-6",))
 _CARD, _DEPTH = ("kamera_stereo", "-", mast.DEPTH), ("kamera_stereo", "+", mast.DEPTH)
-_DRILL = ("matkap_motoru", "-", ())
+_DRILL, _LIDAR, _GNSS, _FRONT, _ARM_CAM = (having(i) for i in ("matkap_motoru", "lidar", "gnss", "kamera_on", "kamera_kol"))
 
 
 def _of(build: Callable[[Dims], dict[str, list[Piece]]], key: str) -> Callable[[Dims], list[Piece]]:
@@ -148,17 +148,17 @@ ENTRIES: tuple[Entry, ...] = (
     ),
     Entry(
         "on_kamera_yuvasi", "Ön kamera yuvası", "kamera", mast.front_camera, 4, 30,
-        note="Kamera 8 derece aşağı bakar.", screws=(Screw("M3 x 12", 2, "Ayak ön panele"), Screw("M3 x 12", 2, "Kutu ayağa")),
+        note="Kamera 8 derece aşağı bakar.", screws=(Screw("M3 x 12", 2, "Ayak ön panele", when=_FRONT), Screw("M3 x 12", 2, "Kutu ayağa", when=_FRONT)),
     ),
     Entry(
         "lidar_ayagi", "LiDAR kulesi", "lidar", mast.lidar, 4, 30,
         note="Yüksekliği LiDAR'ın tarama düzlemine göre hesaplanır. Üst yüzü tablada, ters basılır.",
-        screws=(Screw("M4 x 12", 4, "Güverteye"), Screw("M2,5 x 6", 4, "LiDAR'ın altına. En çok 4 mm girer", False)),
+        screws=(Screw("M4 x 12", 4, "Güverteye", when=_LIDAR), Screw("M2,5 x 6", 4, "LiDAR'ın altına. En çok 4 mm girer", False, _LIDAR)),
     ),
     Entry(
         "gnss_kaidesi", "GNSS kaidesi ve kapağı", "lidar", mast.gnss, 4, 30,
         note="Alıcı kartı kaidenin içinde, 72 mm çapında metal disk üstünde, seramik anten diskin ortasında durur.",
-        screws=(Screw("M3 x 10", 4, "Kaide güverteye"), Screw("M3 x 10", 4, "Kapak. Plastiğe kendisi diş açar", False)),
+        screws=(Screw("M3 x 10", 4, "Kaide güverteye", when=_GNSS), Screw("M3 x 10", 4, "Kapak. Plastiğe kendisi diş açar", False, _GNSS)),
     ),
     Entry(
         "kol_tabani", "Kol tabanı ve omuz", "kol", arm.base, 4, 30, special={"kaplin": SOLID, "ara_burc": SOLID},
@@ -178,7 +178,7 @@ ENTRIES: tuple[Entry, ...] = (
         note="Kol kamerasının kutusu ve matkap motorunun yuvası da bu dosyalardadır.",
         screws=(
             Screw("M3 x 8", 4, "Çatal dirsek servosunun diskine", False), Screw("M3 x 16", 4, "Boruyu sıkan iki bilezik"), Screw("M3 x 12", 4, "Bilek servosunun kulakları"), Screw("M3 x 8", 4, "Bilek braketi servo diskine", False),
-            Screw("M4 x 16", 1, "Bileğin sağ mafsalı"), Screw("M3 x 10", 4, "Takım plakasının iki yarım halkası"), Screw("M3 x 12", 4, "Tutucu"), Screw("M3 x 12", 2, "Kol kamerası"),
+            Screw("M4 x 16", 1, "Bileğin sağ mafsalı"), Screw("M3 x 10", 4, "Takım plakasının iki yarım halkası"), Screw("M3 x 12", 4, "Tutucu"), Screw("M3 x 12", 2, "Kol kamerası", when=_ARM_CAM),
             Screw("M3 x 10", 2, "Matkap yuvası", when=_DRILL), Screw("M3 x 16", 1, "Matkap motorunu sıkan kulak", when=_DRILL), Screw("M2 x 10", 2, "Bilek dönüş servosunun kulakları"),
         ),
     ),
@@ -197,7 +197,7 @@ ENTRIES: tuple[Entry, ...] = (
     ),
     Entry(
         "matkap_kaplini", "Matkap kaplini", "numune", sampling.drill_coupling, *SOLID,
-        note="3 mm D mile geçer, Ø6-7 mm matkap ucunu tutar.", screws=(Screw("M3 x 6", 3, "Mili ve ucu sıkar. M3 setuskur da olur"),),
+        note="3 mm D mile geçer, Ø6-7 mm matkap ucunu tutar.", screws=(Screw("M3 x 6", 3, "Mili ve ucu sıkar. M3 setuskur da olur", when=_DRILL),),
     ),
     Entry("kelepce", "Kablo kelepçesi", "kablo", fittings.cable_clip, 4, 30, note="20 mm profile çıt diye geçer. Altı motor telini tutar."),
 )  # fmt: skip

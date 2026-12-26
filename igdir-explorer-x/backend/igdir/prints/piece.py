@@ -50,6 +50,11 @@ def wanted(when: When | None, options: Mapping[str, str | None]) -> bool:
     return got is not None and (got in ids) == (sign == "+")
 
 
+def having(item: str) -> When:
+    """Kalem listedeyse gerekir, hangi ürünü seçildiği fark etmez"""
+    return (item, "-", ())
+
+
 @dataclass(frozen=True)
 class Piece:
     id: str

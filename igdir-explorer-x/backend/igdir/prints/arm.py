@@ -13,7 +13,7 @@ from manifold3d import CrossSection, Manifold
 from ..core.spec import SPEC
 from .measure import Dims
 from .mech import EAR, camera_box, camera_screws, camera_size, clamp, micro_center
-from .piece import Piece, Place, move, spin
+from .piece import Piece, Place, having, move, spin
 from .rover import DECK, G, mm
 from .shape import EPS, HOLE, NUT, P2, SKIN, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, limb, nut, poly, prism, rect, ring, round_in, round_out, slot, spots, step_hole, teardrop, turned
 
@@ -492,7 +492,7 @@ def fore(d: Dims) -> list[Piece]:
         Piece("u_braket", "Bilek braketi", u_bracket(d), (0, 90, 0), (w,), "Ön yüzü tablada basılır.", "bilek"),
         Piece("halka", "Takım plakası halkası, yarım", half, (0, -90, 0), (w, w @ spin("x", 180)), "İki yarım aynıdır.", "bilek"),
         Piece("takim", "Takım plakası", tool_plate(d), (0, 90, 0), (w,), "Ön yüzü tablada basılır.", "takim"),
-        Piece("kamera", "Kol kamerası kutusu", arm_camera(d), (0, 90, 0), (w,), "Kamera kartının ölçülerine göre üretilir.", "takim"),
-        Piece("matkap", "Matkap motoru yuvası", drill_seat(d), (0, -90, 0), (w,), "Matkaplı kurulumda gerekir.", "takim"),
+        Piece("kamera", "Kol kamerası kutusu", arm_camera(d), (0, 90, 0), (w,), "Kamera kartının ölçülerine göre üretilir.", "takim", having("kamera_kol")),
+        Piece("matkap", "Matkap motoru yuvası", drill_seat(d), (0, -90, 0), (w,), link="takim", when=having("matkap_motoru")),
     ]
 

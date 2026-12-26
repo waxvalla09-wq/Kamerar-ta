@@ -300,7 +300,7 @@ def test_full_buffer_is_not_a_lost_link(monkeypatch):
             for _ in range(5000):
                 x.send("DRIVE", speed=[0, 0, 0], battery_mv=0)
         assert x.lost is None
-        while os.read(ends[0], 65536) and not (x._full_since is None):
+        while os.read(ends[0], 65536) and x._full_since is not None:
             try:
                 x.send("DRIVE", speed=[1, 2, 3], battery_mv=0)
             except link.LinkError:

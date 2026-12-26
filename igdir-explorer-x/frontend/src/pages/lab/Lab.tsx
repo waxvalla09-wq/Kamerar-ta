@@ -5,6 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import * as THREE from "three";
 import { cx, fmt } from "@/lib/format";
 import { PART, PARTS, SYSTEMS } from "@/lib/parts";
+import { showIn } from "@/lib/scroll";
 import { SPEC, TOTAL_MASS } from "@/lib/spec";
 import { ArmControl, MastControl, usePoses } from "@/live/ArmControl";
 import { useLab, type ViewId } from "@/stores/lab";
@@ -131,17 +132,16 @@ function PartList({ className, onFocus }: { className?: string; onFocus: (id: st
   const { hidden, selected, toggleHidden, set } = useLab();
   const [q, setQ] = useState("");
   const list = useMemo(() => PARTS.filter((p) => p.name.toLocaleLowerCase("tr").includes(q.trim().toLocaleLowerCase("tr"))), [q]);
+  const box = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    void row.current?.scrollIntoView({ block: "nearest" });
-  }, [selected]);
+  useEffect(() => showIn(box.current, row.current), [selected]);
   return (
     <Plate title="Parçalar" meta={hidden.size ? `${PARTS.length - hidden.size} / ${PARTS.length}` : PARTS.length} className={cx("min-h-0", className)} body="flex min-h-0 flex-col !px-0 !pb-0" actions={hidden.size > 0 && <Button size="sm" variant="quiet" onClick={() => set({ hidden: new Set() })}>Hepsini göster</Button>}>
       <div className="relative mx-3.5 mb-2">
         <Search className="pointer-events-none absolute left-2.5 top-2 size-3.5 text-faint" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Parça ara" aria-label="Parça ara" className="h-8 w-full rounded-[4px] border border-line bg-void/60 pl-8 pr-2 text-[13px] placeholder:text-faint focus:border-cyan focus:outline-none" />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto pb-3">
+      <div ref={box} className="min-h-0 flex-1 overflow-y-auto pb-3">
         {SYSTEMS.map((sys) => {
           const items = list.filter((p) => p.system === sys.id);
           if (!items.length) return null;

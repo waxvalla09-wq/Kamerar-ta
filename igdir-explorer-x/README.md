@@ -179,6 +179,22 @@ Simülasyon tarayıcıda değil sunucuda çalışır. Arayüz iki kipte de aynı
 
 Rover'ın bütün ölçüleri ve sınırları `backend/igdir/data/rover_spec.json` dosyasındadır. 3B model, simülasyon, URDF, kart yazılımının sınırları ve belgeler buradan türetilir.
 
+### Üretilen dosyalar
+
+Bunlar elle düzenlenmez. Tasarımı değiştirirseniz ilgili komutu çalıştırın. Çoğunun güncel olup olmadığını testler de denetler. `python` komutları `backend` klasöründe, sanal ortamla çalışır.
+
+| Değişen | Yenilenen | Komut |
+|---|---|---|
+| Baskı parçasının biçimi | Filaman ve baskı süresi | `python ../scripts/slice_prints.py` (PrusaSlicer gerekir) |
+| Baskı parçasının biçimi | Arayüzdeki 3B gövdeler | `python -m igdir.prints.model` |
+| Rover'ın 3B modeli | RViz ve Gazebo ağları | `node scripts/meshes.mjs` |
+| Rover'ın 3B modeli | Belgelerdeki resimler | `node frontend/scripts/figures.mjs` |
+| Rover'ın ölçüleri | URDF | `python -m igdir.robot.urdf > ../ros2_ws/src/igdir_description/urdf/igdir_explorer.urdf` |
+| Ölçü, sınır ya da bağlantı | Kart yazılımının sabitleri | `python ../scripts/firmware_config.py` |
+| Kütle, enerji ya da karar kodu | MERAK-5 karşılaştırması ve örnek görev | `python -m igdir.core.benchmark`, `python -m igdir.docs.example` |
+
+`node` komutları için `python3 yonet.py gelistir` açık olmalıdır.
+
 ## Testler
 
 ```bash
