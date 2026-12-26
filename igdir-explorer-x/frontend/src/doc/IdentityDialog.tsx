@@ -30,7 +30,7 @@ function Form({ value, onClose }: { value: Identity; onClose: () => void }) {
   };
   return (
     <form onSubmit={(e) => void submit(e)} className="space-y-4">
-      <p>Belgelerin kapağında ve ön tasarım raporunda görünür. Bilgiler yalnız bu sunucuda saklanır.</p>
+      <p>Belgelerin kapağında ve ön tasarım raporunda görünür. Bilgiler yalnız {__WEB__ ? "bu tarayıcıda" : "bu sunucuda"} saklanır.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {FIELDS.map((f) => (
           <Field key={f.key} label={f.label} maxLength={f.max} value={q[f.key]} onChange={(e) => setQ({ ...q, [f.key]: e.target.value })} />

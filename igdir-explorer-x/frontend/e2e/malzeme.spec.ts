@@ -121,7 +121,7 @@ test("arama, süzgeçler ve parça bağlantısı", async ({ page, server }) => {
 });
 
 test("liste Excel için indirilir, fiyat denetimi kapalıyken düğme bunu söyler", async ({ page }) => {
-  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Excel için indir" }).click()]);
+  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Excel için indir" }).click()]);
   expect(file.suggestedFilename()).toBe("malzeme-listesi-orta.csv");
   const check = page.getByRole("button", { name: "Fiyatları doğrula" }).first();
   await expect(check).toBeDisabled();

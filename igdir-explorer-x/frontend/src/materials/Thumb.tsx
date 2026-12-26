@@ -27,7 +27,8 @@ export const Sketch = memo(function Sketch({ item, className }: { item: string; 
 /** Ürün görseli: satıcı sayfasından alınan fotoğraf varsa o, yoksa temsili çizim */
 export function Thumb({ item, option, photo, className }: { item: string; option: string; photo?: { at: number }; className?: string }) {
   const [broken, setBroken] = useState(false);
-  if (photo && !broken) return <img src={`/api/materials/photo/${encodeURIComponent(option)}?t=${Math.round(photo.at)}`} alt="" loading="lazy" onError={() => setBroken(true)} className={cx("rounded-[4px] bg-white object-contain", className)} />;
+  // Fotoğraflar satıcı sayfalarıyla birlikte okunur, web sürümü onları okuyamaz
+  if (!__WEB__ && photo && !broken) return <img src={`/api/materials/photo/${encodeURIComponent(option)}?t=${Math.round(photo.at)}`} alt="" loading="lazy" onError={() => setBroken(true)} className={cx("rounded-[4px] bg-white object-contain", className)} />;
   return (
     <span className={cx("grid place-items-center overflow-hidden rounded-[4px] border border-line bg-[radial-gradient(120%_120%_at_30%_0%,rgb(169_216_245/0.1),transparent_60%)]", className)}>
       <Sketch item={item} className="h-full w-full p-[6%]" />

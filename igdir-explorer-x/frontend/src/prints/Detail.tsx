@@ -1,10 +1,11 @@
 import { Download, Wrench } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
 import { Link } from "react-router";
+import { save } from "@/lib/download";
 import { fmt } from "@/lib/format";
 import { Button } from "@/ui/controls";
 import { Note, useAction } from "@/ui/surface";
-import { hours, mass, type PrintEntry, type PrintPiece, type PrintsState, save, sizeText } from "./data";
+import { hours, mass, type PrintEntry, type PrintPiece, type PrintsState, sizeText } from "./data";
 import { DimField, GroupWarning, type SaveDims } from "./Dims";
 
 const Block = ({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) => (

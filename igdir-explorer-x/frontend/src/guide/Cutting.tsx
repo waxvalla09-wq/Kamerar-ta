@@ -1,7 +1,8 @@
 import { Download } from "lucide-react";
 import { Link } from "react-router";
+import { save } from "@/lib/download";
 import { fmt } from "@/lib/format";
-import { save } from "@/prints/data";
+
 import { useAction } from "@/ui/surface";
 import type { CutSet, Guide } from "./data";
 

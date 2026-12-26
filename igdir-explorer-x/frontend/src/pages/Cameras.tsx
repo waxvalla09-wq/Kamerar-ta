@@ -262,7 +262,7 @@ function PicturePlate({ feed }: { feed: FeedId }) {
             {softwareGL() && <p className="text-[12px] leading-4 text-faint">Bu tarayıcı ekran kartını kullanmıyor. Kare hızı ve çözünürlük (en çok 960 × 540) sınırlandı.</p>}
           </>
         ) : (
-          <p className="text-[12.5px] leading-[18px] text-soft">{source === "browser" ? "Görüntü bu tarayıcıda kalır. Yalnızca OpenCV algılama açıkken kareler bu platformun kendi sunucusunda işlenir." : source.startsWith("ros-") ? "Görüntü rover'dan ROS 2 köprüsüyle gelir. Yalnız izlenirken aktarılır, Wi-Fi boşuna dolmaz." : "Görüntü, platform sunucusundan MJPEG akışı olarak gelir."}</p>
+          <p className="text-[12.5px] leading-[18px] text-soft">{source === "browser" ? __WEB__ ? "Görüntü bu cihazdan çıkmaz. OpenCV algılama da bu tarayıcıda çalışır." : "Görüntü bu tarayıcıda kalır. Yalnızca OpenCV algılama açıkken kareler bu platformun kendi sunucusunda işlenir." : source.startsWith("ros-") ? "Görüntü rover'dan ROS 2 köprüsüyle gelir. Yalnız izlenirken aktarılır, Wi-Fi boşuna dolmaz." : "Görüntü, platform sunucusundan MJPEG akışı olarak gelir."}</p>
         )}
       </div>
     </Plate>
@@ -370,14 +370,14 @@ function DetectPlate({ list }: { list: Detection[] }) {
         options={[
           { value: "off", label: "Kapalı" },
           live ? { value: "sim", label: "Rover", hint: "Rover'ın bilgisayarında çalışan algılayıcı" } : { value: "sim", label: "Simüle", hint: "Sahnedeki nesnelerin bilinen konumundan" },
-          { value: "opencv", label: live ? "Platform" : "OpenCV", hint: "Yalnızca görüntü pikselleriyle, platform sunucusunda" },
+          { value: "opencv", label: live ? "Platform" : "OpenCV", hint: __WEB__ ? "Yalnızca görüntü pikselleriyle, bu tarayıcıda" : "Yalnızca görüntü pikselleriyle, platform sunucusunda" },
         ]}
       />
       <p className="mt-2 text-[12.5px] leading-[18px] text-faint">
         {s.detector === "off" && "Çerçeveler gizli."}
         {s.detector === "sim" && live && (s.main === "front" ? "Çerçeveler rover'ın bilgisayarındaki algılayıcıdan, saniyede iki kez gelir." : "Rover yalnız ön kamerada algılama yapar. Bu görüntü için Platform'u seçin.")}
         {s.detector === "sim" && !live && "DEMO: Çerçeveler sahnenin bilinen geometrisinden gelir, görüntü işleme yapılmaz. Güven değeri boyut, uzaklık ve ışığa göre modellenir."}
-        {cv && "Kareler sunucudaki OpenCV algılayıcısında, yalnızca görüntü pikselleriyle işlenir. Uzaklık yalnızca güvenilir olduğu yakın bölgede verilir. "}
+        {cv && `Kareler ${__WEB__ ? "bu tarayıcıdaki" : "sunucudaki"} OpenCV algılayıcısında, yalnızca görüntü pikselleriyle işlenir. Uzaklık yalnızca güvenilir olduğu yakın bölgede verilir. `}
         {cv && (
           <button type="button" onClick={() => setAbout(true)} className="text-cyan underline decoration-cyan/40 underline-offset-2 hover:decoration-cyan">
             Algılayıcının başarımı
@@ -390,7 +390,7 @@ function DetectPlate({ list }: { list: Detection[] }) {
         <div className="num mt-2 grid grid-cols-3 gap-2 text-[12.5px]">
           <Metric label="Kesinlik" value={score && found ? `%${fmt((score.hit / found) * 100)}` : "—"} hint="Bulunan nesnelerin ne kadarı gerçekten var" />
           <Metric label="Duyarlılık" value={score && real ? `%${fmt((score.hit / real) * 100)}` : "—"} hint="Var olan nesnelerin ne kadarı bulundu" />
-          <Metric label="İşlem" value={`${fmt(result.ms)} ms`} hint="Sunucuda kare başına süre" />
+          <Metric label="İşlem" value={`${fmt(result.ms)} ms`} hint="Kare başına hesap süresi" />
         </div>
       )}
       <div className="mt-3 flex flex-wrap gap-1">

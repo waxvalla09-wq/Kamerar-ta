@@ -1,10 +1,11 @@
 import { Download } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { save } from "@/lib/download";
 import { fmt } from "@/lib/format";
 import { Button } from "@/ui/controls";
 import { useAction } from "@/ui/surface";
-import { type Cut, type CutPlate, mass, mm, type PrintsState, save } from "./data";
+import { type Cut, type CutPlate, mass, mm, type PrintsState } from "./data";
 
 const Shape = ({ c, ...rest }: { c: Cut } & React.SVGProps<SVGRectElement>) => <rect x={c.x - c.w / 2} y={-c.y - c.h / 2} width={c.w} height={c.h} rx={c.r} {...rest} />;
 

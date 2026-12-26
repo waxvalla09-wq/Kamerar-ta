@@ -138,6 +138,20 @@
 .live-dot {
   animation: pulse-ring 1.8s ease-out infinite;
 }
+/* Süresi bilinmeyen adım: çubukta soldan sağa geçen ışık */
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

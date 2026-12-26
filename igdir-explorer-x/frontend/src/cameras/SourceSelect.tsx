@@ -29,7 +29,7 @@ export function SourceSelect({ feed, label, bare }: { feed: FeedId; label: strin
           </option>
         ))}
       {live && !list.data && <option value={shown}>Rover kamerası</option>}
-      <option value="browser">Bu bilgisayarın kamerası</option>
+      <option value="browser">{__WEB__ ? "Bu cihazın kamerası" : "Bu bilgisayarın kamerası"}</option>
     </Select>
   );
 }

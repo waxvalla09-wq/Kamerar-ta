@@ -75,6 +75,11 @@ export class Python {
     return self_;
   }
 
+  /** Python kurtarılamayacak bir hatayla durursa (örneğin bellek yetmezse) çağrılır. */
+  fatal(hear: (e: unknown) => void) {
+    (this.py as unknown as { _api: { on_fatal?: (e: unknown) => void } })._api.on_fatal = hear;
+  }
+
   /** Adı paket listesinde olmayanlar saf Python arşividir. */
   private async install(names: string[]) {
     const wheels = names.filter((n) => n in this.list.packages).map((n) => n.replace("_", "-"));

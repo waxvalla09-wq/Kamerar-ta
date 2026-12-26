@@ -6,6 +6,8 @@ Aynı kod üç görevde çalışır: `Server` canlı döngüyü ve veritabanın�
 
 from __future__ import annotations
 
+import asyncio
+import copy
 import json
 import os
 from contextlib import AsyncExitStack
@@ -18,6 +20,8 @@ from . import shims
 SETTINGS = {
     "DATA_DIR": "/veri", "STATIC_DIR": "/yok", "PRICE_CHECK_ENABLED": "false", "USB_CAMERA_ENABLED": "false", "ALLOW_HARDWARE_COMMANDS": "false", "CODE_RUNNER_TIMEOUT_S": "120",
 }  # fmt: skip
+#: Süren görevin son hâli. Sayfa kapanırsa sonraki açılışta görev geçmişine girer
+DRAFT, DRAFT_S = "yarim_gorev", 10.0
 
 
 def prepare() -> None:
@@ -56,12 +60,36 @@ class Server:
         shims.offload = self.jobs.offload
         self.app = app
         app.router.lifespan_context = _nothing  # type: ignore[assignment]
-        app.include_router(extra())
+        app.include_router(extra(self.link))
         self.host = Host(app, self.link, given["origin"])
+        self._close_draft()
         await self._life.enter_async_context(services(app, settings, self.db, self.auth, WebLab(settings, self.db, self.link.spawn)))
         for at in given.get("failures", []):
             self.db.run("INSERT INTO audit (ts, event, detail, ip) VALUES (?, 'login_failed', '', ?)", (at, DEVICE))
         self.admit(session)
+        self._drafts = asyncio.create_task(self._keep_draft())
+
+    def _close_draft(self) -> None:
+        """Önceki açılışta yarıda kalan görevi geçmişe yazar."""
+        for sql, args in self.db.get_setting(DRAFT, []):
+            self.db.run(sql, args)
+        self.db.run("DELETE FROM settings WHERE key = ?", (DRAFT,))
+
+    async def _keep_draft(self) -> None:
+        rt, kept = self.app.state.runtime, False
+        while True:
+            await asyncio.sleep(DRAFT_S)
+            m = rt.sim.mission
+            if m and m.status in ("active", "paused"):
+                rows = _Rows()
+                cut = copy.copy(m)
+                cut.status, cut.end_reason = "aborted", "Sayfa kapandı, görev yarıda kaldı."
+                rt.store_mission(cut, rows)
+                self.db.set_setting(DRAFT, rows)
+                kept = True
+            elif kept:
+                self.db.run("DELETE FROM settings WHERE key = ?", (DRAFT,))
+                kept = False
 
     def admit(self, session: str) -> str:
         """Sayfa parolayı Google'a doğrulattı ya da süren oturumu yeniledi. Dönen: oturumun süresi (JSON)"""
@@ -145,6 +173,13 @@ class Helper:
         return json.dumps(self.db.take(), ensure_ascii=False)
 
 
+class _Rows(list[tuple[str, list[Any]]]):
+    """Veritabanına yazılacak satırları biriktirir."""
+
+    def run(self, sql: str, args: Any = ()) -> None:
+        self.append((sql, list(args)))
+
+
 def _bytes(data: Any) -> Any:
     """JavaScript bayt dizisinin Python karşılığı"""
     return data.to_bytes() if hasattr(data, "to_bytes") else data
@@ -167,7 +202,7 @@ def app_settings() -> Any:
     return get_settings()
 
 
-def extra() -> Any:
+def extra(link: Any) -> Any:
     """Yalnız web sürümünde olan uçlar."""
     import tempfile
     from pathlib import Path
@@ -181,7 +216,7 @@ def extra() -> Any:
 
     @router.post("/restore")
     async def restore(request: Request, db: Db, rt: Rt) -> dict[str, Any]:
-        """Yedeği geri yükler. Asıl sürümde bu iş uçbirimden yapılır."""
+        """Yedeği geri yükler. Asıl sürümde bu iş uçbirimden yapılır. Yanıt gelince kayıtlar depoya yazılmıştır, sayfa yenilenir."""
         with tempfile.TemporaryDirectory() as folder:
             file = Path(folder) / "yedek.db"
             file.write_bytes(await request.body())
@@ -190,6 +225,8 @@ def extra() -> Any:
             except ValueError as e:
                 raise fail(422, "backup", str(e)) from None
         db.audit("restore_cli", f"{sum(rows.values())} kayıt", client_ip(request))
+        if not await link.flush():
+            raise fail(507, "storage", "Tarayıcı, kayıtları deposuna yazmaya izin vermedi. Cihazda yer açıp yeniden deneyin.")
         return {"rows": rows}
 
     return router

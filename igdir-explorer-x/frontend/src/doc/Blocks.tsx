@@ -1,6 +1,7 @@
 import { cx } from "@/lib/format";
 import { Note } from "@/ui/surface";
 import { Chart } from "./Chart";
+import { figure } from "./data";
 import { Drawing } from "./Drawing";
 import { Code, Rich } from "./Text";
 import type { Block } from "./types";
@@ -112,7 +113,7 @@ function One({ b }: { b: Block }) {
       return (
         <figure className="min-w-0">
           {b.title && <figcaption className="mb-1.5 text-[13px] font-semibold leading-5 text-ink">{b.title}</figcaption>}
-          <img src={b.src} alt={b.alt} width={b.width || undefined} height={b.height || undefined} className="h-auto max-w-full rounded-[4px] border border-line" />
+          <img src={figure(b.src)} alt={b.alt} width={b.width || undefined} height={b.height || undefined} className="h-auto max-w-full rounded-[4px] border border-line" />
           {b.caption && <p className="mt-1.5 max-w-[78ch] text-[12px] leading-[18px] text-faint">{b.caption}</p>}
         </figure>
       );

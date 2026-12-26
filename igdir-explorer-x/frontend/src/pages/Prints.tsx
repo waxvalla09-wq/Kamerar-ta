@@ -1,9 +1,10 @@
 import { ArrowLeft, Download, ScanSearch } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { save } from "@/lib/download";
 import { cx, fmt } from "@/lib/format";
 import { showIn } from "@/lib/scroll";
-import { type CheckResult, hours, mass, type PrintEntry, type PrintsState, save, useAssemblyCheck, useDims, usePrints } from "@/prints/data";
+import { type CheckResult, hours, mass, type PrintEntry, type PrintsState, useAssemblyCheck, useDims, usePrints } from "@/prints/data";
 import { Detail } from "@/prints/Detail";
 import { Dims } from "@/prints/Dims";
 import { Metal } from "@/prints/Plates";

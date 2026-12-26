@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTelemetry } from "@/stores/telemetry";
 import { type FeedId, feedFps, publish, type SourceId, useFeedInfo, useFeeds, useStamp } from "./feeds";
+import { playFrames } from "./mjpeg";
 
 const reason = (e: unknown) => {
   const name = e instanceof DOMException ? e.name : "";
   if (name === "NotAllowedError") return "Tarayıcı kamera izni vermedi. Adres çubuğundaki kamera simgesinden izin verebilirsiniz.";
-  if (name === "NotFoundError" || name === "OverconstrainedError") return "Bu bilgisayarda kamera bulunamadı.";
+  if (name === "NotFoundError" || name === "OverconstrainedError") return "Bu cihazda kamera bulunamadı.";
   if (name === "NotReadableError") return "Kamera başka bir uygulama tarafından kullanılıyor.";
   return navigator.mediaDevices ? "Kamera açılamadı." : "Tarayıcı kamerası yalnızca localhost ya da HTTPS adresinde açılır.";
 };
@@ -35,7 +36,7 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
     (async () => {
       try {
         if (!navigator.mediaDevices) throw new Error();
-        stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: { ideal: "environment" } }, audio: false });
         if (off || !video.current) return stream.getTracks().forEach((t) => t.stop());
         video.current.srcObject = stream;
         await video.current.play();
@@ -48,6 +49,20 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
       stream?.getTracks().forEach((t) => t.stop());
     };
   }, [source]);
+
+  const path = `/api/cameras/${source}/stream`;
+  const ended = () => {
+    report.current(source.startsWith("ros-") ? "Rover bu kameradan görüntü göndermiyor." : "Görüntü akışı kesildi ya da kaynak bağlı değil.");
+    setAlive(false);
+    window.setTimeout(() => setAlive(true), 3000);
+  };
+  useEffect(() => {
+    if (!__WEB__ || !img.current) return;
+    const stop = new AbortController();
+    const over = () => stop.signal.aborted || ended();
+    playFrames(path, img.current, () => report.current(null), stop.signal).then(over, over);
+    return () => stop.abort();
+  }, [path, alive, cut]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     let raf = 0;
@@ -72,20 +87,6 @@ export function RealFeed({ feed, source, onState }: { feed: FeedId; source: Sour
 
   const hidden = "pointer-events-none fixed left-0 top-0 -z-10 h-[180px] w-[320px] opacity-0";
   if (source === "browser") return <video ref={video} muted playsInline aria-hidden className={hidden} />;
-  return alive && !cut ? (
-    <img
-      ref={img}
-      key={source}
-      src={`/api/cameras/${source}/stream`}
-      alt=""
-      aria-hidden
-      className={hidden}
-      onLoad={() => report.current(null)}
-      onError={() => {
-        report.current(source.startsWith("ros-") ? "Rover bu kameradan görüntü göndermiyor." : "Görüntü akışı kesildi ya da kaynak bağlı değil.");
-        setAlive(false);
-        window.setTimeout(() => setAlive(true), 3000);
-      }}
-    />
-  ) : null;
+  if (!alive || cut) return null;
+  return __WEB__ ? <img ref={img} key={source} alt="" aria-hidden className={hidden} /> : <img ref={img} key={source} src={path} alt="" aria-hidden className={hidden} onLoad={() => report.current(null)} onError={ended} />;
 }

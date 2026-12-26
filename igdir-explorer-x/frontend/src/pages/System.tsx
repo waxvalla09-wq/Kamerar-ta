@@ -1,5 +1,5 @@
-import { Download } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import { Download, Upload } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Code, Rich } from "@/doc/Text";
 import { api } from "@/lib/api";
@@ -13,7 +13,7 @@ import { RoverAddress } from "@/system/Rover";
 import { Sessions } from "@/system/Sessions";
 import { Button } from "@/ui/controls";
 import { Row, Trend } from "@/ui/readouts";
-import { LevelIcon, LoadError, Loading, Page, useAction } from "@/ui/surface";
+import { Dialog, LevelIcon, LoadError, Loading, Page, useAction } from "@/ui/surface";
 
 const long = (s: number) => {
   const [d, h, m] = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60)];
@@ -43,16 +43,16 @@ export default function SystemPage() {
         <Section id="guvenlik" title="Güvenlik denetimi" text="Çalışan sunucudan okunur.">
           <Findings list={checks} />
         </Section>
-        <Section id="parola" title="Parola" text="Değişince bu oturum dışındakiler kapanır, açık hareket izni düşer.">
+        <Section id="parola" title="Parola" text={__WEB__ ? "Değişince öteki cihazlardaki açık oturumlar birkaç dakika içinde kapanır." : "Değişince bu oturum dışındakiler kapanır, açık hareket izni düşer."}>
           <PasswordForm locked={password_locked} />
         </Section>
-        <Section id="oturumlar" title="Açık oturumlar" text="Tanımadığınız biri varsa oturumunu kapatın ve parolayı değiştirin.">
+        <Section id="oturumlar" title="Açık oturumlar" text={__WEB__ ? "Yalnız bu tarayıcıdaki görünür. Başka cihazda açık kaldıysa parolayı değiştirin." : "Tanımadığınız biri varsa oturumunu kapatın ve parolayı değiştirin."}>
           <Sessions />
         </Section>
         <Section id="rover" title="Rover bağlantısı" text="Rover bilgisayarındaki ROS 2 köprüsü (rosbridge).">
           <RoverAddress />
         </Section>
-        <Section id="sunucu" title="Sunucu" text="Bu platformu çalıştıran bilgisayar. Rover'ın bilgisayarı değildir.">
+        <Section id="sunucu" title="Sunucu" text={__WEB__ ? "Platformun sunucusu bu sekmenin içinde çalışır. Rover'ın bilgisayarı değildir." : "Bu platformu çalıştıran bilgisayar. Rover'ın bilgisayarı değildir."}>
           <Server />
         </Section>
         <Section id="yedek" title="Yedek" text="Parola, oturumlar ve denetim kaydı yedeğe girmez.">
@@ -61,7 +61,7 @@ export default function SystemPage() {
         <Section id="kayit" title="Denetim kaydı" text="Girişler, kip değişiklikleri, hareket izni ve acil durdurmalar.">
           <Audit />
         </Section>
-        <Section id="ayarlar" title="Ayar dosyası" text="Güvenliği etkiledikleri için buradan değiştirilmez.">
+        {__WEB__ ? <Limits /> : <Section id="ayarlar" title="Ayar dosyası" text="Güvenliği etkiledikleri için buradan değiştirilmez.">
           <p className="max-w-[78ch] text-[13px] leading-5 text-soft">
             <Rich>{"Sunucunun bilgisayarında `igdir-explorer-x/.env` dosyasını düzenleyin, sonra sunucuyu yeniden başlatın."}</Rich>
           </p>
@@ -85,9 +85,33 @@ export default function SystemPage() {
               </tbody>
             </table>
           </div>
-        </Section>
+        </Section>}
       </div>
     </Page>
+  );
+}
+
+const LIMITS: [string, string][] = [
+  ["Satıcı sayfalarından fiyat okunmaz", "Tarayıcı başka siteleri okuyamaz. Fiyatlar malzeme sayfasında elle yazılır."],
+  ["Gerçek rover yalnız izlenir ve durdurulur", "Hareket komutu gönderilmez. Köprünün adresi wss:// ile başlamalı ya da rover yazılımı bu cihazda çalışmalıdır."],
+  ["Sunucuya takılı USB kamera yoktur", "Onun yerine bu cihazın kamerası kullanılır."],
+  ["Kayıtlar cihazlar arasında eşitlenmez", "Görevler, betikler ve seçimler yalnız bu tarayıcıdadır. Başka cihaza yedek dosyasıyla taşınır."],
+  ["Bazı işler daha yavaştır", "Belgeler, baskı dosyaları ve karşılaştırma görevleri bu cihazın işlemcisiyle hesaplanır."],
+  ["Sayfa kapanınca görev de durur", "Süren görev o ana kadarki kaydıyla görev geçmişine yazılır."],
+];
+
+function Limits() {
+  return (
+    <Section id="sinirlar" title="Web sürümünün sınırları" text="Bilgisayara kurulan sürümde bu sınırlar yoktur.">
+      <dl className="grid gap-x-10 gap-y-4 md:grid-cols-2">
+        {LIMITS.map(([title, text]) => (
+          <div key={title}>
+            <dt className="text-[14px] font-medium leading-[22px] text-ink">{title}</dt>
+            <dd className="max-w-[60ch] text-[13px] leading-5 text-soft">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
   );
 }
 
@@ -152,8 +176,8 @@ function Server() {
   return (
     <>
       <div className="grid gap-x-10 gap-y-6 md:grid-cols-3">
-        <Trend title="İşlemci" points={line("cpu")} unit="%" digits={0} ceil={100} />
-        <Trend title="Bellek" points={line("ram")} unit="%" digits={0} ceil={100} color="var(--color-s3)" />
+        {s.cpu !== null && <Trend title="İşlemci" points={line("cpu")} unit="%" digits={0} ceil={100} />}
+        {s.ram !== null && <Trend title="Bellek" points={line("ram")} unit="%" digits={0} ceil={100} color="var(--color-s3)" />}
         <Trend title="Telemetri döngüsünün yükü" points={line("loop")} unit="%" digits={0} ceil={100} color="var(--color-s2)" />
       </div>
       <p className="mt-2 text-[12.5px] leading-[18px] text-faint">Döngü saniyede 20 kez çalışır. Yük %100'e yaklaşırsa simülasyon gecikir: zaman hızını düşürün.</p>
@@ -163,17 +187,15 @@ function Server() {
           <Row label="Açık ekran">{s.clients}</Row>
           <Row label="Platform sürümü">{s.version}</Row>
           <Row label="Python">{s.python}</Row>
-          <Row label="İşletim sistemi">{s.os}</Row>
+          <Row label={__WEB__ ? "Tarayıcı" : "İşletim sistemi"}>{s.os}</Row>
         </div>
         <div className="min-w-0 max-md:border-t max-md:border-line/70">
-          <Row label="İşlemci çekirdeği">{s.cpu_count}</Row>
+          <Row label="İşlemci çekirdeği">{fmt(s.cpu_count)}</Row>
           <Row label="Sunucunun kullandığı bellek">
-            {fmt(s.process_mb)} MB / {fmt(s.ram_total_gb, 1)} GB
+            {fmt(s.process_mb)} MB{s.ram_total_gb !== null && ` / ${fmt(s.ram_total_gb, 1)} GB`}
           </Row>
-          <Row label="Boş disk">
-            {fmt(s.disk_free_gb, 1)} / {fmt(s.disk_total_gb, 1)} GB
-          </Row>
-          <Row label="Veri klasörü">
+          <Row label={__WEB__ ? "Tarayıcının bu siteye ayırdığı yer" : "Boş disk"}>{s.disk_free_gb === null ? "—" : `${fmt(s.disk_free_gb, 1)} / ${fmt(s.disk_total_gb, 1)} GB`}</Row>
+          <Row label={__WEB__ ? "Kayıtların yeri" : "Veri klasörü"}>
             <span title={s.data_dir}>{s.data_dir}</span>
           </Row>
           <Row label="Bu tarayıcıda 3B çizim">
@@ -199,8 +221,55 @@ function Backup() {
       <Button className="mt-3" busy={busy} icon={<Download className="size-4" />} onClick={() => void save()}>
         Yedeği indir
       </Button>
-      <p className="mb-2 mt-5">Geri yüklemek için sunucunun bilgisayarında çalıştırın. Önceki veri ayrı bir dosyada saklanır.</p>
-      <Code>{"cd igdir-explorer-x\npython3 yonet.py geri-yukle yedek.db"}</Code>
+      {__WEB__ ? (
+        <Restore />
+      ) : (
+        <>
+          <p className="mb-2 mt-5">Geri yüklemek için sunucunun bilgisayarında çalıştırın. Önceki veri ayrı bir dosyada saklanır.</p>
+          <Code>{"cd igdir-explorer-x\npython3 yonet.py geri-yukle yedek.db"}</Code>
+        </>
+      )}
     </div>
+  );
+}
+
+/** Web sürümünde yedek buradan geri yüklenir, sonra platform yeni kayıtlarla baştan açılır */
+function Restore() {
+  const input = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [load, busy] = useAction(async (f: File) => {
+    await api.post("/api/system/restore", f);
+    location.reload();
+  });
+  const close = () => {
+    setFile(null);
+    if (input.current) input.current.value = "";
+  };
+  return (
+    <>
+      <p className="mt-5">Geri yükleme bu tarayıcıdaki kayıtların yerine dosyadakileri koyar. Bilgisayardaki sürümün yedeği de kullanılabilir.</p>
+      <input ref={input} type="file" accept=".db" hidden aria-label="Yedek dosyası" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      <Button className="mt-3" icon={<Upload className="size-4" />} onClick={() => input.current?.click()}>
+        Yedekten geri yükle
+      </Button>
+      <Dialog
+        open={file !== null}
+        onClose={close}
+        title="Kayıtlar değiştirilsin mi?"
+        width={460}
+        footer={
+          <>
+            <Button variant="quiet" onClick={close}>
+              Vazgeç
+            </Button>
+            <Button variant="amber" busy={busy} onClick={() => void load(file!)}>
+              Geri yükle
+            </Button>
+          </>
+        }
+      >
+        Bu tarayıcıdaki görev kayıtları, betikler, malzeme seçimleri ve notlar silinir, yerlerine <span className="text-ink [overflow-wrap:anywhere]">{file?.name}</span> dosyasındakiler gelir. Emin değilseniz önce şimdiki kayıtların yedeğini indirin.
+      </Dialog>
+    </>
   );
 }

@@ -2,6 +2,7 @@
  * Web sürümünün girişi. Parolayı Google doğrular, doğruysa verdiği belirteç şifreli sunucu paketinin anahtarını taşır.
  * Parola olmadan paket açılmaz. Parola bu sitede ve bu tarayıcıda saklanmaz.
  */
+import { browserName } from "@/lib/agent";
 import { ApiError } from "@/lib/api";
 import { type Door, type SessionInfo, useSession } from "@/stores/session";
 import * as boot from "./boot";
@@ -50,7 +51,6 @@ let release: (() => void) | null = null;
 const channel = "BroadcastChannel" in self ? new BroadcastChannel("igdir") : null;
 
 function hold(options: LockOptions): Promise<boolean> {
-  if (!navigator.locks) return Promise.resolve(true);
   return new Promise((done) => {
     navigator.locks
       .request(LOCK, options, (lock) => {
@@ -65,6 +65,7 @@ function hold(options: LockOptions): Promise<boolean> {
   });
 }
 
+const lock = async () => release !== null || (await hold({ ifAvailable: true }));
 const letGo = () => {
   release?.();
   release = null;
@@ -80,10 +81,10 @@ async function handOver() {
 if (channel) channel.onmessage = (e) => e.data === "devret" && void handOver();
 
 /** Platformu bu sekmede açar: öteki sekmeden devralır, yanıt vermezse kilidi alır. */
-export async function takeOver() {
+async function takeOver() {
+  useSession.setState({ status: "loading" });
   channel?.postMessage("devret");
   if (!(await hold({ signal: AbortSignal.timeout(4000) }))) await hold({ steal: true });
-  useSession.setState({ status: "loading" });
   await useSession.getState().check();
 }
 
@@ -97,6 +98,7 @@ const session = async () => {
 async function device(): Promise<Record<string, unknown>> {
   const room = await navigator.storage?.estimate?.().catch(() => null);
   return {
+    browser: browserName(navigator.userAgent),
     cores: navigator.hardwareConcurrency,
     mobile: matchMedia("(pointer: coarse)").matches,
     persisted: (await navigator.storage?.persisted?.().catch(() => false)) ?? false,
@@ -111,8 +113,13 @@ async function enter(pass: Pass, again: Kept | null): Promise<SessionInfo> {
   const admission: Admission = { agent: navigator.userAgent, initial, origin: location.origin, failures: again ? [] : failures, ...(again ? { created: again.created / 1000, seen: again.seen / 1000 } : {}) };
   if (boot.running()) await boot.admit(admission);
   else {
-    if (!release && navigator.locks && !(await hold({ ifAvailable: true }))) throw new Elsewhere();
-    await boot.open(files, key, admission, await device(), () => void handOver());
+    if (!(await lock())) throw new Elsewhere();
+    try {
+      await boot.open(files, key, admission, await device(), () => void handOver());
+    } catch (e) {
+      letGo();
+      throw new ApiError(503, "boot", e instanceof Error ? e.message : String(e));
+    }
   }
   await keep({ refresh: pass.refresh, created: again?.created ?? now(), seen: again?.seen ?? now() });
   if (!again) void shelf.write("denemeler", undefined).catch(() => undefined);
@@ -129,9 +136,11 @@ async function settle() {
   boot.observe(await device());
 }
 
+let looked = now();
 /** Oturum hâlâ geçerli mi? Parola başka cihazda değiştiyse Google yenileme belirtecini kabul etmez. */
 async function look() {
-  if (!kept || document.hidden || useSession.getState().status !== "active") return;
+  if (!kept || document.hidden || useSession.getState().status !== "active" || now() - looked < LOOK_MS - 1000) return;
+  looked = now();
   try {
     const pass = await renew(kept.refresh);
     await keep({ ...kept, refresh: pass.refresh });
@@ -142,12 +151,16 @@ async function look() {
   }
 }
 setInterval(() => void look(), LOOK_MS);
+document.addEventListener("visibilitychange", () => void look());
+
+/** Paketler giriş ekranında, parola yazılırken iner. Az veri kullanımı seçiliyse girişten sonraya kalır. */
+const warmUp = () => (navigator as { connection?: { saveData?: boolean } }).connection?.saveData || boot.prepare();
 
 async function leave() {
   await keep(null);
   await boot.close();
   letGo();
-  setTimeout(boot.prepare, 800);
+  setTimeout(warmUp, 800);
 }
 
 let marked = 0;
@@ -164,25 +177,28 @@ export const gate: Door = {
       const s = await session();
       return { authenticated: s !== null, configured: true, session: s };
     }
-    kept ??= (await shelf.read<Kept>("oturum").catch(() => undefined)) ?? null;
-    // Az veri kullanımı seçiliyse paketler ancak girişten sonra indirilir
-    if (kept || !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) boot.prepare();
+    const no = { authenticated: false, configured: true, session: null };
+    // Her seferinde depodan okunur: öteki sekmede çıkış yapılmış olabilir
+    kept = (await shelf.read<Kept>("oturum").catch(() => undefined)) ?? null;
     if (!kept || !alive(kept)) {
       if (kept) {
         await keep(null);
         useSession.setState({ expired: true });
       }
-      return { authenticated: false, configured: true, session: null };
+      warmUp();
+      return no;
     }
+    if (!(await lock())) return "elsewhere";
+    boot.prepare();
     try {
       return { authenticated: true, configured: true, session: await enter(await renew(kept.refresh), kept) };
     } catch (e) {
-      if (e instanceof Elsewhere) return "elsewhere";
-      if (e instanceof ApiError && e.status === 401) {
-        await keep(null);
-        return { authenticated: false, configured: true, session: null };
-      }
-      throw e;
+      letGo();
+      const code = e instanceof ApiError ? e.status : 500;
+      if (code === 0) throw e; // ağ yok: giriş ekranı bekler, bağlantı gelince yeniden dener
+      if (code === 401) await keep(null);
+      else useSession.setState({ note: e instanceof Error ? e.message : String(e) });
+      return no;
     }
   },
 
@@ -223,4 +239,6 @@ export const gate: Door = {
     if (kept) await keep({ ...kept, refresh: pass.refresh });
     boot.passwordChanged();
   },
+
+  takeOver,
 };

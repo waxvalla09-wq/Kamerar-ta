@@ -6,6 +6,19 @@ import { bytesOf, Python } from "./python";
 const say = (m: FromChild, move: Transferable[] = []) => (self as unknown as Worker).postMessage(m, move);
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
+/** Kullanıcının yazdığı kodun ulaşmaması gerekenler: ağ, sitenin deposu, öteki sekmeler, yeni işçiler */
+const CLOSED = ["fetch", "XMLHttpRequest", "WebSocket", "WebSocketStream", "WebTransport", "EventSource", "RTCPeerConnection", "importScripts", "indexedDB", "caches", "cookieStore", "BroadcastChannel", "Worker", "SharedWorker"];
+const CLOSED_NAVIGATOR = ["storage", "locks", "serviceWorker", "sendBeacon"];
+
+/** Betikler başlamadan önce bir kez çağrılır, geri alınamaz. İşçi iş bitince kapatılır. */
+function seal() {
+  const drop = (from: object, names: string[]) => {
+    for (let at: object | null = from; at; at = Object.getPrototypeOf(at)) for (const n of names) if (Object.hasOwn(at, n)) Reflect.deleteProperty(at, n);
+  };
+  drop(self, CLOSED);
+  drop(navigator, CLOSED_NAVIGATOR);
+}
+
 export function child() {
   let python: Python;
   let ready: Promise<void> = Promise.resolve();
@@ -31,7 +44,10 @@ export function child() {
       helper!.start();
     },
     is: () => void python.py.runPython("import igdir.web.jobs"),
-    surec: () => void python.py.runPython("from igdir.web import app, process; app.prepare(); process.ready()"),
+    surec: () => {
+      Object.assign(self, { igdirPause: (ms: number) => new Promise((r) => setTimeout(r, ms)) });
+      python.py.runPython("from igdir.web import app, process; app.prepare(); process.ready()");
+    },
     sunucu: () => undefined,
   };
 
@@ -71,6 +87,7 @@ export function child() {
           return;
         }
         case "calistir":
+          seal();
           try {
             const code = await python.py.pyimport("igdir.web.process").run.callPromising(m.job, (line: string) => say({ t: "satir", text: line }));
             say({ t: "cikis", code: Number(code), trouble: "" });

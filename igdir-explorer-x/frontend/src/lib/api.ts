@@ -19,13 +19,13 @@ async function open(method: string, path: string, body?: unknown, signal?: Abort
     res = await net.request(path, {
       method,
       credentials: "same-origin",
-      headers: { "X-Requested-With": "igdir", ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: { "X-Requested-With": "igdir", ...(body === undefined ? {} : { "Content-Type": body instanceof Blob ? body.type || "application/octet-stream" : "application/json" }) },
+      body: body === undefined || body instanceof Blob ? body : JSON.stringify(body),
       signal,
     });
   } catch (e) {
     if (e instanceof DOMException && e.name === "AbortError") throw e;
-    throw new ApiError(0, "offline", "Sunucuya ulaşılamıyor. Backend çalışıyor mu?");
+    throw new ApiError(0, "offline", __WEB__ ? "Platformun bu sekmedeki sunucusu kapalı. Sayfayı yenileyin." : "Sunucuya ulaşılamıyor. Backend çalışıyor mu?");
   }
   if (res.ok) return res;
   const data = (await res.json().catch(() => null)) as { detail?: ({ code?: string; message?: string } & Record<string, unknown>) | unknown[] } | null;
@@ -55,6 +55,7 @@ export async function stream<T>(path: string, body: unknown, onLines: (rows: T[]
 
 export const api = {
   get: <T>(path: string, signal?: AbortSignal) => request<T>("GET", path, undefined, signal),
+  /** Blob olduğu gibi, öteki gövdeler JSON olarak gider */
   post: <T = { ok: boolean }>(path: string, body: unknown = {}) => request<T>("POST", path, body),
   put: <T = { ok: boolean }>(path: string, body: unknown = {}) => request<T>("PUT", path, body),
   del: <T = { ok: boolean }>(path: string) => request<T>("DELETE", path),

@@ -3,18 +3,19 @@ import { useRef } from "react";
 import { api } from "@/lib/api";
 import type { Level, LiveSource } from "@/lib/types";
 
+/** Web sürümünde tarayıcının bildirmediği ölçümler null'dır */
 export interface SystemState {
   version: string;
   python: string;
   os: string;
   uptime_s: number;
-  cpu: number;
-  cpu_count: number;
-  ram: number;
-  ram_total_gb: number;
-  process_mb: number;
-  disk_free_gb: number;
-  disk_total_gb: number;
+  cpu: number | null;
+  cpu_count: number | null;
+  ram: number | null;
+  ram_total_gb: number | null;
+  process_mb: number | null;
+  disk_free_gb: number | null;
+  disk_total_gb: number | null;
   data_dir: string;
   db_mb: number;
   records: { missions: number; scripts: number; purchases: number; guide_notes: number };
@@ -69,7 +70,7 @@ export interface AuditRow {
   ip: string | null;
 }
 
-type Point = { t: number; cpu: number; ram: number; loop: number };
+type Point = { t: number; cpu: number | null; ram: number | null; loop: number };
 const KEEP = 91;
 
 /** Sunucu ölçümleri ve son üç dakikanın eğilimi */

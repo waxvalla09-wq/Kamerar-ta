@@ -166,9 +166,35 @@ def run(job: str, write: Callable[[str], None]) -> int:
     return 0
 
 
+def _rest() -> None:
+    """`time.sleep` işçiyi boşa döndürmesin, hesap bütçesine de sayılmasın.
+
+    Tarayıcıda işlemci süresi ölçülemez: `process_time` geçen süreyi verir. Beklenen süre ondan düşülür.
+    """
+    import js  # type: ignore[import-not-found]
+    from pyodide.ffi import can_run_sync, run_sync  # type: ignore[import-not-found]
+
+    spin, clock, pause = time.sleep, time.perf_counter, js.igdirPause
+    began, slept = clock(), 0.0
+
+    def sleep(seconds: float) -> None:
+        nonlocal slept
+        t = clock()
+        if seconds > 0.002 and can_run_sync():
+            run_sync(pause(seconds * 1000))
+        else:
+            spin(max(seconds, 0))
+        slept += clock() - t
+
+    time.sleep = sleep
+    time.process_time = lambda: clock() - began - slept
+
+
 def ready() -> None:
     """Betiğin ilk çalıştırmada beklemeyeceği paketleri önceden yükler."""
     from ..software import sdk  # noqa: F401
+
+    _rest()
 
 
 assert sys.platform == "emscripten" or "pytest" in sys.modules, "Yalnız web sürümünde kullanılır."

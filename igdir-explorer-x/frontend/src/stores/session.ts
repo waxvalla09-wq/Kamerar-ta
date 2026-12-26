@@ -20,6 +20,8 @@ export interface Door {
   login(password: string): Promise<SessionInfo | "elsewhere">;
   logout(): Promise<unknown>;
   password(current: string, next: string): Promise<unknown>;
+  /** Platformu öteki sekmeden bu sekmeye alır */
+  takeOver?(): Promise<void>;
 }
 
 let door: Door = {
@@ -30,6 +32,7 @@ let door: Door = {
 };
 export const setDoor = (d: Door) => (door = d);
 export const changePassword = (current: string, next: string) => door.password(current, next);
+export const takeOver = () => door.takeOver?.();
 
 type Status = "loading" | "anonymous" | "active" | "offline" | "elsewhere";
 
@@ -62,7 +65,8 @@ export const useSession = create<SessionState>((set, get) => ({
     try {
       const r = await door.check();
       if (r === "elsewhere") return set({ status: r, endsAt: 0 });
-      set({ status: r.authenticated ? "active" : "anonymous", configured: r.configured, endsAt: r.session ? endOf(r.session) : 0 });
+      const ended = get().status === "active" && !r.authenticated;
+      set({ status: r.authenticated ? "active" : "anonymous", configured: r.configured, endsAt: r.session ? endOf(r.session) : 0, ...(ended ? { expired: true } : {}) });
     } catch {
       set({ status: "offline" });
     }

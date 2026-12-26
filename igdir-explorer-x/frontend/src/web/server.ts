@@ -17,6 +17,8 @@ const HEAVY: [RegExp, Need[]][] = [
 ];
 /** Modül denemelerinin gerektirdiği ek paketler */
 const CHECKS: Record<string, Need[]> = { opencv: ["goruntu", "ek"], kamera: ["goruntu", "ek"], sensor: ["goruntu", "ek"] };
+/** Sunucunun kullandığı kitaplıklar. Parola yazılırken yüklenir, girişten sonraki bekleyişi kısaltır */
+const LIBRARIES = "import numpy, scipy.ndimage, scipy.sparse.csgraph, sqlite3, fastapi, fastapi.staticfiles, starlette.middleware.gzip";
 const IDLE_HELPER_MS = 5 * 60_000;
 const IDLE_JOB_MS = 90_000;
 
@@ -291,6 +293,7 @@ export function server() {
     closed: (id: number, code: number) => say({ t: "koptu", id, code }),
     keep: (row: string) => disk.append(row),
     store: (data: PyBuffer) => disk.replace(bytesOf(data)),
+    flush: () => disk.flush(),
     free: (kind: string) => jobs.free(kind),
     send: (id: number, _kind: string, call: PyBuffer) => jobs.send(id, bytesOf(call)),
     spawn,
@@ -322,7 +325,10 @@ export function server() {
     disk = new Disk(
       m.owner,
       () => say({ t: "devredildi" }),
-      (e) => say({ t: "yazilamadi", text: text(e) }),
+      (e) => {
+        say({ t: "yazilamadi", text: e === null ? "" : text(e) });
+        if (e !== null) (app?.db as PyProxy | undefined)?.retry();
+      },
     );
     const { copy, log } = await disk.claim();
     app = Server(link);
@@ -334,7 +340,11 @@ export function server() {
     switch (m.t) {
       case "hazirla":
         list = m.list;
-        python = Python.start("sunucu", list, (done, total) => say({ t: "ilerleme", who: "sunucu", done, total }));
+        python = Python.start("sunucu", list, (done, total) => say({ t: "ilerleme", who: "sunucu", done, total })).then((p) => {
+          p.fatal((e) => say({ t: "olmadi", text: "Platformun sunucusu durdu.", detail: text(e) }));
+          p.py.runPython(LIBRARIES);
+          return p;
+        });
         python.then(
           () => say({ t: "asama", phase: "paket" }),
           (e) => say({ t: "olmadi", text: "Python yüklenemedi.", detail: text(e) }),

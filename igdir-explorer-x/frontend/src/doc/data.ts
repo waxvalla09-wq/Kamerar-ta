@@ -47,6 +47,9 @@ export const useLibrary = () => useQuery({ queryKey: ["documents"], queryFn: () 
 /** `path`: belge ya da görev raporu ucu. Proje değişmiş olabilir, her açılışta yeniden istenir */
 export const useDoc = (path: string) => useQuery({ queryKey: ["documents", path], queryFn: () => api.get<Doc>(path), staleTime: 0 });
 
+/** Belge resminin adresi. Web sürümünde resimler sitenin kendisindedir */
+export const figure = (src: string) => (__WEB__ ? src.replace("/api/documents/figures/", "/belge/") : src);
+
 export const docPath = (id: string) => `/api/documents/${id}`;
 export const reportPath = (mission: string) => `/api/missions/${mission}/report`;
 

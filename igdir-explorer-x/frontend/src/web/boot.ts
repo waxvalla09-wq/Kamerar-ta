@@ -1,24 +1,7 @@
 /** Sayfanın sunucu işçisiyle konuşan yüzü: işçiyi açar, istekleri ve telemetri soketini ona iletir. */
-import { create } from "zustand";
 import type { Socket } from "@/lib/net";
-import type { Admission, FileList, FromServer, Identity, Need, Phase, ToServer } from "./protocol";
-
-/** Açılışın aşamaları, sırayla */
-export type Stage = "bekliyor" | Phase | "hazir" | "olmadi";
-
-interface BootState {
-  stage: Stage;
-  /** İnen ve inecek bayt */
-  done: number;
-  total: number;
-  failure: { text: string; detail: string } | null;
-  /** Yardımcı işçiye paket yükleniyor */
-  helper: { needs: Need[]; done: number; total: number } | null;
-  /** Kayıt depoya yazılamadı */
-  unsaved: string | null;
-}
-
-export const useBoot = create<BootState>(() => ({ stage: "bekliyor", done: 0, total: 0, failure: null, helper: null, unsaved: null }));
+import type { Admission, FileList, FromServer, Identity, ToServer } from "./protocol";
+import { CLOSED, useBoot } from "./state";
 
 let worker: Worker | null = null;
 let ids = 0;
@@ -51,10 +34,15 @@ function hear(m: FromServer) {
       useBoot.setState({ stage: "hazir" });
       started?.done();
       return;
-    case "olmadi":
-      useBoot.setState({ stage: "olmadi", failure: { text: m.text, detail: m.detail } });
-      started?.fail(new Error(m.text));
+    case "olmadi": {
+      // Hatanın son satırı nedeni söyler, öncekiler Python'un çağrı sırasıdır
+      const failure = [m.text, m.detail.trim().split("\n").at(-1)].filter(Boolean).join(" ");
+      console.error(m.text, m.detail);
+      hangUp();
+      useBoot.setState({ stage: "olmadi", failure });
+      started?.fail(new Error(failure));
       return;
+    }
     case "tamam":
       waits.get(m.id)?.();
       waits.delete(m.id);
@@ -86,21 +74,33 @@ function hear(m: FromServer) {
       useBoot.setState({ helper: m.state === "yukleniyor" ? { needs: m.needs, done: 0, total: 0 } : null });
       return;
     case "yazilamadi":
-      useBoot.setState({ unsaved: m.text });
+      useBoot.setState({ unsaved: m.text || null });
       return;
     case "devredildi":
       lost();
   }
 }
 
+/** İşçiyi kapatır. Yanıt bekleyen istekler ve soketler bağlantı kopmuş gibi sonlanır. */
+function hangUp() {
+  worker?.terminate();
+  worker = null;
+  const gone = new TypeError("Sunucu kapandı.");
+  for (const c of calls.values()) (c.fail(gone), c.body?.error(gone));
+  calls.clear();
+  for (const done of waits.values()) done();
+  waits.clear();
+  for (const s of [...sockets.values()]) s.ended(1006);
+}
+
 /** Python'u ve paketleri yüklemeye başlar. Giriş ekranı açıkken çağrılır, parola yazılırken iş ilerler. */
 export function prepare() {
   if (worker) return;
-  useBoot.setState({ stage: "bekliyor", done: 0, total: 0, failure: null, helper: null, unsaved: null });
+  useBoot.setState(CLOSED);
   const w = new Worker(new URL("./worker.ts", import.meta.url), { type: "module", name: "sunucu" });
   worker = w;
   w.onmessage = (e: MessageEvent<FromServer>) => worker === w && hear(e.data);
-  w.onerror = (e) => worker === w && hear({ t: "olmadi", text: "Sunucunun işçisi açılamadı.", detail: e.message ?? "" });
+  w.onerror = (e) => worker === w && !running() && hear({ t: "olmadi", text: "Sunucunun işçisi açılamadı.", detail: e.message ?? "" });
   fetch("/py/liste.json")
     .then((r) => (r.ok ? (r.json() as Promise<FileList>) : Promise.reject(new Error(String(r.status)))))
     .then((list) => w.postMessage({ t: "hazirla", list } satisfies ToServer))
@@ -110,10 +110,9 @@ export function prepare() {
 /** Sunucuyu açar. `gone`: başka bir sekme veritabanını devralınca çağrılır. */
 export function open(files: Identity["files"], key: string, admission: Admission, device: Record<string, unknown>, gone: () => void): Promise<void> {
   lost = gone;
-  prepare();
+  prepare(); // önceki deneme olmadıysa işçi kapanmıştır, baştan başlar
+  useBoot.setState({ signed: true });
   return new Promise((done, fail) => {
-    const { failure } = useBoot.getState();
-    if (failure) return fail(new Error(failure.text));
     started = { done, fail };
     post({ t: "ac", files, key, admission, device, owner: OWNER });
   });
@@ -135,12 +134,8 @@ export const running = () => useBoot.getState().stage === "hazir";
 /** Kayıtların yazılmasını bekler ve sunucuyu bellekten siler. */
 export async function close() {
   if (running()) await Promise.race([ask((id) => ({ t: "kapat", id })), new Promise((r) => setTimeout(r, 3000))]);
-  worker?.terminate();
-  worker = null;
-  for (const c of calls.values()) c.fail(new Error("Sunucu kapandı."));
-  calls.clear();
-  for (const s of [...sockets.values()]) s.ended(1006);
-  useBoot.setState({ stage: "bekliyor" });
+  hangUp();
+  useBoot.setState(CLOSED);
 }
 
 /** `fetch` ile aynı biçimde çalışır, istek işçideki sunucuya gider. */

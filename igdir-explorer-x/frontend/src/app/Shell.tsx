@@ -9,6 +9,7 @@ import { useSession } from "@/stores/session";
 import { connectTelemetry, useTelemetry } from "@/stores/telemetry";
 import { Button, IconButton } from "@/ui/controls";
 import { Dialog, Loading, Toaster, useAction } from "@/ui/surface";
+import { WebStatus } from "@/web/screens";
 import { Emblem } from "./icons";
 import { NAV, titleOf } from "./nav";
 import { preload } from "./pages";
@@ -42,6 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {ready || late ? <Suspense fallback={<Loading className="h-full" />}>{children}</Suspense> : <Loading className="h-full">Sunucuya bağlanılıyor</Loading>}
       </main>
       <SessionGuard />
+      {__WEB__ && <WebStatus />}
       <Toaster />
     </div>
   );

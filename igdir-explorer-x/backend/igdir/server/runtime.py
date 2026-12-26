@@ -452,16 +452,18 @@ class Runtime:
         )
         self._live_event("success", f"Görev kaydı alındı: {s['name']}.", "GÖREV")
 
-    def store_mission(self, m: Mission) -> None:
+    def store_mission(self, m: Mission, db: Any = None) -> None:
+        """db: kaydın yazılacağı yer. Verilmezse sunucunun veritabanı"""
+        db = self.db if db is None else db
         world = asdict(self.sim.world.params)
         detail = {"config": asdict(m.config), "decisions": m.decisions, "log": m.log, "track": m.track, "expected_value": m.expected_value}
-        self.db.run(
+        db.run(
             "INSERT OR REPLACE INTO missions (id, created_at, name, strategy, status, mode, world, summary, detail) VALUES (?, ?, ?, ?, ?, 'demo', ?, ?, ?)",
             (m.id, time.time(), m.config.name, m.config.strategy, m.status, json.dumps(world), json.dumps(m.summary(), ensure_ascii=False), json.dumps(detail, ensure_ascii=False)),
         )
         key = world_key(self.sim.world.params)
         for s in m.samples:
-            self.db.run(
+            db.run(
                 "INSERT INTO memory (world_key, mission_id, target, kind, x, y, value, outcome, t, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'sampled', ?, ?)",
                 (key, m.id, s["id"], s["kind"], s["x"], s["y"], s["value"], s["t"], time.time()),
             )

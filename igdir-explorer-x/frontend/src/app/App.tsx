@@ -7,6 +7,7 @@ import { Login } from "@/pages/Login";
 import { useSession } from "@/stores/session";
 import { Button } from "@/ui/controls";
 import { Loading, Note } from "@/ui/surface";
+import { Elsewhere, Opening } from "@/web/screens";
 import { PAGES } from "./pages";
 import { Shell } from "./Shell";
 
@@ -52,7 +53,8 @@ function Gate() {
   useEffect(() => {
     if (status !== "active") client.clear();
   }, [status]);
-  if (status === "loading") return <Loading className="h-dvh">Güvenli oturum denetleniyor</Loading>;
+  if (status === "loading") return __WEB__ ? <Opening /> : <Loading className="h-dvh">Güvenli oturum denetleniyor</Loading>;
+  if (__WEB__ && status === "elsewhere") return <Elsewhere />;
   return (
     <AnimatePresence mode="wait">
       {status === "active" ? (

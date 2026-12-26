@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { Link } from "react-router";
-import { hours, mass, type PrintEntry, save, usePrints } from "@/prints/data";
+import { save } from "@/lib/download";
+import { hours, mass, type PrintEntry, usePrints } from "@/prints/data";
 import { IconButton } from "@/ui/controls";
 import { LevelIcon, LoadError, Loading, useAction } from "@/ui/surface";
 

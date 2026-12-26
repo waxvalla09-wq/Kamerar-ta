@@ -7,6 +7,7 @@ import { mountPlanet, type PlanetFrame } from "@/lib/planet";
 import { useSession } from "@/stores/session";
 import { Button } from "@/ui/controls";
 import { Emblem } from "@/app/icons";
+import { BusyText, Progress } from "@/web/screens";
 
 const ATTEMPTS = 5;
 
@@ -80,7 +81,7 @@ function Orbit({ left, state }: { left: number; state: "idle" | "busy" | "error"
 }
 
 export function Login() {
-  const { login, configured, expired, status, check } = useSession();
+  const { login, configured, expired, note, status, check } = useSession();
   const still = useReducedMotion() ?? false;
   const canvas = useRef<HTMLCanvasElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -173,12 +174,12 @@ export function Login() {
           <h2 className="text-[15px] font-semibold tracking-[0.06em] text-ink">YETKİLİ PERSONEL ERİŞİMİ</h2>
           <p className="mt-2 text-[13.5px] leading-[21px] text-soft">
             {offline
-              ? "Sunucuya ulaşılamıyor. Bağlantı kurulunca giriş açılacak."
+              ? `${__WEB__ ? "Google'ın giriş sunucusuna" : "Sunucuya"} ulaşılamıyor. Bağlantı kurulunca giriş açılacak.`
               : !configured
                 ? "Sunucuda henüz parola tanımlı değil. IGDIR_ADMIN_PASSWORD ortam değişkenini ayarlayıp sunucuyu yeniden başlatın."
                 : expired
                   ? "Oturum süreniz doldu. Devam etmek için yeniden giriş yapın."
-                  : "Komuta merkezine girmek için kurulum parolanızı yazın."}
+                  : (note ?? "Komuta merkezine girmek için kurulum parolanızı yazın.")}
           </p>
 
           <label htmlFor="password" className="mt-7 block text-[13px] text-soft">
@@ -217,9 +218,10 @@ export function Login() {
           </p>
 
           <Button type="submit" variant="primary" size="lg" busy={busy} disabled={!password || wait > 0 || !configured || offline} className="mt-1 w-full">
-            {busy ? "Doğrulanıyor" : "Sisteme gir"}
+            {!busy ? "Sisteme gir" : __WEB__ ? <BusyText /> : "Doğrulanıyor"}
             {!busy && <ArrowRight className="size-[18px]" />}
           </Button>
+          {__WEB__ && <Progress busy={busy} className="mt-5 min-h-[47px]" />}
         </motion.form>
       </div>
     </main>

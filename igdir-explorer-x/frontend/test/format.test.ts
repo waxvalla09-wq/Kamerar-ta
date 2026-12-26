@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { clock, compass, duration, fmt, pct } from "@/lib/format";
-import { device } from "@/system/Sessions";
+import { browserName } from "@/lib/agent";
 
 describe("sayı biçimi", () => {
   test("Türkçe ondalık virgülü ve binlik nokta", () => {
@@ -27,9 +27,9 @@ describe("sayı biçimi", () => {
 
 test("oturum listesinde tarayıcı adı", () => {
   const ua = (tail: string) => `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36${tail}`;
-  expect(device(ua(""))).toBe("Chrome, Windows");
-  expect(device(ua(" Edg/149.0"))).toBe("Edge, Windows");
-  expect(device("Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Version/19.0 Mobile Safari/604.1")).toBe("Safari, iPhone");
-  expect(device("curl/8.5.0")).toBe("curl/8.5.0");
-  expect(device("")).toBe("Bilinmeyen istemci");
+  expect(browserName(ua(""))).toBe("Chrome, Windows");
+  expect(browserName(ua(" Edg/149.0"))).toBe("Edge, Windows");
+  expect(browserName("Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Version/19.0 Mobile Safari/604.1")).toBe("Safari, iPhone");
+  expect(browserName("curl/8.5.0")).toBe("curl/8.5.0");
+  expect(browserName("")).toBe("Bilinmeyen istemci");
 });

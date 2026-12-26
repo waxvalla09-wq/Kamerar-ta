@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight, FileDown, PencilLine, Presentation } from "lucid
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Blocks } from "@/doc/Blocks";
-import { type Doc, docPath, type Entry, type Identity, reportPath, useDoc, useLibrary, usePdf } from "@/doc/data";
+import { type Doc, docPath, type Entry, figure, type Identity, reportPath, useDoc, useLibrary, usePdf } from "@/doc/data";
 import { IdentityDialog } from "@/doc/IdentityDialog";
 import { goFull, Present } from "@/doc/Present";
 import { SlideFrame } from "@/doc/Slide";
@@ -43,7 +43,7 @@ function Shelf() {
   return (
     <div className="pb-20">
       <header className="relative isolate overflow-hidden">
-        <img src="/api/documents/figures/hero-genis.jpg" alt="" className="absolute inset-0 -z-10 size-full object-cover object-[50%_58%]" />
+        <img src={figure("/api/documents/figures/hero-genis.jpg")} alt="" className="absolute inset-0 -z-10 size-full object-cover object-[50%_58%]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,var(--color-void)_2%,rgb(4_7_12/0.3)_45%,transparent),linear-gradient(90deg,rgb(4_7_12/0.94)_8%,rgb(4_7_12/0.6)_42%,transparent_80%)] max-md:bg-[linear-gradient(0deg,var(--color-void)_8%,rgb(4_7_12/0.78)_60%,rgb(4_7_12/0.35))]" />
         <div className={cx(FRAME, "flex min-h-[320px] flex-col justify-end pb-9 pt-16")}>
           <h1 className="text-[30px] font-semibold leading-9 tracking-[-0.018em] text-ink">Belge ve rapor merkezi</h1>

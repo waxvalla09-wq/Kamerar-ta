@@ -5,7 +5,7 @@ import { useTelemetry } from "@/stores/telemetry";
 /** Rover'ı hareket ettiren düğmeler etkin mi? Demo kipinde hep etkindir, canlı kipte operatörün izni gerekir. */
 export function useMovement(): { ok: boolean; why: string | null } {
   const s = useTelemetry(useShallow((s) => ({ live: s.mode === "live", open: s.socket === "open", allowed: s.hardwareCommands, armed: s.armed, connected: s.link?.connected ?? false })));
-  const why = !s.live ? null : !s.open ? "Sunucu bağlantısı yok." : !s.connected ? "Rover bağlı değil." : !s.allowed ? "Donanım komutları sunucuda kapalı." : !s.armed ? "Hareket izni kapalı." : null;
+  const why = !s.live ? null : !s.open ? "Sunucu bağlantısı yok." : !s.connected ? "Rover bağlı değil." : !s.allowed ? __WEB__ ? "Web sürümü rover'a hareket komutu göndermez." : "Donanım komutları sunucuda kapalı." : !s.armed ? "Hareket izni kapalı." : null;
   return { ok: why === null, why };
 }
 

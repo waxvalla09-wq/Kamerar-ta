@@ -69,7 +69,7 @@ def guard(writable: list[str], readable: list[str] | None = None, loopback: bool
 
 def python_folders() -> list[str]:
     """Python'un kendi dosyaları ve kurulu paketler. Projenin klasörü ve içindeki veritabanı bunlara girmez."""
-    found = {p for p in (sys.prefix, sys.base_prefix, os.path.dirname(os.__file__), *sys.path) if p and os.path.isdir(p)}
+    found = {p for p in (sys.prefix, sys.base_prefix, os.path.dirname(os.__file__), *sys.path) if p and os.path.exists(p)}  # kitaplık tek zip dosyası da olabilir
     return [*(found - {str(HERE.parents[2])}), "/usr/share/zoneinfo", "/etc/localtime"]
 
 

@@ -80,8 +80,10 @@ export function Arming() {
           </form>
         </Dialog>
       ) : (
-        <Dialog open={open} onClose={close} title="Donanım komutları sunucuda kapalı" footer={<Button onClick={close}>Tamam</Button>}>
-          <div className="space-y-3">
+        <Dialog open={open} onClose={close} title={__WEB__ ? "Web sürümü rover'ı yalnız izler" : "Donanım komutları sunucuda kapalı"} footer={<Button onClick={close}>Tamam</Button>}>
+          {__WEB__ ? (
+            <p>Gerçek motorlara hareket komutu yalnız bilgisayara kurulan sürümden, hareket izniyle gönderilir. Acil durdurma bu sürümde de çalışır.</p>
+          ) : <div className="space-y-3">
             <p>Platform şu an rover'ı yalnız izler. Bu ayar bilerek dosyadan değiştirilir, ekrandan açılamaz.</p>
             <ol className="list-decimal space-y-2 pl-5">
               <li>
@@ -92,7 +94,7 @@ export function Arming() {
               <li>Bu sayfaya dönün ve hareket izni verin.</li>
             </ol>
             <p>Acil durdurma bu ayardan bağımsızdır, her zaman çalışır.</p>
-          </div>
+          </div>}
         </Dialog>
       )}
     </>

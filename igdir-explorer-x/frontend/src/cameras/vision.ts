@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { create } from "zustand";
-import { ApiError, errorText } from "@/lib/api";
+import { api, errorText } from "@/lib/api";
 import { G } from "@/lib/spec";
-import { useSession } from "@/stores/session";
 import { useTelemetry } from "@/stores/telemetry";
 import { type Detection, type FeedId, grabFrame, ROVER_HFOV, sourceOf, useFeedInfo, useFeeds } from "./feeds";
 import { lensK } from "./sensor";
@@ -54,12 +53,7 @@ export function compare(found: Detection[], truth: Detection[], minConf = 0.5) {
 
 async function detect(canvas: HTMLCanvasElement, query: Record<string, string | number>): Promise<VisionResult> {
   const blob = await new Promise<Blob>((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("Kare kodlanamadı."))), "image/jpeg", 0.9));
-  const url = `/api/vision/detect?${new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]))}`;
-  const res = await fetch(url, { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg", "X-Requested-With": "igdir" } });
-  if (res.status === 401) useSession.getState().expire();
-  const data = await res.json().catch(() => null);
-  if (!res.ok) throw new ApiError(res.status, data?.detail?.code ?? "http", data?.detail?.message ?? `Sunucu hatası (${res.status}).`);
-  return data as VisionResult;
+  return api.post<VisionResult>(`/api/vision/detect?${new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]))}`, blob);
 }
 
 /** Ana kameranın karelerini düzenli aralıkla sunucudaki OpenCV algılayıcısına gönderir */

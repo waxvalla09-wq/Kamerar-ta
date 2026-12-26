@@ -1,6 +1,7 @@
 import { Download, RotateCcw, Search, X } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
+import { save } from "@/lib/download";
 import { cx } from "@/lib/format";
 import { PARTS } from "@/lib/parts";
 import { CheckList } from "@/materials/Checks";
@@ -9,7 +10,7 @@ import { Detail } from "@/materials/Detail";
 import { Categories, List } from "@/materials/List";
 import { Budget, Compare, PriceStatus, Tiers } from "@/materials/Overview";
 import { Button, IconButton, Segmented } from "@/ui/controls";
-import { Empty, LoadError, Loading, Page, Plate, Tag } from "@/ui/surface";
+import { Empty, LoadError, Loading, Page, Plate, Tag, useAction } from "@/ui/surface";
 
 type Show = "hepsi" | "liste" | "dikkat" | "alinacak";
 
@@ -30,6 +31,7 @@ function Workbench({ catalog, state }: { catalog: NonNullable<ReturnType<typeof 
   const [params, setParams] = useSearchParams();
   const edit = useEdit(state.tier);
   const check = useCheckJob();
+  const [csv, saving] = useAction((tier: string) => save(`/api/materials/export.csv?tier=${tier}`));
   const [show, setShow] = useState<Show>("liste");
   const [text, setText] = useState("");
   const query = useDeferredValue(text.trim().toLocaleLowerCase("tr"));
@@ -79,9 +81,9 @@ function Workbench({ catalog, state }: { catalog: NonNullable<ReturnType<typeof 
       actions={
         <>
           <Compare catalog={catalog} onItem={select} />
-          <a href={`/api/materials/export.csv?tier=${state.tier}`} download className="inline-flex h-9 items-center gap-2 rounded-[4px] border border-line-strong bg-white/[0.02] px-3.5 text-[13px] font-medium text-ink transition-colors hover:border-cyan/70 hover:bg-cyan/[0.07]">
-            <Download className="size-4" /> Excel için indir
-          </a>
+          <Button icon={<Download className="size-4" />} busy={saving} onClick={() => void csv(state.tier)}>
+            Excel için indir
+          </Button>
         </>
       }
     >

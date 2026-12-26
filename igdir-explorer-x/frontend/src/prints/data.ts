@@ -2,7 +2,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { change } from "@/lib/change";
-import { download } from "@/lib/download";
 import { fmt } from "@/lib/format";
 import type { TierId } from "@/materials/data";
 import { type Tone, useAction } from "@/ui/surface";
@@ -122,12 +121,6 @@ export function useAssemblyCheck(revision: string) {
   const [run, busy] = useAction(async () => setLast({ revision, result: await api.post<CheckResult>("/api/prints/check") }));
   // Ölçü değişince eski sonuç geçersizdir
   return { run, busy, result: last?.revision === revision ? last.result : null };
-}
-
-/** Sunucunun verdiği adla kaydeder */
-export async function save(path: string) {
-  const { blob, name } = await api.file(path);
-  download(blob, name);
 }
 
 export const hours = (minutes: number) => (minutes < 60 ? `${fmt(minutes)} dk` : minutes < 6000 ? `${Math.floor(minutes / 60)} sa ${fmt(minutes % 60)} dk` : `${fmt(minutes / 60)} sa`);

@@ -234,6 +234,7 @@ export function Detail({ item, line, state, catalog, edit, check }: { item: Item
 
       <Head
         aside={
+          !__WEB__ &&
           product.offers.length > 0 && (
             <Button size="sm" variant="quiet" busy={check.busy || check.job?.running} onClick={() => void check.start({ scope: "kalem", item: item.id })}>
               Fiyatları doğrula

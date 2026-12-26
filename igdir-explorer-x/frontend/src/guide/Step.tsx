@@ -283,7 +283,7 @@ export function StepText({ guide, step, catalog, state, wiring, markers, active,
             </ul>
           </Section>
         )}
-        <Section title="Notlarınız" hint="Sunucuda saklanır.">
+        <Section title="Notlarınız" hint={__WEB__ ? "Bu tarayıcıda saklanır." : "Sunucuda saklanır."}>
           <Notes key={step.id} step={step.id} saved={guide.notes[step.id] ?? ""} />
         </Section>
       </div>

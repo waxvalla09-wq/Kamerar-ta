@@ -8,7 +8,7 @@ const WAYS = {
   rover: { label: "Gerçek rover", text: "Rover'daki bilgisayarda çalıştırın. Hizmet kuruluysa rover açılınca kendiliğinden başlar.", code: "ros2 launch igdir_bringup rover.launch.py" },
   sanal: { label: "Kart olmadan", text: "ROS 2 kurulu herhangi bir bilgisayarda. Kartların yazılımı bilgisayarda çalışır, motor ve sensörler sanaldır.", code: "ros2 launch igdir_bringup rover.launch.py kaynak:=sanal" },
   gazebo: { label: "Gazebo", text: "ROS 2 ve Gazebo kurulu bilgisayarda. Rover'ın bütün yazılımı simülasyondaki rover'ı sürer.", code: "ros2 launch igdir_bringup sim.launch.py" },
-  sahte: { label: "ROS 2 olmadan", text: "Bu bilgisayarda, platformun klasöründe. Aynı mesajları gönderen küçük bir program rover'ın yerine geçer. Ekranı tanımak ve denemek içindir.", code: "cd igdir-explorer-x\npython3 yonet.py sahte-rover" },
+  sahte: { label: "ROS 2 olmadan", text: __WEB__ ? "Projenin kurulu olduğu bilgisayarda, siteyi de o bilgisayarda açarak. Aynı mesajları gönderen küçük bir program rover'ın yerine geçer." : "Bu bilgisayarda, platformun klasöründe. Aynı mesajları gönderen küçük bir program rover'ın yerine geçer. Ekranı tanımak ve denemek içindir.", code: "cd igdir-explorer-x\npython3 yonet.py sahte-rover" },
 } as const;
 type Way = keyof typeof WAYS;
 
@@ -23,6 +23,7 @@ export function NoLink() {
         <p className="mt-1">
           Aranan adres <code className="font-mono text-[12.5px] text-ice">{link?.url ?? "bilinmiyor"}</code>. Platform bağlanana kadar kendiliğinden yeniden dener.
         </p>
+        {__WEB__ && <p className="mt-1.5">Web sürümü yalnız wss:// ile başlayan bir adrese ya da bu cihazdaki (127.0.0.1) köprüye bağlanabilir. Rover'ı izler ve durdurur, hareket komutu göndermez.</p>}
         {link?.error && <p className="mt-1.5 break-words text-[12.5px] leading-[18px] text-alert">{link.error}</p>}
         <ol className="mt-3 space-y-3">
           <li>

@@ -48,7 +48,10 @@ export const door = {
  */
 export class Disk {
   private work: Promise<void> = Promise.resolve();
+  /** Bir yazma başarısız oldu, veritabanının tamamı yazılana dek depo eksiktir */
+  private gap = false;
 
+  /** trouble: yazılamayınca hatayla, depo yeniden tamamlanınca null ile çağrılır */
   constructor(
     private readonly owner: string,
     private readonly lost: () => void,
@@ -79,8 +82,8 @@ export class Disk {
     );
   }
 
-  /** Başlamış bütün yazmalar bitince döner. */
-  flush = () => this.work;
+  /** Başlamış bütün yazmalar bitince döner. true: depoda her şey var */
+  flush = async () => (await this.work, !this.gap);
 
   private write(stores: string[], change: (tx: IDBTransaction) => void, durability: IDBTransactionDurability) {
     this.work = this.work.then(async () => {
@@ -97,8 +100,14 @@ export class Disk {
           tx.commit(); // sekme hemen ardından kapansa da yazılır
         };
         await done;
+        if (this.gap && durability === "strict") {
+          this.gap = false;
+          this.trouble(null);
+        }
       } catch (e) {
-        if ((e as DOMException)?.name !== "AbortError") this.trouble(e);
+        if ((e as DOMException)?.name === "AbortError") return;
+        this.gap = true;
+        this.trouble(e);
       }
     });
   }

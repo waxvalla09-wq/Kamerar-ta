@@ -161,6 +161,7 @@ export function PriceStatus({ state, catalog, check }: { state: MaterialsState; 
         </span>{" "}
         {good < lines.length && `Doğrulanmayanlar ${date(state.snapshot_at)} tarihli arama kayıtlarıdır. `}
         {state.last_check_at ? `Son fiyat denetimi: ${dateTime(state.last_check_at)}.` : "Henüz fiyat denetimi yapılmadı."}
+        {__WEB__ && " Web sürümü satıcı sayfalarını okuyamaz. Fiyatı satıcının sayfasından bakıp ürünün satırına elle yazabilirsiniz."}
       </p>
       {job?.running ? (
         <div role="status" className="w-[220px]">

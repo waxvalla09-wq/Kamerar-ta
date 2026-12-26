@@ -59,7 +59,11 @@ function Form({ link }: { link: RoverLink }) {
           Kaydet
         </Button>
       </form>
-      <p className="mt-1.5 text-[12.5px] leading-[18px] text-faint">Rover'ın IP adresini yazmak yeter, örneğin 192.168.1.50. Kapı yazılmazsa 9090 kullanılır.</p>
+      <p className="mt-1.5 text-[12.5px] leading-[18px] text-faint">
+        {__WEB__
+          ? "Web sürümü iki yere bağlanabilir: wss:// ile başlayan şifreli bir adrese ya da bu cihazda çalışan köprüye (127.0.0.1). Tarayıcı, evdeki ağda duran rover'ın ws:// adresine izin vermez. Onun için bilgisayara kurulan sürümü kullanın."
+          : "Rover'ın IP adresini yazmak yeter, örneğin 192.168.1.50. Kapı yazılmazsa 9090 kullanılır."}
+      </p>
       <div aria-live="polite" className="mt-3 space-y-1.5 text-[13px] leading-5">
         {probe && (
           <Line level={probe.ok ? (probe.source ? "success" : "warning") : "critical"}>
@@ -88,7 +92,7 @@ function Form({ link }: { link: RoverLink }) {
       </div>
       {link.custom && (
         <Button size="sm" variant="quiet" className="-ml-2.5 mt-2" disabled={saving} onClick={() => void save("")}>
-          Dosyadaki adrese dön ({link.default})
+          {__WEB__ ? "İlk adrese" : "Dosyadaki adrese"} dön ({link.default})
         </Button>
       )}
     </div>

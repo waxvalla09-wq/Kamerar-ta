@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/format";
-import type { SlideData } from "./data";
+import { figure, type SlideData } from "./data";
 import { Drawing } from "./Drawing";
 import { Rich } from "./Text";
 import type { TableBlock } from "./types";
@@ -12,7 +12,7 @@ export function Slide({ s, n, total }: { s: SlideData; n: number; total: number 
   if (s.layout === "cover")
     return (
       <Sheet>
-        {s.visual?.type === "image" && <img src={s.visual.src} alt="" className="absolute inset-0 size-full object-cover" />}
+        {s.visual?.type === "image" && <img src={figure(s.visual.src)} alt="" className="absolute inset-0 size-full object-cover" />}
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(7_11_18/0.95),rgb(7_11_18/0.55)_35%,transparent_80%)]" />
         <div className="absolute left-[54px] top-[170px] w-[500px]">
           <h2 className="text-[44px] font-bold leading-[52px] tracking-[-0.015em]">{s.title}</h2>
@@ -59,7 +59,7 @@ export function Slide({ s, n, total }: { s: SlideData; n: number; total: number 
         {v && (
           <div className={cx("flex min-h-0 min-w-0 flex-col", full && "flex-1", full && v.type !== "table" && "justify-center")}>
             {v.type === "image" ? (
-              <img src={v.src} alt={v.alt} className={cx("max-h-full w-full object-contain", full ? "object-center" : "object-top")} />
+              <img src={figure(v.src)} alt={v.alt} className={cx("max-h-full w-full object-contain", full ? "object-center" : "object-top")} />
             ) : v.type === "drawing" ? (
               <Drawing d={v} centre={full} className="max-h-full min-h-0" />
             ) : (
