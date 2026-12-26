@@ -18,7 +18,7 @@
    ]
   },
   {
-   "id": "gazebo", "name": "Gazebo'da rover", "where": "Gazebo, ROS 2 Jazzy, SLAM ve Nav2 açık", "date": "2026-12-25",
+   "id": "gazebo", "name": "Gazebo'da rover", "where": "Gazebo, ROS 2 Jazzy, SLAM ve Nav2 açık. Modelin kütlesi 16,8 kg idi, sonradan 20,9 kg olarak düzeltildi", "date": "2026-12-25",
    "rows": [
     ["Haritadaki kutuların yer hatası", "3 - 4 cm", "Harita 9,90 x 9,90 m, alanla aynı."],
     ["Düz gidişte birleşik odometrinin hatası", "yaklaşık 1 cm", "Teker ve IMU birlikte."],

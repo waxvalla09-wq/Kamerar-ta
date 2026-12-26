@@ -27,7 +27,8 @@ export interface GuideStep {
   plates: boolean;
   mounts: Mount[];
   tools: string[];
-  prints: { id: string; name: string; qty: number; material: string; note: string }[];
+  /** Baskı listesindeki kalemlerin kimlikleri */
+  prints: string[];
   actions: { id: string; title: string; text: string }[];
   electrical: string;
   circuits: string[];
@@ -52,7 +53,7 @@ export interface Guide {
   groups: { id: string; name: string }[];
   tools: Record<string, { name: string; note: string }>;
   steps: GuideStep[];
-  cutting: { bar_mm: number; kerf_mm: number; sets: CutSet[]; plates: { name: string; size_mm: [number, number]; thick_mm: number; count: number }[] };
+  cutting: { bar_mm: number; kerf_mm: number; sets: CutSet[]; plates: { id: string; name: string; size_mm: [number, number]; thick_mm: number; count: number }[] };
   progress: Record<string, string[]>;
   notes: Record<string, string>;
 }

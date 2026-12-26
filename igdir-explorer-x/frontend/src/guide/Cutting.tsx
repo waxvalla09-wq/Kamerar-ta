@@ -1,4 +1,8 @@
+import { Download } from "lucide-react";
+import { Link } from "react-router";
 import { fmt } from "@/lib/format";
+import { save } from "@/prints/data";
+import { useAction } from "@/ui/surface";
 import type { CutSet, Guide } from "./data";
 
 const cm = (mm: number) => `${fmt(mm, Number.isInteger(mm) ? 0 : 1)} mm`;
@@ -38,14 +42,25 @@ export function CutPlan({ set, bar, kerf }: { set: CutSet; bar: number; kerf: nu
 }
 
 export function Plates({ rows }: { rows: Guide["cutting"]["plates"] }) {
+  const [get, busy] = useAction(save);
   return (
-    <ul className="grid gap-x-6 gap-y-1 text-[13px] sm:grid-cols-2">
-      {rows.map((p) => (
-        <li key={p.name} className="flex items-baseline justify-between gap-3 border-b border-line/70 py-1">
-          <span className="text-soft">{p.name}</span>
-          <span className="num shrink-0 text-ink">{p.count} x {fmt(p.size_mm[0], 0)} x {fmt(p.size_mm[1], 0)} x {p.thick_mm} mm</span>
-        </li>
-      ))}
-    </ul>
+    <div>
+      <p className="text-[13px] text-soft">
+        <span className="font-medium text-ink">Alüminyum plakalar:</span> çizimleri ve delik listesi <Link to="/uretim/parcalar?gorunum=metal" className="text-cyan hover:underline">Plaka ve cıvata</Link> bölümünde.
+      </p>
+      <ul className="mt-2 grid gap-x-6 text-[13px] sm:grid-cols-2">
+        {rows.map((p) => (
+          <li key={p.id} className="flex items-center justify-between gap-3 border-b border-line/70 py-1.5">
+            <span className="min-w-0">
+              <span className="block text-soft">{p.name}</span>
+              <span className="num block text-ink">{p.count} x {fmt(p.size_mm[0], 0)} x {fmt(p.size_mm[1], 0)} x {p.thick_mm} mm</span>
+            </span>
+            <button type="button" disabled={busy} onClick={() => void get(`/api/prints/plaka/${p.id}.dxf`)} aria-label={`${p.name} DXF dosyasını indir`} className="flex shrink-0 items-center gap-1.5 rounded-[4px] px-1.5 py-1 text-[12.5px] text-cyan transition-colors hover:bg-cyan/10 disabled:opacity-50">
+              <Download className="size-3.5" /> DXF
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

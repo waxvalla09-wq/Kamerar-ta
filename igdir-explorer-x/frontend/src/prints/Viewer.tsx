@@ -7,6 +7,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { api } from "@/lib/api";
 import { cx } from "@/lib/format";
+import { corners, frame } from "@/three/frame";
 import { Waiting } from "@/three/reveal";
 import { Studio } from "@/three/Studio";
 import { Segmented, Switch } from "@/ui/controls";
@@ -28,11 +29,8 @@ function Fit({ box, dir, controls, nonce }: { box: THREE.Box3 | null; dir: [numb
   const shape = Math.round(aspect * 12);
   useEffect(() => {
     if (!ready || !box) return;
-    const c = box.getCenter(new THREE.Vector3());
-    const r = box.getSize(new THREE.Vector3()).length() / 2;
-    const tan = Math.tan(THREE.MathUtils.degToRad(16));
-    const eye = new THREE.Vector3(...dir).normalize().multiplyScalar((r / tan / Math.min(1, aspect)) * 1.02).add(c);
-    void controls.current?.setLookAt(eye.x, eye.y, eye.z, c.x, c.y, c.z, false);
+    const { eye, mid } = frame(corners(box), new THREE.Vector3(...dir).normalize(), aspect, [0.86, 0.76], 0.1);
+    void controls.current?.setLookAt(eye.x, eye.y, eye.z, mid.x, mid.y, mid.z, false);
   }, [ready, box, shape, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
@@ -110,7 +108,7 @@ function Assembled({ data, entry, piece, faded, goods, onHover, onPick, controls
   const skin = useMemo(
     () => ({
       PETG: paint(TINT.PETG), "TPU 95A": paint(TINT["TPU 95A"], { roughness: 0.9 }), goods: paint("#5b6b79", { roughness: 0.45, metalness: 0.45 }),
-      on: paint("#3fe0cf", { emissive: new THREE.Color("#0b5f58") }), dim: ghost("#8fa6b6", 0.13), dimGoods: ghost("#5b7386", 0.07),
+      on: paint("#3fe0cf", { emissive: new THREE.Color("#0b5f58") }), dim: ghost("#9db3c2", 0.17), dimGoods: ghost("#5b7386", 0.08),
     }),
     [],
   );

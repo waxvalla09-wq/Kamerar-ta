@@ -143,8 +143,9 @@ Montaj, bağlantı, kart yazılımı ve ilk hareket denemesi **Üretim kılavuzu
 | Kamera merkezi | Ön, kol ve panoramik kamera. Gece, sis, toz, nesne algılama. USB kamera ve ROS 2 yayını da bağlanır |
 | Simülasyon | Ayarlanabilir Mars arazisi, klavye ve fareyle sürüş, hedef noktası, otonom görev, görev geçmişi |
 | MERAK-5 | Hedeflerin puanları, seçimin gerekçesi, öteki yöntemlerle karşılaştırma |
-| Malzeme | Türkiye'deki satıcılardan 94 ürün, üç donanım seviyesi, kendi listeniz ve toplam maliyet |
+| Malzeme | Türkiye'deki satıcılardan 97 kalem ürün, üç donanım seviyesi, kendi listeniz ve toplam maliyet |
 | Üretim kılavuzu | 16 adım: parça, bağlantı şeması, sigorta, polarite, test, sık hatalar |
+| Baskı parçaları | Basılacak 25 kalemin STL ve 3MF dosyaları, metal plakaların DXF çizimleri, ölçü tablosu, montaj denetimi |
 | Yazılım merkezi | On modülün kaynağı, kurulumu, sanal denemesi. Kod düzenleyici ve betikler |
 | Canlı operasyon | Rover'dan gelen telemetri, harita, kamera, kol ve görev komutları |
 | Belgeler | 12 belge, görev raporları, PDF ve sunum kipi |
@@ -167,6 +168,7 @@ Simülasyon tarayıcıda değil sunucuda çalışır. Arayüz iki kipte de aynı
 | `backend/igdir/core` | Kinematik, arazi, yol planlama, enerji, algılama, MERAK-5 |
 | `backend/igdir/server` | Giriş, telemetri, API, rover köprüsü |
 | `backend/igdir/robot` | Rover tarafı: kart protokolü, görev, odometri, sanal kart, rover taklidi |
+| `backend/igdir/prints` | Baskı parçalarının parametrik üreticisi, metal plakalar ve montaj denetimi |
 | `backend/igdir/software` | Modül denemeleri ve betik çalıştırıcı |
 | `backend/igdir/docs` | Belgeler, çizimler ve PDF |
 | `backend/igdir/data` | Rover ölçüleri, parçalar, ürünler, bağlantılar, kılavuz metni |
@@ -198,11 +200,12 @@ python3 yonet.py dene                                      # on yazılım modül
 ## Bilinen sınırlar
 
 - Gazebo'da rover 6 cm basamağı çıkar, 8 ve 10 cm'yi düz tekerle çıkamaz. Tasarımdaki 12 cm kanıtlanmış bir değer değil, hedeftir. Navigasyon 6 cm'den yüksek her şeyi engel sayar.
-- MERAK-5, 40 arazilik karşılaştırmada rastgele seçimden %32, "en yüksek değer" yönteminden %25 fazla bilimsel değer topladı. "En yakın hedef" yöntemiyle arasında anlamlı fark yoktur.
+- MERAK-5, 40 arazilik karşılaştırmada rastgele seçimden %33, "en yüksek değer" yönteminden %24 fazla bilimsel değer topladı. "En yakın hedef" yöntemiyle arasında anlamlı fark yoktur.
 - Simülasyonda LiDAR ve stereo derinlik tek taramada birleştirilir.
 - Rover'da motor sıcaklığı ölçülmez, canlı kipte bu alan boş kalır. Numunenin gerçek bilimsel değeri de ölçülmez, yalnız beklenen değer kaydedilir.
 - Matkapla alınan numune kamerayla doğrulanamaz.
-- Tutucu, tüp yuvası gibi basılacak parçaların STL dosyaları yoktur. Ölçüleri mekanik tasarım belgesindedir.
+- Baskı dosyaları dilimleyicide ve bilgisayardaki montaj denetiminde sınandı, hiçbiri basılıp denenmedi. Belgesi bulunamayan ürün ölçüleri tabloda "Ölçün" diye işaretlidir. STEP dosyası yoktur.
+- Gazebo denemeleri 16,8 kg'lık modelle yapıldı. Kütle hesabı sonradan 20,9 kg olarak düzeltildi, denemeler yinelenmedi.
 
 ## Lisans
 

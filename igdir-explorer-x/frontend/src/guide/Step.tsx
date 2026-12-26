@@ -9,6 +9,7 @@ import { LevelIcon, Loading, LoadError, Tag } from "@/ui/surface";
 import { CircuitTable } from "./Circuits";
 import { CutPlan, Plates } from "./Cutting";
 import { type Guide, type GuideStep, type Mount, progressOf, useMark, useNote, type Wiring } from "./data";
+import { StepPrints } from "./Prints";
 import { SheetThumb } from "./Schematic";
 import type { Marker } from "./Stage";
 import { Code, Rich } from "@/doc/Text";
@@ -179,18 +180,8 @@ export function StepText({ guide, step, catalog, state, wiring, markers, active,
           </Section>
         )}
         {step.prints.length > 0 && (
-          <Section title="3B baskı" hint="Ölçüler Rover laboratuvarındaki modelden alınır.">
-            <ul className="divide-y divide-line/60">
-              {step.prints.map((p) => (
-                <li key={p.id} className="flex gap-4 py-2 text-[13.5px] leading-5 first:pt-0">
-                  <span className="num w-8 shrink-0 text-right text-soft">{p.qty} x</span>
-                  <span className="min-w-0">
-                    <span className="font-medium text-ink">{p.name}</span> <span className="text-faint">{p.material}</span>
-                    {p.note && <span className="block text-soft">{p.note}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <Section title="3B baskı" hint={`${catalog.tiers[state.tier].name} listenizdeki ürünlere göre üretilir.`}>
+            <StepPrints ids={step.prints} />
           </Section>
         )}
         <Section title="Yapılış" hint={`${step.actions.filter((a) => done.has(`a:${a.id}`)).length} / ${step.actions.length} tamam`}>

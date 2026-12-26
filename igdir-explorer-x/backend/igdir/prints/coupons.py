@@ -40,7 +40,7 @@ def coupons(d: Dims) -> list[Piece]:
     hub = ring(13, 8 + d.bosluk_mil, 0, 8)
     mouth = cut(prism(circle(d.sonar_cap / 2 + 3), 0, 3), cyl(d.sonar_cap / 2 + 0.2, -1, 4))
     return [
-        Piece("profil", "Profil geçmesi denemesi", tongue, (0, 0, 0), note="Kutu profilin içine elle, hafif sıkı girmeli. Bosluk: profil geçmesi.", loose=True),
+        Piece("profil", "Profil geçmesi denemesi", tongue, (0, 0, 0), note="Kutu profilin içine elle, hafif sıkı girmeli.", loose=True),
         Piece("rulman", "608 rulman yuvası denemesi", seat(d.r608_dis / 2 + d.bosluk_rulman, 4, d.r608_en, "608"), note="Rulman başparmakla bastırınca oturmalı.", loose=True),
         Piece("motor", "Motor yuvası denemesi", seat(d.motor_cap / 2 + d.bosluk_motor, 3, 8, "MOTOR"), note="Redüktör elle itilerek girmeli.", loose=True),
         Piece("kaplin", "Teker kaplini denemesi", hexa, note="Altıgen kaplin boşluksuz girmeli.", loose=True, when=("gobek", "-", ("pololu-hub-6",))),

@@ -71,7 +71,7 @@ def build(s: Source) -> list[Block | None]:
         h("Süspansiyon ve hareket", 3),
         p("Rocker-bogie süspansiyon altı tekeri yaysız olarak yere bastırır, bir teker engele çıkınca gövde bunun yalnız altıda biri kadar yükselir. Teker başına bir enkoderli motor vardır, dönüş iki yanın hız farkıyla yapılır."),
         torque_table(s),
-        p("Motorun sürekli yük sınırı 10 kg·cm'dir. 12° üstündeki eğimler bu sınırı aştığı için yalnız kısa süreli çıkılır."),
+        p(f"Motorun sürekli yük sınırı 10 kg·cm'dir. {s.safe_slope}° üstündeki eğimler bu sınırı aştığı için yalnız kısa süreli çıkılır."),
         h("Robotik kol", 3),
         joint_table(s),
         h("Elektronik ve enerji"),

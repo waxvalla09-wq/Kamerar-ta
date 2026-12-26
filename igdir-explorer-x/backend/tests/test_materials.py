@@ -92,8 +92,8 @@ def test_joint_ranges_fit_the_chosen_servos():
 
 
 def test_wheel_torque_matches_hand_calculation():
-    # 16,8 kg, 20 derece, direnç katsayısı 0,15, teker yarıçapı 0,1 m, altı teker
-    force = 16.8 * 9.81 * (0.15 * 0.9396926 + 0.3420201)
+    # 20,9 kg, 20 derece, direnç katsayısı 0,15, teker yarıçapı 0,1 m, altı teker
+    force = 20.9 * 9.81 * (0.15 * 0.9396926 + 0.3420201)
     assert sizing.wheel_torque_kgcm(20) == pytest.approx(force * 0.1 / 6 / 0.0980665, rel=1e-3)
     assert sizing.wheel_torque_kgcm(sizing.slope_for_torque(10)) == pytest.approx(10, rel=1e-3)
 
@@ -104,7 +104,8 @@ def test_checks_catch_bad_choices():
     assert status(swap("orta", motor_surucu=("vnh5019-shield", 2)))["surucu_kanal"] == "fail"
     csi = status(swap("orta", kamera_stereo=("imx219-83-stereo", 1), kamera_kablosu=("fpc-500", 2), kamera_on=("imx219-160", 1)))
     assert csi["csi"] == "fail" and csi["direk_kablo"] == "fail"
-    assert status(swap("orta", sigorta=("sigorta-su", 1)))["sigorta"] == "ok"
+    # 20 A sigorta tırmanışın 19 A akımına çok yakın kalır
+    assert status(swap("orta", sigorta=("sigorta-su", 1)))["sigorta"] == "warn"
     assert status(swap("orta", sigorta=None))["sigorta"] == "fail"
     assert status(swap("orta", acil_stop=None))["acil"] == "fail"
     assert status(swap("orta", mikrodenetleyici=("xiao-esp32s3", 2)))["pin"] == "fail"

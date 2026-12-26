@@ -62,7 +62,7 @@ class Hit:
     at: tuple[float, float, float] = field(default=(0, 0, 0))
 
 
-def _frame(link: str, body: Manifold, i: int) -> str:
+def frame_of(link: str, body: Manifold, i: int) -> str:
     """Parçanın bağlı olduğu eklem. Süspansiyonda yan ve teker, gövdenin yerinden bulunur"""
     x0, y0, z0, x1, y1, z1 = body.bounding_box()
     x, y = (x0 + x1) / 2, (y0 + y1) / 2
@@ -117,8 +117,8 @@ def frames(p: Pose) -> dict[str, Place]:
 
 
 def solids(groups: Mapping[str, Sequence[Piece]], d: Dims, options: Mapping[str, str | None] | None = None) -> list[Solid]:
-    out = [Solid(g, p.name, b, _frame(p.link, b, i), True) for g, ps in groups.items() for p in ps if not p.loose for i, b in enumerate(p.placed())]
-    return out + [Solid("", b.name, b.body, _frame(b.link, b.body, 0), False) for b in everything(d, options)]
+    out = [Solid(g, p.name, b, frame_of(p.link, b, i), True) for g, ps in groups.items() for p in ps if not p.loose for i, b in enumerate(p.placed())]
+    return out + [Solid("", b.name, b.body, frame_of(b.link, b.body, 0), False) for b in everything(d, options)]
 
 
 def _meant(a: Solid, b: Solid, ids: dict[str, str]) -> bool:

@@ -41,7 +41,7 @@
       { "id": "j5", "name": "Bilek dönüşü", "min": -90, "max": 90, "home": 0 }
     ],
     "gripper": { "min_mm": 0, "max_mm": 70 },
-    "mass_kg": { "upper": 0.22, "elbow": 0.2, "fore": 0.1, "wrist": 0.14, "tool": 0.32, "payload": 0.15 },
+    "mass_kg": { "upper": 0.21, "elbow": 0.33, "fore": 0.04, "wrist": 0.19, "tool": 0.28, "payload": 0.15 },
     "work_tilt_deg": 15
   },
   "mast": { "pan": { "min": -170, "max": 170 }, "tilt": { "min": -45, "max": 40 } },
@@ -63,15 +63,15 @@
     "outputs": { "isik": 10, "matkap": 11 }
   },
   "mass_budget": [
-    { "item": "Şasi ve gövde", "kg": 3.4 },
-    { "item": "Rocker-bogie kolları, miller, rulmanlar", "kg": 2.9 },
-    { "item": "Tekerlekler (6)", "kg": 1.8 },
-    { "item": "Redüktörlü motorlar (6)", "kg": 1.3 },
-    { "item": "Batarya", "kg": 1.5 },
-    { "item": "Elektronik ve kablolama", "kg": 1.6 },
-    { "item": "Kamera direği ve sensörler", "kg": 0.9 },
-    { "item": "Robotik kol ve numune sistemi", "kg": 1.9 },
-    { "item": "Tasarım payı (%10)", "kg": 1.5 }
+    { "item": "Şasi ve gövde", "kg": 6.3, "printed": 1.13, "note": "İki plaka 2,8 kg, sigma profil 1,65 kg, baskı paneller 1,1 kg, köşebent ve cıvatalar 0,75 kg" },
+    { "item": "Rocker-bogie kolları, miller, rulmanlar", "kg": 3.4, "printed": 1.05, "note": "Baskı düğümler ve motor yuvaları 1,05 kg, kutu profil 0,6 kg, miller 0,6 kg, rulman, mafsal ve cıvatalar 1,15 kg" },
+    { "item": "Tekerlekler (6)", "kg": 2.3, "printed": 2.15, "note": "Teker başına jant ve göbek diski 215 g, lastik 144 g, kaplin ve cıvatalar 20 g" },
+    { "item": "Redüktörlü motorlar (6)", "kg": 1.3, "note": "Teki yaklaşık 215 g (tahmin)" },
+    { "item": "Batarya", "kg": 0.9, "note": "3S 10 Ah paket (tahmin)" },
+    { "item": "Elektronik ve kablolama", "kg": 1.6, "printed": 0.03, "note": "Kartlar, sürücüler, dönüştürücüler ve kablolar (tahmin)" },
+    { "item": "Kamera direği ve sensörler", "kg": 1.0, "printed": 0.44, "note": "Baskı parçalar 0,45 kg, boru, servo ve sensörler 0,55 kg (tahmin)" },
+    { "item": "Robotik kol ve numune sistemi", "kg": 2.2, "printed": 0.97, "note": "Baskı parçalar 0,95 kg, yedi servo 0,7 kg, tutucu, motor ve cıvatalar 0,55 kg (tahmin)" },
+    { "item": "Tasarım payı (%10)", "kg": 1.9 }
   ],
   "limits": {
     "max_speed": 0.5,

@@ -125,10 +125,12 @@ def hatch_frame(d: Dims) -> Manifold:
     # Kapak vidalarının kulakları 12 mm'yi geçmez: arada 60 mm kalır, batarya buradan çıkar
     lugs = [poly([(px - 15, z + b * (h / 2 + 2)), (px + 15, z + b * (h / 2 + 2)), (px + 6, z + b * (h / 2 - 12)), (px - 6, z + b * (h / 2 - 12))]) for px in (x - w / 2 + 22, x + w / 2 - 22) for b in (-1, 1)]
     shape = (outer - _hatch(-0.5)) + flat_union(lugs)
+    # Çerçeve sağ yanda 180 derece döner: delikleri ve boşlukları ortasına göre bakışımlıdır
+    both = lambda pts: sorted({*pts, *((2 * x - a, b) for a, b in pts)})  # noqa: E731
     # M5 ayağının çevresi boş kalır
-    shape = shape - flat_union([circle(8.4, *p) for p in BOLTS])
+    shape = shape - flat_union([circle(8.4, *p) for p in both(BOLTS)])
     body = prism(shape, lo, hi, "y")
-    screws = [*_hatch_screws(), *_frame_screws()]
+    screws = both([*_hatch_screws(), *_frame_screws()])
     return cut(body, [bore(3, lo, hi, p, "y") for p in screws], [nut(3, lo + 2.4, lo - 1, p, "y") for p in screws])
 
 
@@ -153,7 +155,7 @@ def side_panel(d: Dims) -> list[Piece]:
     strip = _splice(_strip(*STRIP_Z, 4))
     out += [
         Piece("kapak", "Servis kapağı", hatch_cover(d), (-90, 0, 0), both, "Sol ve sağda aynıdır."),
-        Piece("cerceve", "Kapak çerçevesi", hatch_frame(d), (-90, 0, 0), both, "Somun yuvaları içe bakar. Arka ve orta parçayı birleştirir."),
+        Piece("cerceve", "Kapak çerçevesi", hatch_frame(d), (-90, 0, 0), both, "Somun yuvaları içe bakar. Arka ve orta parçayı birleştirir. İki yanda da kullanılsın diye fazladan delik vardır."),
         Piece("ek_uzun", "Uzun ek laması", strip, (-90, 0, 0), both, "Orta ve ön parçayı birleştirir."),
         Piece("ek_kisa", "Kısa ek laması", _splice(TOP_STRIP), (-90, 0, 0), [m @ move(0, 0, dz) for m in both for dz in (0, LOW_STRIP[0][1] - TOP_STRIP[0][1])], "Servis kapağının üstündeki ve altındaki eki birleştirir."),
     ]

@@ -42,7 +42,7 @@ def test_step_is_complete(step):
     assert len(step["actions"]) >= 3 and len(step["tests"]) >= 2 and len(step["mistakes"]) >= 2 and step["safety"]
     assert step["electrical"] or step["circuits"] or step["sheets"]
     assert step["software"] or step["softwareNote"]
-    for rows in (step["actions"], step["tests"], step["prints"]):
+    for rows in (step["actions"], step["tests"]):
         assert len({r["id"] for r in rows}) == len(rows)
     assert {s["level"] for s in step["safety"]} <= {"info", "warning", "critical"}
     for d in step["docs"]:
@@ -101,9 +101,12 @@ def test_numbers_match_the_model():
     assert f"{mass / 6:.1f}".replace(".", ",") + " kg" in by["teker"]
     d = SPEC["drive"]
     assert f"sürekli {d['current_limit_a']:g} A" in by["guc"] and f"{d['current_peak_s']:g} saniye {d['current_peak_a']:g} A" in by["guc"]
-    nuts = re.search(r"Köşelerde (\d+), taban plakasında (\d+), güvertede (\d+), panellerde (\d+), mil plakalarında (\d+)", by["sasi"])
-    need = next(i for i in catalog()["items"] if i["id"] == "vida_m5")["why"]
-    assert nuts and f"{sum(map(int, nuts.groups()))} adet" in need
+    nuts = re.search(r"Köşelerde (\d+), taban plakasında (\d+), güvertede (\d+), panellerde (\d+), mil plakalarında (\d+), kol tabanında (\d+)", by["sasi"])
+    assert nuts
+    *short, arm = map(int, nuts.groups())
+    why = {i["id"]: i["why"] for i in catalog()["items"]}
+    # Kol tabanı uzun cıvatayla bağlanır, ötekilerin hepsi M5 x 8
+    assert f"{sum(short)} adet" in why["vida_m5"] and f"{sum(short) + arm} adet" in why["t_somun"] and f"{sum(short) + arm} somunu" in by["sasi"]
 
 
 @pytest.mark.skipif(not any((ROOT / "ros2_ws/src").glob("*/package.xml")), reason="ROS 2 paketleri henüz yok")

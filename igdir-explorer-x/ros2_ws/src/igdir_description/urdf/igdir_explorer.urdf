@@ -10,8 +10,8 @@
   <link name="base_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="9.32"/>
-      <inertia ixx="0.11565" ixy="0" ixz="0" iyy="0.22523" iyz="0" izz="0.27875"/>
+      <mass value="12.71"/>
+      <inertia ixx="0.15771" ixy="0" ixz="0" iyy="0.30716" iyz="0" izz="0.38013"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -43,8 +43,8 @@
   <link name="rocker_sol_link">
     <inertial>
       <origin xyz="0.14 0.05 -0.08" rpy="0 0 0"/>
-      <mass value="0.97"/>
-      <inertia ixx="0.0035243" ixy="0" ixz="0" iyy="0.019602" iyz="0" izz="0.01666"/>
+      <mass value="1.1"/>
+      <inertia ixx="0.0039967" ixy="0" ixz="0" iyy="0.022229" iyz="0" izz="0.018893"/>
     </inertial>
     <visual>
       <origin xyz="0 -0.2065 0" rpy="0 0 0"/>
@@ -64,8 +64,8 @@
   <link name="bogie_sol_link">
     <inertial>
       <origin xyz="0 0.03 -0.08" rpy="0 0 0"/>
-      <mass value="0.93"/>
-      <inertia ixx="0.001395" ixy="0" ixz="0" iyy="0.012307" iyz="0" izz="0.01147"/>
+      <mass value="0.85"/>
+      <inertia ixx="0.001275" ixy="0" ixz="0" iyy="0.011248" iyz="0" izz="0.010483"/>
     </inertial>
     <visual>
       <origin xyz="0 -0.2415 0" rpy="0 0 0"/>
@@ -85,8 +85,8 @@
   <link name="teker_sol_on_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.3"/>
-      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+      <mass value="0.38"/>
+      <inertia ixx="0.0012991" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012991"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -112,8 +112,8 @@
   <link name="teker_sol_orta_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.3"/>
-      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+      <mass value="0.38"/>
+      <inertia ixx="0.0012991" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012991"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -139,8 +139,8 @@
   <link name="teker_sol_arka_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.3"/>
-      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+      <mass value="0.38"/>
+      <inertia ixx="0.0012991" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012991"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -167,8 +167,8 @@
   <link name="rocker_sag_link">
     <inertial>
       <origin xyz="0.14 -0.05 -0.08" rpy="0 0 0"/>
-      <mass value="0.97"/>
-      <inertia ixx="0.0035243" ixy="0" ixz="0" iyy="0.019602" iyz="0" izz="0.01666"/>
+      <mass value="1.1"/>
+      <inertia ixx="0.0039967" ixy="0" ixz="0" iyy="0.022229" iyz="0" izz="0.018893"/>
     </inertial>
     <visual>
       <origin xyz="0 0.2065 0" rpy="0 0 0"/>
@@ -188,8 +188,8 @@
   <link name="bogie_sag_link">
     <inertial>
       <origin xyz="0 -0.03 -0.08" rpy="0 0 0"/>
-      <mass value="0.93"/>
-      <inertia ixx="0.001395" ixy="0" ixz="0" iyy="0.012307" iyz="0" izz="0.01147"/>
+      <mass value="0.85"/>
+      <inertia ixx="0.001275" ixy="0" ixz="0" iyy="0.011248" iyz="0" izz="0.010483"/>
     </inertial>
     <visual>
       <origin xyz="0 0.2415 0" rpy="0 0 0"/>
@@ -209,8 +209,8 @@
   <link name="teker_sag_on_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.3"/>
-      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+      <mass value="0.38"/>
+      <inertia ixx="0.0012991" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012991"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -236,8 +236,8 @@
   <link name="teker_sag_orta_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.3"/>
-      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+      <mass value="0.38"/>
+      <inertia ixx="0.0012991" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012991"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -263,8 +263,8 @@
   <link name="teker_sag_arka_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.3"/>
-      <inertia ixx="0.0010256" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0010256"/>
+      <mass value="0.38"/>
+      <inertia ixx="0.0012991" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012991"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -290,8 +290,8 @@
   <link name="kol_1_link">
     <inertial>
       <origin xyz="0 0 0.05" rpy="0 0 0"/>
-      <mass value="0.35"/>
-      <inertia ixx="0.00042292" ixy="0" ixz="0" iyy="0.00042292" iyz="0" izz="0.00037333"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.00060417" ixy="0" ixz="0" iyy="0.00060417" iyz="0" izz="0.00053333"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -311,8 +311,8 @@
   <link name="kol_2_link">
     <inertial>
       <origin xyz="0.2 0 0" rpy="0 0 0"/>
-      <mass value="0.42"/>
-      <inertia ixx="0.000175" ixy="0" ixz="0" iyy="0.0032375" iyz="0" izz="0.0032375"/>
+      <mass value="0.47"/>
+      <inertia ixx="0.00019583" ixy="0" ixz="0" iyy="0.0036229" iyz="0" izz="0.0036229"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -353,8 +353,8 @@
   <link name="kol_4_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.1"/>
-      <inertia ixx="4.1667e-05" ixy="0" ixz="0" iyy="4.1667e-05" iyz="0" izz="4.1667e-05"/>
+      <mass value="0.05"/>
+      <inertia ixx="2.0833e-05" ixy="0" ixz="0" iyy="2.0833e-05" iyz="0" izz="2.0833e-05"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -374,8 +374,8 @@
   <link name="kol_5_link">
     <inertial>
       <origin xyz="0.06 0 0" rpy="0 0 0"/>
-      <mass value="0.2"/>
-      <inertia ixx="0.00016667" ixy="0" ixz="0" iyy="0.00022667" iyz="0" izz="0.00027333"/>
+      <mass value="0.28"/>
+      <inertia ixx="0.00023333" ixy="0" ixz="0" iyy="0.00031733" iyz="0" izz="0.00038267"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -495,8 +495,8 @@
   <link name="direk_egim_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.25"/>
-      <inertia ixx="0.00028333" ixy="0" ixz="0" iyy="0.00015" iyz="0" izz="0.00028333"/>
+      <mass value="0.15"/>
+      <inertia ixx="0.00017" ixy="0" ixz="0" iyy="9e-05" iyz="0" izz="0.00017"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>

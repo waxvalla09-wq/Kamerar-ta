@@ -94,7 +94,7 @@ ENTRIES: tuple[Entry, ...] = (
     ),
     Entry(
         "rocker_kok", "Rocker kök düğümü", "rocker", _of(suspension.rocker_nodes, "rocker_kok"), 5, 40,
-        note="Sol ve sağ aynı parçadır, takarken çevrilir. ÖN yazısı dışarı bakar.",
+        note="Sol ve sağ aynı parçadır, çevrilmez. ÖN yazısı öne giden kolun üstündedir: solda dışarı, sağda gövdeye bakar.",
         screws=(Screw("M4 x 30", 8, "Kol profilleri. M4 x 25 de olur"), Screw("M6 x 40", 4, "Rocker rulmanları"), Screw("M6 x 40", 2, "Bağlantı çubuğunun üst mafsalı")),
     ),
     Entry(

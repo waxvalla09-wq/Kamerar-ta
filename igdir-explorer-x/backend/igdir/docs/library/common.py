@@ -9,7 +9,7 @@ from typing import Any
 from ...core.energy import rolling_force
 from ...core.text import num
 from ..blocks import Block, note, table
-from ..source import TIER_NAMES, Source, tl
+from ..source import CONT_KGCM, TIER_NAMES, Source, tl
 
 SLOGAN = "Beyond Navigation. Towards Autonomous Discovery."
 
@@ -35,7 +35,7 @@ def rover_facts(s: Source) -> list[tuple[str, str]]:
         ("Kütle", f"{num(z['mass_kg'], 1)} kg, %10 pay içinde (hesap)"),
         ("Hareket", "6 teker, 6 motor, rocker-bogie süspansiyon"),
         ("Hız", f"en çok {num(lim['max_speed'], 1)} m/s"),
-        ("Eğim", f"en çok {lim['max_slope_deg']}°, 12° üstü kısa süreli"),
+        ("Eğim", f"en çok {lim['max_slope_deg']}°, {s.safe_slope}° üstü kısa süreli"),
         ("Engel", f"{num(lim['nav_step'] * 100)} cm basamağı aşar (Gazebo). Daha yükseğin çevresinden dolaşır."),
         ("Batarya", f"{bat['chemistry']}, {num(bat['nominal_v'], 1)} V, {num(bat['capacity_ah'])} Ah"),
         ("Çalışma süresi", f"{num(z['endurance_h'], 1)} saat, {num(z['range_km'], 1)} km (düz zemin, hesap)"),
@@ -86,10 +86,10 @@ def torque_rows(s: Source) -> list[list[str]]:
     import math
 
     out = []
-    for deg, crr, name in ((0, 0.11, "Düz zemin"), (0, 0.21, "Düz zemin, gevşek kum"), (12, 0.15, "12° eğim"), (20, 0.15, "20° eğim")):
+    for deg, crr, name in ((0, 0.11, "Düz zemin"), (0, 0.21, "Düz zemin, gevşek kum"), (s.safe_slope, 0.15, f"{s.safe_slope}° eğim"), (20, 0.15, "20° eğim")):
         f = rolling_force(crr, math.radians(deg), 9.81)
         kg = f * s.spec["wheel"]["radius"] / 6 / 0.0980665
-        out.append([name, f"{num(f, 1)} N", f"{num(kg, 1)} kg·cm", "sürekli" if kg <= 10 else "kısa süreli"])
+        out.append([name, f"{num(f, 1)} N", f"{num(kg, 1)} kg·cm", "sürekli" if round(kg, 1) <= CONT_KGCM else "kısa süreli"])
     return out
 
 

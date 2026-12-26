@@ -337,7 +337,7 @@
     },
     "filament": {
      "option": "petg-fibromast",
-     "qty": 3
+     "qty": 6
     },
     "filament_tpu": {
      "option": "tpu-creality",
@@ -348,12 +348,12 @@
      "qty": 2
     },
     "vida_seti": {
-     "option": "m4-515",
-     "qty": 1
+     "option": "m4-520",
+     "qty": 2
     },
     "vida_m3": {
-     "option": "m3-900",
-     "qty": 1
+     "option": "m3-756",
+     "qty": 2
     },
     "vida_m5": {
      "option": "m5x8-robolink",
@@ -369,7 +369,7 @@
     },
     "vida_m8": {
      "option": "m8x60-ak",
-     "qty": 1
+     "qty": 2
     },
     "aralayici": {
      "option": "m3-120",
@@ -452,7 +452,19 @@
     "wifi_anten": null,
     "telemetri": null,
     "usb_ttl": null,
-    "anten_433": null
+    "anten_433": null,
+    "vida_m2": {
+     "option": "m2x10-robolink",
+     "qty": 1
+    },
+    "vida_m25": {
+     "option": "m25-yerel",
+     "qty": 4
+    },
+    "oring": {
+     "option": "oring-yerel",
+     "qty": 6
+    }
    }
   },
   "orta": {
@@ -684,7 +696,7 @@
     },
     "t_somun": {
      "option": "tsomun-robotistan",
-     "qty": 75
+     "qty": 80
     },
     "levha": {
      "option": "levha-yerel",
@@ -692,7 +704,7 @@
     },
     "filament": {
      "option": "petg-esun",
-     "qty": 3
+     "qty": 6
     },
     "filament_tpu": {
      "option": "tpu-esun",
@@ -703,12 +715,12 @@
      "qty": 2
     },
     "vida_seti": {
-     "option": "m4-335",
-     "qty": 1
+     "option": "m4-520",
+     "qty": 2
     },
     "vida_m3": {
-     "option": "m3-900",
-     "qty": 1
+     "option": "m3-756",
+     "qty": 2
     },
     "vida_m5": {
      "option": "m5x8-robolink",
@@ -724,7 +736,7 @@
     },
     "vida_m8": {
      "option": "m8x60-ak",
-     "qty": 1
+     "qty": 2
     },
     "aralayici": {
      "option": "m3-120",
@@ -822,6 +834,18 @@
     "anten_433": {
      "option": "sma-50-90",
      "qty": 2
+    },
+    "vida_m2": {
+     "option": "m2x10-robolink",
+     "qty": 1
+    },
+    "vida_m25": {
+     "option": "m25-yerel",
+     "qty": 4
+    },
+    "oring": {
+     "option": "oring-yerel",
+     "qty": 6
     }
    }
   },
@@ -1054,7 +1078,7 @@
     },
     "t_somun": {
      "option": "tsomun-robotistan",
-     "qty": 75
+     "qty": 80
     },
     "levha": {
      "option": "levha-yerel",
@@ -1062,7 +1086,7 @@
     },
     "filament": {
      "option": "petg-esun",
-     "qty": 4
+     "qty": 6
     },
     "filament_tpu": {
      "option": "tpu-esun",
@@ -1073,12 +1097,12 @@
      "qty": 2
     },
     "vida_seti": {
-     "option": "m4-335",
-     "qty": 1
+     "option": "m4-520",
+     "qty": 2
     },
     "vida_m3": {
-     "option": "m3-900",
-     "qty": 1
+     "option": "m3-756",
+     "qty": 2
     },
     "vida_m5": {
      "option": "m5x8-robolink",
@@ -1094,7 +1118,7 @@
     },
     "vida_m8": {
      "option": "m8x60-ak",
-     "qty": 1
+     "qty": 2
     },
     "aralayici": {
      "option": "m3-120",
@@ -1189,6 +1213,18 @@
     "anten_433": {
      "option": "sma-50-90",
      "qty": 2
+    },
+    "vida_m2": {
+     "option": "m2x10-robolink",
+     "qty": 1
+    },
+    "vida_m25": {
+     "option": "m25-yerel",
+     "qty": 4
+    },
+    "oring": {
+     "option": "oring-yerel",
+     "qty": 6
     }
    }
   }
@@ -2929,7 +2965,7 @@
    "id": "lidar",
    "category": "C",
    "name": "LiDAR",
-   "where": "Güverte ortası, dört ayaklı kaide. Tarama düzlemi yerden 600 mm.",
+   "where": "Güverte ortası, kare kule. Tarama düzlemi yerden 600 mm.",
    "why": "360° mesafe taramasıyla SLAM haritasını çıkarır ve çarpışmayı önler.",
    "unit": "adet",
    "step": "lidar",
@@ -3929,22 +3965,22 @@
      "id": "braket-3b",
      "name": "3B baskı motor yuvası",
      "brand": "Kendi üretiminiz",
-     "model": "PETG, %60 doluluk",
+     "model": "PETG, 5 duvar, %40 doluluk",
      "specs": [
       [
        "Malzeme",
-       "PETG, yaklaşık 45 g"
+       "PETG, adedi yaklaşık 62 g"
       ],
       [
        "Motor bağlantısı",
-       "6 x M3, redüktör yüzünden"
+       "6 x M3 x 6, redüktör yüzünden"
       ],
       [
        "Kol bağlantısı",
-       "Kutu profile 40 mm geçme, 2 x M4"
+       "Kutu profile 40 mm geçme, 2 x M4 x 30"
       ]
      ],
-     "note": "Ölçüler 3B modelden alınır. Yuva redüktörü hem gövdesinden hem yüzünden destekler. Katman yönü mile dik olmalı.",
+     "note": "Dosyaları Baskı parçaları sayfasındadır, seçtiğiniz motora göre üretilir. Yuva redüktörü hem gövdesinden hem yüzünden destekler.",
      "make": "Filament kaleminden karşılanır.",
      "offers": []
     }
@@ -4176,23 +4212,23 @@
      "model": "Ø200 x 105 mm, 26 tırnak",
      "specs": [
       [
-       "Jant",
-       "PETG, yaklaşık 170 g"
+       "Jant ve göbek diski",
+       "PETG, yaklaşık 215 g"
       ],
       [
        "Lastik",
-       "TPU 95A, yaklaşık 130 g"
+       "TPU 95A, yaklaşık 145 g"
       ],
       [
        "Baskı süresi",
-       "Yazıcıya göre değişir"
+       "Baskı parçaları sayfasında"
       ]
      ],
      "props": {
       "d": 0.2,
       "w": 0.105
      },
-     "note": "Ölçü ve tırnak biçimi 3B modelden alınır. Hazır tekerlerde bu genişlik bulunamadı.",
+     "note": "Dosyaları Baskı parçaları sayfasındadır. Hazır tekerlerde bu genişlik bulunamadı.",
      "make": "PETG ve TPU filament kalemlerinden karşılanır.",
      "offers": []
     },
@@ -4330,7 +4366,7 @@
        "2 adet"
       ]
      ],
-     "note": "Jant yüzeyine dört vidayla bağlandığı için 3B baskı jantta yükü daha iyi dağıtır.",
+     "note": "Göbek diskine altı M3 cıvatayla bağlandığı için yükü 3B baskı jantta daha iyi dağıtır.",
      "offers": [
       {
        "seller": "samm",
@@ -5612,20 +5648,20 @@
    "options": [
     {
      "id": "servo-braket-3b",
-     "name": "3B baskı eklem gövdeleri",
+     "name": "3B baskı eklem gövdeleri ve metal servo diskleri",
      "brand": "Kendi üretiminiz",
-     "model": "PETG, %50 doluluk",
+     "model": "PETG, 4 duvar",
      "specs": [
       [
        "Malzeme",
-       "PETG, yaklaşık 260 g"
+       "PETG, yaklaşık 730 g"
       ],
       [
        "Metal parça",
-       "25T servo kolu"
+       "5 servo diski: 2 adet DS3225, 3 adet DS5160 için"
       ]
      ],
-     "note": "Plastik gövde yükü metal servo koluna dört vidayla aktarır.",
+     "note": "Plastik gövde yükü metal diske dört M3 cıvatayla aktarır. Bağlantıdaki disk 25 dişlidir, DS3225'e uyar.",
      "offers": [
       {
        "seller": "robolink",
@@ -5635,7 +5671,8 @@
        "note": "Eklem başına bir adet 25T metal kol gerekir.",
        "id": "servo-braket-3b@robolink"
       }
-     ]
+     ],
+     "caution": "DS5160 ilanlarının çoğunda mil 18 dişli yazıyor. Diskin servoyla gelip gelmediğini siparişten önce sorun."
     },
     {
      "id": "braket-u",
@@ -5916,14 +5953,14 @@
      "specs": [
       [
        "Malzeme",
-       "PETG, takım yaklaşık 100 g"
+       "PETG, altı takım yaklaşık 89 g"
       ],
       [
        "Kapak",
-       "Bastırmalı, conta oluklu"
+       "Bastırmalı, 26 x 2 mm conta oluklu"
       ]
      ],
-     "note": "Karusel yuvaları bu ölçüye göre tasarlandı.",
+     "note": "Dosyaları Baskı parçaları sayfasındadır. Karusel yuvaları bu ölçüye göre tasarlandı.",
      "make": "PETG filament kaleminden karşılanır.",
      "offers": []
     },
@@ -5996,6 +6033,104 @@
       }
      ],
      "units": 10
+    }
+   ]
+  },
+  {
+   "id": "oring",
+   "category": "E",
+   "name": "O-ring 26 x 2 mm",
+   "where": "Numune tüplerinin kapak oluğu.",
+   "why": "Kapağı sızdırmaz yapar, numune taşınırken dökülmez ve nem almaz. 6 adet gerekir.",
+   "unit": "adet",
+   "step": "numune",
+   "parts": [
+    "karusel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "oring-yerel",
+     "name": "26 x 2 mm O-ring, tane ile",
+     "brand": "Yerel hırdavatçı ya da rulmancı",
+     "model": "İç çap 26 mm, kesit 2 mm",
+     "specs": [
+      [
+       "İç çap",
+       "26 mm"
+      ],
+      [
+       "Kesit",
+       "2 mm"
+      ],
+      [
+       "Malzeme",
+       "NBR ya da silikon"
+      ]
+     ],
+     "note": "Tane ile satan çevrim içi ilan bulunamadı. Hırdavatçıdan alın ve fiyatı elle girin.",
+     "offers": []
+    },
+    {
+     "id": "oring-sbc",
+     "name": "SBC 26 x 2 mm viton O-ring, 50 adet",
+     "brand": "SBC",
+     "model": "26.00 x 2.00 viton",
+     "specs": [
+      [
+       "İç çap",
+       "26 mm"
+      ],
+      [
+       "Kesit",
+       "2 mm"
+      ],
+      [
+       "Paket",
+       "50 adet"
+      ]
+     ],
+     "units": 50,
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/sbc-26-00-2-00-viton-o-ring-50-adet-pm-HBC00003RJQ9X",
+       "price": 1928.82,
+       "stock": "bilinmiyor",
+       "id": "oring-sbc@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "oring-silikon",
+     "name": "Silikon O-ring, 2 mm kesit, 100 adet",
+     "brand": "EYYNATT / WHJUAN",
+     "model": "OD 30 x 2 mm",
+     "specs": [
+      [
+       "Dış çap",
+       "30 mm (iç çap 26)"
+      ],
+      [
+       "Kesit",
+       "2 mm"
+      ],
+      [
+       "Paket",
+       "100 adet"
+      ]
+     ],
+     "units": 100,
+     "caution": "İlanda ölçü dış çapla yazılı, sayfada OD 30 x 2 mm seçeneğini işaretleyin.",
+     "offers": [
+      {
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/WHJUAN-Silikon-Kal%C4%B1nl%C4%B1%C4%9F%C4%B1-K%C4%B1rm%C4%B1z%C4%B1-Kau%C3%A7uk/dp/B0BTBTB7PF",
+       "price": 1484.95,
+       "stock": "bilinmiyor",
+       "id": "oring-silikon@amazon"
+      }
+     ]
     }
    ]
   },
@@ -8468,7 +8603,7 @@
    "category": "G",
    "name": "T-somun M5",
    "where": "Profil kanalları.",
-   "why": "Köşeleri, taban plakasını, güverteyi, panelleri ve mil plakalarını profile bağlar. Toplam 74 adet gerekir.",
+   "why": "Köşeleri, taban plakasını, güverteyi, panelleri, mil plakalarını ve kol tabanını profile bağlar. Toplam 76 adet gerekir.",
    "unit": "adet",
    "step": "sasi",
    "parts": [
@@ -8566,7 +8701,7 @@
    "id": "levha",
    "category": "G",
    "name": "Alüminyum levha, 3 mm",
-   "where": "Taban plakası, üst güverte ve rocker milini taşıyan iki iç plaka.",
+   "where": "Taban plakası, üst güverte, rocker milini taşıyan iki iç plaka ve GNSS anteninin altındaki disk.",
    "why": "Taban plakası bataryayı ve elektroniği taşır, güverte direğin ve kolun yükünü yayar. İç plakalar rocker milini alt ve üst profile bağlar.",
    "unit": "adet",
    "step": "sasi",
@@ -8595,11 +8730,15 @@
        "62 x 162 mm, 2 adet"
       ],
       [
-       "Delik",
-       "Güvertede M4, 25 mm ızgara (lazer ya da CNC)"
+       "Anten diski",
+       "Ø72 mm, 1 adet"
+      ],
+      [
+       "Çizim",
+       "Dört DXF dosyası, Baskı parçaları sayfasının Metal plakalar sekmesinde"
       ]
      ],
-     "note": "Bu ölçüde satın alınabilir çevrim içi ürün bulunamadı. Yerel satıcıdan ölçü vererek fiyat alın ve fiyatı elle girin.",
+     "note": "DXF dosyalarını lazer ya da CNC kesim yapan satıcıya verin, delikler çizimdedir. Bu ölçüde satın alınabilir çevrim içi ürün bulunamadı, fiyatı elle girin.",
      "offers": []
     },
     {
@@ -8644,7 +8783,7 @@
        "4 karo, profil üstünde birleşir"
       ]
      ],
-     "caution": "Direk ve kol tabanının altına mutlaka 3 mm metal takviye konmalı. Mil plakaları metalden kesilmelidir.",
+     "caution": "Platform bu karoların baskı dosyasını üretmez, kendiniz çizmeniz gerekir. Direğin ve kol tabanının altına mutlaka 3 mm metal takviye konmalı, mil plakaları metalden kesilmelidir.",
      "make": "PETG filament kaleminden karşılanır.",
      "offers": []
     }
@@ -8654,8 +8793,8 @@
    "id": "filament",
    "category": "G",
    "name": "PETG filament",
-   "where": "Gövde panelleri, jantlar, kelepçeler, kapaklar.",
-   "why": "PLA'ya göre daha yüksek sıcaklığa dayanır, darbede kırılmaz.",
+   "where": "Bütün sert baskı parçaları: paneller, jantlar, süspansiyon düğümleri, motor yuvaları, kol, ayaklar.",
+   "why": "PLA'ya göre daha yüksek sıcaklığa dayanır, darbede kırılmaz. Takım yaklaşık 5 kg tutar, altıncı makara deneme ve fire içindir.",
    "unit": "makara",
    "step": "sasi",
    "parts": [
@@ -8762,7 +8901,7 @@
    "category": "G",
    "name": "TPU filament",
    "where": "Tekerlek lastikleri ve tutucu parmak uçları.",
-   "why": "Esnek lastik kaya kenarında tutunur ve darbeyi emer.",
+   "why": "Esnek lastik kaya kenarında tutunur ve darbeyi emer. Altı lastik ve parmak uçları yaklaşık 870 g tutar.",
    "unit": "makara",
    "step": "teker",
    "parts": [
@@ -8937,9 +9076,9 @@
   {
    "id": "vida_seti",
    "category": "G",
-   "name": "M4 cıvata takımı",
-   "where": "Güverte, kol tabanı, motor yuvaları ve sensör ayakları.",
-   "why": "Güvertedeki delik ızgarası ve 3B baskı parçaların bağlantısı M4 dişe göre tasarlandı.",
+   "name": "M4 imbus cıvata takımı",
+   "where": "Süspansiyon düğümleri, motor yuvaları, direk flanşı, kol, karusel ve LiDAR kulesi.",
+   "why": "Baskı parçaları 12, 16, 20 ve 30 mm boyda 123 cıvata ve 117 somun ister. Yuvalar silindir başa göre açılmıştır, havşa başlı takım uymaz.",
    "unit": "takım",
    "step": "sasi",
    "parts": [
@@ -8949,14 +9088,77 @@
    "critical": false,
    "options": [
     {
+     "id": "m4-520",
+     "name": "M4 imbus cıvata, somun ve rondela takımı, 520 parça",
+     "brand": "Ayder Hırdavat",
+     "model": "M4 alyan başlı",
+     "specs": [
+      [
+       "Boy (adet)",
+       "10 (40), 12 (30), 16 (25), 20 (20), 25 (20), 30 (20), 35-50 mm (45)"
+      ],
+      [
+       "Somun ve pul",
+       "120 somun, 200 rondela"
+      ]
+     ],
+     "note": "İki takım bütün boyları karşılar. M4 x 30 yetmezse kol profillerinde M4 x 25 kullanın.",
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/ayder-hirdavat/520-parca-m4-imbus-alyan-basli-civata-somun-rondela-seti-p-933910860",
+       "price": 970,
+       "stock": "bilinmiyor",
+       "id": "m4-520@trendyol"
+      },
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/m4-imbus-alyan-basli-civata-somun-rondela-seti-520-lu-pm-HBC00008P7DMK",
+       "price": 1275,
+       "stock": "bilinmiyor",
+       "id": "m4-520@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "m4-500",
+     "name": "500 parça M4 imbus takımı",
+     "brand": "Marka belirtilmemiş",
+     "model": "M4",
+     "specs": [
+      [
+       "Boy (adet)",
+       "10 (40), 12 (30), 16 (25), 20 (20), 25 (20), 30 (20), 35-50 mm (45)"
+      ],
+      [
+       "Somun",
+       "100"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/500-parca-m4-imbus-set",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m4-500@robotistan"
+      }
+     ],
+     "note": "İki takım bütün boyları karşılar. M4 x 30 yetmezse kol profillerinde M4 x 25 kullanın."
+    },
+    {
      "id": "m4-335",
      "name": "M4 imbus paslanmaz cıvata takımı, 335 parça",
      "brand": "Marka belirtilmemiş",
      "model": "M4",
      "specs": [
       [
-       "Diş",
-       "M4"
+       "Boy (adet)",
+       "10 (30), 12 (25), 16 (20), 20 (20), 25 (20), 30 (20)"
+      ],
+      [
+       "Somun ve pul",
+       "100 somun, 100 pul"
       ],
       [
        "Malzeme",
@@ -8971,69 +9173,8 @@
        "stock": "bilinmiyor",
        "id": "m4-335@robolink"
       }
-     ]
-    },
-    {
-     "id": "m4-515",
-     "name": "M4 havşa baş cıvata takımı, 515 parça",
-     "brand": "Site Hırdavat",
-     "model": "M4 havşa baş",
-     "specs": [
-      [
-       "Diş",
-       "M4"
-      ],
-      [
-       "Baş",
-       "Havşa"
-      ],
-      [
-       "Parça",
-       "515"
-      ]
      ],
-     "note": "Havşa baş, levhada havşa açılmasını gerektirir.",
-     "offers": [
-      {
-       "seller": "n11",
-       "url": "https://www.n11.com/urun/515-parca-m4-havsa-bas-imbus-civata-somun-ve-pul-seti-7216036",
-       "price": 741.97,
-       "stock": "bilinmiyor",
-       "id": "m4-515@n11"
-      },
-      {
-       "seller": "trendyol",
-       "url": "https://www.trendyol.com/pd/site-hirdavat/515-parca-m4-havsa-bas-imbus-civata-somun-ve-pul-seti-p-141326480",
-       "price": 965.86,
-       "stock": "bilinmiyor",
-       "id": "m4-515@trendyol"
-      }
-     ]
-    },
-    {
-     "id": "m4-500",
-     "name": "500 parça M4 imbus takımı",
-     "brand": "Marka belirtilmemiş",
-     "model": "M4",
-     "specs": [
-      [
-       "Diş",
-       "M4"
-      ],
-      [
-       "Parça",
-       "500"
-      ]
-     ],
-     "offers": [
-      {
-       "seller": "robotistan",
-       "url": "https://www.robotistan.com/500-parca-m4-imbus-set",
-       "price": null,
-       "stock": "bilinmiyor",
-       "id": "m4-500@robotistan"
-      }
-     ]
+     "note": "İki takımda M4 x 16 bir adet eksik kalır, yerine pullu M4 x 20 kullanın."
     }
    ]
   },
@@ -9041,8 +9182,8 @@
    "id": "vida_m3",
    "category": "G",
    "name": "M3 cıvata takımı",
-   "where": "Motor ön yüzleri (motor başına 6 adet), devre kartları ve servolar.",
-   "why": "Redüktörlerin ön yüzündeki ve kartlardaki delikler M3 dişlidir. Motorda M3 x 6 kullanılır, daha uzun vida dişliye değer.",
+   "where": "Motor yüzleri (motor başına 6 adet), panel ekleri, jant diskleri, servo diskleri ve devre kartları.",
+   "why": "Baskı parçaları 6, 8, 10, 12 ve 16 mm boy ister, dökümü Baskı parçaları sayfasındadır. Motorda M3 x 6 kullanılır, daha uzun vida dişliye değer.",
    "unit": "takım",
    "step": "sasi",
    "parts": [
@@ -9052,29 +9193,45 @@
    "critical": false,
    "options": [
     {
-     "id": "m3-900",
-     "name": "900 parça M3 vida takımı",
+     "id": "m3-756",
+     "name": "756 parça M3 imbus cıvata, somun ve pul takımı",
      "brand": "Marka belirtilmemiş",
-     "model": "M3",
+     "model": "M3 alyan başlı",
      "specs": [
       [
-       "Diş",
-       "M3"
+       "Boy (adet)",
+       "6 (50), 8 (50), 10 (50), 12 (40), 16 (30), 20-35 mm (85)"
       ],
       [
-       "Parça",
-       "900"
+       "Somun ve pul",
+       "150 somun, 300 pul"
       ]
      ],
      "offers": [
       {
-       "seller": "robotistan",
-       "url": "https://www.robotistan.com/900-piece-m3-screw-set",
-       "price": 235.29,
+       "seller": "amazon",
+       "url": "https://www.amazon.com.tr/Par%C3%A7a-%C4%B0mbus-Alyan-Ba%C5%9Fl%C4%B1-Civata/dp/B08DG2TD5Z",
+       "price": 1549.78,
        "stock": "bilinmiyor",
-       "id": "m3-900@robotistan"
+       "id": "m3-756@amazon"
+      },
+      {
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/756-parca-m3-imbus-seti",
+       "price": null,
+       "usd": 13.65,
+       "stock": "bilinmiyor",
+       "id": "m3-756@robotistan"
+      },
+      {
+       "seller": "n11",
+       "url": "https://urun.n11.com/vida-civi-somun/756-parca-m3-imbus-seti-P415196313",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m3-756@n11"
       }
-     ]
+     ],
+     "note": "İki takım 6, 10, 12 ve 16 mm boyları fazlasıyla karşılar. M3 x 8 yetmezse panel eklerinde M3 x 10 kullanın."
     },
     {
      "id": "m3-500",
@@ -9083,12 +9240,12 @@
      "model": "M3",
      "specs": [
       [
-       "Diş",
-       "M3"
+       "Boy (adet)",
+       "10 (50), 12 (50), 16 (50), 20 (50)"
       ],
       [
-       "Malzeme",
-       "Paslanmaz"
+       "Somun ve pul",
+       "100 somun, 100 pul, 100 yaylı pul"
       ]
      ],
      "offers": [
@@ -9099,30 +9256,275 @@
        "stock": "bilinmiyor",
        "id": "m3-500@robolink"
       }
-     ]
+     ],
+     "caution": "Takımda M3 x 6 ve M3 x 8 yok, ayrıca alınmalı."
     },
     {
-     "id": "m3-756",
-     "name": "756 parça M3 imbus cıvata, somun ve pul takımı",
+     "id": "m3-900",
+     "name": "900 parça M3 vida takımı",
      "brand": "Marka belirtilmemiş",
-     "model": "M3 alyan başlı",
+     "model": "M3",
      "specs": [
       [
-       "Diş",
-       "M3"
+       "Boy",
+       "5, 10, 15, 20, 25, 30, 40 ve 50 mm, toplam 450 vida"
       ],
       [
-       "Parça",
-       "756"
+       "Somun ve pul",
+       "200 somun, 250 pul"
       ]
      ],
      "offers": [
       {
-       "seller": "amazon",
-       "url": "https://www.amazon.com.tr/Par%C3%A7a-%C4%B0mbus-Alyan-Ba%C5%9Fl%C4%B1-Civata/dp/B08DG2TD5Z",
-       "price": 1549.78,
+       "seller": "robotistan",
+       "url": "https://www.robotistan.com/900-piece-m3-screw-set",
+       "price": 235.29,
        "stock": "bilinmiyor",
-       "id": "m3-756@amazon"
+       "id": "m3-900@robotistan"
+      }
+     ],
+     "caution": "Takımda 6, 8, 12 ve 16 mm boylar yok, baskı parçalarına yetmez."
+    }
+   ]
+  },
+  {
+   "id": "vida_m2",
+   "category": "G",
+   "name": "M2 x 10 vida ve somun",
+   "where": "Dört mikro servonun kulakları: kamera başlığı, bilek ve karusel.",
+   "why": "MG90S'in kulak delikleri 2 mm'dir. Servoyla gelen sivri vida baskı parçasını çatlatabilir, somunlu vida kullanılır. 8 adet gerekir.",
+   "unit": "paket",
+   "step": "kamera",
+   "parts": [
+    "kamera_kafasi",
+    "karusel"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m2x10-robolink",
+     "name": "M2 x 10 YSB vida, somun ve pul, 10'lu paket",
+     "brand": "Robolink",
+     "model": "M2 x 10 YSB",
+     "specs": [
+      [
+       "Diş",
+       "M2"
+      ],
+      [
+       "Boy",
+       "10 mm"
+      ],
+      [
+       "Paket",
+       "10 vida, 10 somun, 10 pul"
+      ]
+     ],
+     "units": 10,
+     "offers": [
+      {
+       "seller": "robolink",
+       "url": "https://www.robolinkmarket.com/m2x10-ysb-vida-somun-ve-pul-seti",
+       "price": 52.5,
+       "stock": "bilinmiyor",
+       "id": "m2x10-robolink@robolink"
+      }
+     ]
+    },
+    {
+     "id": "m2-450",
+     "name": "M2 x 10 YSB vida, somun ve pul takımı, 450 parça",
+     "brand": "Site Hırdavat",
+     "model": "M2 x 10 YSB",
+     "specs": [
+      [
+       "Diş",
+       "M2"
+      ],
+      [
+       "Boy",
+       "10 mm"
+      ],
+      [
+       "Parça",
+       "450"
+      ]
+     ],
+     "units": 150,
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/site-hirdavat/m2x10-ysb-vida-somun-ve-pul-seti-450-parca-p-885998430",
+       "price": 917.14,
+       "stock": "bilinmiyor",
+       "id": "m2-450@trendyol"
+      }
+     ]
+    },
+    {
+     "id": "m2-1275",
+     "name": "M2 YSB vida, somun ve pul takımı, 1275 parça",
+     "brand": "Site Hırdavat",
+     "model": "M2 YSB",
+     "specs": [
+      [
+       "Diş",
+       "M2"
+      ],
+      [
+       "Boylar",
+       "100 adet M2 x 10 dahil"
+      ],
+      [
+       "Parça",
+       "1275"
+      ]
+     ],
+     "units": 100,
+     "offers": [
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/site-hirdavat-m2-ysb-vida-somun-pul-seti-1275-parca-pm-HB00000PMUAU",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m2-1275@hepsiburada"
+      }
+     ]
+    },
+    {
+     "id": "m2-600",
+     "name": "M2 YSB vida, somun ve pul takımı, 600 parça",
+     "brand": "Marka belirtilmemiş",
+     "model": "M2 YSB",
+     "specs": [
+      [
+       "Diş",
+       "M2"
+      ],
+      [
+       "Boylar",
+       "5, 10, 15 ve 20 mm"
+      ],
+      [
+       "Parça",
+       "600"
+      ]
+     ],
+     "units": 50,
+     "offers": [
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/m2-vida-seti-somun-pul-ysb-600-parca-vida-boy-5-10-15-20-mm-7305317",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m2-600@n11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida_m25",
+   "category": "G",
+   "name": "M2,5 x 6 vida",
+   "where": "LiDAR'ın altı, kulenin üst tablasından.",
+   "why": "LiDAR'ın altındaki dişler M2,5'tir ve en çok 4 mm derindir. 4 adet gerekir, hırdavatçı ya da elektronikçi tane ile de satar.",
+   "unit": "takım",
+   "step": "lidar",
+   "parts": [
+    "lidar"
+   ],
+   "critical": false,
+   "options": [
+    {
+     "id": "m25-yerel",
+     "name": "M2,5 x 6 vida, tane ile",
+     "brand": "Yerel hırdavatçı",
+     "model": "M2,5 x 6",
+     "specs": [
+      [
+       "Diş",
+       "M2,5"
+      ],
+      [
+       "Boy",
+       "6 mm"
+      ]
+     ],
+     "units": 1,
+     "note": "Dört vida yeter. Fiyatı elle girin.",
+     "offers": []
+    },
+    {
+     "id": "m25-1200",
+     "name": "M2,5 YSB vida, somun ve pul takımı, 1200 parça",
+     "brand": "Robocombo",
+     "model": "M2,5 YSB, DIN 7985",
+     "specs": [
+      [
+       "Diş",
+       "M2,5"
+      ],
+      [
+       "Boylar",
+       "100 adet M2,5 x 6 dahil"
+      ],
+      [
+       "Parça",
+       "1200"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "robocombo",
+       "url": "https://www.robocombo.com/m2.5-ysb-vida-somun-pul-seti-1200-parca-4511",
+       "price": 780,
+       "stock": "bilinmiyor",
+       "id": "m25-1200@robocombo"
+      }
+     ]
+    },
+    {
+     "id": "m25-1125",
+     "name": "M2,5 YSB vida, somun ve pul takımı, 1125 parça",
+     "brand": "Site Hırdavat",
+     "model": "M2,5 YSB",
+     "specs": [
+      [
+       "Diş",
+       "M2,5"
+      ],
+      [
+       "Boylar",
+       "100 adet M2,5 x 6 dahil"
+      ],
+      [
+       "Parça",
+       "1125"
+      ]
+     ],
+     "offers": [
+      {
+       "seller": "trendyol",
+       "url": "https://www.trendyol.com/pd/site-hirdavat/1125-parca-m2-5-ysb-vida-seti-p-37416540",
+       "price": 232.99,
+       "note": "Öteki satıcılara göre çok düşük, fiyat eski olabilir",
+       "stock": "bilinmiyor",
+       "id": "m25-1125@trendyol"
+      },
+      {
+       "seller": "hepsiburada",
+       "url": "https://www.hepsiburada.com/site-hirdavat-m2-5-ysb-vida-somun-pul-seti-1125-parca-pm-HB00000PMUAQ",
+       "price": 1181.16,
+       "stock": "bilinmiyor",
+       "id": "m25-1125@hepsiburada"
+      },
+      {
+       "seller": "n11",
+       "url": "https://www.n11.com/urun/1125-parca-m25-ysb-vida-seti-7305615",
+       "price": null,
+       "stock": "bilinmiyor",
+       "id": "m25-1125@n11"
       }
      ]
     }
@@ -9237,8 +9639,8 @@
    "id": "vida_m5_uzun",
    "category": "G",
    "name": "M5 x 20 cıvata, somun ve pul",
-   "where": "Mil tutucular: ikisi mil plakalarında, ikisi bogie düğümlerinde.",
-   "why": "Dört mil tutucunun her birini iki cıvata sıkar, toplam 8 adet gerekir. Profil cıvataları burada kısa kalır.",
+   "where": "Dört mil tutucu ve kol tabanının ön profile bağlantısı.",
+   "why": "Mil tutucuların her birine iki, kol tabanına iki cıvata gerekir, toplam 10 adet. Profil cıvataları burada kısa kalır.",
    "unit": "paket",
    "step": "rocker",
    "parts": [
@@ -9455,8 +9857,8 @@
    "id": "vida_m8",
    "category": "D",
    "name": "M8 x 60 cıvata, somun ve pul",
-   "where": "Diferansiyel çubuğunun güvertedeki düşey pivotu.",
-   "why": "İki 608ZZ rulmanın iç çapı 8 mm'dir. Cıvata güverteyi ve kaideyi alttan geçer, çubuk rulmanların üstünde döner.",
+   "where": "Diferansiyel çubuğunun güvertedeki düşey pivotu ve robotik kolun döner tablası.",
+   "why": "İki yerde de 608ZZ rulmanın içinden geçer, iç çapı 8 mm'dir. İki cıvata ve üç somun gerekir: döner tablada ikinci somun kontra sıkılır.",
    "unit": "takım",
    "step": "rocker",
    "parts": [
@@ -9483,7 +9885,7 @@
        "5 cıvata, somunsuz"
       ]
      ],
-     "caution": "Somun ve pul ayrıca alınır.",
+     "caution": "Pakette somun ve pul yok, üç M8 somun ve pulları ayrıca alın.",
      "offers": [
       {
        "seller": "amazon",
@@ -9492,7 +9894,8 @@
        "stock": "bilinmiyor",
        "id": "m8x60-katar@amazon"
       }
-     ]
+     ],
+     "units": 5
     },
     {
      "id": "m8x60-ak",
@@ -9521,7 +9924,8 @@
        "stock": "bilinmiyor",
        "id": "m8x60-ak@trendyol"
       }
-     ]
+     ],
+     "note": "İki takımdan iki somun çıkar. Döner tablanın kontra somunu için bir M8 somun daha alın."
     },
     {
      "id": "m8-373",
@@ -9546,7 +9950,8 @@
        "stock": "yok",
        "id": "m8-373@hepsiburada"
       }
-     ]
+     ],
+     "units": 8
     }
    ]
   },
@@ -11576,7 +11981,7 @@
    "id": "wifi_anten",
    "category": "H",
    "name": "5 GHz Wi-Fi bağdaştırıcı",
-   "where": "Güverte sol arka, yönlü anten kaidesi.",
+   "where": "Güverte sol arka.",
    "why": "Kamera akışını ve telemetriyi üs istasyonuna taşır. Metal gövde içindeki dahili anten yetersiz kalır.",
    "unit": "adet",
    "step": "elektronik",

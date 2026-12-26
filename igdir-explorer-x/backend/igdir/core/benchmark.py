@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 import math
 import os
+import time
+from concurrent.futures import ProcessPoolExecutor
 from typing import Any
 
 from .merak5 import HORIZON_WEIGHT
@@ -83,3 +85,13 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def load_reference() -> dict[str, Any] | None:
     """Depoyla gelen kayıtlı kıyaslama sonucu (gerçek çalıştırma çıktısı)."""
     return json.loads(REFERENCE.read_text(encoding="utf-8")) if REFERENCE.exists() else None
+
+
+if __name__ == "__main__":
+    # Kayıtlı sonucu yeniler: python -m igdir.core.benchmark. Kütle, enerji modeli ya da karar motoru değişince çalıştırılır.
+    params = {"seeds": 40, "first_seed": 100, "energy_budget_wh": 8.0, "time_limit_s": 1200.0, "profile": "dengeli"}
+    todo = jobs(list(range(100, 140)))
+    with ProcessPoolExecutor(max_workers=workers()) as pool:
+        result = aggregate(list(pool.map(run_one, todo)))
+    REFERENCE.write_text(json.dumps({"created_at": time.time(), "params": params, "result": result}, ensure_ascii=False, indent=1), "utf-8")
+    print(json.dumps(result["strategies"], ensure_ascii=False, indent=1))

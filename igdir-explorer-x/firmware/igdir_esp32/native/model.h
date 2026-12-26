@@ -20,7 +20,7 @@ using namespace igdir;
 
 struct Physics {
   // rover_spec.json kütle ve ölçüleri; sürtünme değerleri simülasyondaki sert zeminle aynı mertebede
-  static constexpr double MASS = 16.8, R = 0.1, TRACK = 0.62, G = 9.81, CRR = 0.05;
+  static constexpr double MASS = 20.9, R = 0.1, TRACK = 0.62, G = 9.81, CRR = 0.05;
   static constexpr double SLIP_TRACK = 1.45;  // kayarak dönüşte etkin iz genişliği / gerçek iz
   static constexpr double J_WHEEL = 0.02;     // motor ve teker ataleti, çıkış milinde kg m2
 

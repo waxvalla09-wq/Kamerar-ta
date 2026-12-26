@@ -140,6 +140,12 @@ export const DRAWINGS: Record<string, (d: Draft) => unknown> = {
     screw(d, 0, 0, 1.5, 12), screw(d, 10, -6, 1.5, 16), screw(d, 20, -11, 1.5, 8);
     d.tube("z", 4, 11, 0, 3.1, 2.4, "white", 1.5, 6).tube("z", 14, 6, 0, 3.6, 0.6, "white", 1.7).tube("z", 24, 1, 0, 3.1, 2.4, "white", 1.5, 6);
   },
+  vida_m2: (d) => {
+    screw(d, 0, 0, 1, 10), screw(d, 9, -5, 1, 10), screw(d, 18, -10, 1, 10);
+    d.tube("z", 3, 9, 0, 2.2, 1.6, "white", 1, 6).tube("z", 12, 4, 0, 2.2, 1.6, "white", 1, 6).tube("z", 21, 0, 0, 2.6, 0.4, "white", 1.1);
+  },
+  vida_m25: (d) => d.each(4, (i) => screw(d, i * 9, -i * 5, 1.25, 6)),
+  oring: (d) => (["black", "red"] as Tone[]).forEach((t, i) => d.tube("z", i * 22, -i * 12, i * 0.5, 15, 2, t, 13)),
   vida_m5: (d) => {
     screw(d, 0, 0, 2.5, 8), screw(d, 15, -9, 2.5, 8), screw(d, 30, -18, 2.5, 8);
     d.box(4, 12, 0, 16, 10, 3, "steel").tube("z", 12, 17, 3, 2.6, 0.2, "black").tube("z", 34, 4, 0, 5, 1, "white", 2.7);

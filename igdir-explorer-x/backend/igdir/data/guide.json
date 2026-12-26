@@ -185,7 +185,7 @@
     {
      "item": "t_somun",
      "part": "sasi",
-     "where": "Profil kanalları. Köşelerde 32, taban plakasında 8, güvertede 14, panellerde 12, mil plakalarında 8 adet",
+     "where": "Profil kanalları. Köşelerde 32, taban plakasında 8, güvertede 14, panellerde 12, mil plakalarında 8, kol tabanında 2 adet",
      "fix": "Çerçeve kapanmadan kanala baştan sürülür",
      "at": [
       -0.1,
@@ -196,7 +196,7 @@
     {
      "item": "levha",
      "part": "sasi",
-     "where": "Taban plakası alt çerçevenin altında, güverte üst çerçevenin üstünde, iki mil plakası boy profillerinin iç yüzünde",
+     "where": "Taban plakası alt çerçevenin altında, güverte üst çerçevenin üstünde, iki mil plakası boy profillerinin iç yüzünde. 72 mm disk 8. adımdaki GNSS kaidesine gider",
      "fix": "M5 x 8 ve T-somun",
      "at": [
       0,
@@ -218,7 +218,7 @@
     {
      "item": "filament",
      "part": "govde",
-     "where": "Ön, arka ve iki yan panel. Aynı makaralar jantlara ve kelepçelere de yeter",
+     "where": "Ön, arka ve iki yan panel. Jantlar, düğümler ve öteki PETG parçalar da bu makaralardan basılır",
      "fix": "Paneller M5 x 8 ve T-somunla profilin dış yüzüne",
      "at": [
       0.142,
@@ -229,8 +229,8 @@
     {
      "item": "vida_seti",
      "part": "guverte",
-     "where": "Güverteye ve taban plakasına gelen parçalar (sonraki adımlar)",
-     "fix": "M4 cıvata, alttan pul ve somun",
+     "where": "Kol düğümleri, motor yuvaları, güverteye ve taban plakasına gelen parçalar (sonraki adımlar)",
+     "fix": "Boylar her adımda yazılıdır. Güvertede alttan pul ve somunla sıkılır",
      "at": [
       0.13,
       0.05,
@@ -240,8 +240,8 @@
     {
      "item": "vida_m3",
      "part": null,
-     "where": "Motor yüzleri ve devre kartları (4. ve 5. adım)",
-     "fix": "Motorda M3 x 6, kartlarda aralayıcıyla"
+     "where": "Panel ekleri. Kalanı jant diskleri, motor yüzleri, servo diskleri ve devre kartları içindir (sonraki adımlar)",
+     "fix": "Panelde M3 x 8 ve somun, motorda M3 x 6, kartlarda aralayıcıyla"
     }
    ],
    "tools": [
@@ -257,31 +257,30 @@
     "gozluk"
    ],
    "prints": [
-    {
-     "id": "panel_yan",
-     "name": "Yan gövde paneli",
-     "qty": 2,
-     "material": "PETG",
-     "note": "560 x 170 mm. 220 mm'lik tablaya sığmaz, üç parça basılıp birleştirilir ya da 3 mm levhadan kesilir."
-    },
-    {
-     "id": "panel_uc",
-     "name": "Ön ve arka panel",
-     "qty": 2,
-     "material": "PETG",
-     "note": "354 mm genişlikte, iki parça basılır. Ön panelde kamera, far ve iki ultrasonik yuvası vardır."
-    }
+    "deneme",
+    "panel_yan",
+    "panel_uc"
    ],
    "actions": [
+    {
+     "id": "deneme",
+     "title": "Deneme parçalarını basın",
+     "text": "Yuvaların sıkılığı yazıcıdan yazıcıya değişir. Küçük deneme parçalarını basıp profili, rulmanı, motoru ve boruyu içlerinde deneyin. Sıkı ya da bol gelenin payını Baskı parçaları sayfasındaki ölçü tablosunda düzeltin, dosyalar yeniden üretilir."
+    },
     {
      "id": "kes",
      "title": "Profilleri kesin",
      "text": "Kesim planındaki sırayla kesin. Aynı adlı parçaların boyu birbirinden en çok 0,5 mm farklı olsun. Uçlardaki çapağı eğeleyin."
     },
     {
+     "id": "plaka",
+     "title": "Plakaları kestirin",
+     "text": "Kesim planındaki DXF dosyalarını 3 mm levhadan lazer ya da su jetiyle kestirin. Delikler baskı parçalarının cıvatalarıyla aynı modelden gelir. Kartların delikleri dosyada yoktur, 5. adımda yerinde delinir."
+    },
+    {
      "id": "somun",
      "title": "T-somunları kanallara sürün",
-     "text": "Çerçeve kapanınca kanala somun girmez. 74 somunu çizimdeki yerlerine göre baştan dağıtın."
+     "text": "Çerçeve kapanınca kanala somun girmez. 76 somunu çizimdeki yerlerine göre baştan dağıtın. İkisi üst ön ara profilde, kolun altında kalır."
     },
     {
      "id": "cerceve",
@@ -307,6 +306,11 @@
      "id": "taban",
      "title": "Taban plakasını takın, güverteyi hazırlayın",
      "text": "Taban plakasını sekiz cıvatayla bağlayın. Güverteyi şimdilik dört cıvatayla tutturun: 6. adımın sonuna kadar açılıp kapanacak."
+    },
+    {
+     "id": "panel",
+     "title": "Panelleri birleştirin",
+     "text": "Yan panelin üç parçasını yüzüstü yatırıp arkadan lamalar ve kapak çerçevesiyle, uç panelin iki yarımını orta lamayla M3 x 8 cıvatalarla bağlayın. Ön ve arka panel 7. ve 8. adımda kendi parçalarıyla dolar, yan paneller kablolar bitince kapanır. Yan panel dört, uç panel iki M5 x 8 ile profile bağlanır."
     }
    ],
    "electrical": "Bu adımda elektrik bağlantısı yok. Alüminyum iskelet iletkendir, sonraki adımlarda hiçbir besleme ucu gövdeye değmemelidir.",
@@ -370,7 +374,7 @@
    "title": "Altı tekerlekli hareket sistemi",
    "short": "Tekerler",
    "goal": "Göbeği takılmış, salgısı ölçülmüş altı teker",
-   "summary": "Her teker 200 mm çapında ve 105 mm genişliğindedir. PETG jantın üstündeki TPU lastik tutuşu sağlar, çelik göbek motorun D kesitli milini janta bağlar. Altı teker birbirinin aynıdır.",
+   "summary": "Her teker 200 mm çapında ve 105 mm genişliğindedir. Jant iki baskı parçadır: çember ve göbek diski. TPU lastik tutuşu sağlar, metal göbek motorun D kesitli milini diske bağlar. Altı teker birbirinin aynıdır.",
    "view": {
     "camera": [
      1.35,
@@ -416,7 +420,7 @@
     {
      "item": "gobek",
      "part": "tekerlek",
-     "where": "Jantın ortasındaki yuva",
+     "where": "Göbek diskinin ortasındaki yuva",
      "fix": "Setuskur milin düz yüzüne basar, cıvata sabitleyiciyle",
      "at": [
       0,
@@ -428,7 +432,7 @@
      "item": "filament_tpu",
      "part": "tekerlek",
      "where": "Jantın dış yüzü. Tutucunun parmak uçlarına da yeter",
-     "fix": "Lastik janta esnetilerek geçer",
+     "fix": "Lastik jantın iki dudağı arasına esnetilerek geçer",
      "at": [
       -0.36,
       0.36,
@@ -443,36 +447,24 @@
     "terazi"
    ],
    "prints": [
-    {
-     "id": "jant",
-     "name": "Jant",
-     "qty": 6,
-     "material": "PETG",
-     "note": "Göbek yuvasını ilk jantta deneyin. Kaplin elle itilerek girmeli, boşluk kalmamalı."
-    },
-    {
-     "id": "lastik",
-     "name": "Tırnaklı lastik",
-     "qty": 6,
-     "material": "TPU 95A",
-     "note": "26 tırnak, 7,5 mm yükseklik. Yavaş basın, geri çekmeyi azaltın."
-    }
+    "jant",
+    "lastik"
    ],
    "actions": [
     {
      "id": "deneme",
      "title": "Önce tek teker basın",
-     "text": "Göbek yuvasını ve lastiğin sıkılığını bu parçada deneyin. Uyuyorsa kalan beş takımı basın."
+     "text": "Kaplinin yuvasını 1. adımdaki deneme parçasında sınadıktan sonra bir çember, bir disk ve bir lastik basın. Uyuyorsa kalan beş takımı basın."
     },
     {
      "id": "gobek",
-     "title": "Göbeği takın",
-     "text": "Altıgen kaplini janttaki yuvaya itin. Pololu göbek seçtiyseniz jant yüzeyine dört vidayla bağlayın."
+     "title": "Diski ve göbeği takın",
+     "text": "Çemberin altı kulağına M3 somunları itin, göbek diskini altı M3 x 12 ile sıkın. Altıgen kaplini diskteki yuvaya geçirip dışarıdan M4 x 12 ile bağlayın. Pololu göbek seçtiyseniz onu diske altı M3 x 8 ile bağlayın."
     },
     {
      "id": "lastik",
      "title": "Lastiği geçirin",
-     "text": "Lastiği bir kenardan başlayıp jantın kanalına oturtun. Dilin kanala tam girdiğini iki yandan da görün."
+     "text": "Lastiği bir kenardan başlayıp jantın iki dudağı arasına gererek oturtun. Jantın dışındaki 13 çıkıntı lastiğin içindeki oluklara girmeli, lastiği bu çıkıntılar kaydırmaz. Yapıştırıcı gerekmez."
     },
     {
      "id": "salgi",
@@ -492,7 +484,7 @@
     {
      "id": "yuk",
      "do": "Tekeri el terazisiyle 5 kg kuvvetle yere bastırın.",
-     "expect": "Jant çatlamaz ve ses çıkarmaz. Düz zeminde teker başına yük yaklaşık 2,8 kg'dır."
+     "expect": "Jant çatlamaz ve ses çıkarmaz. Düz zeminde teker başına yük yaklaşık 3,5 kg'dır."
     },
     {
      "id": "kayma",
@@ -506,8 +498,8 @@
      "fix": "Teker yük altında milde kayar. Setuskur milin düz yüzüne bakmalı."
     },
     {
-     "wrong": "Jantı düşük dolguyla basmak",
-     "fix": "Göbek çevresi ezilir. En az dört çevre duvarı ve %40 dolgu kullanın."
+     "wrong": "Göbek diskini düşük dolguyla basmak",
+     "fix": "Göbeğin çevresi ezilir. Diskte en az dört duvar ve %40 doluluk kullanın."
     },
     {
      "wrong": "Altı takımı denemeden basmak",
@@ -604,7 +596,7 @@
     {
      "item": "vida_m5_uzun",
      "part": "bogie",
-     "where": "Dört mil tutucu",
+     "where": "Dört mil tutucunun her birinde iki tane. Kalan ikisi 9. adımda kol tabanını ön ara profile bağlar",
      "fix": "Plakada somunlu, düğümde gömme somuna",
      "at": [
       -0.18,
@@ -638,7 +630,7 @@
      "item": "mafsal_disi",
      "part": "diferansiyel",
      "where": "Bağlantı çubuğunun öteki ucu. Göz merkezleri arası 56 mm",
-     "fix": "Rocker dikmesine yatay M6 cıvatayla, pivotun 102,5 mm üstünden",
+     "fix": "Kök düğümündeki dikmeye yatay M6 cıvatayla, pivotun 102,5 mm üstünden",
      "at": [
       -0.006,
       0.197,
@@ -649,22 +641,22 @@
      "item": "rulman_608",
      "part": "diferansiyel",
      "where": "Diferansiyel çubuğunun göbeğinde iki adet. Öteki ikisi kol tabanına gider",
-     "fix": "Baskı göbeğe geçme",
+     "fix": "Göbeğin alt ve üst yuvasına elle bastırılır",
      "at": [
       -0.056,
       0,
-      0.452
+      0.462
      ]
     },
     {
      "item": "vida_m8",
      "part": "diferansiyel",
-     "where": "Çubuğun düşey pivotu, rocker ekseninin 56 mm gerisi",
-     "fix": "Güverteden ve kaideden alttan geçer, üstten somun",
+     "where": "Çubuğun düşey pivotu, rocker ekseninin 56 mm gerisi. İkinci cıvata kol tabanına gider (9. adım)",
+     "fix": "Alttan yukarı: güverte altı disk, güverte, pul, rulman, ara burç, rulman, pul, somun",
      "at": [
       -0.056,
       0,
-      0.476
+      0.482
      ]
     },
     {
@@ -688,52 +680,28 @@
     "gozluk"
    ],
    "prints": [
-    {
-     "id": "rocker_kok",
-     "name": "Rocker kök düğümü",
-     "qty": 2,
-     "material": "PETG",
-     "note": "Sol ve sağ aynalıdır. Rulman yüzleri ve diferansiyel dikmesi bu parçadadır."
-    },
-    {
-     "id": "rocker_dirsek",
-     "name": "Rocker dirsek düğümü",
-     "qty": 2,
-     "material": "PETG",
-     "note": "Ön kolun iki parçasını birleştirir."
-    },
-    {
-     "id": "rocker_arka",
-     "name": "Rocker arka düğümü",
-     "qty": 2,
-     "material": "PETG",
-     "note": "Bogie milinin iki rulmanını taşır."
-    },
-    {
-     "id": "bogie_dugum",
-     "name": "Bogie düğümü",
-     "qty": 2,
-     "material": "PETG",
-     "note": "Mil tutucunun oturduğu yüz dışa bakar."
-    },
-    {
-     "id": "diferansiyel_gobek",
-     "name": "Diferansiyel göbeği",
-     "qty": 1,
-     "material": "PETG",
-     "note": "İki 608ZZ yuvası ve çubuğun iki uç parçası."
-    }
+    "mastar",
+    "rocker_kok",
+    "rocker_dirsek",
+    "rocker_arka",
+    "bogie_dugum",
+    "diferansiyel_gobek"
    ],
    "actions": [
     {
      "id": "kes",
      "title": "Kolları kesin",
-     "text": "Kesim planındaki boyları kesin. Kutu profilin iç çapağını da eğeleyin, düğüm 40 mm içeri girecek."
+     "text": "Kesim planındaki boyları kesin. Kutu profilin iç çapağını da eğeleyin, düğümler 40 mm içeri girecek."
     },
     {
      "id": "dugum",
-     "title": "Düğümleri geçirip delin",
-     "text": "Profili düğüme dayanana kadar itin. Düğümdeki M4 deliğini kılavuz alıp profili 4,2 mm uçla delin, cıvatayı hemen takın."
+     "title": "Delikleri mastarla açın, düğümleri geçirin",
+     "text": "Düğümün geçmesi profilin içinde kaldığı için delikleri düğüm takılmadan açın. Mastarı profilin ucuna geçirin, KOL yazan yüzdeki iki delikten 4,2 mm uçla boydan boya delin. Sonra profili düğüme dayanana kadar itip uç başına iki M4 x 30 takın."
+    },
+    {
+     "id": "cubuk",
+     "title": "Diferansiyel çubuğunu hazırlayın",
+     "text": "Çubuğun iki ucunu mastarın DIF yazan yüzünden birer kez delin, uç parçalarını M4 x 30 ile bağlayın. Çubuğu göbeğin iki yarısı arasında iki M4 x 30 ile sıkın, merkezleme burcunu rulman yuvasına koyup ortasını 4,2 mm delin. Çubuğu çıkarıp bu deliği 12,5 mm'ye büyütün: ara burç içinden geçecek."
     },
     {
      "id": "rulman",
@@ -758,7 +726,7 @@
     {
      "id": "diferansiyel",
      "title": "Diferansiyeli kurun",
-     "text": "Çubuğu güvertedeki M8 pivota oturtun. Bağlantı çubuğu yatay durur: bir gözü çubuğun ucundaki düşey cıvatada, öteki gözü rocker dikmesindeki yatay cıvatadadır."
+     "text": "Göbeği çubuğa yeniden sıkıp rulmanları ve ara burcu yerleştirin. M8 x 60 cıvatayı alttan geçirin: güverte altı disk, güverte, pul, göbek, pul, somun. Somunu yaklaşık 1,5 Nm sıkın, göbek boşluksuz ama serbest dönmeli. Bağlantı çubuğu yatay durur: bir gözü çubuğun ucundaki düşey cıvatada, öteki gözü rocker dikmesindeki yatay cıvatadadır."
     },
     {
      "id": "yatay",
@@ -766,7 +734,7 @@
      "text": "Rover'ı düz zemine indirin. Gövde öne ya da arkaya yatıksa iki bağlantı çubuğunun boyunu aynı miktarda değiştirin, sonra somunları kilitleyin."
     }
    ],
-   "electrical": "Bu adımda elektrik bağlantısı yok. Motor kablosu 11. adımda kolun iç yüzünden geçer, kelepçe deliklerini şimdiden delin.",
+   "electrical": "Bu adımda elektrik bağlantısı yok. Motor kablosu 11. adımda kolun iç yüzünden geçer, kelepçeler profile delik açmadan takılır.",
    "circuits": [],
    "sheets": [],
    "polarity": [],
@@ -810,8 +778,8 @@
      "fix": "İki yatak kaçık kalır, kol sıkışır. Cıvataları mil içindeyken sıkın."
     },
     {
-     "wrong": "Sol ve sağ düğümü karıştırmak",
-     "fix": "Kök düğümleri aynalıdır. Baskıdan çıkar çıkmaz SOL ve SAĞ yazın."
+     "wrong": "Kök düğümünü ters takmak",
+     "fix": "İki yanda aynı parça kullanılır, çevrilmez. ÖN yazısı her iki yanda da öne giden kolun üstünde olmalı."
     },
     {
      "wrong": "Rulman setuskurlarını kuru bırakmak",
@@ -836,7 +804,7 @@
    "title": "Motor montajı",
    "short": "Motorlar",
    "goal": "Altı motoru denenmiş, tekerleri takılı süspansiyon",
-   "summary": "Her teker kendi motoruyla döner. Motor kolun ucundaki baskı yuvaya girer, redüktör yüzünden altı M3 vidayla bağlanır. İki güç ve dört enkoder teli kolun iç yüzünden gövdeye çıkar.",
+   "summary": "Her teker kendi motoruyla döner. Redüktörün yüzüne baskı disk vidalanır, disk kolun ucundaki yuvaya bağlanır. İki güç ve dört enkoder teli kolun iç yüzünden gövdeye çıkar.",
    "view": {
     "camera": [
      1.0,
@@ -874,7 +842,7 @@
      "item": "motor",
      "part": "motor",
      "where": "Kol uçlarındaki altı yuva. Mil dışa, enkoder içe bakar",
-     "fix": "Redüktör yüzünden 6 adet M3 x 6",
+     "fix": "Redüktör yüzünden diske 6 adet M3 x 6, disk yuvaya 4 adet M3 x 10",
      "at": [
       0.36,
       0.2,
@@ -904,20 +872,8 @@
     "yazici"
    ],
    "prints": [
-    {
-     "id": "motor_yuvasi_on",
-     "name": "Motor yuvası, rocker ucu",
-     "qty": 2,
-     "material": "PETG",
-     "note": "Mil ekseni tablaya dik basılır, böylece katmanlar mile dik olur."
-    },
-    {
-     "id": "motor_yuvasi_bogie",
-     "name": "Motor yuvası, bogie ucu",
-     "qty": 4,
-     "material": "PETG",
-     "note": "Kol açısı farklıdır, rocker ucundakiyle karıştırmayın."
-    }
+    "motor_yuvasi_on",
+    "motor_yuvasi_bogie"
    ],
    "actions": [
     {
@@ -933,7 +889,7 @@
     {
      "id": "yuva",
      "title": "Motoru yuvaya takın",
-     "text": "Yuvaya itin, redüktör yüzündeki altı deliğe M3 x 6 vida takın. Vida dişliye en çok 3 mm girebilir."
+     "text": "Önce yüz diskini redüktöre altı M3 x 6 ile bağlayın, vida dişliye en çok 3 mm girebilir. Mil motorun ortasında değildir: motoru, mil kola yakın kalacak yönde yuvaya itin. Diski yuvaya dört M3 x 10 ile sıkın, somunlar yandaki yarıklara girer."
     },
     {
      "id": "tel",
@@ -1185,8 +1141,8 @@
     {
      "item": "wifi_anten",
      "part": "hga",
-     "where": "Güverte sol arka, anten kaidesi",
-     "fix": "USB uzatmasıyla bilgisayara. Modeldeki yönlü anten sonraki aşama içindir",
+     "where": "Güverte sol arka",
+     "fix": "Çift yüzlü bant ve kablo bağıyla güverteye, USB uzatmasıyla bilgisayara. Modeldeki yönlü anten sonraki aşama içindir",
      "at": [
       -0.21,
       0.115,
@@ -1199,8 +1155,8 @@
      "where": "Biri güverte sağ arkada rover'da, biri yer istasyonunda",
      "fix": "Kart gövde içinde, anten çıkışı güvertede",
      "at": [
-      -0.235,
-      -0.148,
+      -0.15,
+      -0.137,
       0.46
      ]
     },
@@ -1210,8 +1166,8 @@
      "where": "Güverte sağ arka ve yer istasyonu",
      "fix": "SMA, elle sıkılır. Modeldeki çubuk temsilidir",
      "at": [
-      -0.235,
-      -0.148,
+      -0.15,
+      -0.137,
       0.56
      ]
     },
@@ -1409,9 +1365,9 @@
      "item": "batarya",
      "part": "batarya",
      "where": "Arka taban, tam ortada",
-     "fix": "İki cırtlı kayış, XT60 konektör en son takılır",
+     "fix": "Baskı yatağa oturur, iki cırtlı kayış sarar. XT60 konektör en son takılır",
      "at": [
-      -0.15,
+      -0.14,
       0,
       0.336
      ]
@@ -1419,10 +1375,10 @@
     {
      "item": "batarya_kayisi",
      "part": "batarya",
-     "where": "Taban plakasındaki dört yarıktan geçip bataryayı iki yerinden sarar",
+     "where": "Yatağın ve taban plakasının dört yarığından geçip bataryayı iki yerinden sarar",
      "fix": "Elle sıkılır",
      "at": [
-      -0.212,
+      -0.202,
       0,
       0.334
      ]
@@ -1433,7 +1389,7 @@
      "where": "Bataryanın balans konektörü",
      "fix": "Eşik hücre başına 3,5 V",
      "at": [
-      -0.066,
+      -0.056,
       -0.02,
       0.322
      ]
@@ -1560,8 +1516,8 @@
      "where": "Güverte arkası, her yönden erişilir",
      "fix": "22 mm delik, alttan somun",
      "at": [
-      -0.235,
-      0,
+      -0.208,
+      -0.014,
       0.49
      ]
     },
@@ -1601,19 +1557,18 @@
     "sicak_hava"
    ],
    "prints": [
-    {
-     "id": "batarya_yatagi",
-     "name": "Batarya yatağı",
-     "qty": 1,
-     "material": "PETG",
-     "note": "182 x 84 mm. Kayış yarıkları taban plakasındakilerle aynı hizadadır."
-    }
+    "batarya_yatagi"
    ],
    "actions": [
     {
      "id": "bataryasiz",
      "title": "Bütün hatları bataryasız kurun",
      "text": "XT60 konektörü boşta bırakın, batarya en son adımda takılır."
+    },
+    {
+     "id": "yatak",
+     "title": "Batarya yatağını bağlayın",
+     "text": "Yatağı taban plakasına dört M4 x 12 ile bağlayın. Kayışları şimdiden yarıklardan geçirin, batarya oturunca alttan ulaşılmaz."
     },
     {
      "id": "ana_sigorta",
@@ -1825,13 +1780,19 @@
     {
      "item": "karbon_boru",
      "part": "direk",
-     "where": "Biri direk, öteki kolun ön parçası (9. adım)",
-     "fix": "Flanşa ve başlığa geçer, M3 sıkma vidası",
+     "where": "Direk için 370 mm, kolun ön parçası için 137,5 mm kesilir (9. adım)",
+     "fix": "Flanşa ve başlığa geçer, bilezikleri ikişer M3 x 16 sıkar",
      "at": [
       0.19,
       -0.105,
       0.64
      ]
+    },
+    {
+     "item": "vida_m2",
+     "part": "kamera_kafasi",
+     "where": "Dönüş ve eğim servolarının kulakları, ikişer adet. Kalanı bilek (9. adım) ve karusel (10. adım) içindir",
+     "fix": "Arkadan pul ve somunla. Delikler uzundur: önce dişli boşluğunu ayarlayın, sonra sıkın"
     },
     {
      "item": "kamera_stereo",
@@ -1868,53 +1829,35 @@
     "gozluk"
    ],
    "prints": [
-    {
-     "id": "direk_flansi",
-     "name": "Direk flanşı",
-     "qty": 1,
-     "material": "PETG",
-     "note": "Ø74 mm taban, 30 mm boru yuvası, dört payanda."
-    },
-    {
-     "id": "kamera_basligi",
-     "name": "Kamera başlığı ve çatalı",
-     "qty": 1,
-     "material": "PETG",
-     "note": "İki MG90S yuvası, dönüşte 1:2 dişli."
-    },
-    {
-     "id": "on_kamera_yuvasi",
-     "name": "Ön kamera yuvası",
-     "qty": 1,
-     "material": "PETG",
-     "note": "8° aşağı eğimli."
-    }
+    "direk_flansi",
+    "kamera_basligi",
+    "on_kamera_yuvasi"
    ],
    "actions": [
     {
      "id": "on",
      "title": "Ön kamerayı ve farları takın",
-     "text": "Kamerayı panelin ortasına, farları iki yanına bağlayın. Farın yönü kameranın görüş alanının ortasına gelsin."
+     "text": "Kamera kartını baskı kutuya koyun, kutuyu ayağa ve ayağı panele ikişer M3 x 12 ile bağlayın. Ayağın eğimi kamerayı 8° aşağı baktırır. Farların yeri panelde çizgiyle işaretlidir: modülün kendi deliklerini işaretleyip delin."
     },
     {
      "id": "flans",
      "title": "Direk flanşını bağlayın",
-     "text": "Flanş güvertenin sağ ön köşesine altı M4 cıvatayla oturur, somunlar güvertenin altındadır."
+     "text": "Flanş güvertenin sağ ön köşesine altı M4 x 16 cıvatayla oturur, somunlar güvertenin altındadır. Kablo tünelinin ağzı arkaya bakmalı."
     },
     {
      "id": "kablo",
      "title": "USB kabloyu borudan geçirin",
-     "text": "Kameranın kablosu ve 1,5 m uzatma borunun içinden iner. Başlığın altında ±170° dönüşe yetecek kadar pay bırakın."
+     "text": "Kabloyu başlık gövdesinin arkasındaki pencereden boruya sokun, flanşın altındaki tünelden arkaya çıkarın. Pencerenin önünde ±170° dönüşe yetecek kadar pay bırakın."
     },
     {
      "id": "direk",
      "title": "Direği dikin",
-     "text": "Boruyu flanşa geçirin, su terazisiyle iki yönden dikleyin, sıkma vidalarını sıkın."
+     "text": "370 mm'lik boruyu flanşta dayanana kadar itin, su terazisiyle iki yönden dikleyin, bilezikteki iki M3 x 16 cıvatayı sıkın."
     },
     {
      "id": "baslik",
      "title": "Başlığı takın",
-     "text": "Çatalı ve kamerayı takın. Servo kollarını şimdilik mile takmayın, 9. adımda servo ortalandıktan sonra takılır."
+     "text": "Gövdeyi borunun tepesine sıkın, dönüş milini üstüne üç M3 x 8 ile bağlayın. Göbeği gresleyip mile geçirin, tutma pulunu M4 x 30 ile sıkın: göbek boşluksuz ama serbest dönmeli. Çatalı göbeğe dört M3 x 10 ile bağlayıp kamera kutusunu takın. Derinlik kamerasında kutunun yerine taşıyıcı gelir. Servo kollarını 9. adıma bırakın."
     },
     {
      "id": "far",
@@ -2037,13 +1980,19 @@
     {
      "item": "lidar",
      "part": "lidar",
-     "where": "Güverte ortası, dört ayaklı kaide. Tarama düzlemi yerden 600 mm",
-     "fix": "Alttaki dört vida deliği. Vida boyu üretici çizimindeki derinliği aşmaz",
+     "where": "Güverte ortası, kare kule. Tarama düzlemi yerden 600 mm",
+     "fix": "Kulenin içinden dört M2,5 x 6. LiDAR'a en çok 4 mm girer",
      "at": [
       -0.12,
       0,
       0.62
      ]
+    },
+    {
+     "item": "vida_m25",
+     "part": "lidar",
+     "where": "LiDAR'ın altındaki dört diş",
+     "fix": "Kulenin üst tablasından yukarı doğru. Daha uzun vida LiDAR'ın içine değer"
     },
     {
      "item": "imu",
@@ -2060,18 +2009,18 @@
      "item": "gnss",
      "part": "gnss",
      "where": "Güverte sağ arka, üstü açık",
-     "fix": "Seramik anten yukarı bakar, altında 72 mm metal disk",
+     "fix": "Kaide dört M3 x 10 ile güverteye. Seramik anten yukarı bakar, altında 72 mm metal disk",
      "at": [
       -0.2,
       -0.12,
-      0.485
+      0.47
      ]
     },
     {
      "item": "ultrasonik",
      "part": "ultrasonik",
      "where": "Ön panelde iki, arka panelde iki adet, yerden 320 mm",
-     "fix": "Sensör başı panel deliğine geçer, elektronik kartı gövde içinde",
+     "fix": "Sensör başı baskı halkadan geçer, halka panele iki M3 x 8 ile bağlanır. Elektronik kartı gövde içinde",
      "at": [
       0.296,
       0.08,
@@ -2088,26 +2037,14 @@
     "olcu_aleti"
    ],
    "prints": [
-    {
-     "id": "lidar_ayagi",
-     "name": "LiDAR kaidesi",
-     "qty": 1,
-     "material": "PETG",
-     "note": "74 x 74 mm üst plaka, 116 mm ayak."
-    },
-    {
-     "id": "gnss_kaidesi",
-     "name": "GNSS kaidesi",
-     "qty": 1,
-     "material": "PETG",
-     "note": "Metal disk ve anten yuvası."
-    }
+    "lidar_ayagi",
+    "gnss_kaidesi"
    ],
    "actions": [
     {
      "id": "kaide",
-     "title": "LiDAR kaidesini takın",
-     "text": "Dört ayak güverteye M4 cıvatayla bağlanır. Üst yüz su terazisinde olmalı: 1° eğim 5 m ötede 9 cm yükseklik farkı yapar."
+     "title": "LiDAR kulesini takın",
+     "text": "Kuleyi güverteye dört M4 x 12 ile bağlayın. Üst yüz su terazisinde olmalı: 1° eğim 5 m ötede 9 cm yükseklik farkı yapar."
     },
     {
      "id": "yon",
@@ -2121,13 +2058,13 @@
     },
     {
      "id": "gnss",
-     "title": "GNSS'i açık yere koyun",
-     "text": "Anteni güvertenin altına ya da kolun gölgesine koymayın."
+     "title": "GNSS'i kurun",
+     "text": "Alıcı kartını kaidenin içine koyun. Üstüne levhadan kesilen diski, diskin ortasına seramik anteni yerleştirip kapağı dört M3 x 10 ile kapatın. Kolun duruşu antenin üstünü örtmemeli."
     },
     {
      "id": "ultra",
      "title": "Ultrasonikleri takın",
-     "text": "Sensörlerin yüzü dik olmalı. Kör bölge 20-25 cm'dir, tekerin önünde kalan boşluğu LiDAR ve ön kamera kapatır."
+     "text": "Önce bir halka basıp sensörün geçtiğini görün. Sensörlerin yüzü dik olmalı. Kör bölge 20-25 cm'dir, tekerin önünde kalan boşluğu LiDAR ve ön kamera kapatır."
     }
    ],
    "electrical": "",
@@ -2254,7 +2191,7 @@
      "item": "servo_buyuk",
      "part": "kol_omuz",
      "where": "Omuz milinin iki yanında birer, dirsekte bir adet",
-     "fix": "Kulaklarından dörder M4. Kol diski mile, plaka diske dört vidayla",
+     "fix": "Kulaklarından dörder M4 x 16. Metal diski mile, kol plakası diske dört M3 x 8 ile",
      "at": [
       0.205,
       0.17,
@@ -2264,19 +2201,19 @@
     {
      "item": "servo_orta",
      "part": "kol_omuz",
-     "where": "Taban dönüşü, bilek eğimi, tutucu",
-     "fix": "Kulaklarından dörder M4",
+     "where": "Taban dönüşü (güvertenin altında), bilek eğimi, tutucu",
+     "fix": "Taban servosu askıya dört M4 x 12, bilek servosu gövdesine dört M3 x 12 ile",
      "at": [
-      0.215,
+      0.207,
       0.11,
-      0.465
+      0.4
      ]
     },
     {
      "item": "servo_kucuk",
      "part": "kol_tutucu",
      "where": "Bilek dönüşü, direk dönüşü ve eğimi, numune karuseli",
-     "fix": "Kendi vidaları",
+     "fix": "Kulaklarından ikişer M2 x 10. Plastik kolu dişlinin altındaki cebe vidalanır",
      "at": [
       0.19,
       -0.165,
@@ -2298,13 +2235,13 @@
      "item": "servo_braketi",
      "part": "kol_ust",
      "where": "Bütün eklemler ve U braket",
-     "fix": "Servo diskine dörder vida, plastiğe pul altından"
+     "fix": "Servo diskine dörder M3, başların altına pul"
     },
     {
      "item": "tutucu",
      "part": "kol_tutucu",
      "where": "Bilek takım plakası",
-     "fix": "Dört M3 vida. Parmakların içine TPU ped geçer"
+     "fix": "Dört M3 x 12. Parmakların iç yüzüne TPU ped yapıştırılır"
     }
    ],
    "tools": [
@@ -2317,34 +2254,10 @@
     "yazici"
    ],
    "prints": [
-    {
-     "id": "kol_tabani",
-     "name": "Kol tabanı ve omuz beşiği",
-     "qty": 1,
-     "material": "PETG",
-     "note": "İki 608ZZ yuvası. Flanş 86 x 86 mm."
-    },
-    {
-     "id": "kol_plakalari",
-     "name": "Üst kol plakaları",
-     "qty": 2,
-     "material": "PETG",
-     "note": "300 mm boydadır, tablaya köşegen yerleştirin."
-    },
-    {
-     "id": "dirsek_catali",
-     "name": "Dirsek çatalı ve bilek gövdesi",
-     "qty": 1,
-     "material": "PETG",
-     "note": "30 mm karbon boruya geçer."
-    },
-    {
-     "id": "parmak_pedi",
-     "name": "Parmak pedi",
-     "qty": 2,
-     "material": "TPU 95A",
-     "note": ""
-    }
+    "kol_tabani",
+    "kol_plakalari",
+    "dirsek_catali",
+    "parmak_pedi"
    ],
    "actions": [
     {
@@ -2354,28 +2267,33 @@
     },
     {
      "id": "taban",
-     "title": "Tabanı kurun",
-     "text": "Flanş güverteye dört cıvatayla bağlanır. Taban mili iki 608ZZ rulmanda döner, kolun ağırlığını servo değil rulman taşır."
+     "title": "Taban yatağını ve döner tablayı kurun",
+     "text": "Yatağı, güverteyi ve alttaki servo askısını dört M4 x 20 birlikte sıkar. İki M5 x 20 ön ara profildeki T-somunlara girer. Rulmanları ve ara burcu yerleştirin, M8 x 60 cıvatanın başını döner tablanın altıgen yuvasına koyup alttan somunla sıkın: tabla boşluksuz ama serbest dönmeli."
+    },
+    {
+     "id": "taban_servo",
+     "title": "Taban servosunu bağlayın",
+     "text": "İkinci M8 somunu birinciye kontra sıkın. Kaplini servo diskine dört M3 x 6 ile bağlayıp servoyu alttan askıya sürün: kontra somun kaplinin altıgen yuvasına girer. Servoyu dört M4 x 12 ile sıkın. Kolun ağırlığını servo değil rulmanlar taşır."
     },
     {
      "id": "omuz",
      "title": "Omuzu kurun",
-     "text": "İki DS5160 karşılıklıdır ve ters yönde döner. İkisi de ortadayken plakayı takın: biri 1° kaçıksa servolar birbirini zorlar ve ısınır."
+     "text": "Omuz servolarını tutucularına, tutucuları döner tablaya bağlayın. İki DS5160 karşılıklıdır ve ters yönde döner. İkisi de ortadayken plakaları disklere takın: biri 1° kaçıksa servolar birbirini zorlar ve ısınır."
     },
     {
      "id": "on",
      "title": "Dirseği ve ön kolu takın",
-     "text": "Dirsek servosu iki plakanın arasındadır. Karbon boruyu çatala geçirip sıkma vidalarını sıkın."
+     "text": "Her üst kol plakası iki yarımdır, yarımlar ara kutunun üstünde bindirilip M4 x 16 ile bağlanır. Dirsek servosu iki plakanın arasındaki kafese soldan girer. 137,5 mm'lik karbon boruyu çatala ve bilek gövdesine dayanana kadar itip bilezikleri sıkın."
     },
     {
      "id": "bilek",
      "title": "Bileği, tutucuyu ve kol kamerasını takın",
-     "text": "Tutucunun sıfırını parmaklar kapalıyken alın. Kamera tutucunun ucunu görmeli."
+     "text": "Bilek servosu gövdesine soldan girer, braket servo diskine bağlanır. İki yarım halka takım plakasını brakete tutturur, plakayı içindeki mikro servo döndürür. Tutucunun sıfırını parmaklar kapalıyken alın. Kamera tutucunun ucunu görmeli."
     },
     {
      "id": "kablo",
      "title": "Kabloları kılıfla geçirin",
-     "text": "Her eklemi iki sınırına götürerek pay bırakın. Kablo eklemin dış yüzünden değil, eksenine yakın geçmeli."
+     "text": "Her eklemi iki sınırına götürerek pay bırakın. Kablo eklemin dış yüzünden değil, eksenine yakın geçmeli: ara kutuların ve karbon borunun içi boştur."
     },
     {
      "id": "diger",
@@ -2451,6 +2369,10 @@
      "fix": "Eklem bir yönde sınıra erken gelir, servo dayanır ve yanar."
     },
     {
+     "wrong": "DS5160'a standart servo diski takmak",
+     "fix": "DS5160'ın mili 18 dişlidir, DS3225'inki 25. Her servoya kendi kutusundan çıkan metal diski takın."
+    },
+    {
      "wrong": "MG90S'i 7 V klemensine bağlamak",
      "fix": "Servo bozulur. 7 V klemensine kırmızı bant çekin, yalnız üç DS5160 bağlansın."
     },
@@ -2511,18 +2433,24 @@
      "item": "matkap_motoru",
      "part": "matkap",
      "where": "Bilek takım plakasının altı, tutucunun yanı",
-     "fix": "Baskı kelepçe, iki M2 vida. Ø6-7 mm helis uç baskı kaplinle mile bağlanır"
+     "fix": "Baskı yuva takım plakasına iki M3 x 10 ile bağlanır, motoru M3 x 16 sıkar. Ø6-7 mm helis uç baskı kaplinle mile bağlanır"
     },
     {
      "item": "numune_tupu",
      "part": "karusel",
      "where": "Güverte ortasındaki karusel, altı yuva",
-     "fix": "Yuvaya oturur, bastırmalı kapak",
+     "fix": "Yuvaya oturur, kapağı bastırarak kapanır",
      "at": [
       0.085,
       0.045,
       0.49
      ]
+    },
+    {
+     "item": "oring",
+     "part": "karusel",
+     "where": "Her tüpün kapağındaki oluk",
+     "fix": "Esnetilerek oluğa takılır. Silikon gresle ince yağlayın"
     }
    ],
    "tools": [
@@ -2535,38 +2463,20 @@
     "gozluk"
    ],
    "prints": [
-    {
-     "id": "numune_tupu",
-     "name": "Numune tüpü ve kapağı",
-     "qty": 6,
-     "material": "PETG",
-     "note": "Dış çap 34 mm, iç çap 31 mm, boy 44 mm. Kapakta O-ring oluğu vardır."
-    },
-    {
-     "id": "karusel",
-     "name": "Karusel diskleri ve dişlisi",
-     "qty": 1,
-     "material": "PETG",
-     "note": "1:2 dişli, servonun 180°'sini 360°'ye çıkarır."
-    },
-    {
-     "id": "matkap_kaplini",
-     "name": "Matkap kaplini",
-     "qty": 1,
-     "material": "PETG",
-     "note": "3 mm D mil, Ø6-7 mm uç. Setuskur için M3 somun yuvası."
-    }
+    "numune_tupu",
+    "karusel",
+    "matkap_kaplini"
    ],
    "actions": [
     {
      "id": "tup",
      "title": "Tüpleri numaralandırın",
-     "text": "Tüplere ve yuvalara 1-6 yazın. Kayıttaki numune numarası bu sıradır."
+     "text": "Yuva numaraları haznenin üstüne oyuludur. Tüplere de 1-6 yazın, kayıttaki numune numarası bu sıradır. Kapaklara O-ring takın."
     },
     {
      "id": "karusel",
      "title": "Karuseli takın",
-     "text": "Kaide güverteye altı cıvatayla bağlanır. Servo ortalandıktan sonra 1 numaralı tüp kolun bırakma noktasına gelecek biçimde dişliyi geçirin."
+     "text": "Mikro servoyu kaideye üstten iki M2 x 10 ile bağlayın, gövdesi güvertedeki açıklıktan aşağı iner. Kaideyi altı M4 x 12 ile sıkın. Gresli pinyonu mile, hazneyi pinyonun altıgen boynuna geçirip tutma pulunu M4 x 16 ile bağlayın. Servo ortalandıktan sonra 1 numaralı tüp kolun bırakma noktasına gelecek biçimde servo dişlisini takın."
     },
     {
      "id": "yon",
@@ -2581,7 +2491,7 @@
     {
      "id": "matkap",
      "title": "Matkabı takın",
-     "text": "Uç, tutucunun parmak uçlarıyla aynı hizada bitsin. Kabloyu kolun kılıfına katın."
+     "text": "Motoru yuvasına itip yandaki M3 x 16 ile sıkın. Uç, tutucunun parmak uçlarıyla aynı hizada bitsin. Kabloyu kolun kılıfına katın."
     },
     {
      "id": "kuru",
@@ -2709,7 +2619,7 @@
      "item": "kablo_motor",
      "part": "motor",
      "where": "Sürücülerden altı motora. Ayrıca büyük servolar, farlar ve 5 V dönüştürücüler",
-     "fix": "Kolun iç yüzünden, her 100 mm'de bir bağ",
+     "fix": "Kolun iç yüzünden, baskı kelepçelerin içinden",
      "at": [
       0.15,
       0.194,
@@ -2809,7 +2719,7 @@
     {
      "item": "kablo_rakoru",
      "part": "kablo_demeti",
-     "where": "Güverte, LiDAR ayağının arkası",
+     "where": "Güverte, LiDAR kulesinin arkası",
      "fix": "PG21, 28-29 mm delik, somun altta",
      "at": [
       -0.172,
@@ -2840,13 +2750,7 @@
     "matkap"
    ],
    "prints": [
-    {
-     "id": "kelepce",
-     "name": "Kablo kelepçesi",
-     "qty": 12,
-     "material": "PETG",
-     "note": "20 mm profile geçer, içinden iki motor teli ve dört enkoder teli geçer."
-    }
+    "kelepce"
    ],
    "actions": [
     {
@@ -2870,6 +2774,11 @@
      "text": "Rocker ve bogie pivotlarında, direk başlığında ve kolun her ekleminde tel iki sınırda da gevşek kalmalı."
     },
     {
+     "id": "kelepce",
+     "title": "Kelepçeleri takın",
+     "text": "On iki kelepçe süspansiyon kollarına dıştan bastırılır, her yanda altı tane. Halkaları gövdeye bakar, motorun altı teli halkaya aralıktan girer."
+    },
+    {
      "id": "ayir",
      "title": "Gücü sinyalden ayırın",
      "text": "Motor telleri sağdan, enkoder ve I²C telleri soldan gider. Kesişecekse dik kessinler."
@@ -2882,7 +2791,7 @@
     {
      "id": "motor",
      "title": "Motorları ve sensörleri bağlayın",
-     "text": "Şemadaki kodlarla tek tek bağlayın, bağladığınızı burada işaretleyin. Güverteyi son testten sonra kapatın."
+     "text": "Şemadaki kodlarla tek tek bağlayın, bağladığınızı burada işaretleyin. Güverteyi ve yan panelleri son testten sonra kapatın."
     }
    ],
    "electrical": "Bütün teller aşağıdadır. Her satırın kodu şemalardaki kodla aynıdır.",
@@ -3352,7 +3261,7 @@
     {
      "id": "egim",
      "title": "Eğimi deneyin",
-     "text": "10° rampada kalkış ve duruş yapın. 12°'nin üstünde motorlar sürekli yük sınırını aşar, yalnız kısa süre çıkın."
+     "text": "10° rampada kalkış ve duruş yapın. 8°'nin üstünde motorlar sürekli yük sınırını aşar, dik yerde yalnız kısa süre çalıştırın."
     }
    ],
    "electrical": "Bütün motorlar bu adımda ilk kez batarya akımı çeker. Ölçülen akımı tablodaki değerle karşılaştırın.",

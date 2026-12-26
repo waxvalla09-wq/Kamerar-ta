@@ -22,11 +22,11 @@ WHEEL_X = [G["wheel_x"][k] for k in ("front", "middle", "rear")] * 2
 ROCKER_Y, BOGIE_Y = 0.2065, 0.2415
 MESH = "package://igdir_description/meshes"
 ROCKER_SPRING = 90.0  # Nm/rad
-ROCKER_LOAD = 1.8  # gövdenin ağırlık merkezi rocker ekseninin önündedir, yaylar bu momenti karşılayacak kadar kurulur (Nm)
+ROCKER_LOAD = 1.95  # gövdenin ağırlık merkezi rocker ekseninin önündedir, yaylar bu momenti karşılayacak kadar kurulur (Nm)
 OPTICAL = (-math.pi / 2, 0.0, -math.pi / 2)
 JOINTS = {j["joint"]: j for j in SPEC["servos"]["joints"]}
 #: Halka kütleleri (kg). Gövde, toplam kütleden kalanı alır.
-LINK_MASS = {"rocker": 0.97, "bogie": 0.93, "teker": 0.30, "direk_donus": 0.10, "direk_egim": 0.25, "karusel": 0.20, "kol_1": 0.35, "kol_2": 0.42, "kol_3": 0.24, "kol_4": 0.10, "kol_5": 0.20, "parmak": 0.01}
+LINK_MASS = {"rocker": 1.10, "bogie": 0.85, "teker": 0.38, "direk_donus": 0.10, "direk_egim": 0.15, "karusel": 0.20, "kol_1": 0.50, "kol_2": 0.47, "kol_3": 0.24, "kol_4": 0.05, "kol_5": 0.28, "parmak": 0.01}
 
 
 def fmt(v: float) -> str:

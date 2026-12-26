@@ -153,9 +153,9 @@ function CheckLine({ result }: { result: CheckResult | null }) {
   if (!result) return null;
   const n = result.hits.length;
   return (
-    <p role="status" className="flex items-center gap-2 text-[13px] text-soft">
+    <div className="flex items-center gap-2 text-[13px] text-soft">
       <LevelIcon level={n ? "critical" : "success"} />
-      {n ? `${result.poses.length} duruş denendi, ${n} çift çakışıyor.` : `${result.poses.length} duruş denendi, çakışan parça yok.`}
+      <span role="status">{n ? `${result.poses.length} duruş denendi, ${n} çift çakışıyor.` : `${result.poses.length} duruş denendi, çakışan parça yok.`}</span>
       <button type="button" className="text-cyan hover:underline" onClick={() => setOpen(true)}>Ayrıntı</button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Montaj denetimi" width={620}>
         <p>Baskı parçaları montajdaki yerlerine kondu ve eklemler {result.poses.length} duruşa getirildi. Her duruşta parçaların birbirine ve satın alınan ürünlerin gövdelerine girip girmediğine bakıldı.</p>
@@ -172,6 +172,6 @@ function CheckLine({ result }: { result: CheckResult | null }) {
         <p className="mt-3">Duruşlar: {result.poses.join(", ")}.</p>
         <p className="mt-3">Ürün gövdeleri kabadır, kablolar ve cıvata uçları hesaba katılmaz. Bu denetim çizimlerin tutarlı olduğunu gösterir, gerçek montajın yerine geçmez.</p>
       </Dialog>
-    </p>
+    </div>
   );
 }

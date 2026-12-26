@@ -12,19 +12,19 @@
     {
       "id": "sasi", "name": "Alüminyum şasi", "system": "govde", "step": "sasi",
       "function": "Bütün alt sistemleri taşıyan iskelet. Rocker ana mili gövdenin içinden geçer ve iki iç plakayla alt ve üst profile bağlanır. Süspansiyon yükü yan panellere değil doğrudan iskelete aktarılır.",
-      "specs": [["Yapı", "20 x 20 mm T-yuvalı profil, köşe bağlantılı"], ["Dış ölçü", "500 x 336 x 162 mm"], ["Taban plakası", "500 x 336 x 3 mm alüminyum, hafifletme boşluklu"], ["Rocker mili", "Ø12 x 480 mm çelik, iki SHF12 tutucuyla sabit"], ["Pivot yüksekliği", "345 mm"]],
+      "specs": [["Yapı", "20 x 20 mm T-yuvalı profil, köşe bağlantılı"], ["Dış ölçü", "500 x 336 x 162 mm"], ["Taban plakası", "500 x 336 x 3 mm alüminyum"], ["Rocker mili", "Ø12 x 480 mm çelik, iki SHF12 tutucuyla sabit"], ["Pivot yüksekliği", "345 mm"]],
       "mount": "Gövdenin tamamı. Üst güverte dört köşeden ve kenar cıvatalarından bağlanır."
     },
     {
       "id": "govde", "name": "Gövde panelleri", "system": "govde", "step": "sasi",
-      "function": "Elektroniği toz ve darbeden korur. Sol ve sağ yanda servis kapağı ile panjurlu havalandırma, arka yüzde şarj girişi, ana şalter ve fan yuvası bulunur.",
-      "specs": [["Dış ölçü", "560 x 360 x 170 mm"], ["Panel kalınlığı", "3,6 mm"], ["Malzeme", "3B baskı PETG ya da kesim kompozit"], ["Havalandırma", "İki yan panjur, arkada 60 mm fan yuvası"], ["İsteğe bağlı", "Fan ve ana şalter malzeme listesinde yoktur"], ["Zemin açıklığı", "270 mm"]],
+      "function": "Elektroniği toz ve darbeden korur. Sol ve sağ yanda servis kapağı ile panjurlu havalandırma, arka yüzde 60 mm fana da uyan iki hava çıkışı bulunur.",
+      "specs": [["Dış ölçü", "560 x 360 x 170 mm"], ["Panel kalınlığı", "2 mm, kenarları ve ekleri içeriden kaburgalı"], ["Malzeme", "3B baskı PETG, yanlar üçer, ön ve arka ikişer parça"], ["Havalandırma", "Yanlarda birer panjur, arkada iki çıkış"], ["İsteğe bağlı", "60 mm fan, malzeme listesinde yoktur"], ["Zemin açıklığı", "270 mm"]],
       "mount": "Şasi profillerinin dış yüzüne T-somunlarla bağlanır."
     },
     {
       "id": "guverte", "name": "Üst güverte", "system": "govde", "step": "sasi",
-      "function": "Direk, LiDAR, kol ve antenlerin montaj yüzeyi. 25 mm aralıklı M4 delik ızgarası sayesinde donanım yeni delik açılmadan taşınabilir.",
-      "specs": [["Ölçü", "500 x 356 x 3 mm alüminyum"], ["Delik ızgarası", "M4, 25 mm aralık"], ["Güverte yüksekliği", "440 mm"], ["Taşıma kolu", "2 adet"]],
+      "function": "Direk, LiDAR, kol ve antenlerin montaj yüzeyi. Delikleri bu parçaların yerine göre çizilmiştir, kesim için DXF dosyası Baskı parçaları sayfasındadır.",
+      "specs": [["Ölçü", "500 x 356 x 3 mm alüminyum"], ["Delikler", "Parçaların yerinde, DXF çiziminden kesilir"], ["Güverte yüksekliği", "440 mm"]],
       "mount": "Şasinin üst profillerine 14 cıvata ile bağlanır."
     },
     {
@@ -54,19 +54,19 @@
     {
       "id": "tekerlek", "name": "Tekerlek", "system": "hareket", "step": "teker", "wheels": true,
       "function": "Kumda batmayı azaltan geniş yüzey ve 26 dalgalı tırnak. Esnek jant kolları darbeyi motor miline ulaşmadan sönümler.",
-      "specs": [["Çap", "200 mm"], ["Genişlik", "105 mm"], ["Malzeme", "PETG jant, TPU 95A lastik"], ["Tırnak", "26 adet, 7,5 mm"], ["Jant", "6 esnek kol"], ["Temas yükü", "yaklaşık 2,8 kg (düz zeminde)"]],
+      "specs": [["Çap", "200 mm"], ["Genişlik", "105 mm"], ["Malzeme", "PETG jant, TPU 95A lastik"], ["Tırnak", "26 adet, 7,5 mm"], ["Jant", "6 esnek kol"], ["Temas yükü", "yaklaşık 3,5 kg (düz zeminde)"]],
       "mount": "Redüktörlü motorun çıkış miline göbek ile."
     },
     {
       "id": "motor", "name": "Redüktörlü motor", "system": "hareket", "step": "motor", "wheels": true,
       "function": "Tekerleğin içine giren enkoderli DC motor. Altı motor ayrı ayrı sürülür, dönüş sol ve sağ hız farkıyla yapılır.",
-      "specs": [["Model", "Pololu 37D 100:1, 12 V"], ["Gövde", "Ø37 mm, 6 mm D mil"], ["Durma torku", "34 kg·cm (üretici ekstrapolasyonu)"], ["Sürekli yük sınırı", "10 kg·cm"], ["Tasarım torku", "20° eğimde 13,5 kg·cm (1,33 Nm)"], ["Durma akımı", "5,5 A"], ["Geri bildirim", "64 CPR manyetik enkoder"]],
+      "specs": [["Model", "Pololu 37D 100:1, 12 V"], ["Gövde", "Ø37 mm, 6 mm D mil"], ["Durma torku", "34 kg·cm (üretici ekstrapolasyonu)"], ["Sürekli yük sınırı", "10 kg·cm"], ["Tasarım torku", "20° eğimde 16,8 kg·cm (1,65 Nm)"], ["Durma akımı", "5,5 A"], ["Geri bildirim", "64 CPR manyetik enkoder"]],
       "mount": "Süspansiyon ucundaki 3B baskı yuva. Redüktör yüzüne altı M3 vida."
     },
     {
       "id": "batarya", "name": "Batarya", "system": "guc", "step": "guc",
       "function": "Rover'ın bütün enerjisini sağlar. Ağırlık merkezini alçakta tutmak için taban plakasına oturur ve sökülebilir kayışla bağlanır.",
-      "specs": [["Kimya", "Li-Po 3S"], ["Gerilim", "11,1 V nominal, 12,6 V dolu"], ["Kapasite", "10 Ah, 111 Wh"], ["Bağlantı", "İki cırtlı kayış, XT60 konektör"], ["Kesim gerilimi", "9,9 V (hücre başına 3,3 V)"], ["Çalışma süresi", "yaklaşık 2,5 saat (hesap)"]],
+      "specs": [["Kimya", "Li-Po 3S"], ["Gerilim", "11,1 V nominal, 12,6 V dolu"], ["Kapasite", "10 Ah, 111 Wh"], ["Bağlantı", "İki cırtlı kayış, XT60 konektör"], ["Kesim gerilimi", "9,9 V (hücre başına 3,3 V)"], ["Çalışma süresi", "yaklaşık 2,3 saat (hesap)"]],
       "mount": "Gövde içi, arka taban. Bağlantı XT60."
     },
     {
@@ -108,7 +108,7 @@
     {
       "id": "direk", "name": "Kamera direği", "system": "algilama", "step": "kamera",
       "function": "Kamerayı yerden 95 cm yukarı taşır. Yükseklik arttıkça engellerin arkası görünür ve hedefler daha uzaktan seçilir.",
-      "specs": [["Boru", "Ø30 x 28 mm karbon fiber"], ["Yükseklik", "Güverteden 510 mm"], ["Taban", "Dört payandalı flanş"], ["Dönüş", "MG90S servo, 1:2 dişliyle ±170°"]],
+      "specs": [["Boru", "Ø30 x 28 mm karbon fiber"], ["Yükseklik", "Güverteden 510 mm"], ["Taban", "Beş kaburgalı flanş, altı M4"], ["Dönüş", "MG90S servo, 1:2 dişliyle ±170°"]],
       "mount": "Güverte sağ ön köşesi."
     },
     {
@@ -127,7 +127,7 @@
       "id": "lidar", "name": "LiDAR", "system": "algilama", "step": "lidar",
       "function": "360° mesafe taraması yapar. SLAM haritası ve çarpışma önleme bu veriyle çalışır.",
       "specs": [["Model", "Slamtec RPLIDAR C1"], ["Menzil", "12 m"], ["Işın", "Turda 240 (simülasyon)"], ["Tarama hızı", "10 Hz"], ["Düzlem yüksekliği", "600 mm"], ["Besleme", "5 V, 230 mA"]],
-      "mount": "Güverte ortası, dört ayaklı kaide. Diğer donanım tarama düzleminin altında kalır."
+      "mount": "Güverte ortası, kare kule. Diğer donanım tarama düzleminin altında kalır."
     },
     {
       "id": "ultrasonik", "name": "Ultrasonik sensörler", "system": "algilama", "step": "lidar",
@@ -149,8 +149,8 @@
     },
     {
       "id": "hga", "name": "Yönlü anten", "system": "haberlesme", "step": "elektronik",
-      "function": "Görüntü aktarımının ana bağlantısı. Temel kurulumda Wi-Fi bağdaştırıcısının anteni bu kaideye sabit takılır. Üs istasyonuna dönen iki eksenli panel anten sonraki aşamadır.",
-      "specs": [["Bant", "5 GHz Wi-Fi"], ["Temel kurulum", "Archer T3U Plus, sabit anten"], ["Sonraki aşama", "İki eksenli panel anten, malzeme listesinde yok"], ["Kullanım", "Kamera akışı ve telemetri"]],
+      "function": "Görüntü aktarımının ana bağlantısı. Temel kurulumda Wi-Fi bağdaştırıcısı güvertenin bu köşesine bantla bağlanır. Üs istasyonuna dönen iki eksenli panel anten sonraki aşamadır.",
+      "specs": [["Bant", "5 GHz Wi-Fi"], ["Temel kurulum", "Archer T3U Plus, sabit anten"], ["Sonraki aşama", "İki eksenli panel anten, malzeme listesinde ve baskı dosyalarında yok"], ["Kullanım", "Kamera akışı ve telemetri"]],
       "mount": "Güverte sol arka."
     },
     {
@@ -162,13 +162,13 @@
     {
       "id": "kol_omuz", "name": "Kol tabanı ve omuz", "system": "kol", "step": "kol",
       "function": "Kolun taban dönüşünü ve omuz hareketini sağlar. En yüksek tork bu eklemde gerekir.",
-      "specs": [["Taban dönüşü", "±135°, DS3225 (270° sürüm)"], ["Omuz", "-30° / +150°, karşılıklı iki DS5160"], ["Omuz torku", "52,9 kg·cm gerekir, iki servo 116 kg·cm (6 V)"], ["Omuz yüksekliği", "Güverteden 85 mm"], ["Flanş", "86 x 86 mm, 4 cıvata"]],
+      "specs": [["Taban dönüşü", "±135°, DS3225 (270° sürüm)"], ["Omuz", "-30° / +150°, karşılıklı iki DS5160"], ["Omuz torku", "54,2 kg·cm gerekir, iki servo 116 kg·cm (6 V)"], ["Omuz yüksekliği", "Güverteden 85 mm"], ["Bağlantı", "Güverteye 4 x M4, ön ara profile 2 x M5"]],
       "mount": "Güverte sol ön köşesi."
     },
     {
       "id": "kol_ust", "name": "Üst kol", "system": "kol", "step": "kol",
       "function": "Omuzdan dirseğe uzanan çift plakalı halka. Boşlukları ağırlığı azaltır, kablolar plakaların arasından geçer.",
-      "specs": [["Uzunluk", "300 mm"], ["Dirsek", "-155° / 0°, DS5160"], ["Yapı", "İki plaka, dört ara parça"]],
+      "specs": [["Uzunluk", "300 mm"], ["Dirsek", "-155° / 0°, DS5160"], ["Yapı", "İki plaka, iki ara kutu ve dirsek servosu kafesi"]],
       "mount": "Omuz ekleminin çıkış mili."
     },
     {

@@ -15,8 +15,11 @@ from ..core.spec import DATA_DIR, SPEC
 from ..core.text import number
 from ..server.db import Database
 from ..server.materials import TIERS, Materials
+from ..server.prints import Prints
 
 TIER_NAMES = {"ekonomik": "Ekonomik", "orta": "Orta", "gelismis": "Gelişmiş"}
+#: Tasarımdaki motorun (Pololu 37D 100:1) üreticisinin verdiği sürekli yük sınırı, kg·cm
+CONT_KGCM = 10.0
 MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 
 
@@ -147,6 +150,16 @@ class Source:
     @cached_property
     def cutting(self) -> dict[str, Any]:
         return spec.cutting_plan()
+
+    @cached_property
+    def safe_slope(self) -> int:
+        """Motorun sürekli yük sınırıyla çıkılabilen eğim, derece"""
+        return round(sizing.slope_for_torque(CONT_KGCM))
+
+    @cached_property
+    def prints(self) -> dict[str, Any]:
+        """Baskı listesi, malzeme seçimine ve operatörün girdiği ölçülere göre"""
+        return Prints(self.db).state()
 
     # ---- kılavuz ve yazılım
 

@@ -66,7 +66,7 @@ CLIP = 10.0
 
 
 def clip(d: Dims) -> Manifold:
-    """20 mm profile çıt diye geçen kelepçe. Kablo üstteki halkaya aralıktan bastırılır. Yan yatarak basılır."""
+    """20 mm profile çıt diye geçen kelepçe. Kablo yandaki halkaya aralıktan bastırılır. Yan yatarak basılır."""
     h, t = d.kutu_dis / 2 + 0.1, 2.0
     out = h + t
     frame = rect(2 * out, 2 * out, 0, 0, 2.2) - rect(2 * h, 2 * h, 0, 0, 0.4)
@@ -88,14 +88,14 @@ def clip_places(d: Dims) -> list[Place]:
         u = unit(a, b)
         for t in spots_:
             x, z = along(a, u, t)
-            # Yerel z ekseni kol boyunca, yerel y yukarı
-            p = move(x, y, z) @ spin("y", -angle(u)) @ spin("y", 90) @ spin("z", 90)
+            # Yerel z ekseni kol boyunca, kablo halkası (yerel y) gövdeye bakar
+            p = move(x, y, z) @ spin("y", -angle(u)) @ spin("y", 90) @ spin("z", 180)
             out += [p, flip("y") @ p]
     return out
 
 
 def cable_clip(d: Dims) -> list[Piece]:
-    return [Piece("kelepce", "Kablo kelepçesi", clip(d), (0, 0, 0), clip_places(d), "Profile bastırınca oturur.", "kelepce")]
+    return [Piece("kelepce", "Kablo kelepçesi", clip(d), (0, 0, 0), clip_places(d), "Profile dıştan bastırınca oturur, halkası gövdeye bakar.", "kelepce")]
 
 
 # ------------------------------------------------------------------ parmak pedi

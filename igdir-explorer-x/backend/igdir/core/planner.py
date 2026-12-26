@@ -227,6 +227,24 @@ class CostMap:
         j, i = self.lookup(pts)
         return bool(self.lethal[j, i][1:].any())
 
+    def _inside(self, a: np.ndarray, b: np.ndarray, n: int = 24) -> np.ndarray:
+        """a[i]-b[i] çizgilerinin engel payının içinde kalan uzunluğu (n örnekle)"""
+        t = ((np.arange(n) + 0.5) / n)[:, None, None]
+        hit = self.lethal[self.lookup((a + (b - a) * t).reshape(-1, 2))].reshape(n, -1)
+        return hit.mean(0) * np.hypot(*(b - a).T)
+
+    def smooth(self, pts: np.ndarray, style: Style) -> np.ndarray:
+        """Zikzağı düzeltir, köşeleri yuvarlar. Yuvarlanınca engel payına girecek köşe olduğu gibi kalır."""
+        out = self._shortcut(pts, style)
+        for _ in range(2):
+            if len(out) < 3:
+                break
+            a, b, c = out[:-2], out[1:-1], out[2:]
+            p, q = 0.2 * a + 0.8 * b, 0.8 * b + 0.2 * c
+            sharp = self._inside(p, q) > self._inside(p, b) + self._inside(b, q) + 1e-9
+            out = np.vstack([out[:1], *([b[i]] if s else [p[i], q[i]] for i, s in enumerate(sharp)), out[-1:]])
+        return resample(out, 0.25)
+
     def _shortcut(self, pts: np.ndarray, style: Style) -> np.ndarray:
         """Izgara zikzaklarını, genelleştirilmiş maliyeti artırmadan düzeltir."""
         cost_cell = 0.35 + style.risk * self.risk / 0.002 + style.energy * (self.crr * MASS * self.world.g / _ETA / 3600) / 0.03
@@ -248,7 +266,8 @@ class CostMap:
                     continue
                 n = max(int(math.hypot(*(pts[e] - pts[k])) / 0.2), 2)
                 line = pts[k] + (pts[e] - pts[k]) * np.linspace(0, 1, n)[:, None]
-                if cost(line) <= cost(pts[k : e + 1]) * 1.02:
+                old = pts[k : e + 1]
+                if cost(line) <= cost(old) * 1.02 and self._inside(pts[k : k + 1], pts[e : e + 1], 96)[0] <= self._inside(old[:-1], old[1:], 12).sum() + 1e-9:
                     best = e
                     break
             out.append(pts[best])
@@ -291,20 +310,8 @@ class RouteTree:
         else:
             pts[-1] = b
         if smooth and len(pts) > 3:
-            pts = resample(chaikin(cm._shortcut(pts, self.style)), 0.25)
+            pts = cm.smooth(pts, self.style)
         return cm.evaluate(pts, self.style.id)
-
-
-def chaikin(pts: np.ndarray, rounds: int = 2) -> np.ndarray:
-    for _ in range(rounds):
-        if len(pts) < 3:
-            return pts
-        a, b = pts[:-1], pts[1:]
-        mid = np.empty((2 * len(a), 2))
-        mid[0::2] = 0.8 * a + 0.2 * b
-        mid[1::2] = 0.2 * a + 0.8 * b
-        pts = np.vstack([pts[0], mid[1:-1], pts[-1]])
-    return pts
 
 
 def resample(pts: np.ndarray, step: float) -> np.ndarray:

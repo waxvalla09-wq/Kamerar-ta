@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { cx } from "@/lib/format";
 import { PART, PARTS } from "@/lib/parts";
 import { softwareGL } from "@/lib/gl";
+import { corners, frame } from "@/three/frame";
 import { cloneJoints, REST } from "@/three/rover/joints";
 import { dust, highlight, ledLevel, materials } from "@/three/rover/materials";
 import { RoverRig } from "@/three/rover/rig";
@@ -51,8 +52,8 @@ function Assembly({ step, order, markers, points, apart, hovered, onHover, onPic
     rig.update({ ...joints.current, arm: step.view.arm ?? REST.arm }, 0);
     points.current = markers.map((m) => new THREE.Vector3(...three(m.at)));
     for (const id of step.view.focus.length && !step.view.whole ? step.view.focus : PARTS.map((p) => p.id)) {
-      const { min, max } = rig.bounds(id);
-      if (!hidden.has(id) && min.x < max.x) for (let i = 0; i < 8; i++) points.current.push(new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z));
+      const box = rig.bounds(id);
+      if (!hidden.has(id) && box.min.x < box.max.x) points.current.push(...corners(box));
     }
     glow.current = 1;
     if (!calm()) [open.current, wait.current] = [0.62, 0.45];
@@ -143,24 +144,7 @@ function Shot({ step, points, controls, nonce }: { step: GuideStep; points: RefO
   useEffect(() => {
     if (!ready || !points.current.length) return;
     const dir = new THREE.Vector3(...three(step.view.camera)).sub(new THREE.Vector3(...three(step.view.target))).normalize();
-    const right = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
-    const up = dir.clone().cross(right);
-    const tan = Math.tan(THREE.MathUtils.degToRad(16));
-    // Her nokta için "bu uzaklıkta kenara değer" koşulu çözülür, dört kenarın en sıkısı uzaklığı ve merkezi verir
-    const [tx, ty] = [tan * aspect * 0.92, tan * 0.8];
-    const edge = { r: -Infinity, l: -Infinity, u: -Infinity, d: -Infinity };
-    for (const c of points.current) {
-      const [x, y, z] = [c.dot(right), c.dot(up), c.dot(dir)];
-      edge.r = Math.max(edge.r, z + x / tx);
-      edge.l = Math.max(edge.l, z - x / tx);
-      edge.u = Math.max(edge.u, z + y / ty);
-      edge.d = Math.max(edge.d, z - y / ty);
-    }
-    const plane = Math.max((edge.r + edge.l) / 2, (edge.u + edge.d) / 2);
-    const mid = right.multiplyScalar((tx * (edge.r - edge.l)) / 2).addScaledVector(up, (ty * (edge.u - edge.d)) / 2);
-    const depth = points.current.reduce((n, c) => n + c.dot(dir), 0) / points.current.length;
-    mid.addScaledVector(dir, depth);
-    const eye = mid.clone().addScaledVector(dir, Math.max(plane - depth, 0.45));
+    const { eye, mid } = frame(points.current, dir, aspect);
     void controls.current?.setLookAt(eye.x, eye.y, eye.z, mid.x, mid.y, mid.z, !first.current && !calm());
     first.current = false;
   }, [step, ready, shape, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
