@@ -75,7 +75,7 @@ function Thumb({ id, error }: { id: FeedId; error?: string | null }) {
   const f = feedOf(id);
   return (
     <button type="button" aria-pressed={on} onClick={() => set({ main: id })} className={cx("group relative overflow-hidden rounded-[6px] border text-left transition-colors", on ? "border-cyan" : "border-line hover:border-line-strong")}>
-      <canvas ref={ref} className="block aspect-video w-full bg-plate lg:max-h-[180px] lg:object-cover" aria-hidden />
+      <canvas ref={ref} className="block aspect-video w-full bg-plate lg:max-h-[180px] lg:object-cover lg:object-top" aria-hidden />
       {error && <span className="absolute inset-0 grid place-items-center bg-void/80 px-3 text-center text-[12px] text-amber">Görüntü yok</span>}
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-void/90 to-transparent px-2.5 pb-1.5 pt-6">
         <span className={cx("text-[13px] font-medium", on ? "text-cyan" : "text-ink")}>{f.name}</span>

@@ -509,7 +509,7 @@
    "safety": [
     {
      "level": "info",
-     "text": "3B modeldeki teker metal görünür, listedeki teker ise baskıdır. Ölçüler aynıdır."
+     "text": "3B modeldeki teker, basacağınız dosyanın kendisidir. Renk farklı olabilir, ölçü aynıdır."
     }
    ]
   },
@@ -1164,7 +1164,7 @@
      "item": "anten_433",
      "part": "telsiz",
      "where": "Güverte sağ arka ve yer istasyonu",
-     "fix": "SMA, elle sıkılır. Modeldeki çubuk temsilidir",
+     "fix": "SMA, elle sıkılır",
      "at": [
       -0.15,
       -0.137,

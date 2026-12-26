@@ -31,6 +31,8 @@ FRONT_TABS: list[P2] = [(270, 300), (270, 382), (246, 429)]
 REAR_TABS: list[P2] = [(-270, 300), (-270, 392), (-246, 429)]
 #: Rocker kablolarının geçişi, pivotun ön üstünde
 CABLE = ((28.0, 388.0), (44.0, 388.0))
+#: Arka parçaya oyulan yazı: harf boyu, çizgi kalınlığı ve ortası
+NAME, NAME_SIZE, NAME_STROKE, NAME_AT = "İĞDIR-EXPLORER X", 10.0, 1.5, (-178.0, 411.0)
 #: Uç panel yan panellerin arasında durur
 END_Y = IN - 0.4
 TAB = 4.0
@@ -145,10 +147,9 @@ def side_panel(d: Dims) -> list[Piece]:
     left = side_skin(d)
     both = (STAY, flip("y"))
     out: list[Piece] = []
-    title = "İĞDIR-EXPLORER X"
     for s, tag, word in ((1, "sol", "Sol"), (-1, "sag", "Sağ")):
         whole = left if s > 0 else mirror_y(left)
-        whole = cut(whole, engrave(title, 10, -178, 411, s * OUT, depth=0.2, out=s, stroke=1.5))
+        whole = cut(whole, engrave(NAME, NAME_SIZE, *NAME_AT, s * OUT, depth=0.2, out=s, stroke=NAME_STROKE))
         for key, name, a, b in _spans():
             part = whole ^ box(a, b, -300, 300, 200, 500)
             out.append(Piece(f"{tag}_{key}", f"{word} panel, {name}", part, (-90 * s, 0, 0)))

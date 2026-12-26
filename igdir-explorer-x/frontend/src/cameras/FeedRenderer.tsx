@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { softwareGL } from "@/lib/gl";
 import { G } from "@/lib/spec";
@@ -98,10 +98,10 @@ export function FeedRenderer({ single = false }: { single?: boolean }) {
       >
         <Pace fps={2} />
         {world && (
-          <>
+          <Suspense fallback={null}>
             <WorldScene world={world} stage={stage} env={env} overlay={false} />
             <Loop world={world} stage={stage} single={single} />
-          </>
+          </Suspense>
         )}
       </Canvas>
     </div>

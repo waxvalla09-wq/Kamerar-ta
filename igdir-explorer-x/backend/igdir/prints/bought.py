@@ -184,13 +184,12 @@ def deck_gear(d: Dims) -> list[Bought]:
     tilt = move(x, y, M.TILT) @ move(0, M.EAR_OUT + d.mikro_kulak, 0) @ spin("x", 90) @ spin("z", 90)
     lx, ly, lz = M.LIDAR
     top = lz - d.lidar_tarama
-    gx, gy = M.GNSS
     return [
         Bought("Direk borusu", prism(circle(d.boru_dis / 2, x, y) - circle(d.boru_dis / 2 - 1, x, y), DECK + M.FOOT, M.TUBE_TOP)),
         Bought("Kamera dönüş servosu", _put(small_servo(d), pan)),
         Bought("Kamera eğim servosu", _put(small_servo(d), tilt), "direk"),
         Bought("LiDAR", join(box(lx - 27.8, lx + 27.8, ly - 27.8, ly + 27.8, top, top + 21), cyl(26.4, top + 20.9, top + 41.3, (lx, ly)))),
-        Bought("GNSS diski", cyl(M.DISC_R, DECK + M.DISC_LO, DECK + M.DISC_LO + M.DISC_T, (gx, gy))),
+        Bought("GNSS diski", L.solid(d, "gnss")),
         # Mantar başlı düğme: başı üstte, kontak bloğu güvertenin altında
         Bought("Acil durdurma düğmesi", join(cyl(20, DECK + 12, DECK + 36, L.ESTOP), cyl(14.5, DECK, DECK + 12.1, L.ESTOP), cyl(11, DECK - 12, DECK + 0.1, L.ESTOP), box(L.ESTOP[0] - 15, L.ESTOP[0] + 15, L.ESTOP[1] - 20, L.ESTOP[1] + 20, DECK - 58, DECK - 11.9))),
         Bought("Kablo rakoru", join(prism(hexagon(33, *L.GLAND), DECK, DECK + 8), cyl(15, DECK + 7.9, DECK + 26, L.GLAND), cyl(14, DECK - 14, DECK + 0.1, L.GLAND), prism(hexagon(33, *L.GLAND), DECK - PLATE - 6, DECK - PLATE))),
@@ -229,6 +228,8 @@ def robot_arm(d: Dims, options: Mapping[str, str | None]) -> list[Bought]:
         # Mil +x, gövde -y yönündedir
         Bought("Bilek dönüş servosu", _put(small_servo(d), wr @ move(A.U_LO - d.mikro_kulak) @ spin("z", 90) @ spin("x", 90)), "bilek"),
         Bought("Tutucu", _put(join(box(A.TOOL_HI, A.TOOL_HI + 2, -18, 18, -11, 11), box(A.TOOL_HI + 2, A.TOOL_HI + 30, -38, 18, -9, 9), box(A.TOOL_HI + 8, A.TOOL_HI + 62, -34, 14, -6, 6)), wr), "takim"),
+        # Mil sağ dişlinin ekseninde ve yukarı bakar, gövde matkabın öteki yanında aşağı sarkar
+        Bought("Tutucu servosu", _put(mid_servo(d, False), wr @ move(75, -18.8, -11.8) @ spin("z", -90)), "takim"),
     ]
     if options.get("matkap_motoru", "") is None:
         return out

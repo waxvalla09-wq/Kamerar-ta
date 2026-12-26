@@ -37,7 +37,18 @@ export function withDetail<T>(k: number, fn: () => T): T {
   }
 }
 const q = (n: number, min: number) => (detail === 1 ? n : Math.max(Math.min(n, min), Math.round(n * detail)));
-const coarse = () => detail < 0.5;
+export const coarse = () => detail < 0.5;
+
+/** Aynalanan ağın üçgenlerini yeniden dışa çevirir (dizinsiz geometri) */
+export function flip(g: THREE.BufferGeometry) {
+  for (const a of Object.values(g.attributes) as THREE.BufferAttribute[])
+    for (let i = 0; i < a.count; i += 3)
+      for (let c = 0; c < a.itemSize; c++) {
+        const t = a.getComponent(i + 1, c);
+        a.setComponent(i + 1, c, a.getComponent(i + 2, c));
+        a.setComponent(i + 2, c, t);
+      }
+}
 
 // ------------------------------------------------------------------ temel biçimler
 

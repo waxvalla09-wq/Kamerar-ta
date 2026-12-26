@@ -3,15 +3,18 @@ import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { mergeGeometries, mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PIVOT_Z } from "@/lib/spec";
 import type { MatName } from "./materials";
+import { flip } from "./mesher";
+import { printed } from "./printed";
 import { REST, RoverRig } from "./rig";
 
 /** Dokulu malzemelerin ortalama rengi. ROS araçları dokusuz, düz renkli model alır. */
 const FLAT: Partial<Record<MatName, string>> = {
-  carbon: "#23282d", deck: "#3a4249", battery: "#2b4a6b", pcbPi: "#0d5b3a", pcbEsp: "#15191d", pcbDriver: "#17304f", pcbPower: "#1c2127", pcbSensor: "#33215c", antenna: "#b9a06a", hazard: "#8a6d1e",
+  carbon: "#23282d", deck: "#aab3b9", battery: "#2b4a6b", pcbPi: "#0d5b3a", pcbEsp: "#15191d", pcbDriver: "#17304f", pcbPower: "#1c2127", pcbSensor: "#33215c", antenna: "#b9a06a",
 };
 
 /** Rover modelini URDF halkalarına ayırır ve her halkayı kendi ekseninde GLB olarak verir. `scripts/meshes.mjs` çağırır. */
 export async function linkMeshes(detail: number): Promise<Record<string, ArrayBuffer>> {
+  await printed();
   const rig = new RoverRig({ shadows: false, detail });
   rig.update({ ...REST, arm: [0, 0, 0, 0, 0], gripper: 0 }, 0);
   rig.body.updateWorldMatrix(true, true);
@@ -26,7 +29,7 @@ export async function linkMeshes(detail: number): Promise<Record<string, ArrayBu
   for (const [frame, name] of frames) {
     const at = new THREE.Vector3().setFromMatrixPosition(toBody.clone().multiply(frame.matrixWorld));
     if (frame === rig.body) at.set(0, 0, PIVOT_Z);
-    // Halka eksenleri gövdeyle aynı yöndedir; sağdaki tekerlerin aynalaması geometriye işlenir
+    // Halka eksenleri gövdeyle aynı yöndedir; sağdaki parmağın aynalaması geometriye işlenir
     const local = new THREE.Matrix4().makeTranslation(-at.x, -at.y, -at.z).multiply(toBody);
     const groups = new Map<MatName, { src: THREE.MeshStandardMaterial; list: THREE.BufferGeometry[] }>();
     const walk = (o: THREE.Object3D) => {
@@ -55,14 +58,4 @@ export async function linkMeshes(detail: number): Promise<Record<string, ArrayBu
     out[name] = (await new GLTFExporter().parseAsync(scene, { binary: true })) as ArrayBuffer;
   }
   return out;
-}
-
-function flip(g: THREE.BufferGeometry) {
-  for (const a of Object.values(g.attributes) as THREE.BufferAttribute[])
-    for (let i = 0; i < a.count; i += 3)
-      for (let c = 0; c < a.itemSize; c++) {
-        const t = a.getComponent(i + 1, c);
-        a.setComponent(i + 1, c, a.getComponent(i + 2, c));
-        a.setComponent(i + 2, c, t);
-      }
 }

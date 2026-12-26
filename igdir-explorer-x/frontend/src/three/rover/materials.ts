@@ -3,8 +3,8 @@ import * as tex from "./textures";
 
 export type MatName =
   | "white" | "panel" | "graphite" | "alu" | "aluDark" | "titan" | "steel" | "carbon" | "rubber" | "black" | "gloss" | "lens" | "gold" | "copper"
-  | "accent" | "red" | "yellow" | "orange" | "deck" | "decal" | "battery" | "pcbPi" | "pcbEsp" | "pcbDriver" | "pcbPower" | "pcbSensor" | "antenna" | "hazard"
-  | "led" | "status" | "cable" | "sleeve" | "nylon" | "sample";
+  | "accent" | "red" | "yellow" | "orange" | "deck" | "decal" | "battery" | "pcbPi" | "pcbEsp" | "pcbDriver" | "pcbPower" | "pcbSensor" | "antenna"
+  | "led" | "status" | "cable" | "sleeve" | "nylon" | "sample" | "petg";
 
 /** Araziye çıkınca yüzeylerde biriken toz. 0 temiz, 1 tozlu. */
 export const dust = { value: 0 };
@@ -54,15 +54,10 @@ export function materials(): Record<MatName, THREE.Material> {
   weave.repeat.set(16, 24);
   const crumple = tex.crumpleNormal();
   crumple.repeat.set(3, 2);
-  const deckColor = tex.deckMap();
-  const deckBump = tex.deckBump();
-  for (const t of [deckColor, deckBump]) {
-    // Güverte dokusu metre cinsinden UV kullanır
-    t.repeat.set(1 / 0.5, 1 / 0.356);
-    t.offset.set(0.5, 0.5);
-  }
-  const strip = tex.hazard();
-  strip.repeat.set(4, 1);
+  // Güvertenin UV'si metredir
+  const deck = tex.deckMap();
+  deck.repeat.set(1 / 0.5, 1 / 0.356);
+  deck.offset.set(0.5, 0.5);
 
   const std = (p: THREE.MeshStandardMaterialParameters) => dusty(new THREE.MeshStandardMaterial(p));
   const phys = (p: THREE.MeshPhysicalMaterialParameters) => dusty(new THREE.MeshPhysicalMaterial(p));
@@ -87,21 +82,22 @@ export function materials(): Record<MatName, THREE.Material> {
     red: phys({ color: "#d3281f", roughness: 0.34, clearcoat: 0.6 }),
     yellow: phys({ color: "#eab52c", roughness: 0.42, clearcoat: 0.3 }),
     orange: std({ color: "#e06a1f", roughness: 0.55 }),
-    deck: phys({ map: deckColor, bumpMap: deckBump, bumpScale: 1.2, roughness: 0.46, clearcoat: 0.22, clearcoatRoughness: 0.4 }),
-    decal: std({ map: tex.sideDecal(), transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }),
+    deck: std({ map: deck, metalness: 0.72, roughness: 0.44 }),
+    decal: std({ map: tex.title(), transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }),
     battery: std({ map: tex.batteryLabel(), roughness: 0.4 }),
     pcbPi: std({ map: tex.pcb("#0d5b3a", 0.66, 11, "Ana bilgisayar"), roughness: 0.45, metalness: 0.15 }),
     pcbEsp: std({ map: tex.pcb("#15191d", 0.5, 23, "ESP32 motor kontrol"), roughness: 0.45, metalness: 0.15 }),
-    pcbDriver: std({ map: tex.pcb("#17304f", 0.74, 37, "2x10 A sürücü"), roughness: 0.45, metalness: 0.15 }),
+    pcbDriver: std({ map: tex.pcb("#17304f", 0.74, 37, "Çift VNH5019 sürücü"), roughness: 0.45, metalness: 0.15 }),
     pcbPower: std({ map: tex.pcb("#1c2127", 0.6, 41, "12 V dağıtım", [[0.05, 0.1, 0.9, 0.16, "#b98a4a"]]), roughness: 0.45, metalness: 0.2 }),
     pcbSensor: std({ map: tex.pcb("#33215c", 1, 53, "IMU"), roughness: 0.45, metalness: 0.15 }),
     antenna: std({ map: tex.antennaFace(), roughness: 0.5, metalness: 0.25 }),
-    hazard: std({ map: strip, roughness: 0.55 }),
     led: new THREE.MeshStandardMaterial({ color: "#eef6ff", emissive: "#dff1ff", emissiveIntensity: 1, roughness: 0.3 }),
     status: new THREE.MeshStandardMaterial({ color: "#0e3b38", emissive: "#3fe0cf", emissiveIntensity: 1.6, roughness: 0.4 }),
     cable: std({ color: "#101316", roughness: 0.62 }),
     sleeve: std({ color: "#1a7d76", roughness: 0.7 }),
     nylon: std({ color: "#ece7da", roughness: 0.6 }),
+    // Basılan taşıyıcı parçalar
+    petg: std({ color: "#2f373e", roughness: 0.5, metalness: 0.05 }),
     sample: std({ color: "#8a5433", roughness: 0.95 }),
   };
   return cache;

@@ -1,5 +1,5 @@
 import { Canvas } from "@react-three/fiber";
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, Suspense, useMemo, useState } from "react";
 import * as THREE from "three";
 import { cx } from "@/lib/format";
 import { softwareGL } from "@/lib/gl";
@@ -38,8 +38,10 @@ export function SceneCanvas({ className, exposure, children, ready = true, wait 
         >
           <LabelContext value={labels}>
             <Pace />
-            {children}
-            {ready && <FirstFrame onChange={setDrawn} />}
+            <Suspense fallback={null}>
+              {children}
+              {ready && <FirstFrame onChange={setDrawn} />}
+            </Suspense>
           </LabelContext>
         </Canvas>
         <LabelLayer store={labels} />

@@ -1,5 +1,5 @@
 import { useFrame, useThree } from "@react-three/fiber";
-import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from "react";
+import { type ReactNode, type RefObject, use, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Terrain, WorldModel } from "@/lib/world";
 import { usePrefs } from "@/stores/prefs";
@@ -7,6 +7,7 @@ import { bit, useTelemetry } from "@/stores/telemetry";
 import { useView } from "@/stores/view";
 import { cloneJoints, readTwin, REST } from "@/three/rover/joints";
 import { dust, ledLevel, materials } from "@/three/rover/materials";
+import { printed } from "@/three/rover/printed";
 import { type Joints, RoverRig } from "@/three/rover/rig";
 import { applySky, type Atmosphere, atmosphere, type EnvSettings, skyMaterial } from "./atmosphere";
 import { buildPebbles, buildRocks, buildSiteStones, rockMaterial } from "./rocks";
@@ -138,11 +139,12 @@ function Tracks({ world, a }: { world: WorldModel; a: Atmosphere }) {
   return <primitive object={r.mesh} />;
 }
 
-/** Dijital ikizin ayrıntı düzeyi: laboratuvardaki tam model 444 bin üçgendir */
+/** Dijital ikizin ayrıntı düzeyi: laboratuvardaki tam model 431 bin üçgendir */
 export const DETAIL = { low: 0.3, medium: 0.6, high: 1 } as const;
 
 /** Telemetriyi izleyen rover: gövde, süspansiyon, tekerler, kol ve direk gerçek zamanlı hareket eder */
 export function RoverTwin({ world, stage, night, shadows, detail }: { world: Terrain; stage: Stage; night: boolean; shadows: boolean; detail: number }) {
+  use(printed());
   const rig = useMemo(() => new RoverRig({ shadows, detail }), [shadows, detail]);
   const lamp = useMemo(() => {
     const l = new THREE.SpotLight("#e8f2ff", 0, 16, 0.62, 0.7, 1.3);

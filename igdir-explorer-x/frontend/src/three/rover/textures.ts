@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { TITLE } from "./printed";
 
 /** Dış dosya indirmeden, tuvalde üretilen dokular */
 
@@ -135,121 +136,51 @@ const DECK = { w: 0.5, h: 0.356 };
 function deckLines(w: number, h: number) {
   const X = (m: number) => ((m + DECK.w / 2) / DECK.w) * w;
   const Y = (m: number) => h - ((m + DECK.h / 2) / DECK.h) * h;
-  return { X, Y, k: w / DECK.w };
+  return { X, Y };
 }
 
+/** Kesilmiş alüminyum levha: hadde yönü boyunca ince izler ve kenara çizilen şasi hizası */
 export const deckMap = () =>
   canvasTexture(
     2048,
     1458,
     (c, w, h) => {
-      const { X, Y, k } = deckLines(w, h);
-      c.fillStyle = "#e3e7e8";
+      const { X, Y } = deckLines(w, h);
+      c.fillStyle = "#c9ced1";
       c.fillRect(0, 0, w, h);
       const r = rnd(9);
-      for (let i = 0; i < 2600; i++) {
-        c.fillStyle = `rgba(${90 + r() * 60},${90 + r() * 60},${95 + r() * 60},${r() * 0.05})`;
-        c.fillRect(r() * w, r() * h, 1 + r() * 26, 1 + r() * 3);
+      for (let i = 0; i < 5200; i++) {
+        const v = 120 + r() * 120;
+        c.fillStyle = `rgba(${v},${v + 3},${v + 6},${0.04 + r() * 0.1})`;
+        c.fillRect(r() * w - 60, r() * h, 40 + r() * 420, 1);
       }
-      // Montaj deliği ızgarası: 25 mm aralık, M4
-      for (let x = -0.225; x <= 0.2251; x += 0.025)
-        for (let y = -0.15; y <= 0.1501; y += 0.025) {
-          c.fillStyle = "#b9c0c3";
-          c.beginPath();
-          c.arc(X(x), Y(y), 0.0034 * k, 0, 7);
-          c.fill();
-          c.fillStyle = "#1a1e22";
-          c.beginPath();
-          c.arc(X(x), Y(y), 0.0021 * k, 0, 7);
-          c.fill();
-        }
-      c.strokeStyle = "rgba(40,50,58,.75)";
-      c.lineWidth = 3;
-      for (const x of [-0.145, 0.052]) {
-        c.beginPath();
-        c.moveTo(X(x), 0);
-        c.lineTo(X(x), h);
-        c.stroke();
-      }
-      c.strokeStyle = "#1fb5a8";
-      c.lineWidth = 5;
+      c.strokeStyle = "rgba(31,181,168,.85)";
+      c.lineWidth = 4;
       c.beginPath();
-      c.moveTo(X(-0.24), Y(0.168));
-      c.lineTo(X(0.24), Y(0.168));
-      c.moveTo(X(-0.24), Y(-0.168));
-      c.lineTo(X(0.24), Y(-0.168));
+      for (const y of [0.1755, -0.1755]) {
+        c.moveTo(X(-0.247), Y(y));
+        c.lineTo(X(0.247), Y(y));
+      }
       c.stroke();
-      c.fillStyle = "#20282e";
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      c.font = '700 44px "Inter Variable", Inter, sans-serif';
-      c.save();
-      c.translate(X(-0.1), Y(-0.1625));
-      c.fillText("İĞDIR-EXPLORER X", 0, -4);
-      c.restore();
-      c.font = '600 22px "JetBrains Mono Variable", monospace';
-      c.fillStyle = "#53616b";
-      c.fillText("KALDIRMA NOKTASI", X(0.12), Y(0.1585));
-      c.fillText("M4 x 25 mm IZGARA", X(-0.09), Y(0.1585));
     },
-    { text: true },
-  );
-
-export const deckBump = () =>
-  canvasTexture(
-    1024,
-    729,
-    (c, w, h) => {
-      const { X, Y, k } = deckLines(w, h);
-      c.fillStyle = "#ccc";
-      c.fillRect(0, 0, w, h);
-      c.fillStyle = "#000";
-      for (let x = -0.225; x <= 0.2251; x += 0.025)
-        for (let y = -0.15; y <= 0.1501; y += 0.025) {
-          c.beginPath();
-          c.arc(X(x), Y(y), 0.0024 * k, 0, 7);
-          c.fill();
-        }
-      c.fillRect(X(-0.145) - 1, 0, 2, h);
-      c.fillRect(X(0.052) - 1, 0, 2, h);
-    },
-    { srgb: false },
   );
 
 // ------------------------------------------------------------------ yazılar ve etiketler
 
-export const sideDecal = () =>
-  canvasTexture(
-    1536,
-    256,
-    (c, w, h) => {
-      c.textBaseline = "middle";
-      c.textAlign = "left";
-      c.fillStyle = "#1a2228";
-      c.font = '700 118px "Inter Variable", Inter, sans-serif';
-      c.fillText("İĞDIR-EXPLORER X", 150, h * 0.44);
-      c.font = '600 36px "Inter Variable", Inter, sans-serif';
-      c.fillStyle = "#4b5963";
-      c.fillText("OTONOM GEZEGEN KEŞİF ARACI", 156, h * 0.82);
-      c.strokeStyle = "#1a2228";
-      c.lineWidth = 9;
-      c.lineJoin = "round";
-      c.beginPath();
-      c.moveTo(14, 150);
-      c.lineTo(58, 68);
-      c.lineTo(80, 100);
-      c.lineTo(94, 80);
-      c.lineTo(128, 150);
-      c.stroke();
-      c.strokeStyle = "#1fb5a8";
-      c.lineWidth = 8;
-      c.beginPath();
-      c.ellipse(71, 138, 66, 34, 0, 0.15, Math.PI - 0.15);
-      c.stroke();
-      void w;
-    },
-    { text: true },
-  );
+/** Yan panele oyulan yazı, boyanmış olarak. Harflerin çizgileri baskı dosyasındakiyle aynıdır. */
+export const title = () => {
+  const [x0, y0, x1, y1] = TITLE.box;
+  const k = 1536 / (x1 - x0);
+  return canvasTexture(1536, Math.round((y1 - y0) * k), (c, _w, h) => {
+    c.fillStyle = "#1a2228";
+    c.beginPath();
+    for (const loop of TITLE.loops) {
+      for (let i = 0; i < loop.length; i += 2) c[i ? "lineTo" : "moveTo"]((loop[i] - x0) * k, h - (loop[i + 1] - y0) * k);
+      c.closePath();
+    }
+    c.fill("evenodd");
+  });
+};
 
 export const batteryLabel = () =>
   canvasTexture(
@@ -337,23 +268,3 @@ export const antennaFace = () =>
         c.fillRect(x * s + s * 0.47, y * s, s * 0.06, s);
       }
   });
-
-export const hazard = () =>
-  canvasTexture(
-    128,
-    128,
-    (c, w, h) => {
-      c.fillStyle = "#e9b73c";
-      c.fillRect(0, 0, w, h);
-      c.fillStyle = "#17191c";
-      for (let i = -2; i < 4; i++) {
-        c.beginPath();
-        c.moveTo(i * 64, 0);
-        c.lineTo(i * 64 + 32, 0);
-        c.lineTo(i * 64 + 32 + 128, 128);
-        c.lineTo(i * 64 + 128, 128);
-        c.fill();
-      }
-    },
-    { repeat: true },
-  );

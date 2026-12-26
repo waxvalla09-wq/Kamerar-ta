@@ -2,7 +2,7 @@ import { download } from "@/lib/download";
 import type { CameraControls } from "@react-three/drei";
 import { Line } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
-import { type RefObject, useEffect, useMemo, useRef } from "react";
+import { type RefObject, use, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { PARTS, SHELL } from "@/lib/parts";
 import { SPEC } from "@/lib/spec";
@@ -10,17 +10,19 @@ import { useLab, type ViewId } from "@/stores/lab";
 import { Label } from "@/three/labels";
 import { cloneJoints, readTwin, REST } from "@/three/rover/joints";
 import { dust, ledLevel, materials } from "@/three/rover/materials";
+import { printed } from "@/three/rover/printed";
 import { RoverRig } from "@/three/rover/rig";
 import { attachSensorViews, type SensorId } from "@/three/rover/sensors";
 
 const LENGTH = SPEC.geometry.wheel_x.front * 2 + SPEC.wheel.radius * 2;
 const WIDTH = SPEC.geometry.track + SPEC.wheel.width;
-export const DIMENSIONS = { length: LENGTH, width: WIDTH, height: SPEC.geometry.mast.head_z + 0.026, wheelbase: SPEC.geometry.wheel_x.front * 2, track: SPEC.geometry.track, clearance: SPEC.geometry.body.bottom };
+export const DIMENSIONS = { length: LENGTH, width: WIDTH, height: SPEC.geometry.mast.head_z + 0.025, wheelbase: SPEC.geometry.wheel_x.front * 2, track: SPEC.geometry.track, clearance: SPEC.geometry.body.bottom };
 
 const approach = (a: number, b: number, step: number) => a + Math.sign(b - a) * Math.min(Math.abs(b - a), step);
 
 /** Laboratuvar sahnesindeki rover: seçim, görünürlük ve eklem hareketleri */
 export function BenchRover({ onRig }: { onRig: (r: RoverRig) => void }) {
+  use(printed());
   const { rig, views } = useMemo(() => {
     const r = new RoverRig({ pickable: true });
     return { rig: r, views: attachSensorViews(r) };

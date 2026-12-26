@@ -143,6 +143,9 @@ def solid(d: Dims, which: str, side: int = 1) -> Manifold:
         return prism(base_plate(d).flat(), BASE_TOP - PLATE, BASE_TOP)
     if which == "guverte":
         return prism(deck_plate(d).flat(), DECK - PLATE, DECK)
+    if which == "gnss":
+        z = DECK + M.DISC_LO
+        return prism(disc_plate(d).flat().translate(M.GNSS), z, z + M.DISC_T)
     face = CY - PROFILE / 2
     return prism(shaft_plate(d).flat().translate((0, BASE_TOP)), *sorted((side * (face - PLATE), side * face)), "y")
 

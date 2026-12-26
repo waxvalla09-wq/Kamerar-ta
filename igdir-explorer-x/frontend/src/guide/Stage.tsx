@@ -1,7 +1,7 @@
 import type { CameraControls } from "@react-three/drei";
 import { type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { Expand, FlaskConical, RotateCcw, Shrink } from "lucide-react";
-import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type RefObject, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import * as THREE from "three";
 import { cx } from "@/lib/format";
@@ -10,6 +10,7 @@ import { softwareGL } from "@/lib/gl";
 import { corners, frame } from "@/three/frame";
 import { cloneJoints, REST } from "@/three/rover/joints";
 import { dust, highlight, ledLevel, materials } from "@/three/rover/materials";
+import { printed } from "@/three/rover/printed";
 import { RoverRig } from "@/three/rover/rig";
 import { Studio } from "@/three/Studio";
 import { Button } from "@/ui/controls";
@@ -28,6 +29,7 @@ export interface Marker {
 
 /** O adıma kadar takılmış parçalar. Adımın kendi parçaları açık konumdan yerine oturur. */
 function Assembly({ step, order, markers, points, apart, hovered, onHover, onPick, onRig }: { step: GuideStep; order: Map<string, number>; markers: Marker[]; points: RefObject<THREE.Vector3[]>; apart: boolean; hovered: string | null; onHover: (part: string | null) => void; onPick: (part: string) => void; onRig: (r: RoverRig) => void }) {
+  use(printed());
   const rig = useMemo(() => new RoverRig({ pickable: true }), []);
   const joints = useRef(cloneJoints(REST));
   const open = useRef(0);

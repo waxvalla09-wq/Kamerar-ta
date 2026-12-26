@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { acceleratedRaycast, MeshBVH } from "three-mesh-bvh";
-import { G, LINKS, PIVOT_Z, WHEEL_R, WHEELS } from "@/lib/spec";
-import { CLAW, DRILL, EYE_Z, geometry, type GeoName, HGA_ELEV, HGA_Z, PAN_Z, TUBE_R, WHEEL_Y } from "./geometry";
+import { G, LINKS, PIVOT_Z, WHEELS } from "@/lib/spec";
+import { CLAW, DRILL, EYE_Y, EYE_Z, geometry, type GeoName, HGA_ELEV, HGA_Z, type Hub, hubAt, jointAt, TUBE_R } from "./geometry";
 import { highlight, materials, xray } from "./materials";
 
 export interface Joints {
@@ -47,7 +47,7 @@ interface Slot {
   order: number;
 }
 
-/** Rover'ın eklemli üç boyutlu modeli. Aynı sınıf laboratuvarda, dijital ikizde ve kamera görüntülerinde kullanılır. */
+/** Rover'ın eklemli üç boyutlu modeli. Aynı sınıf laboratuvarda, dijital ikizde ve kamera görüntülerinde kullanılır. Kurulmadan önce `printed()` beklenir. */
 export class RoverRig {
   readonly root = new THREE.Group();
   readonly body = new THREE.Group();
@@ -84,6 +84,7 @@ export class RoverRig {
       this.fill(g, part, geo, shadows, pickable, detail);
       return g;
     };
+    /** pos: üst eklemin eksenine göre */
     const joint = (parent: THREE.Object3D, name: string, pos: V) => {
       const g = new THREE.Group();
       g.position.set(...pos);
@@ -104,10 +105,11 @@ export class RoverRig {
     put(b, "govde", "panelL", [0, 0.3, 0], 0.1);
     put(b, "govde", "panelR", [0, -0.3, 0], 0.1);
     const front = put(b, "govde", "frontPanel", [0.2, 0, 0], 0.1);
-    put(b, "govde", "rearPanel", [-0.2, 0, 0], 0.1);
+    const rear = put(b, "govde", "rearPanel", [-0.2, 0, 0], 0.1);
     const cam = put(front, "on_kamera", "frontCamera", [0.09, 0, 0.02], 0.35);
     put(front, "aydinlatma", "lights", [0.09, 0, 0], 0.35);
-    put(front, "ultrasonik", "ultrasonic", [0.09, 0, -0.03], 0.35);
+    put(front, "ultrasonik", "sonarFront", [0.09, 0, -0.03], 0.35);
+    put(rear, "ultrasonik", "sonarRear", [-0.09, 0, 0], 0.35);
 
     put(b, "batarya", "battery", [-0.03, 0, 0.055], 0.5);
     put(b, "guc_dagitim", "power", [-0.02, 0, 0.125], 0.5);
@@ -124,18 +126,14 @@ export class RoverRig {
       const bj = joint(r, `bogie${k}`, [G.bogie_pivot.x, 0, G.bogie_pivot.z - PIVOT_Z]);
       const bg = put(bj, `bogie_${side}`, `bogie${k}`, [0, s * 0.13, -0.02], 0.25);
       WHEELS.filter((w) => w.side === s).forEach((w) => {
-        const isFront = w.x > 0.1;
-        const parent = isFront ? r : bg;
-        const origin: V = isFront ? [w.x, s * WHEEL_Y, WHEEL_R - PIVOT_Z] : [w.x - G.bogie_pivot.x, s * WHEEL_Y, WHEEL_R - G.bogie_pivot.z];
-        const mirror = new THREE.Group();
-        mirror.position.set(...origin);
-        mirror.scale.y = s;
-        parent.add(mirror);
-        const m = put(mirror, `motor_${w.id}`, "motor", [0, isFront ? 0.15 : 0.06, 0], 0.35);
+        const hub: Hub = w.x > 0.1 ? "front" : w.x < -0.1 ? "rear" : "middle";
+        const isFront = hub === "front";
+        const [x, y, z] = hubAt(hub, s);
+        const m = put(isFront ? r : bg, `motor_${w.id}`, `motor${({ front: "Front", middle: "Middle", rear: "Rear" } as const)[hub]}${k}`, [0, s * (isFront ? 0.15 : 0.06), 0], 0.35, isFront ? [x, y, z - PIVOT_Z] : [x - G.bogie_pivot.x, y, z - G.bogie_pivot.z]);
         const spin = new THREE.Group();
         m.add(spin);
         this.wheels[WHEELS.indexOf(w)] = spin;
-        put(spin, `tekerlek_${w.id}`, "wheel", [0, 0.17, 0], 0.45);
+        put(spin, `tekerlek_${w.id}`, `wheel${k}`, [0, s * 0.17, 0], 0.45);
       });
     }
 
@@ -143,14 +141,16 @@ export class RoverRig {
     const top = put(b, "guverte", "deck", [0, 0, 0.36], 0.05);
     put(top, "kablo_demeti", "harness", [0, 0, 0.035], 0.4);
     const db = put(top, "diferansiyel", "differentialBase", [0, 0, 0.09], 0.4);
-    const dj = joint(db, "diff", [G.suspension.differential_x, 0, G.body.bottom + G.body.height]);
+    put(top, "diferansiyel", "differentialUnder", [0, 0, -0.05], 0.4);
+    const dj = joint(db, "diff", jointAt("diferansiyel"));
     put(dj, "diferansiyel", "differential");
     for (const k of ["L", "R"]) put(joint(db, `tie${k}`, [0, 0, 0]), "diferansiyel", "diffLink");
 
     const mast = put(top, "direk", "mast", [0, 0, 0.1], 0.3);
-    const pan = joint(mast, "pan", [G.mast.x, G.mast.y, PAN_Z]);
+    put(joint(mast, "panGear", jointAt("direk_disli")), "direk", "mastGear");
+    const pan = joint(mast, "pan", jointAt("direk"));
     const yoke = put(pan, "kamera_kafasi", "mastYoke", [0, 0, 0.1], 0.5);
-    const tilt = joint(yoke, "tilt", [0, 0, G.mast.head_z - PAN_Z]);
+    const tilt = joint(yoke, "tilt", [0, 0, G.mast.head_z - G.mast.pan_z]);
     put(tilt, "kamera_kafasi", "head");
 
     const lb = put(top, "lidar", "lidarBase", [0, 0, 0.16], 0.3);
@@ -167,18 +167,17 @@ export class RoverRig {
     put(ht, "hga", "hgaDish");
 
     const cb = put(top, "karusel", "carouselBase", [0, 0, 0.13], 0.35);
-    const cj = joint(cb, "carousel", [G.carousel.x, G.carousel.y, G.body.bottom + G.body.height]);
+    put(joint(cb, "carouselGear", jointAt("karusel_disli")), "karusel", "carouselGear");
+    const cj = joint(cb, "carousel", jointAt("karusel"));
     put(cj, "karusel", "carousel");
     for (let i = 0; i < 6; i++) {
       const a = (i * Math.PI) / 3;
-      const p: V = [TUBE_R * Math.cos(a), TUBE_R * Math.sin(a), 0];
-      put(cj, "karusel", "tubeEmpty", [0, 0, 0], 0, p);
-      this.fills.push(put(cj, "karusel", "tubeFill", [0, 0, 0], 0, p));
+      this.fills.push(put(cj, "karusel", "tubeFill", [0, 0, 0], 0, [TUBE_R * Math.cos(a), TUBE_R * Math.sin(a), 0]));
     }
 
     // Kol: her halka bir öncekinin ucuna bağlıdır
     const ab = put(top, "kol_omuz", "armBase", [0.03, 0.05, 0.1], 0.3);
-    const j1 = joint(ab, "j1", [G.arm_base.x, G.arm_base.y, G.arm_base.z]);
+    const j1 = joint(ab, "j1", jointAt("taban"));
     const s1 = put(j1, "kol_omuz", "armShoulder");
     const j2 = joint(s1, "j2", [0, 0, LINKS.shoulder_height]);
     const u = put(j2, "kol_ust", "armUpper", [0.07, 0, 0], 0.5);
@@ -253,13 +252,15 @@ export class RoverRig {
     for (const [k, i, side] of [["tieL", 0, 1], ["tieR", 1, -1]] as const) {
       const r = s.rocker[i];
       const from: V = [dx - side * arm * Math.sin(psi), side * arm * Math.cos(psi), EYE_Z];
-      const to: V = [-horn * Math.sin(r), side * 0.196, PIVOT_Z + horn * Math.cos(r)];
+      const to: V = [-horn * Math.sin(r), side * EYE_Y, PIVOT_Z + horn * Math.cos(r)];
       const [ex, ey, ez] = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
       j[k].position.set(...from);
       j[k].rotation.set(0, -Math.atan2(ez, Math.hypot(ex, ey)), Math.atan2(ey, ex), "ZYX");
     }
     this.wheels.forEach((w, i) => (w.rotation.y = s.wheels[i] ?? 0));
     j.pan.rotation.z = s.pan * D;
+    // Servo dişlisi 48, dönen göbeğin dişlisi 24 dişlidir: servo yarım açıyla ve ters yöne döner
+    j.panGear.rotation.z = -j.pan.rotation.z / 2;
     j.tilt.rotation.y = -s.tilt * D;
     j.j1.rotation.z = s.arm[0] * D;
     j.j2.rotation.y = -s.arm[1] * D;
@@ -275,6 +276,7 @@ export class RoverRig {
       j[`finger${k}`].position.set(CLAW.len * (Math.cos(swing) - Math.cos(shut)), open, 0);
     }
     j.carousel.rotation.z = s.carousel;
+    j.carouselGear.rotation.z = -s.carousel / 2;
     j.hgaPan.rotation.z = s.hga[0];
     j.hgaTilt.rotation.y = -s.hga[1];
     this.spin += dt;
