@@ -55,7 +55,7 @@ const Row = memo(function Row({ item, line, catalog, photo, status, issue, selec
   const stock = stockText(line.stock, line.stock_checked);
   const source = line.source ? SOURCE[line.source] : null;
   return (
-    <li className={cx("relative border-t border-line/80 transition-colors first:border-t-0", selected ? "bg-cyan/[0.055]" : "hover:bg-white/[0.02]")}>
+    <li className={cx("relative border-t border-line/80 transition-colors [contain-intrinsic-size:auto_72px] [content-visibility:auto] first:border-t-0", selected ? "bg-cyan/[0.055]" : "hover:bg-white/[0.02]")}>
       {selected && <span className="absolute inset-y-0 left-0 w-0.5 bg-cyan" />}
       <div className="flex items-center gap-3 px-3 py-2.5">
         <button type="button" role="checkbox" aria-checked={line.included} aria-label={`${item.name} listede`} title={line.included ? "Listeden çıkar" : "Listeye ekle"} onClick={() => void edit.line(item.id, { included: !line.included })} className={cx("grid size-[18px] shrink-0 place-items-center rounded-[3px] border transition-colors", line.included ? "border-cyan bg-cyan text-void" : "border-line-strong bg-void hover:border-soft")}>

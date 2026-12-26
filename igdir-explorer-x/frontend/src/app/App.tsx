@@ -1,32 +1,18 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Component, type ComponentType, lazy, type LazyExoticComponent, type ReactNode, useEffect } from "react";
+import { Component, type ReactNode, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import { ApiError } from "@/lib/api";
 import { Login } from "@/pages/Login";
 import { useSession } from "@/stores/session";
 import { Button } from "@/ui/controls";
 import { Loading, Note } from "@/ui/surface";
+import { PAGES } from "./pages";
 import { Shell } from "./Shell";
 
 const client = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false, retry: (n, e) => n < 2 && !(e instanceof ApiError && e.status < 500 && e.status !== 0) } },
 });
-
-const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
-  "/": lazy(() => import("@/pages/Command")),
-  "/laboratuvar": lazy(() => import("@/pages/lab/Lab")),
-  "/kamera": lazy(() => import("@/pages/Cameras")),
-  "/malzeme": lazy(() => import("@/pages/Materials")),
-  "/merak5": lazy(() => import("@/pages/Merak5")),
-  "/simulasyon": lazy(() => import("@/pages/Simulation")),
-  "/uretim": lazy(() => import("@/pages/Guide")),
-  "/uretim/parcalar": lazy(() => import("@/pages/Prints")),
-  "/yazilim": lazy(() => import("@/pages/Software")),
-  "/canli": lazy(() => import("@/pages/Live")),
-  "/belgeler": lazy(() => import("@/pages/Documents")),
-  "/sistem": lazy(() => import("@/pages/System")),
-};
 
 class Guard extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
@@ -51,7 +37,7 @@ function Views() {
   return (
     <Guard key={pathname}>
       <Routes>
-        {Object.entries(PAGES).map(([path, Page]) => (
+        {Object.entries(PAGES).map(([path, { Page }]) => (
           <Route key={path} path={path} element={<Page />} />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -87,7 +73,8 @@ function Gate() {
 export function App() {
   return (
     <QueryClientProvider client={client}>
-      <BrowserRouter>
+      {/* Adres değişikliği hemen işlenir. Ertelenirse telemetri paketleri çizimi hep baştan başlatır ve yavaş bilgisayarda ekran 5 saniyeye kadar eski kalır. */}
+      <BrowserRouter useTransitions={false}>
         <Gate />
       </BrowserRouter>
     </QueryClientProvider>

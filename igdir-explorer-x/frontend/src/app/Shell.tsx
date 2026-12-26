@@ -11,6 +11,7 @@ import { Button, IconButton } from "@/ui/controls";
 import { Dialog, Loading, Toaster, useAction } from "@/ui/surface";
 import { Emblem } from "./icons";
 import { NAV, titleOf } from "./nav";
+import { preload } from "./pages";
 
 export function Shell({ children }: { children: ReactNode }) {
   useEffect(connectTelemetry, []);
@@ -55,6 +56,8 @@ function Rail() {
           to={path}
           end={path === "/"}
           title={title}
+          onPointerEnter={() => preload(path)}
+          onFocus={() => preload(path)}
           className={({ isActive }) =>
             cx(
               "group relative flex min-w-[74px] flex-col items-center gap-1 px-1 py-2.5 text-[11.5px] leading-4 transition-colors duration-150 focus-visible:outline-offset-[-3px]",

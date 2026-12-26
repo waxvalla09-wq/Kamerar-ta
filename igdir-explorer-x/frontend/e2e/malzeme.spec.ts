@@ -17,7 +17,8 @@ test.beforeEach(async ({ server, page }) => {
 });
 
 const row = (page: Page, item: string) => page.getByRole("listitem").filter({ has: page.getByRole("checkbox", { name: `${item} listede` }) });
-const detail = (page: Page) => page.getByRole("complementary");
+/** Ayrıntı paneli. Adıyla aranır: tıklamadan sonra panel bir an önceki kalemi gösterebilir */
+const detail = (page: Page, item: string) => page.getByRole("complementary", { name: `${item} ayrıntıları` });
 
 test("üç yapılandırma arasında geçiş toplamı ve listeyi değiştirir", async ({ page, server }) => {
   const state = async () => (await (await server.api.get("/api/materials")).json()) as State;
@@ -55,23 +56,24 @@ test("kalem çıkarma, adet, alternatif, satıcı ve elle fiyat toplamı güncel
   await expect(page.getByText("Motor torku", { exact: false }).first()).toBeVisible();
 
   await motor.getByRole("button", { name: /Pololu 37D/ }).click();
-  await expect(detail(page).getByRole("heading", { name: "Pololu 37D 100:1, 12 V" })).toBeVisible();
-  await detail(page).getByRole("button", { name: "Fiyatı elle gir" }).first().click();
-  await detail(page).getByLabel("Birim fiyat, KDV dahil TL").fill("2.500,50");
-  await detail(page).getByRole("button", { name: "Kaydet" }).click();
+  const panel = detail(page, "Redüktörlü motor, enkoderli");
+  await expect(panel.getByRole("heading", { name: "Pololu 37D 100:1, 12 V" })).toBeVisible();
+  await panel.getByRole("button", { name: "Fiyatı elle gir" }).first().click();
+  await panel.getByLabel("Birim fiyat, KDV dahil TL").fill("2.500,50");
+  await panel.getByRole("button", { name: "Kaydet" }).click();
   await expect.poll(async () => (await line("motor")).unit_price).toBe(2500.5);
   expect((await line("motor")).source).toBe("manuel");
   await expect(motor).toContainText("20.004");
 
-  await detail(page).getByRole("listitem").filter({ hasText: "JGB37-520" }).getByRole("button", { name: "Bunu kullan" }).click();
+  await panel.getByRole("listitem").filter({ hasText: "JGB37-520" }).getByRole("button", { name: "Bunu kullan" }).click();
   await expect.poll(async () => (await line("motor")).option).toBe("jgb37-60");
-  await expect(detail(page).getByText("Tork değeri belgelenmemiş", { exact: false })).toBeVisible();
-  await detail(page).getByRole("button", { name: "Öneriye dön" }).click();
+  await expect(panel.getByText("Tork değeri belgelenmemiş", { exact: false })).toBeVisible();
+  await panel.getByRole("button", { name: "Öneriye dön" }).click();
   await expect.poll(async () => (await line("motor")).option).toBe("pololu-37d-100");
 
   await row(page, "Taban, bilek ve tutucu servosu").getByRole("button", { name: /DS3225/ }).click();
   const servo = await line("servo_orta");
-  const sellers = detail(page).getByRole("radiogroup", { name: "Satıcı" });
+  const sellers = detail(page, "Taban, bilek ve tutucu servosu").getByRole("radiogroup", { name: "Satıcı" });
   await sellers.getByRole("radio", { checked: false }).first().click();
   await expect.poll(async () => (await line("servo_orta")).offer).not.toBe(servo.offer);
   expect((await line("servo_orta")).unit_price).not.toBe(servo.unit_price);
@@ -87,10 +89,11 @@ test("bütçe, dolar kuru ve satın alma durumu kaydedilir", async ({ page, serv
   await expect.poll(async () => (await state()).prefs).toMatchObject({ budget: 50000, usd_rate: 42.5 });
 
   await row(page, "LiDAR").getByRole("button", { name: /RPLIDAR/ }).click();
-  await detail(page).getByRole("radio", { name: "Sipariş verildi" }).click();
-  await detail(page).getByLabel("Ödenen toplam tutar").fill("4.595,00");
-  await detail(page).getByLabel("Satın alma notu").fill("Kargo 3 gün");
-  await detail(page).getByLabel("Satın alma notu").blur();
+  const panel = detail(page, "LiDAR");
+  await panel.getByRole("radio", { name: "Sipariş verildi" }).click();
+  await panel.getByLabel("Ödenen toplam tutar").fill("4.595,00");
+  await panel.getByLabel("Satın alma notu").fill("Kargo 3 gün");
+  await panel.getByLabel("Satın alma notu").blur();
   await expect.poll(async () => (await state()).purchases.lidar).toMatchObject({ status: "siparis", paid: 4595, note: "Kargo 3 gün" });
   await expect(row(page, "LiDAR").getByLabel("Sipariş verildi")).toBeVisible();
   await page.getByRole("radio", { name: "Alınacaklar" }).click();
@@ -125,13 +128,24 @@ test("liste Excel için indirilir, fiyat denetimi kapalıyken düğme bunu söyl
   await expect(check).toHaveAttribute("title", "Sunucu ayarlarında kapalı");
 });
 
+test("yavaş bilgisayarda tıklanan kalem hemen açılır", async ({ page }) => {
+  // Telemetri akarken ertelenen çizim hep baştan başlıyordu. Panel 5 saniye eski kalemde kalıyor, işaretler yanlış ürüne gidiyordu.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 8 });
+  for (const [item, product] of [["LiDAR", /RPLIDAR/], ["Redüktörlü motor, enkoderli", /Pololu 37D/], ["Ana bilgisayar", /Raspberry Pi 5/]] as const) {
+    await row(page, item).getByRole("button", { name: product }).click();
+    await expect(detail(page, item)).toBeVisible({ timeout: 3000 });
+  }
+});
+
 test("telefonda ayrıntı ayrı bir panelde açılıp kapanır", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(detail(page)).toBeHidden();
+  const panel = page.getByRole("complementary");
+  await expect(panel).toBeHidden();
   await row(page, "LiDAR").getByRole("button", { name: /RPLIDAR/ }).click();
-  await expect(detail(page)).toBeVisible();
-  await detail(page).getByRole("button", { name: "Ayrıntıyı kapat" }).click();
-  await expect(detail(page)).toBeHidden();
+  await expect(panel).toBeVisible();
+  await panel.getByRole("button", { name: "Ayrıntıyı kapat" }).click();
+  await expect(panel).toBeHidden();
   const overflow = await page.evaluate(() => document.querySelector("main")!.scrollWidth - document.querySelector("main")!.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
