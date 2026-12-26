@@ -7,6 +7,7 @@ print_dims.json'daki değerlerdir, orada "ölçün" yazan bir ölçü burada da 
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from manifold3d import Manifold
@@ -112,7 +113,7 @@ def chassis(d: Dims) -> list[Bought]:
 BOGIE_SHAFT = (182.0, 272.0)
 
 
-def suspension(d: Dims) -> list[Bought]:
+def suspension(d: Dims, options: Mapping[str, str | None]) -> list[Bought]:
     half = U.plug(d) / 2
     r = max(TRIM["hub"], d.motor_mil_kacik + sum(U._pod_radius(d)[1:]) + 3)
     u1, u3 = unit(PIVOT, KNEE), unit(PIVOT, BOGIE)
@@ -134,16 +135,21 @@ def suspension(d: Dims) -> list[Bought]:
     for hub, toward, link in ((FRONT, KNEE, "rocker"), (MIDDLE, BOGIE, "bogie"), (REAR, BOGIE, "bogie")):
         for p in U._pod_places([(hub, toward)]):
             out.append(Bought("Redüktörlü motor", _put(motor(d), p), link))
-        # Kaplin tekerle döner: altıgeni göbek diskininkiyle aynı duruştadır
+        # Göbek tekerle döner: altıgeni göbek diskininkiyle aynı duruştadır
         for s in (-1, 1):
-            out.append(Bought("Altıgen kaplin", prism(hexagon(d.kaplin_af, *hub), *sorted((s * (U.FACE_OUT + 3.8), s * (U.FACE_OUT + 3.8 + d.kaplin_boy))), "y"), "teker"))
+            if options.get("gobek") == "pololu-hub-6":
+                seat = U.FACE_OUT + 3 + d.motor_mil_boy
+                parts = [cyl(r, *sorted((s * (seat - a), s * (seat - b))), hub, "y") for r, a, b in ((d.pololu_cap / 2, 5, 0), (6.4, 11, 4.9))]
+                out.append(Bought("Pololu göbek", join(parts), "teker"))
+            else:
+                out.append(Bought("Altıgen kaplin", prism(hexagon(d.kaplin_af, *hub), *sorted((s * (U.FACE_OUT + 3.8), s * (U.FACE_OUT + 3.8 + d.kaplin_boy))), "y"), "teker"))
     return out
 
 
 def motor(d: Dims) -> Manifold:
     """Motor yuvasının ekseninde: mil y ekseninde ve başlangıçta, redüktör mile göre kaçık"""
     e, face = d.motor_mil_kacik, U.FACE_OUT - U.FACE_T
-    return join(cyl(d.motor_cap / 2, face - 57, face, (e, 0), "y"), cyl(17.6, face - 70, face - 56.9, (e, 0), "y"), cyl(6, face - 0.1, face + 2.6, axis="y"), cyl(3, face, face + d.motor_mil_boy, axis="y"))
+    return join(cyl(d.motor_cap / 2, face - 57, face, (e, 0), "y"), cyl(d.motor_cap / 2 - 0.9, face - 70, face - 56.9, (e, 0), "y"), cyl(d.motor_burc_cap / 2, face - 0.1, face + 2.6, axis="y"), cyl(3, face, face + d.motor_mil_boy, axis="y"))
 
 
 def differential(d: Dims) -> list[Bought]:
@@ -184,7 +190,7 @@ def deck_gear(d: Dims) -> list[Bought]:
         Bought("Kamera dönüş servosu", _put(small_servo(d), pan)),
         Bought("Kamera eğim servosu", _put(small_servo(d), tilt), "direk"),
         Bought("LiDAR", join(box(lx - 27.8, lx + 27.8, ly - 27.8, ly + 27.8, top, top + 21), cyl(26.4, top + 20.9, top + 41.3, (lx, ly)))),
-        Bought("GNSS diski", cyl(36, DECK + M.DISC_LO, DECK + M.DISC_LO + M.DISC_T, (gx, gy))),
+        Bought("GNSS diski", cyl(M.DISC_R, DECK + M.DISC_LO, DECK + M.DISC_LO + M.DISC_T, (gx, gy))),
         # Mantar başlı düğme: başı üstte, kontak bloğu güvertenin altında
         Bought("Acil durdurma düğmesi", join(cyl(20, DECK + 12, DECK + 36, L.ESTOP), cyl(14.5, DECK, DECK + 12.1, L.ESTOP), cyl(11, DECK - 12, DECK + 0.1, L.ESTOP), box(L.ESTOP[0] - 15, L.ESTOP[0] + 15, L.ESTOP[1] - 20, L.ESTOP[1] + 20, DECK - 58, DECK - 11.9))),
         Bought("Kablo rakoru", join(prism(hexagon(33, *L.GLAND), DECK, DECK + 8), cyl(15, DECK + 7.9, DECK + 26, L.GLAND), cyl(14, DECK - 14, DECK + 0.1, L.GLAND), prism(hexagon(33, *L.GLAND), DECK - PLATE - 6, DECK - PLATE))),
@@ -201,7 +207,7 @@ def inside(d: Dims) -> list[Bought]:
     return out + [Bought(n, box(p[0] - s[0] / 2, p[0] + s[0] / 2, p[1] - s[1] / 2, p[1] + s[1] / 2, h[0], h[1])) for n, p, s, h in boards]
 
 
-def robot_arm(d: Dims) -> list[Bought]:
+def robot_arm(d: Dims, options: Mapping[str, str | None]) -> list[Bought]:
     b = move(*A.BASE)
     sh = b @ move(0, 0, A.SH)
     el = sh @ move(A.UPPER)
@@ -224,6 +230,8 @@ def robot_arm(d: Dims) -> list[Bought]:
         Bought("Bilek dönüş servosu", _put(small_servo(d), wr @ move(A.U_LO - d.mikro_kulak) @ spin("z", 90) @ spin("x", 90)), "bilek"),
         Bought("Tutucu", _put(join(box(A.TOOL_HI, A.TOOL_HI + 2, -18, 18, -11, 11), box(A.TOOL_HI + 2, A.TOOL_HI + 30, -38, 18, -9, 9), box(A.TOOL_HI + 8, A.TOOL_HI + 62, -34, 14, -6, 6)), wr), "takim"),
     ]
+    if options.get("matkap_motoru", "") is None:
+        return out
     dy, dz = A.DRILL
     drill = join(prism(rect(d.n20_en, d.n20_boy, dy, dz), A.TOOL_HI + 1, A.TOOL_HI + 26, "x"), prism(circle(d.n20_mil / 2, dy, dz) ^ rect(9, 9, dy, dz - d.n20_duz + d.n20_mil / 2 + 4.5), A.TOOL_HI + 25.9, A.TOOL_HI + 35, "x"))
     out.append(Bought("Matkap motoru", _put(drill, wr), "takim"))
@@ -235,5 +243,7 @@ def sampling(d: Dims) -> list[Bought]:
     return [Bought("Karusel servosu", _put(small_servo(d), at))]
 
 
-def everything(d: Dims) -> list[Bought]:
-    return [*chassis(d), *suspension(d), *differential(d), *deck_gear(d), *inside(d), *robot_arm(d), *sampling(d)]
+def everything(d: Dims, options: Mapping[str, str | None] | None = None) -> list[Bought]:
+    """options: katalog kalemi -> seçilen ürün. Verilmezse altıgen kaplin ve matkap motoru vardır"""
+    o = options or {}
+    return [*chassis(d), *suspension(d, o), *differential(d), *deck_gear(d), *inside(d), *robot_arm(d, o), *sampling(d)]

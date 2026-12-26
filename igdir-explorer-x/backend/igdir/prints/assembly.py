@@ -7,12 +7,15 @@ cıvata uçları yoktur: sonuç temizse çizimler birbirini tutuyor demektir, ge
 from __future__ import annotations
 
 import math
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
 from manifold3d import Manifold
 
+from ..core.arm import HI, LO
+from ..core.arm import POSES as ARM_POSES
+from ..core.spec import SPEC
 from . import arm as A
 from . import mast as M
 from . import sampling as K
@@ -113,9 +116,9 @@ def frames(p: Pose) -> dict[str, Place]:
     return {k: STAY if np.allclose(m, STAY) else m for k, m in out.items()}
 
 
-def solids(groups: dict[str, list[Piece]], d: Dims) -> list[Solid]:
+def solids(groups: Mapping[str, Sequence[Piece]], d: Dims, options: Mapping[str, str | None] | None = None) -> list[Solid]:
     out = [Solid(g, p.name, b, _frame(p.link, b, i), True) for g, ps in groups.items() for p in ps if not p.loose for i, b in enumerate(p.placed())]
-    return out + [Solid("", b.name, b.body, _frame(b.link, b.body, 0), False) for b in everything(d)]
+    return out + [Solid("", b.name, b.body, _frame(b.link, b.body, 0), False) for b in everything(d, options)]
 
 
 def _meant(a: Solid, b: Solid, ids: dict[str, str]) -> bool:
@@ -123,9 +126,19 @@ def _meant(a: Solid, b: Solid, ids: dict[str, str]) -> bool:
     return frozenset((ka, kb)) in TIGHT
 
 
-def check(groups: dict[str, list[Piece]], d: Dims, poses: Sequence[Pose] = (Pose(),)) -> list[Hit]:
+def standard_poses() -> list[Pose]:
+    """Denetlenen duruşlar: hepsi sıfırda, kolun kayıtlı duruşları, kamera başlığının, süspansiyonun ve karuselin uçları"""
+    out = [Pose()] + [Pose(f"Kol: {p['name']}", arm=tuple(float(v) for v in p["q"])) for p in ARM_POSES.values()]
+    out += [Pose(f"Kol tabanı {q:+.0f}°", arm=(q, 90, 0, 0, 0)) for q in (LO[0], HI[0])]
+    pan, tilt = SPEC["mast"]["pan"], SPEC["mast"]["tilt"]
+    out += [Pose(f"Kamera başlığı {a:+.0f}°, {b:+.0f}°", pan=a, tilt=b) for a in (pan["min"], pan["max"]) for b in (tilt["min"], tilt["max"])]
+    out += [Pose(f"Rocker {a:+.0f}°, bogie {b:+.0f}°", rocker=a, bogie=(b, -b)) for a in (-15, 15) for b in (-25, 25)]
+    return [*out, Pose("Karusel ve tekerler yarım adım", wheel=17, carousel=30)]
+
+
+def check(groups: Mapping[str, Sequence[Piece]], d: Dims, poses: Sequence[Pose] = (Pose(),), options: Mapping[str, str | None] | None = None) -> list[Hit]:
     """Her duruşta çakışan çiftler. Sıfır dışındaki duruşlarda yalnız birbirine göre oynayan çiftlere bakılır."""
-    items = solids(groups, d)
+    items = solids(groups, d, options)
     ids = {p.name: p.id for ps in groups.values() for p in ps}
     hits: list[Hit] = []
     for pose in poses:

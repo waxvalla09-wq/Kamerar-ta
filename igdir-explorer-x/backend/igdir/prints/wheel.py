@@ -161,8 +161,8 @@ def wheels(d: Dims) -> dict[str, list[Piece]]:
     return {
         "jant": [
             Piece("cember", "Jant çemberi", rim(d), (0, 0, 0), at, "Kulaklardaki somun yuvalarının tavanında ince zar vardır, cıvata delip geçer.", "teker"),
-            Piece("gobek", "Göbek diski, altıgen kaplin için", disc(d, "kaplin"), (180, 0, 0), at, link="teker"),
-            Piece("gobek_pololu", "Göbek diski, Pololu göbek için", disc(d, "pololu"), (180, 0, 0), at, link="teker", only="pololu-hub-6"),
+            Piece("gobek", "Göbek diski, altıgen kaplin için", disc(d, "kaplin"), (180, 0, 0), at, link="teker", when=("gobek", "-", ("pololu-hub-6",))),
+            Piece("gobek_pololu", "Göbek diski, Pololu göbek için", disc(d, "pololu"), (180, 0, 0), at, link="teker", when=("gobek", "+", ("pololu-hub-6",))),
         ],
         "lastik": [Piece("lastik", "Tırnaklı lastik", tyre(d), (0, 0, 0), at, link="teker")],
     }

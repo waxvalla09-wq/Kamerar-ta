@@ -446,7 +446,7 @@ def tool_plate(d: Dims) -> Manifold:
 
 def arm_camera(d: Dims) -> Manifold:
     _, _, dep = camera_size(d.kol_kart_en, d.kol_kart_boy, d.kol_derin)
-    return camera_box(d.kol_kart_en, d.kol_kart_boy, d.kol_derin, d.kol_mercek_cap).translate((TOOL_HI + dep, 0, CAM_Z))
+    return camera_box(d.kol_kart_en, d.kol_kart_boy, d.kol_derin, d.kol_mercek_cap, (d.kol_kayik_en, d.kol_kayik_boy)).translate((TOOL_HI + dep, 0, CAM_Z))
 
 
 def drill_seat(d: Dims) -> Manifold:

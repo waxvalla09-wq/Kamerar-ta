@@ -96,14 +96,14 @@ def camera_size(en: float, boy: float, derin: float) -> tuple[float, float, floa
     return en + 0.6 + 2 * WALL, boy + 0.6 + 2 * WALL, derin + WALL
 
 
-def camera_box(en: float, boy: float, derin: float, cap: float) -> Manifold:
-    """Kameranın girdiği kutu. Mercek +x yönüne bakar, ön yüz x = 0. Arkası açıktır, ayak parçası kapatır."""
+def camera_box(en: float, boy: float, derin: float, cap: float, lens: P2 = (0, 0)) -> Manifold:
+    """Kameranın girdiği kutu. Mercek +x yönüne bakar, ön yüz x = 0. Arkası açıktır, ayak parçası kapatır. lens: merceğin kart ortasından kayması"""
     w, h, dep = camera_size(en, boy, derin)
     body = join(prism(rect(w, h, 0, 0, 3), -dep, 0, "x"), prism(rect(w + 2 * EAR, 11, 0, 0, 3), -dep, 0, "x"))
     tools = [
         prism(rect(en + 0.6, boy + 0.6, 0, 0, 0.8), -dep - 1, -WALL, "x"),
         # Mercek ağzı öne doğru genişler, geniş açı kesilmesin
-        Manifold.batch_hull([prism(circle(cap / 2 + 0.4), -WALL - 0.5, -WALL + 0.8, "x"), prism(circle(cap / 2 + 0.4 + 1.6), -0.01, 0.5, "x")]),
+        Manifold.batch_hull([prism(circle(cap / 2 + 0.4, *lens), -WALL - 0.5, -WALL + 0.8, "x"), prism(circle(cap / 2 + 2, *lens), -0.01, 0.5, "x")]),
         # Kablo alttan çıkar
         box(-dep - 1, -dep + 7, -7, 7, -h / 2 - 1, -h / 2 + WALL + 0.5),
     ]

@@ -1,11 +1,13 @@
-"""Katıyı STL ve 3MF dosyasına yazar. Birim milimetredir."""
+"""Katıyı STL, 3MF ve GLB dosyasına yazar. STL ve 3MF milimetre, GLB metredir."""
 
 from __future__ import annotations
 
 import io
+import json
 import struct
 import zipfile
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping, Sequence
+from typing import Any
 from xml.sax.saxutils import escape
 
 import numpy as np
@@ -63,3 +65,37 @@ def threemf(items: Iterable[tuple[str, Manifold, tuple[float, float]]], title: s
         entry(z, "_rels/.rels", _RELS)
         entry(z, "3D/3dmodel.model", model)
     return out.getvalue()
+
+
+def glb(shapes: Mapping[str, Manifold], nodes: Sequence[tuple[str, np.ndarray, Mapping[str, Any]]]) -> bytes:
+    """Montajın hafif 3B görüntüsü. nodes: (gövde, 4 x 4 dönüşüm, ek bilgi). Aynı gövdenin kopyaları tek kez yazılır.
+
+    Yüzey normali yazılmaz: glTF'e göre okuyan program düz gölgeler, basılan parçanın yüzleri de düzdür.
+    Rover eksenleri (x ileri, z yukarı, mm) kök düğümde glTF eksenlerine (y yukarı, m) çevrilir.
+    """
+    blob, views, accessors, meshes = bytearray(), [], [], []
+    index: dict[str, int] = {}
+
+    def put(a: np.ndarray, target: int, **info: Any) -> int:
+        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": a.nbytes, "target": target})
+        blob.extend(a.tobytes())
+        blob.extend(b"\0" * (-len(blob) % 4))
+        accessors.append({"bufferView": len(views) - 1, **info})
+        return len(accessors) - 1
+
+    for key, body in shapes.items():
+        v, t = mesh(body)
+        pos = put(v, 34962, componentType=5126, count=len(v), type="VEC3", min=v.min(0).tolist(), max=v.max(0).tolist())
+        index[key] = len(meshes)
+        meshes.append({"name": key, "primitives": [{"attributes": {"POSITION": pos}, "indices": put(t.reshape(-1), 34963, componentType=5125, count=t.size, type="SCALAR")}]})
+    rows: list[dict[str, Any]] = [{"name": key, "mesh": index[key], "matrix": np.asarray(m, dtype=float).T.reshape(-1).round(6).tolist(), "extras": dict(extras)} for key, m, extras in nodes]
+    half = 0.5**0.5
+    rows.append({"name": "rover", "rotation": [-half, 0, 0, half], "scale": [0.001] * 3, "children": list(range(len(nodes)))})
+    doc = {
+        "asset": {"version": "2.0", "generator": "IGDIR-EXPLORER X"}, "scene": 0, "scenes": [{"nodes": [len(nodes)]}], "nodes": rows,
+        "meshes": meshes, "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(blob)}],
+    }  # fmt: skip
+    head = json.dumps(doc, separators=(",", ":"), ensure_ascii=False).encode()
+    head += b" " * (-len(head) % 4)
+    size = 12 + 8 + len(head) + 8 + len(blob)
+    return struct.pack("<4sII", b"glTF", 2, size) + struct.pack("<I4s", len(head), b"JSON") + head + struct.pack("<I4s", len(blob), b"BIN\0") + bytes(blob)

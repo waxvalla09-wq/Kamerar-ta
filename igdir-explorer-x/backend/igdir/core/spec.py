@@ -89,8 +89,9 @@ def cutting_plan() -> dict[str, Any]:
             {"item": "profil_kol", "title": "Süspansiyon, 20 x 20 x 1,5 kutu profil", "step": "rocker", "cuts": suspension_cuts(), "bars": _nest(suspension_cuts())},
         ],
         "plates": [
-            {"name": "Üst güverte", "size_mm": [rail, round(body["width"] * 1000) - 4], "thick_mm": plate, "count": 1},
-            {"name": "Taban plakası", "size_mm": [rail, wide], "thick_mm": plate, "count": 1},
-            {"name": "Mil plakası", "size_mm": [62, round((c["high"] - c["low"] + c["profile"]) * 1000)], "thick_mm": plate, "count": 2},
+            {"id": "guverte", "name": "Üst güverte", "size_mm": [rail, round(body["width"] * 1000) - 4], "thick_mm": plate, "count": 1},
+            {"id": "taban", "name": "Taban plakası", "size_mm": [rail, wide], "thick_mm": plate, "count": 1},
+            {"id": "mil", "name": "Mil plakası", "size_mm": [62, round((c["high"] - c["low"] + c["profile"]) * 1000)], "thick_mm": plate, "count": 2},
+            {"id": "gnss", "name": "GNSS diski", "size_mm": [72, 72], "thick_mm": plate, "count": 1},
         ],
     }

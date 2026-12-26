@@ -21,3 +21,8 @@ export const NAV: NavItem[] = [
   { path: "/belgeler", label: "Belgeler", title: "Belge ve rapor merkezi", icon: DocsIcon },
   { path: "/sistem", label: "Sistem", title: "Sistem ve güvenlik", icon: SystemIcon },
 ];
+
+/** Menüde ayrı düğmesi olmayan alt sayfalar */
+const SUB: Record<string, string> = { "/uretim/parcalar": "Baskı parçaları" };
+
+export const titleOf = (pathname: string) => SUB[pathname] ?? NAV.find((n) => (n.path === "/" ? pathname === "/" : pathname.startsWith(n.path)))?.title;

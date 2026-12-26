@@ -1,4 +1,4 @@
-"""3 mm alüminyum levhadan kesilen plakalar: taban, güverte ve iki mil plakası.
+"""3 mm alüminyum levhadan kesilen plakalar: taban, güverte, iki mil plakası ve GNSS diski.
 
 Delikler basılan parçaların flanşlarından okunur, böylece kesim dosyası (DXF) ile baskı dosyaları birbirini tutar.
 Çizimde birim milimetredir. Taban ve güvertede x ileri, y soldur (üstten bakış). Mil plakasında x ileri, y yukarıdır.
@@ -18,7 +18,7 @@ from . import mast as M
 from . import sampling as K
 from .measure import Dims
 from .mech import micro_center
-from .rover import BASE_TOP, C, CX, CY, DECK, DIFF_X, G, HIGH, LOW, PIVOT, PLATE, PROFILE, mm
+from .rover import BASE_TOP, CX, CY, DECK, DIFF_X, HIGH, LOW, PIVOT, PLATE, PROFILE, C, G, mm
 from .shape import HOLE, P2, circle, flat_union, prism, rect, spots
 
 #: Acil durdurma düğmesi (Ø22), PG21 rakor ve SMA anten geçişi. Üst çerçevenin profillerine denk gelmezler
@@ -124,8 +124,17 @@ def shaft_plate(d: Dims) -> Plate:
     )  # fmt: skip
 
 
+def disc_plate(d: Dims) -> Plate:
+    r = M.DISC_R
+    return Plate(
+        "gnss", "GNSS diski", 1, Cut("Dış kenar", (0, 0), 2 * r, 2 * r, r),
+        (*_drill("Kapak vidaları, M3", HOLE[3], M.GNSS_CAP), *_drill("Anten kablosu", 9, [(0, 20)])),
+        "Seramik antenin altındaki toprak düzlemidir.",
+    )  # fmt: skip
+
+
 def plates(d: Dims) -> list[Plate]:
-    return [base_plate(d), deck_plate(d), shaft_plate(d)]
+    return [base_plate(d), deck_plate(d), shaft_plate(d), disc_plate(d)]
 
 
 def solid(d: Dims, which: str, side: int = 1) -> Manifold:

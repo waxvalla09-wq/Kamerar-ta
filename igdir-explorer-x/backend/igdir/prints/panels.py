@@ -121,7 +121,7 @@ def hatch_frame(d: Dims) -> Manifold:
     """Kapağın arkasındaki çerçeve: dört kulağında kapağın somunları vardır, arka ve orta parçayı birbirine bağlar"""
     x, z, w, h = HATCH
     lo, hi = IN - 4.4, IN
-    outer = rect(w + 28, h + 28, x, z, 8).translate((0, 0)) ^ rect(400, 200, x, 292 + 100)
+    outer = rect(w + 28, h + 28, x, z, 8) ^ rect(400, 200, x, 292 + 100)
     # Kapak vidalarının kulakları 12 mm'yi geçmez: arada 60 mm kalır, batarya buradan çıkar
     lugs = [poly([(px - 15, z + b * (h / 2 + 2)), (px + 15, z + b * (h / 2 + 2)), (px + 6, z + b * (h / 2 - 12)), (px - 6, z + b * (h / 2 - 12))]) for px in (x - w / 2 + 22, x + w / 2 - 22) for b in (-1, 1)]
     shape = (outer - _hatch(-0.5)) + flat_union(lugs)
@@ -143,10 +143,10 @@ def side_panel(d: Dims) -> list[Piece]:
     left = side_skin(d)
     both = (STAY, flip("y"))
     out: list[Piece] = []
-    title = "IĞDIR-EXPLORER"
+    title = "İĞDIR-EXPLORER X"
     for s, tag, word in ((1, "sol", "Sol"), (-1, "sag", "Sağ")):
         whole = left if s > 0 else mirror_y(left)
-        whole = cut(whole, engrave(title, 11, -176, 411, s * OUT, depth=0.2, out=s, stroke=1.65))
+        whole = cut(whole, engrave(title, 10, -178, 411, s * OUT, depth=0.2, out=s, stroke=1.5))
         for key, name, a, b in _spans():
             part = whole ^ box(a, b, -300, 300, 200, 500)
             out.append(Piece(f"{tag}_{key}", f"{word} panel, {name}", part, (-90 * s, 0, 0)))
@@ -175,18 +175,14 @@ SONAR_R = 13.0
 
 def _band(front: bool) -> CrossSection:
     """Uç panelin (x, z) kesiti: üst dudak, eğik pah, düz yüz, alt pah ve profile dayanan alt dudak"""
-    side = [p for p in SIDE if (p[0] > 0) == front]
-    t = T
-    solid = poly(SIDE)
-    inner = solid.offset(-t, quality=16)
-    keep = rect(100, 400, 300 if front else -300, 350)
-    band = (solid - inner) ^ keep
     s = 1 if front else -1
+    solid = poly(SIDE)
+    band = (solid - solid.offset(-T, quality=16)) ^ rect(100, 400, s * 300, 350)
     lip = rect(3.4, TOP - 419, s * 251.8, (TOP + 419) / 2)
     foot = poly([(s * 250.4, 275.4), (s * 268, 275.4), (s * 268, 277.8), (s * 250.4, 277.8)])
     full = flat_union([band, lip, foot]) ^ solid
     # Kabuk üst kenarda profile taşmasın
-    return round_in(full ^ rect(60, 400, s * (250.1 + 30), 350), 1) if side else full
+    return round_in(full ^ rect(60, 400, s * (250.1 + 30), 350), 1)
 
 
 def end_half(d: Dims, front: bool) -> Manifold:

@@ -9,8 +9,8 @@ from manifold3d import CrossSection, Manifold
 from .measure import Dims
 from .mech import WALL, camera_box, camera_screws, camera_size, clamp, gear, horn_slots, micro_center, micro_window
 from .piece import Piece, move, spin
-from .rover import DECK, G, mm
-from .shape import EPS, HEAD, HOLE, NUT, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, nut, poly, prism, rect, ring, slot, spots, text, turned
+from .rover import DECK, PLATE, G, mm
+from .shape import EPS, HEAD, HOLE, NUT, P2, bore, box, circle, cut, cyl, flat_union, head, hexagon, join, nut, poly, prism, rect, ring, slot, spots, text, turned
 
 MAST = (mm(G["mast"]["x"]), mm(G["mast"]["y"]))
 PAN, TILT = mm(G["mast"]["pan_z"]), mm(G["mast"]["head_z"])
@@ -152,7 +152,8 @@ def yoke(d: Dims) -> Manifold:
         cyl(HOLE[4] / 2, -EAR_OUT - 1, -EAR_IN + 1, (0, TILT), "y"),
         cyl(5.5, YOKE_LO - 1, YOKE_HI + 1),
         [bore(3, YOKE_LO, YOKE_HI, p) for p in pts],
-        [head(3, YOKE_HI - 3.4, YOKE_HI + 1, p) for p in pts],
+        # M3 x 10 cıvatanın ucu göbeğin altından taşmaz
+        [head(3, YOKE_HI - 2.4, YOKE_HI + 1, p) for p in pts],
     )
 
 
@@ -193,11 +194,9 @@ def head_box(d: Dims) -> Manifold:
 
 
 def lens_holes(d: Dims) -> CrossSection:
-    """Mercek ağızları. Kapalı gövdeli derinlik kamerasında tek uzun pencere açılır."""
-    r, k = d.direk_mercek_cap / 2 + 0.4, d.direk_mercek_aralik / 2
-    if k < 0.5:
-        return circle(r)
-    return circle(r, -k, 0) + circle(r, k, 0)
+    """Mercek ağızları: stereo kartta iki, tek mercekli kartta bir"""
+    r, k, at = d.direk_mercek_cap / 2 + 0.4, d.direk_mercek_aralik / 2, (d.direk_kayik_en, d.direk_kayik_boy)
+    return (circle(r) if k < 0.5 else circle(r, -k, 0) + circle(r, k, 0)).translate(at)
 
 
 def face(d: Dims) -> Manifold:
@@ -208,11 +207,12 @@ def face(d: Dims) -> Manifold:
     plate = prism(rect(2 * y, 2 * z, 0, 0, 6), x1, x2, "x")
     frame = prism(rect(w + 4, h + 4, 0, 0, 1.6) - rect(w, h, 0, 0, 0.6), x1 - 5, x1 + 0.1, "x")
     frame = frame ^ box(-50, 50, -y + WALL + 0.4, y - WALL - 0.4, -z + WALL + 0.4, z - WALL - 0.4)
-    post = [prism(circle(4, s * _bar_y(d), t * _bar_z(d)), x1 - 5, x1 + 0.1, "x") for s in (-1, 1) for t in (-1, 1)]
+    pins = _pins(d)
+    post = [prism(circle(4, *p), x1 - 5, x1 + 0.1, "x") for p in pins]
     return cut(
         join(plate, frame, post),
         prism(lens_holes(d), x1 - 1, x2 + 1, "x"),
-        [cyl(1.4, x1 - 6, x2 - 1.2, (s * _bar_y(d), t * _bar_z(d)), "x") for s in (-1, 1) for t in (-1, 1)],
+        [cyl(1.4, x1 - 6, x2 - 1.2, p, "x") for p in pins],
         [bore(3, x1, x2, (a * (y - 5), b * (z - 5)), "x") for a in (-1, 1) for b in (-1, 1)],
     ).translate((0, 0, TILT))
 
@@ -227,18 +227,26 @@ def visor(d: Dims) -> Manifold:
     return cut(body, [bore(3, x2, x2 + 3, (s * (y - 5), z - 5), "x") for s in (-1, 1)]).translate((0, 0, TILT))
 
 
-def _bar_y(d: Dims) -> float:
-    """Kartı bastıran çubukların yeri: mercekle kart ucunun arası"""
-    return max(min(d.direk_kart_en / 2 - 6, 34), 8)
+def _upright(d: Dims) -> bool:
+    """Alçak kartta çubuklar dik durur. Yüksek kartın üstünde vidaya yer kalmaz, çubuklar yatay konur."""
+    return d.direk_kart_boy <= 27
 
 
-def _bar_z(d: Dims) -> float:
-    return min(d.direk_kart_boy / 2 + 6.4, BOX[3] - WALL - 4.4)
+def _bar(d: Dims) -> tuple[float, float]:
+    """(iki çubuğun ortadan uzaklığı, çubuğun iki vidasının ortadan uzaklığı)"""
+    if _upright(d):
+        return max(min(d.direk_kart_en / 2 - 6, 34), 8), d.direk_kart_boy / 2 + 4.6
+    return max(d.direk_kart_boy / 2 - 6, 5), min(d.direk_kart_en / 2 + 4.6, BOX[2] - WALL - 5)
+
+
+def _pins(d: Dims) -> list[P2]:
+    a, b = _bar(d)
+    return [(s * a, t * b) if _upright(d) else (t * b, s * a) for s in (-1, 1) for t in (-1, 1)]
 
 
 def bar(d: Dims) -> Manifold:
     """Kartı arkadan bastıran çubuk, altına ince sünger konur"""
-    k = _bar_z(d)
+    k = _bar(d)[1]
     body = prism(slot(8, (0, -k), (0, k)), 0, 3)
     return cut(body, [bore(3, 0, 3, (0, s * k)) for s in (-1, 1)])
 
@@ -262,12 +270,19 @@ def d435(d: Dims) -> Manifold:
     ).translate((0, 0, TILT))
 
 
+#: Kendi gövdesi olan derinlik kameraları
+DEPTH = ("d435if", "oak-d-lite", "oak-d")
+
+
 def pan_tilt(d: Dims) -> list[Piece]:
     at = move(*MAST)
     x1 = BOX[1]
-    bars = [at @ move(x1 - 5 - 2, s * _bar_y(d), TILT) @ spin("y", -90) @ spin("z", 90) for s in (-1, 1)]
+    a, _ = _bar(d)
+    # Çubuğun ekseni yerelde y'dir: dik duruşta z'ye, yatay duruşta y'ye gelir
+    bars = [at @ (move(x1 - 7, s * a, TILT) @ spin("x", 90) if _upright(d) else move(x1 - 7, 0, TILT + s * a)) @ spin("y", -90) for s in (-1, 1)]
     sp = ring(6.5, 2.3, 0, EAR_IN - BOX[2] - 0.6)
-    closed = "elp-stereo"
+    # Derinlik kameraları kendi gövdesiyle gelir, kart kameraları kutuya girer
+    closed, bare = ("kamera_stereo", "-", DEPTH), ("kamera_stereo", "+", DEPTH)
     return [
         Piece("govde", "Direk başı gövdesi", pan_base(d), (180, 0, 0), (at,), "Boruya geçer, iki M3 ile sıkılır. Kablo arkadaki pencereden boruya girer."),
         Piece("mil", "Dönüş mili", pan_post(d), (0, 0, 0), (at,), "%100 doluluk."),
@@ -280,7 +295,7 @@ def pan_tilt(d: Dims) -> list[Piece]:
         Piece("guneslik", "Güneşlik", visor(d), (0, -90, 0), (at,), "", "bas", closed),
         Piece("kart_cubugu", "Kart bastırma çubuğu", bar(d), (0, 0, 0), bars, "", "bas", closed),
         Piece("ara_burc", "Eğim ekseni ara burcu", sp, (0, 0, 0), (at @ move(0, -BOX[2] - 0.3, TILT) @ spin("x", 90),), link="bas"),
-        Piece("derinlik", "Derinlik kamerası taşıyıcısı", d435(d), (0, 0, 0), (at,), "Kutunun yerine geçer.", "bas", "d435if"),
+        Piece("derinlik", "Derinlik kamerası taşıyıcısı", d435(d), (0, 0, 0), (at,), "Kutunun yerine geçer.", "bas", bare),
     ]
 
 
@@ -299,7 +314,7 @@ def front_camera(d: Dims) -> list[Piece]:
     t = math.tan(math.radians(tilt))
     y = camera_screws(en)
     put = lambda b: turned(b.translate((dep, 0, h / 2)), "y", tilt).translate((SEAT[0], 0, SEAT[1]))  # noqa: E731
-    shell = put(camera_box(en, boy, derin, d.on_mercek_cap))
+    shell = put(camera_box(en, boy, derin, d.on_mercek_cap, (d.on_kayik_en, d.on_kayik_boy)))
     # Ayak: arkası panele, öne eğik yüzü kutuya oturur
     top = SEAT[1] + h * math.cos(math.radians(tilt))
     wedge = prism(poly([(FRONT_X, 367), (SEAT[0], 367), SEAT, (SEAT[0] + (top - SEAT[1]) * t, top), (FRONT_X, top)]), -w / 2 - 8.5, w / 2 + 8.5, "y")
@@ -339,15 +354,16 @@ def lidar_tower(d: Dims) -> Manifold:
     top1, top2 = hi - 6, hi - 6 - n
     wins = [arch(top1, top1 - n + 7, 19), arch(top2, top2 - n + 7, 19)]
     tools = [prism(w, -40, 40, axis) for w in wins for axis in ("x", "y")]
-    k = d.lidar_delik / 2
-    diag = lambda s: [slot(HOLE[2.5], (a * (k - s), b * (k - s)), (a * (k + s), b * (k + s))) for a in (-1, 1) for b in (-1, 1)]  # noqa: E731
+    kx, ky = d.lidar_delik / 2, d.lidar_delik_en / 2
+    # Her delik köşegen yönünde kısa bir yarıktır: delik aralığındaki küçük fark sorun olmaz
+    ends = [((a * (kx - 1.2), b * (ky - 1.2)), (a * (kx + 1.2), b * (ky + 1.2))) for a in (-1, 1) for b in (-1, 1)]
     bx, by = LIDAR_BOLTS
     return cut(
         body,
         tools,
-        [prism(m, hi - 1, top + 1) for m in diag(1.2)],
+        [prism(slot(HOLE[2.5], *e), hi - 1, top + 1) for e in ends],
         # Vida başı gömülür, LiDAR'a en çok 4 mm girebilir
-        [prism(m, hi - 1, top - 2.4) for m in [CrossSection.batch_hull([circle(2.9, a * (k - 1.2), b * (k - 1.2)), circle(2.9, a * (k + 1.2), b * (k + 1.2))]) for a in (-1, 1) for b in (-1, 1)]],
+        [prism(slot(5.8, *e), hi - 1, top - 2.4) for e in ends],
         cyl(8, hi - 1, top + 1),
         prism(rect(16, 14, -36, 0, 3), hi - 1, top + 1),
         [bore(4, lo, lo + 30, (a * bx, b * by)) for a in (-1, 1) for b in (-1, 1)],
@@ -362,14 +378,17 @@ def lidar(d: Dims) -> list[Piece]:
 # ------------------------------------------------------------------ GNSS kaidesi
 
 GNSS = (mm(G["gnss"]["x"]), mm(G["gnss"]["y"]))
-DISC_LO, DISC_T = 13.0, 2.0
+#: Metal disk antenin toprak düzlemidir, güverteyle aynı 3 mm levhadan kesilir
+DISC_LO, DISC_T, DISC_R = 13.0, PLATE, 36.0
+#: Kapağın dört vidası. Diskin delikleri de buradan okunur
+GNSS_CAP = spots(31, 4, 45)
 #: Kaideyi güverteye bağlayan dört M3. Somunları altta profillere değmez
 GNSS_FEET = spots(22, 4)
 
 
 def gnss(d: Dims) -> list[Piece]:
     """Altta alıcı kartı, ortada metal disk, üstte seramik anten. Kapak konik basılır, desteksizdir."""
-    pts, feet = spots(31, 4, 45), GNSS_FEET
+    pts, feet = GNSS_CAP, GNSS_FEET
     cup = join(cyl(37, 0, 3), ring(37, 34.6, 0, DISC_LO), [cyl(4.6, 0, DISC_LO, p) for p in pts])
     cup = cut(cup, [cyl(1.4, 2, DISC_LO + 1, p) for p in pts], [bore(3, 0, 3, p) for p in feet], box(20, 40, -5, 5, 3, 9.5))
     lo, hi = DISC_LO + DISC_T, DISC_LO + DISC_T + 17
@@ -382,7 +401,7 @@ def gnss(d: Dims) -> list[Piece]:
     cap = cut(cap, [bore(3, lo, hi, p) for p in pts], [cyl(HEAD[3][0] / 2 + 0.2, lo + 2.4, hi + 5, p) for p in pts], box(18, 40, -2.5, 2.5, lo - 1, lo + 2.2), prism(text("GNSS", 6, 0, 0, 1.6), hi - 0.2, hi + 1))
     at = move(GNSS[0], GNSS[1], DECK)
     return [
-        Piece("kaide", "GNSS kaidesi", cup, (0, 0, 0), (at,), "Alıcı kartı kaidenin içine, 72 mm metal disk üstüne gelir."),
+        Piece("kaide", "GNSS kaidesi", cup, (0, 0, 0), (at,), "Alıcı kartı kaidenin içine, 72 mm metal disk üstüne gelir. Diskin çizimi plaka dosyalarındadır."),
         Piece("kapak", "GNSS kapağı", cap, (180, 0, 0), (at,), "Seramik anten metal diskin ortasına, bu kapağın altına oturur."),
     ]
 

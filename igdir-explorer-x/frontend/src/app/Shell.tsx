@@ -10,7 +10,7 @@ import { connectTelemetry, useTelemetry } from "@/stores/telemetry";
 import { Button, IconButton } from "@/ui/controls";
 import { Dialog, Loading, Toaster, useAction } from "@/ui/surface";
 import { Emblem } from "./icons";
-import { NAV } from "./nav";
+import { NAV, titleOf } from "./nav";
 
 export function Shell({ children }: { children: ReactNode }) {
   useEffect(connectTelemetry, []);
@@ -25,8 +25,8 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     main.current?.scrollTo(0, 0);
-    const item = NAV.find((n) => (n.path === "/" ? pathname === "/" : pathname.startsWith(n.path)));
-    document.title = item ? `${item.title} · İĞDIR-EXPLORER X` : "İĞDIR-EXPLORER X";
+    const title = titleOf(pathname);
+    document.title = title ? `${title} · İĞDIR-EXPLORER X` : "İĞDIR-EXPLORER X";
   }, [pathname]);
 
   return (

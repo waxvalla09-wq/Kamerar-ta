@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -37,6 +37,18 @@ def flip(axis: str) -> Place:
 
 STAY = np.eye(4)
 
+#: Ürüne bağlılık: (katalog kalemi, işaret, ürünler). "+" yalnız o ürünlerde, "-" onların dışındaki her üründe gerekir
+When = tuple[str, str, Sequence[str]]
+
+
+def wanted(when: When | None, options: Mapping[str, str | None]) -> bool:
+    """Seçilen ürünlerle gerekiyor mu? options: katalog kalemi -> ürün, listede yoksa None"""
+    if when is None:
+        return True
+    item, sign, ids = when
+    got = options.get(item)
+    return got is not None and (got in ids) == (sign == "+")
+
 
 @dataclass(frozen=True)
 class Piece:
@@ -51,14 +63,17 @@ class Piece:
     note: str = ""
     #: Bağlı olduğu eklem: çakışma denetimi hareketli parçaları ayırt eder
     link: str = "govde"
-    #: Seçmeli parça: yalnız belirtilen ürün seçilince basılır
-    only: str = ""
+    #: Yalnız belli ürünlerle basılan parça
+    when: When | None = None
     #: Montajda yeri olmayan yardımcı (mastar gibi)
     loose: bool = False
 
     @property
     def qty(self) -> int:
         return len(self.places)
+
+    def needed(self, options: Mapping[str, str | None]) -> bool:
+        return wanted(self.when, options)
 
     def printed(self) -> Manifold:
         """Tablaya yatırılmış, ortalanmış katı. Tabla z = 0"""

@@ -21,6 +21,7 @@ const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   "/merak5": lazy(() => import("@/pages/Merak5")),
   "/simulasyon": lazy(() => import("@/pages/Simulation")),
   "/uretim": lazy(() => import("@/pages/Guide")),
+  "/uretim/parcalar": lazy(() => import("@/pages/Prints")),
   "/yazilim": lazy(() => import("@/pages/Software")),
   "/canli": lazy(() => import("@/pages/Live")),
   "/belgeler": lazy(() => import("@/pages/Documents")),

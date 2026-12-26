@@ -58,6 +58,11 @@ export const api = {
   put: <T = { ok: boolean }>(path: string, body: unknown = {}) => request<T>("PUT", path, body),
   del: <T = { ok: boolean }>(path: string) => request<T>("DELETE", path),
   blob: async (path: string) => (await open("GET", path)).blob(),
+  /** Dosya ve sunucunun verdiği adı */
+  file: async (path: string) => {
+    const res = await open("GET", path);
+    return { blob: await res.blob(), name: /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") ?? "")?.[1] ?? "dosya" };
+  },
 };
 
 export const errorText = (e: unknown) => (e instanceof Error ? e.message : "Bilinmeyen hata.");
